@@ -1,0 +1,606 @@
+{
+  "status": "PROVISIONAL",
+  "coverage_pct": 16.715028944090275,
+  "limitations": "File-order prefix bias, unknown original skip counts, crawl-age bias. Mentor answer pending. Tuning only, June 10 to July 7 inclusive. No unseen or calibration targets.",
+  "held_out": 150,
+  "development": 1350,
+  "intel": {
+    "status": "PROVISIONAL",
+    "policy": "snapshot",
+    "lag_days": 7,
+    "training_reference_posts": 539539,
+    "creators": 1036,
+    "posts": 14684,
+    "prediction": 0,
+    "mae": 0.7801999538256285,
+    "interval": [
+      -1.3593695112506725,
+      1.6643753526576677
+    ],
+    "coverage": 0.855625170253337,
+    "mean_width": 3.02374486390834
+  },
+  "topic_vocabulary": [
+    "gameplay",
+    "gaming",
+    "game",
+    "walkthrough",
+    "games",
+    "funny",
+    "let's play",
+    "playthrough",
+    "twitch",
+    "lets play",
+    "minecraft",
+    "review",
+    "pc",
+    "ps4",
+    "tutorial",
+    "commentary",
+    "nintendo",
+    "new",
+    "xbox",
+    "guide",
+    "play",
+    "android",
+    "fortnite",
+    "how to",
+    "xbox one",
+    "mod",
+    "fun",
+    "best",
+    "funny moments",
+    "playstation 4",
+    "mods",
+    "family friendly",
+    "video games",
+    "live",
+    "video",
+    "video game",
+    "hd",
+    "multiplayer",
+    "stream",
+    "comedy",
+    "update",
+    "roblox",
+    "dlc",
+    "challenge",
+    "smash",
+    "playstation",
+    "nintendo switch",
+    "mobile",
+    "ios",
+    "epic",
+    "highlights",
+    "no swearing",
+    "no cursing",
+    "saga",
+    "battle",
+    "socal",
+    "2ggaming",
+    "wnf",
+    "2gg",
+    "survival",
+    "2ggt",
+    "msm",
+    "tips",
+    "custom",
+    "trailer",
+    "kid friendly",
+    "1080p",
+    "lol",
+    "the",
+    "fortnite battle royale",
+    "steam",
+    "reaction",
+    "free",
+    "horror",
+    "switch",
+    "let's",
+    "gamer",
+    "boss",
+    "part 1",
+    "special"
+  ],
+  "trends": {
+    "2019-06-10": {
+      "eligible": 80,
+      "hits": 3,
+      "predicted": [
+        "trailer",
+        "dlc",
+        "custom",
+        "kid friendly",
+        "boss",
+        "family friendly",
+        "xbox",
+        "let's play",
+        "pc",
+        "new"
+      ],
+      "fastest": [
+        "trailer",
+        "dlc",
+        "epic",
+        "the",
+        "survival",
+        "horror",
+        "nintendo switch",
+        "switch",
+        "free",
+        "playstation 4",
+        "highlights",
+        "ps4",
+        "tips",
+        "lol",
+        "reaction",
+        "xbox"
+      ]
+    },
+    "2019-06-17": {
+      "eligible": 80,
+      "hits": 1,
+      "predicted": [
+        "trailer",
+        "dlc",
+        "boss",
+        "xbox",
+        "kid friendly",
+        "custom",
+        "reaction",
+        "pc",
+        "family friendly",
+        "survival"
+      ],
+      "fastest": [
+        "epic",
+        "horror",
+        "nintendo switch",
+        "update",
+        "the",
+        "playthrough",
+        "survival",
+        "switch",
+        "minecraft",
+        "how to",
+        "playstation 4",
+        "guide",
+        "free",
+        "tips",
+        "no cursing",
+        "no swearing"
+      ]
+    },
+    "2019-06-24": {
+      "eligible": 80,
+      "hits": 0,
+      "predicted": [
+        "trailer",
+        "dlc",
+        "msm",
+        "smash",
+        "2gg",
+        "2ggaming",
+        "2ggt",
+        "socal",
+        "saga",
+        "wnf"
+      ],
+      "fastest": [
+        "the",
+        "horror",
+        "minecraft",
+        "nintendo switch",
+        "playthrough",
+        "1080p",
+        "update",
+        "epic",
+        "challenge",
+        "switch",
+        "android",
+        "gamer",
+        "live",
+        "video",
+        "best",
+        "mod"
+      ]
+    },
+    "2019-07-01": {
+      "eligible": 80,
+      "hits": 0,
+      "predicted": [
+        "trailer",
+        "dlc",
+        "msm",
+        "smash",
+        "2gg",
+        "2ggaming",
+        "2ggt",
+        "socal",
+        "wnf",
+        "saga"
+      ],
+      "fastest": [
+        "minecraft",
+        "the",
+        "playthrough",
+        "gamer",
+        "1080p",
+        "part 1",
+        "nintendo switch",
+        "video",
+        "update",
+        "mod",
+        "live",
+        "mobile",
+        "walkthrough",
+        "fun",
+        "stream",
+        "roblox"
+      ]
+    },
+    "2019-07-08": {
+      "eligible": 80,
+      "hits": 1,
+      "predicted": [
+        "trailer",
+        "dlc",
+        "epic",
+        "the",
+        "survival",
+        "horror",
+        "nintendo switch",
+        "switch",
+        "free",
+        "playstation 4"
+      ],
+      "fastest": [
+        "1080p",
+        "mobile",
+        "part 1",
+        "minecraft",
+        "fun",
+        "gamer",
+        "playthrough",
+        "video",
+        "the",
+        "custom",
+        "battle",
+        "gaming",
+        "android",
+        "tips",
+        "best",
+        "mods"
+      ]
+    }
+  },
+  "plans": {
+    "2019-06-10": {
+      "eligible": 378,
+      "short_history": {
+        "3": 2,
+        "0": 4,
+        "9": 1,
+        "8": 2
+      },
+      "1000000": {
+        "usual": {
+          "status": "BLOCKED: insufficient visible history"
+        },
+        "followers": {
+          "spend": 1000000,
+          "creators": 6,
+          "posts": 6,
+          "missing": 0,
+          "views": 936718
+        }
+      },
+      "600000": {
+        "usual": {
+          "status": "BLOCKED: insufficient visible history"
+        },
+        "followers": {
+          "spend": 600000,
+          "creators": 5,
+          "posts": 5,
+          "missing": 0,
+          "views": 306812
+        }
+      }
+    },
+    "2019-06-17": {
+      "eligible": 386,
+      "short_history": {
+        "5": 1,
+        "0": 3,
+        "9": 2,
+        "7": 1
+      },
+      "1000000": {
+        "usual": {
+          "status": "BLOCKED: insufficient visible history"
+        },
+        "followers": {
+          "spend": 1000000,
+          "creators": 6,
+          "posts": 6,
+          "missing": 0,
+          "views": 1689339
+        }
+      },
+      "600000": {
+        "usual": {
+          "status": "BLOCKED: insufficient visible history"
+        },
+        "followers": {
+          "spend": 600000,
+          "creators": 5,
+          "posts": 5,
+          "missing": 0,
+          "views": 485241
+        }
+      }
+    },
+    "2019-06-24": {
+      "eligible": 382,
+      "short_history": {
+        "7": 1,
+        "0": 3,
+        "6": 2,
+        "4": 2,
+        "8": 1
+      },
+      "1000000": {
+        "usual": {
+          "status": "BLOCKED: insufficient visible history"
+        },
+        "followers": {
+          "spend": 1000000,
+          "creators": 6,
+          "posts": 6,
+          "missing": 0,
+          "views": 1445474
+        }
+      },
+      "600000": {
+        "usual": {
+          "status": "BLOCKED: insufficient visible history"
+        },
+        "followers": {
+          "spend": 600000,
+          "creators": 5,
+          "posts": 5,
+          "missing": 0,
+          "views": 476633
+        }
+      }
+    },
+    "2019-07-01": {
+      "eligible": 379,
+      "short_history": {
+        "0": 3,
+        "8": 1,
+        "5": 1,
+        "6": 1,
+        "9": 1,
+        "2": 2
+      },
+      "1000000": {
+        "usual": {
+          "status": "BLOCKED: insufficient visible history"
+        },
+        "followers": {
+          "spend": 1000000,
+          "creators": 6,
+          "posts": 6,
+          "missing": 0,
+          "views": 947741
+        }
+      },
+      "600000": {
+        "usual": {
+          "status": "BLOCKED: insufficient visible history"
+        },
+        "followers": {
+          "spend": 600000,
+          "creators": 5,
+          "posts": 5,
+          "missing": 0,
+          "views": 310923
+        }
+      }
+    },
+    "2019-07-08": {
+      "eligible": 380,
+      "short_history": {
+        "6": 1,
+        "0": 3,
+        "8": 1,
+        "2": 1
+      },
+      "1000000": {
+        "usual": {
+          "status": "BLOCKED: insufficient visible history"
+        },
+        "followers": {
+          "spend": 1000000,
+          "creators": 6,
+          "posts": 6,
+          "missing": 0,
+          "views": 13375741
+        }
+      },
+      "600000": {
+        "usual": {
+          "status": "BLOCKED: insufficient visible history"
+        },
+        "followers": {
+          "spend": 600000,
+          "creators": 5,
+          "posts": 5,
+          "missing": 0,
+          "views": 516465
+        }
+      }
+    }
+  },
+  "draws": [
+    {
+      "seed": 0,
+      "total": 2,
+      "spike": 0,
+      "deletion": 0,
+      "swap": 2
+    },
+    {
+      "seed": 1,
+      "total": 3,
+      "spike": 0,
+      "deletion": 1,
+      "swap": 2
+    },
+    {
+      "seed": 2,
+      "total": 2,
+      "spike": 1,
+      "deletion": 1,
+      "swap": 0
+    },
+    {
+      "seed": 3,
+      "total": 3,
+      "spike": 2,
+      "deletion": 1,
+      "swap": 0
+    },
+    {
+      "seed": 4,
+      "total": 2,
+      "spike": 0,
+      "deletion": 1,
+      "swap": 1
+    },
+    {
+      "seed": 5,
+      "total": 2,
+      "spike": 1,
+      "deletion": 0,
+      "swap": 1
+    },
+    {
+      "seed": 6,
+      "total": 3,
+      "spike": 1,
+      "deletion": 0,
+      "swap": 2
+    },
+    {
+      "seed": 7,
+      "total": 3,
+      "spike": 0,
+      "deletion": 0,
+      "swap": 3
+    },
+    {
+      "seed": 8,
+      "total": 1,
+      "spike": 1,
+      "deletion": 0,
+      "swap": 0
+    },
+    {
+      "seed": 9,
+      "total": 0,
+      "spike": 0,
+      "deletion": 0,
+      "swap": 0
+    },
+    {
+      "seed": 10,
+      "total": 1,
+      "spike": 0,
+      "deletion": 1,
+      "swap": 0
+    },
+    {
+      "seed": 11,
+      "total": 3,
+      "spike": 1,
+      "deletion": 0,
+      "swap": 2
+    },
+    {
+      "seed": 12,
+      "total": 0,
+      "spike": 0,
+      "deletion": 0,
+      "swap": 0
+    },
+    {
+      "seed": 13,
+      "total": 2,
+      "spike": 0,
+      "deletion": 0,
+      "swap": 2
+    },
+    {
+      "seed": 14,
+      "total": 4,
+      "spike": 1,
+      "deletion": 0,
+      "swap": 3
+    },
+    {
+      "seed": 15,
+      "total": 2,
+      "spike": 1,
+      "deletion": 1,
+      "swap": 0
+    },
+    {
+      "seed": 16,
+      "total": 3,
+      "spike": 1,
+      "deletion": 1,
+      "swap": 1
+    },
+    {
+      "seed": 17,
+      "total": 1,
+      "spike": 0,
+      "deletion": 0,
+      "swap": 1
+    },
+    {
+      "seed": 18,
+      "total": 0,
+      "spike": 0,
+      "deletion": 0,
+      "swap": 0
+    },
+    {
+      "seed": 19,
+      "total": 3,
+      "spike": 1,
+      "deletion": 0,
+      "swap": 2
+    }
+  ],
+  "mean_hits": 1,
+  "auditor": {
+    "total": 2,
+    "spike": 0.55,
+    "deletion": 0.35,
+    "swap": 1.1
+  },
+  "totals": {
+    "1000000": {
+      "followers": 18395013,
+      "usual": null
+    },
+    "600000": {
+      "followers": 2096074,
+      "usual": null
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "budgets": [
+    1000000,
+    600000
+  ],
+  "share": 0.35,
+  "max_posts": 3,
+  "min_creators": 4,
+  "max_large": 2,
+  "large": 1000000,
+  "risk": 0.25,
+  "topics": 80,
+  "top": 10,
+  "fast": 0.2,
+  "smoothing": 5,
+  "draws": 20,
+  "draw_size": 50,
+  "spike": 3,
+  "deletion": 3,
+  "swap": 4,
+  "multiplier": 5,
+  "spike_days": 14,
+  "swap_posts": 5,
+  "usual": 10,
+  "bootstrap": 1000
+}

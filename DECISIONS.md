@@ -19,3 +19,6 @@ Known limitations to include in every downstream report:
 - The cohort of 532 falls below the 1,500 cap. A 10% unseen split gives about 53 creators. Report creator-level confidence intervals for held-out metrics.
 
 Stage 1 CLOSED under decision B. Stage 2 begins with plan review.
+
+## Stage 2 creator split
+Python 3.11 Random(42).sample on 532 sorted distinct channel IDs, without replacement, rounded to 53 unseen and 479 development. The first draw gave 24, 17, 9 and 3 in ascending represented follower bands. Every populated band met the minimum of two, so retain the uniform draw. Under 10,000 has zero cohort members and cannot be stratified. Freeze the list and SHA-256 manifest in splits/. Keep all unseen IDs out of training, tuning and calibration. View visibility pending mentor clarification.

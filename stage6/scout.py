@@ -12,13 +12,16 @@ def history_activity(p,a,i):
     x=np.column_stack([np.log1p(w.T),np.log1p(active),np.log((last+5)/(prev+5)),last/(active+1)])
     return x,last,prev
 
-def predict(train,x):
+def predict(train,x,save_fit=False):
     X,Y=zip(*train)
     X=np.vstack(X); y=np.concatenate(Y)
     mu=X.mean(0); sd=X.std(0); sd[sd==0]=1
     z=(X-mu)/sd
     coef=np.linalg.solve(z.T@z+np.eye(z.shape[1]),z.T@(y-y.mean()))
     model=lgb.train(dict(objective='regression',verbosity=-1,seed=42,num_threads=2,num_leaves=31,learning_rate=.05,deterministic=True,force_col_wise=True),lgb.Dataset(X,label=y),num_boost_round=100)
+    if save_fit:
+        write(work/'ridge.json',dict(mean=mu.tolist(),scale=sd.tolist(),weights=coef.tolist(),intercept=float(y.mean()),alpha=1))
+        model.save_model(str(work/'topic-lightgbm.txt'))
     return {'ridge':(x-mu)/sd@coef+y.mean(),'lightgbm':model.predict(x,num_threads=2)}
 
 def run():
@@ -38,7 +41,7 @@ def run():
         if not keep:continue
         available=[(X,Y) for t,X,Y in training if t+28<=min(d,start)]
         if len(available)>=4:
-            preds=predict(available,x)
+            preds=predict(available,x,save_fit=d==start)
             # Earlier finished backtests select the Scout for the feature; lock at June 10.
             past=[scores for t,scores in validation if t+28<=min(d,start)]
             winner=max(('ridge','lightgbm'),key=lambda k:sum(s[k] for s in past))

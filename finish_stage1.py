@@ -1,5 +1,5 @@
 from pathlib import Path
-if Path(__file__).resolve().with_name('artifacts').joinpath('INTENTIONAL_STOP').exists(): raise SystemExit('Intentional prefix stop: ingestion and replay disabled')
+
 """Wait for one named Windows ingestion. Only open the database after exit."""
 import csv,json,sqlite3,sys,subprocess,time,shutil
 from datetime import date
@@ -82,5 +82,7 @@ def finish(pid):
     print(json.dumps(evidence,indent=2),flush=True)
 
 if __name__=='__main__':
+    if Path(__file__).resolve().with_name('artifacts').joinpath('INTENTIONAL_STOP').exists(): raise SystemExit('Intentional prefix stop: ingestion and replay disabled')
     finish(int(sys.argv[1]))
+
 

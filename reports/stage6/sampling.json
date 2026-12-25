@@ -1,0 +1,22 @@
+{
+  "status": "PROVISIONAL",
+  "prefix_pct": 16.715028944090275,
+  "results": {
+    "seed": 42,
+    "labels": "pending human review",
+    "partitions": "first hexadecimal digit of pseudonym modulo 2; 0 calibration, 1 blind audit",
+    "population": {
+      "(0, 'other')": 139428,
+      "(0, 'topic')": 135813,
+      "(1, 'other')": 151615,
+      "(1, 'topic')": 122578,
+      "(1, 'avoid')": 4238,
+      "(0, 'avoid')": 5325
+    },
+    "per_partition": {
+      "avoid": 25,
+      "topic": 40,
+      "other": 35
+    }
+  }
+}

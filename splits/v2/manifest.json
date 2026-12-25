@@ -1,0 +1,27 @@
+{
+  "seed": 42,
+  "method": "Python 3.11 Random.sample on sorted unique IDs, without replacement",
+  "development": 1350,
+  "held": 150,
+  "bands": {
+    "10000": 74,
+    "50000": 47,
+    "1000000": 6,
+    "250000": 23
+  },
+  "sha256": {
+    "splits\\v2\\unseen_creators.csv": "8f756751b1750c20671df14e82507f96029673c25f3b0194a0fd6b7ebb8e7339",
+    "config\\base.yaml": "6e5f549375edadafe614da518c75922ca5bf6e2ed1e68264b40cb8eba5e3233e",
+    "config\\visibility.json": "22a77969ae4d48d8b2e485313b03d5d6c2bffeb95a63be2239d75c656ebdc41b",
+    "data\\processed\\creators.parquet": "9db389c12d597a24ff1bbadd3008dc4e503c8ec385c401713df1b2d650be87ca",
+    "data\\processed\\posts.parquet": "93cc31ae7dbfa75d5373f91f737f0d0baf0343374e3cbe7fd66733dce290b29b"
+  },
+  "coverage_pct": 16.715028944090275,
+  "limitations": "Prefix bias and unavailable original skipped/malformed counts. Development cohort selected across the development window.",
+  "initial_bands": {
+    "250000": 23,
+    "50000": 47,
+    "10000": 74,
+    "1000000": 6
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "status": "PROVISIONAL",
+  "policy": "snapshot",
+  "lag_days": 7,
+  "training_reference_posts": 539539,
+  "creators": 1036,
+  "posts": 14684,
+  "prediction": 0,
+  "mae": 0.7801999538256285,
+  "interval": [
+    -1.3593695112506725,
+    1.6643753526576677
+  ],
+  "coverage": 0.855625170253337,
+  "mean_width": 3.02374486390834,
+  "coverage_pct": 16.715028944090275,
+  "limitations": "File-order prefix bias, unknown original skip counts, crawl-age bias. Mentor answer pending. Tuning only, June 10 to July 7 inclusive. No unseen or calibration targets."
+}

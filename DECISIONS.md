@@ -49,3 +49,6 @@ Proposed by the team lead, pending approval and disabled. For planning only, wit
 The proposed planner exceptions for one to nine and zero visible outcomes are rejected as unnecessary. Keep the 30-post window for activity and brief fit only. Require the ten latest visible earlier outcomes for the usual result, including in official post scoring. No fallback is enabled.
 
 Mentor clarification about the October 29 through November 23, 2019 collection window remains pending. All view-based outputs stay PROVISIONAL. If the mentor rejects one-date treatment, replace the source with timestamped view snapshots or a genuine single collection date. Obtain approval before changing the dataset, split or date anchor. Later follower snapshots are limited to the price band and most-followed ordering.
+
+## 2026-12-25 | Stage 4 approved by team lead
+Build the baseline planner with independent allocation checks, editable budgets and creator exclusions, and a plain local UI. Test four-creator failures and alternative budgets. Mark all numeric outputs PROVISIONAL with the 2019 plan date and pending collection-window decision. No generative calls in the prototype. Do not train models or proceed to Stage 5. Retain the ten-result rule and approved v2 holdout.

@@ -1,0 +1,8 @@
+# Day 12 test ingestion plan
+
+**Design only. No executable test loader or schedule is included.** The development process ends before August 5, 2019. The source structure check reads the channel key alone outside the prefix. It cannot output test results.
+
+1. Keep the final-test workspace inaccessible to development jobs. A team lead controls a separate runner. It must start locked and refuse entry without a signed Day 12 release approval, the official freeze time confirmed by the organizer, and a submission receipt for the exact frozen commit. Local clock changes, a tag or an environment variable alone cannot unlock it.
+2. At freeze, record the submitted code and model hashes, selected and unseen IDs, source hashes, mentor-approved dates and visibility, brief, prompts, prices, seed and evaluator. Compare all with the clean checkout before creating any output. Any mismatch aborts.
+3. Only the human lead can authorize the one-time job after the freeze. Its allowlist is the union of frozen development and unseen IDs. Verify the source checksum and match only those IDs. Read only the approved final window (provisionally August 5–September 29, 2019 inclusive). Preserve missing outcomes explicitly. Deduplicate by video ID and reject conflicting identities. Never reselect creators from later activity.
+4. Store outcomes in separate access-controlled evaluation storage. Release only permitted history to frozen prediction code. Score behind a separate boundary. Record row counts, missingness, duplicates, per-creator availability, source provenance and frozen prefix coverage. Missing posts follow the official planner rule. Preserve failures and require review before a retry. The assistant never runs the final test.

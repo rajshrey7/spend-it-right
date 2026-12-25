@@ -1,3 +1,4 @@
+from view_parser import decode,whole
 import csv,gzip,json,random,sqlite3,sys,re
 from datetime import date,timedelta
 from collections import Counter
@@ -11,7 +12,7 @@ def stream(path,stats=None):
         for line in f:
             stats['read']+=1
             try:
-                v=json.loads(line)
+                v=decode(line)
             except (ValueError,UnicodeError,RecursionError):
                 stats['malformed']+=1
                 continue
@@ -56,12 +57,11 @@ def load_rows(db,path,followers,missing,categories,batch=100000):
         # Preserve the category denominator even when a video lacks a usable outcome.
         if not isinstance(title,str) or not title.strip():
             title=''
-        if type(views)!=int or not 0<=views<2**63:
-            views=None
+        views=whole(views)
         if not isinstance(cat,str) or not cat.strip():
             cat=None
         try:
-            row=(key,ch,v['upload_date'],title.strip(),json.dumps(v.get('tags')),views,cat)
+            row=(key,ch,v['upload_date'],title.strip(),json.dumps(v.get('tags'),default=str),views,cat)
             result=db.execute('insert into videos values(?,?,?,?,?,?,?) on conflict(id) do nothing',row)
         except (UnicodeEncodeError,RecursionError):
             stats['malformed']+=1

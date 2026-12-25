@@ -2,18 +2,13 @@
 import gzip,json,re,sqlite3
 from pathlib import Path
 from collections import Counter
-from decimal import Decimal
+from view_parser import decode,whole,normalize
 from rules import cfg
 from storage import psutil
 
 # This source serializes channel_id as its second field. Fail closed on a changed layout.
 HEADER=re.compile(rb'^\s*\{\s*"categories"\s*:\s*(?:"[^"\\]*"|null)\s*,\s*"channel_id"\s*:\s*"([A-Za-z0-9_-]+)"')
 DAY=re.compile(rb'"upload_date"\s*:\s*"(\d{4}-\d{2}-\d{2})')
-def whole(x):
-    if type(x)==int and 0<=x<2**63:return x
-    if isinstance(x,Decimal) and x.is_finite() and 0<=x<2**63 and x==x.to_integral_value():return int(x)
-    return None
-
 def inspect(stream,limit,store):
     spans={}
     last=None
@@ -34,7 +29,7 @@ def inspect(stream,limit,store):
             day=DAY.search(line)
             if day is None or day[1].decode()>=cfg['cutoff']:continue
             try:
-                v=json.loads(line,parse_float=Decimal)
+                v=decode(line)
             except (ValueError,UnicodeError,RecursionError):
                 stats['malformed_prefix']+=1
                 continue
@@ -43,11 +38,10 @@ def inspect(stream,limit,store):
                 continue
             if v['upload_date'][:10]>=cfg['cutoff']:continue
             if v['channel_id']!=ch:raise ValueError('Channel mismatch')
-            views=whole(v.get('view_count'))
-            if views is not None and isinstance(v.get('title'),str) and v['title'].strip():
-                store(v['display_id'],ch,v['upload_date'][:10],views,str(v.get('crawl_date',''))[:10])
-                stats['usable']+=1
-            else:stats['unusable']+=1
+            views,reason=normalize(v.get('view_count'))
+            title_ok=isinstance(v.get('title'),str) and bool(v['title'].strip())
+            store(v['display_id'],ch,v['upload_date'][:10],views,str(v.get('crawl_date',''))[:10],i,reason,int(title_ok))
+            stats['usable' if views is not None and title_ok else 'unusable']+=1
         if i%1000000==0:print('Structure lines',i,flush=True)
     if boundary is None:raise RuntimeError('Missing stop row')
     repeated={k:v for k,v in spans.items() if v[2]>1}
@@ -58,19 +52,37 @@ if __name__=='__main__':
     raw=sqlite3.connect('file:artifacts/stage1.sqlite?mode=ro',uri=True)
     scan=json.loads(raw.execute('select stats from checkpoint where k=1').fetchone()[0])
     if scan['candidates']<4000:raise RuntimeError('Writer still below target')
+    if scan['prior']!=8200000:raise RuntimeError('Legacy cohort size changed')
+    source=json.loads(raw.execute('select source from checkpoint where k=1').fetchone()[0])
     raw.close()
-    db=sqlite3.connect('artifacts/structure.sqlite')
-    db.executescript('pragma cache_size=-65536;drop table if exists outcomes;create table outcomes(id text primary key,ch,d,views integer,crawl text) without rowid;')
+    db=sqlite3.connect('artifacts/structure.sqlite',uri=True)
+    from recovery import initialize,reconcile
+    path=Path(source[0])
+    if [path.stat().st_size,path.stat().st_mtime_ns]!=source[1:3]:raise RuntimeError('Source identity mismatch')
+    initialize(db)
     def store(*row):
-        db.execute('insert or ignore into outcomes values(?,?,?,?,?)',row)
-    with gzip.open(r'C:\spend-it-right\data\yt_metadata_en.jsonl.gz','rb') as f:
+        db.execute('insert into outcomes values(?,?,?,?,?,?,?,?) on conflict(id) do nothing',row)
+    with gzip.open(path,'rb') as f:
         evidence,spans=inspect(f,scan['read'],store)
     db.commit()
+    db.execute("attach database 'file:artifacts/stage1.sqlite?mode=ro' as raw")
+    evidence['recovery']=reconcile(db,scan)
+    distinct=db.execute('select count(distinct ch) from raw.videos').fetchone()[0]
+    import csv
+    with gzip.open(path.with_name('df_channels_en.tsv.gz'),'rt',encoding='utf8') as f:
+        reference=len({row['channel'] for row in csv.DictReader(f,delimiter='\t')})
+    evidence['coverage_pct']=100*distinct/reference
+    evidence['recovery']['coverage_pct']=evidence['coverage_pct']
+    evidence['recovery']['limitations']='File-order prefix bias. Original skipped and malformed counts unavailable.'
+    Path('outputs/recovery.json').write_text(json.dumps(evidence['recovery'],indent=2))
     db.close()
     evidence['audit_peak_bytes']=psutil.Process().memory_info().peak_wset
     evidence['scope']='Only channel identifiers inspected after prefix. No test outcomes extracted.'
     Path('artifacts/reports/runs.json').write_text(json.dumps(spans))
     Path('outputs/structure.json').write_text(json.dumps(evidence,indent=2))
-    print(evidence,flush=True)
+    print('View recovery by cohort',json.dumps(evidence['recovery']),flush=True)
+    print('Boundary audit', {k:v for k,v in evidence.items() if k!='excluded'},'crossing channels',len(evidence['excluded']),flush=True)
+    if not evidence['recovery']['passed']:raise RuntimeError('Reconciliation failed. Tag blocked.')
     if evidence['audit_peak_bytes']>=8*1024**3:
         raise MemoryError('Audit exceeded the working set limit')
+

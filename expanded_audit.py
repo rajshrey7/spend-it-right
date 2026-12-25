@@ -53,7 +53,7 @@ db.executescript('drop table if exists candidates; create table candidates(ch te
 db.executemany('insert into candidates values(?)',[(ch,) for ch in sample])
 db.execute("""create table posts as select v.id,v.ch,v.d,v.title,v.tags,o.views,v.cat
 from raw.videos v cross join candidates s cross join verified.outcomes o
-where v.ch=s.ch and o.id=v.id and o.ch=v.ch and o.d=v.d and v.d>=? and v.d<? and trim(v.id)<>'' and length(trim(v.title))>0""",(c['start'],c['cutoff']))
+where v.ch=s.ch and o.id=v.id and o.ch=v.ch and o.d=v.d and o.views is not null and o.title_ok=1 and v.d>=? and v.d<? and trim(v.id)<>'' and length(trim(v.title))>0""",(c['start'],c['cutoff']))
 db.execute('create index creator_history on posts(ch,d,id)')
 qualified=[ch for ch,n,a,b in db.execute('select ch,count(*),min(d),max(d) from posts group by ch order by ch') if n>=c['minimum'] and months(a,b)>=12]
 selected=rng.sample(qualified,min(len(qualified),c['keep']))

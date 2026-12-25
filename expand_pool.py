@@ -1,3 +1,4 @@
+from view_parser import decode,whole
 import csv,gzip,json,sqlite3,sys,time,msvcrt
 from collections import Counter
 from datetime import date
@@ -41,7 +42,7 @@ def scan(db,path,channels,batch=50000,interval=500000,target=4000):
                     break
                 counts['read']+=1
                 try:
-                    v=json.loads(line)
+                    v=decode(line)
                     d=date.fromisoformat(v['upload_date'][:10]).isoformat()
                     if d>=cfg['cutoff']:
                         counts['excluded_date']+=1
@@ -53,9 +54,9 @@ def scan(db,path,channels,batch=50000,interval=500000,target=4000):
                         continue
                     title,views,cat=v.get('title'),v.get('view_count'),v.get('categories')
                     title=title.strip() if isinstance(title,str) else ''
-                    if type(views)!=int or not 0<=views<2**63:views=None
+                    views=whole(views)
                     if not isinstance(cat,str):cat=None
-                    row=(key,ch,d,title,json.dumps(v.get('tags')),views,cat)
+                    row=(key,ch,d,title,json.dumps(v.get('tags'),default=str),views,cat)
                     inserted=db.execute('insert into videos values(?,?,?,?,?,?,?) on conflict(id) do nothing',row).rowcount
                 except (ValueError,TypeError,KeyError,UnicodeError,RecursionError):
                     counts['malformed']+=1

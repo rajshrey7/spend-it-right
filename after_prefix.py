@@ -20,6 +20,8 @@ def milestone(msg,tag=False):
     git('add','--','splits/v2')
     git('commit','-m',msg,'--','splits/v2')
     if tag:
+        from recovery import require_recovery
+        require_recovery(json.loads((folder/'structure.json').read_text()))
         git('tag','stage2-split-v2')
     try:
         refs=['main']+(['refs/tags/stage2-split-v2'] if tag else [])
@@ -31,6 +33,8 @@ def milestone(msg,tag=False):
 if any(folder.iterdir()):
     raise SystemExit('Existing v2 results require review')
 step('source_structure.py')
+from recovery import require_recovery
+require_recovery(json.loads((out/'structure.json').read_text()))
 step('expanded_audit.py')
 evidence=json.loads((out/'structure.json').read_text())
 evidence['coverage_pct']=json.loads((out/'acceptance.json').read_text())['metrics']['coverage_pct']
@@ -58,6 +62,7 @@ for p in folder.iterdir():
     shutil.copyfile(p,out/p.name)
 shutil.copyfile(folder/'report.md',out/'Stage1.md')
 step('review_gate.py')
+step('recovery_summary.py')
 milestone('Freeze the expanded seed-42 holdout after all leakage checks pass',True)
 print('WAITING FOR SPLIT APPROVAL',flush=True)
 

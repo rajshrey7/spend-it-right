@@ -2,8 +2,15 @@ import json,re
 from pathlib import Path
 from rules import cfg
 
-TOPIC=re.compile(r'\b(gaming|gameplay|headset|headphones|review|unboxing|pc build|esports|minecraft|fortnite)\b',re.I)
-AVOID=re.compile(r'\b(gore|adult|nsfw|violent|violence|blood|kill|murder)\b',re.I)
+def keywords(name=None):
+    data=json.loads(Path('config/briefs.json').read_text())
+    brief=data['briefs'][name or data['default']]
+    def compile_list(terms):
+        if not terms or not all(t.strip() for t in terms):raise ValueError('Empty keyword')
+        return re.compile(r'\b('+'|'.join(map(re.escape,terms))+r')\b',re.I)
+    return compile_list(brief['topic']),compile_list(brief['avoid'])
+
+TOPIC,AVOID=keywords()
 
 def audit(db):
     for name,pattern in [('on_topic',TOPIC),('avoid_content',AVOID)]:

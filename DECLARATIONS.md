@@ -8,3 +8,4 @@ Source licence verified against Zenodo record 4650046 (CC BY 4.0). Structural ve
 View recovery uses Python 3.11 decimal, json, sqlite3, gzip, pathlib, unittest and tempfile. Tests use a synthetic gzip file and two in-memory databases. Codex assisted with changes.
 Stage 3 uses Python 3.11 (collections, random, math, statistics, itertools, json, datetime, unittest, csv, re, bisect, pathlib), PyArrow and the existing filtered YouNiverse export. OpenAI Codex assisted with baseline scoring. No external inference service was called.
 Stage 3 history reconciliation uses frozen YouNiverse development Parquet, read-only structure.sqlite, Python csv, sqlite3, json, datetime, pathlib, collections, PyArrow and Codex assistance. No model fitted.
+Stage 3 pre-planner verification uses existing Python unittest, csv, JSON, datetime, re, PyArrow, Git and Codex. Alternative brief dictionaries were hand specified with Codex assistance and require human review.

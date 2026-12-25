@@ -96,7 +96,7 @@ def risk_plan(people,values,budget):
         states=best
     return Counter(dict(max(value for (spent,n,b),value in states.items() if n>=params['min_creators'])[1]))
 
-def plans(people,records,day,lo,hi):
+def plans(people,records,day,lo,hi,verify=None):
     incomplete=Counter()
     scores={}
     actual={}
@@ -127,6 +127,7 @@ def plans(people,records,day,lo,hi):
         for name,plan in strategies:
             spend=sum(subset[k][1]*n for k,n in plan.items())
             if spend>budget or len(plan)<4 or sum(subset[k][0]>=params['large'] for k in plan)>2 or any(n>3 or n*subset[k][1]>.35*budget for k,n in plan.items()):raise ValueError('Constraint')
+            if verify is not None:verify(day,budget,name,plan,subset)
             result[budget][name]=dict(spend=spend,creators=len(plan),posts=sum(plan.values()),missing=sum(max(0,n-len(actual[k])) for k,n in plan.items()),views=sum(sum(actual[k][:n]) for k,n in plan.items()))
     return result
 

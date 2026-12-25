@@ -1,0 +1,27 @@
+{
+  "coverage_pct": 16.715028944090275,
+  "counts": {
+    "headset": {
+      "2019-06-10": 378,
+      "2019-06-17": 386,
+      "2019-06-24": 382,
+      "2019-07-01": 379,
+      "2019-07-08": 380
+    },
+    "sunscreen": {
+      "2019-06-10": 1,
+      "2019-06-17": 1,
+      "2019-06-24": 1,
+      "2019-07-01": 1,
+      "2019-07-08": 1
+    },
+    "snack": {
+      "2019-06-10": 4,
+      "2019-06-17": 4,
+      "2019-06-24": 3,
+      "2019-07-01": 3,
+      "2019-07-08": 3
+    }
+  },
+  "limitations": "File-order prefix bias, unknown original skip counts, crawl-age bias. Mentor answer pending. Tuning only, June 10 to July 7 inclusive. No unseen or calibration targets."
+}

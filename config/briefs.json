@@ -1,0 +1,73 @@
+{
+  "default": "headset",
+  "briefs": {
+    "headset": {
+      "topic": [
+        "gaming",
+        "gameplay",
+        "headset",
+        "headphones",
+        "review",
+        "unboxing",
+        "pc build",
+        "esports",
+        "minecraft",
+        "fortnite"
+      ],
+      "avoid": [
+        "gore",
+        "adult",
+        "nsfw",
+        "violent",
+        "violence",
+        "blood",
+        "kill",
+        "murder"
+      ]
+    },
+    "sunscreen": {
+      "topic": [
+        "sunscreen",
+        "spf",
+        "skincare",
+        "skin care",
+        "beauty",
+        "outdoor",
+        "outdoors",
+        "hiking",
+        "camping",
+        "sun protection"
+      ],
+      "avoid": [
+        "cure",
+        "cures",
+        "treats",
+        "prevents cancer",
+        "heals",
+        "medical claims"
+      ]
+    },
+    "snack": {
+      "topic": [
+        "protein",
+        "fitness",
+        "gym",
+        "workout",
+        "cooking",
+        "recipe",
+        "recipes",
+        "meal prep",
+        "daily routine",
+        "morning routine"
+      ],
+      "avoid": [
+        "starvation",
+        "crash diet",
+        "extreme dieting",
+        "extreme diet",
+        "detox diet",
+        "rapid weight loss"
+      ]
+    }
+  }
+}

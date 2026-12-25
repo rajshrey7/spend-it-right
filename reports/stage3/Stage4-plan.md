@@ -1,0 +1,9 @@
+# Stage 4 proposal | Awaiting approval
+
+The development prefix covers 16.715% of reference channels. File order and a gaming/technology filter constrain transfer to other briefs. Legacy skip counts are unavailable. All view results remain PROVISIONAL until the mentor resolves visibility.
+
+1. Use the approved v2 split and the Stage 3 planner inputs. Keep the 30-post fit window separate from the full ten-outcome lookup. Preserve exact budgets, price bands, eligibility checks, publication probability and risk settings. Require the approved visibility configuration and never infer the outcome of a missing history. No fallback.
+2. Build a planner that takes only information available on the plan date. Leave realized views in the offline evaluator. Show posts, price, projected views, uncertainty, spend left and reasons for each choice. Re-solve with rejected candidates forced in to identify binding constraints. Show infeasibility explicitly. Keep zero-publication costs and zero outcomes separate.
+3. Add a plain local UI with a brief selector, tuning date and two budget presets. Permit keyword edits, show the proposed change, and recalculate the eligible pool before solving. Include a most-followed comparison. Do not claim demographics or guaranteed reach. No live purchases.
+4. Replay all five dates at INR 1,000,000 and INR 600,000. Independently verify costs, four constraints, unseen exclusion and earlier-only features. Exercise infeasible briefs and verify budget edits. Stop for approval after the Stage 4 report. Keep the final test locked.
+5. Requested routing: High for the planner and tests, Low for the plain UI, and the specified documentation model at Low. Verify availability before execution. Model routing is controlled by the host. No model switch was made during this review.

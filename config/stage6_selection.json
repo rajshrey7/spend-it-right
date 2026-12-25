@@ -1,0 +1,6 @@
+{
+  "trend_scout": "reports/stage6/models/topic-lightgbm.txt",
+  "primary_intel": "intel_no_trend",
+  "intel_commit": "c2b7cd4",
+  "residual_cap": 0.99
+}

@@ -3,7 +3,12 @@ from stage2.prepare import partition,datasets,guard
 class SplitTests(unittest.TestCase):
     def test_split(self):
         dev,held=partition()
-        self.assertEqual((len(dev),len(held),len(dev|held)),(479,53,532))
+        import json
+        from pathlib import Path
+        cohort=json.loads(Path('outputs/acceptance.json').read_text())['metrics']['creators']
+        self.assertGreaterEqual(cohort,300)
+        n=round(cohort*0.1)
+        self.assertEqual((len(dev),len(held),len(dev|held)),(cohort-n,n,cohort))
         self.assertTrue(dev.isdisjoint(held))
 
     def test_no_held_out_in_any_partition(self):

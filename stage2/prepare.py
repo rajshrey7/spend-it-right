@@ -8,12 +8,12 @@ from acceptance import TOPIC,AVOID
 from rules import cfg
 
 def partition():
-    manifest=json.loads(Path('splits/manifest.json').read_text())
+    manifest=json.loads(Path('splits/v2/manifest.json').read_text())
     for path,checksum in manifest['sha256'].items():
         if digest(Path(path))!=checksum:
             raise ValueError('Frozen input changed: '+path)
     ids,held,bands=draw()
-    with open('splits/unseen_creators.csv') as f:
+    with open('splits/v2/unseen_creators.csv') as f:
         frozen=[r['ch'] for r in csv.DictReader(f)]
     if sorted(held)!=frozen:
         raise ValueError('Frozen split mismatch')
@@ -67,7 +67,7 @@ def eligibility(groups):
 if __name__=='__main__':
     groups=datasets()
     counts=eligibility(groups)
-    result=dict(eligible=counts,rows={k:sum(map(len,v.values())) for k,v in groups.items()},minimum=cfg['warning'],passed=all(n>=cfg['warning'] for n in counts.values()),limitations='Truncated prefix of 8.2M retained records covering 11.77% of channels, possible prefix bias, unavailable malformed/skipped counts, 532 creators below the 1,500 cap. Preliminary full-development cohort selection.')
+    result=dict(eligible=counts,rows={k:sum(map(len,v.values())) for k,v in groups.items()},minimum=cfg['warning'],passed=all(n>=cfg['warning'] for n in counts.values()),coverage_pct=json.loads(Path('splits/v2/manifest.json').read_text())['coverage_pct'],limitations='File-order prefix bias, legacy skipped and malformed counts unavailable. Preliminary full-development selection.')
     Path('outputs/eligibility.json').write_text(json.dumps(result,indent=2))
     print(result)
     raise SystemExit(0 if result['passed'] else 1)

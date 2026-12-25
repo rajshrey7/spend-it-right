@@ -39,7 +39,8 @@ def run():
         '', '| Method | Spikes | Deletions | Swaps | Hits | False positives |','|---|---:|---:|---:|---:|']
     for k,s in auditor['summary'].items():
         lines.append(f"| {k} | {s['spike']:.2f} | {s['deletion']:.2f} | {s['swap']:.2f} | {s['total']:.2f} | {10-s['total']:.2f} |")
-    lines+=['','The Auditor missed the 6/10 gate. Spike recovery fell below the jump baseline. Seeds 1000–1019 were not evaluated.',
+    gate='met' if auditor['summary']['auditor']['total']>=6 else 'missed'
+    lines+=['',f'The revised Auditor {gate} the 6/10 development gate. The same development draws informed the revision. See auditor.json for seed-bootstrap intervals and auditor_misses.json for the original missed cases. The final seeds remain sealed.',
        '', '## Human annotation pending','',
        'Give each reviewer an independent copy of brief_titles.csv. For each row mark gaming-headset relevance and violence/adult content separately. Resolve disagreements after both reviewers finish. Preserve row order and the original three columns when returning labels. The 100-title calibration and 100-title audit subsets use disjoint creators. The stratified sample enriches potential positives; use sampling weights for population estimates. The 40% relevance and 10% exclusion rules remain frozen.',
        '', '## Reproduce','',

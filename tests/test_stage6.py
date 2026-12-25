@@ -5,6 +5,20 @@ from stage6.auditor import signals
 from stage6.data import tags
 
 class Stage6Guards(unittest.TestCase):
+    def test_sustained_local_lift(self):
+        from stage6.auditor import local_lift
+        days=np.arange(180)
+        growth=3+.01*days
+        single=growth.copy(); single[90]+=8
+        planted=growth.copy(); planted[80:94]+=np.log(5)
+        self.assertEqual(local_lift(days,growth),0)
+        self.assertGreater(local_lift(days,planted),local_lift(days,single))
+
+    def test_title_signal_agrees_with_original(self):
+        from stage6.auditor import original_signals
+        lo=date(2018,1,1);hi=lo+timedelta(days=90)
+        rows=[(lo+timedelta(days=i),str(i),12,'snow' if i<85 else 'moon') for i in range(90)]
+        self.assertEqual(original_signals(rows,lo,hi)[2],signals(rows,lo,hi)[2])
     def test_history_ends_before_origin(self):
         c=np.arange(200).reshape(100,2)
         before=history_activity(c,c,70)

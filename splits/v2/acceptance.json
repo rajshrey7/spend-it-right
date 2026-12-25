@@ -1,0 +1,218 @@
+{
+  "checks": {
+    "creators": true,
+    "posts": true,
+    "history": true,
+    "bands": true,
+    "2019-06-10": true,
+    "2019-06-17": true,
+    "2019-06-24": true,
+    "2019-07-01": true,
+    "2019-07-08": true,
+    "cutoff": true,
+    "accepted": true,
+    "rejected": true,
+    "category": true,
+    "sample": true,
+    "required": true,
+    "audit_memory": true,
+    "boundary": true,
+    "pool_reconciled": true,
+    "ingestion_memory": true
+  },
+  "metrics": {
+    "creators": 1500,
+    "below_minimum": 0,
+    "below_year": 0,
+    "band_count": 4,
+    "preliminary_eligible": {
+      "2019-06-10": 423,
+      "2019-06-17": 429,
+      "2019-06-24": 425,
+      "2019-07-01": 420,
+      "2019-07-08": 423
+    },
+    "posts_dates": [
+      649448,
+      "2016-10-01",
+      "2019-08-04"
+    ],
+    "bands": [
+      [
+        10000,
+        802
+      ],
+      [
+        50000,
+        456
+      ],
+      [
+        250000,
+        184
+      ],
+      [
+        1000000,
+        58
+      ]
+    ],
+    "missing": {
+      "creators": {
+        "ch": 0,
+        "followers": 0,
+        "band": 0,
+        "price": 0
+      },
+      "posts": {
+        "id": 0,
+        "ch": 0,
+        "d": 0,
+        "title": 0,
+        "tags": 0,
+        "views": 0,
+        "cat": 6
+      }
+    },
+    "crawl_span": [
+      "2019-10-29",
+      "2019-11-23"
+    ],
+    "peak_bytes": 603045888,
+    "raw_dates": [
+      "2005-11-13",
+      "2019-08-04"
+    ],
+    "raw_posts": 11545873,
+    "invalid_ids": 0,
+    "raw_creators": 22811,
+    "channels_in_reference": 136470,
+    "top10_posts": 382704,
+    "largest": [
+      [
+        "UCpwvZwUam-URkxB7g4USKpg",
+        44767
+      ]
+    ],
+    "categories": {
+      "Gaming": 2273897,
+      "Education": 635067,
+      "Entertainment": 2005404,
+      "Howto & Style": 653428,
+      "News & Politics": 1197612,
+      "Film & Animation": 403383,
+      "People & Blogs": 1087590,
+      "Sports": 730408,
+      "Comedy": 187446,
+      "Music": 1344953,
+      "Autos & Vehicles": 268087,
+      "Travel & Events": 153490,
+      "Science & Technology": 382510,
+      "Nonprofits & Activism": 125555,
+      "Pets & Animals": 96735,
+      "": 308
+    },
+    "years": {
+      "2019": 1572006,
+      "2018": 2489932,
+      "2016": 1507176,
+      "2014": 844052,
+      "2017": 2062064,
+      "2015": 1117897,
+      "2009": 139340,
+      "2011": 334887,
+      "2013": 687852,
+      "2012": 491283,
+      "2010": 203523,
+      "2007": 23191,
+      "2008": 68687,
+      "2006": 3979,
+      "2005": 4
+    },
+    "pool": 4061,
+    "sample": 4000,
+    "qualified": 3115,
+    "matching": 2656407,
+    "coverage_pct": 16.715028944090275,
+    "scan": {
+      "read": 12000000,
+      "malformed": 0,
+      "excluded_date": 454127,
+      "duplicates": 8200000,
+      "unknown_channel": 0,
+      "inserted": 3345873,
+      "prior": 8200000,
+      "retained": 11545873,
+      "skipped": 8654127,
+      "peak_bytes": 191492096,
+      "gzip_offset": 16246136986,
+      "candidates": 4062,
+      "invalid_for_posts": 3345873
+    },
+    "structure": {
+      "lines": 72924794,
+      "channels": 136470,
+      "contiguous": 136443,
+      "repeated": 27,
+      "runs": 136497,
+      "boundary": "UCicByKVUvjcDmvJ_e--unOw",
+      "boundary_span": [
+        11999978,
+        12000184,
+        1
+      ],
+      "excluded": [
+        "UCicByKVUvjcDmvJ_e--unOw",
+        "UCrwE8kVqtIUVUzKui2WVpuQ",
+        "UCyDicpSC5W69NOhbJthPSvw",
+        "UCzWrhkg9eK5I8Bm3HfV-unA"
+      ],
+      "stop_line": 12000000,
+      "stats": {
+        "usable": 11545817,
+        "unusable": 56
+      },
+      "recovery": {
+        "rule": "Exact finite nonnegative whole count, signed SQLite integer storage. Both cohorts use view_parser.normalize.",
+        "legacy_last_source_line": 8526448,
+        "distinct_source_ids": 11545873,
+        "legacy": {
+          "rows": 8200000,
+          "already_valid": 1915040,
+          "recovered_views": 6284922,
+          "still_unusable_views": 38,
+          "title_unusable": 0,
+          "recovered_posts": 6284922,
+          "still_unusable_posts": 38,
+          "unexplained": 0,
+          "reasons": {
+            "missing": 38
+          }
+        },
+        "extension": {
+          "rows": 3345873,
+          "already_valid": 0,
+          "recovered_views": 3345855,
+          "still_unusable_views": 18,
+          "title_unusable": 0,
+          "recovered_posts": 3345855,
+          "still_unusable_posts": 18,
+          "unexplained": 0,
+          "reasons": {
+            "missing": 18
+          }
+        },
+        "expected": {
+          "legacy": 8200000,
+          "extension": 3345873
+        },
+        "passed": true,
+        "coverage_pct": 16.715028944090275,
+        "limitations": "File-order prefix bias. Original skipped and malformed counts unavailable."
+      },
+      "coverage_pct": 16.715028944090275,
+      "audit_peak_bytes": 210800640,
+      "scope": "Only channel identifiers inspected after prefix. No test outcomes extracted."
+    },
+    "before_exclusion": 4062
+  },
+  "limitations": "File-order prefix covering 16.7150% of reference channels. Original skipped/malformed counts unavailable. New counters include legacy replay. Eligibility is preliminary."
+}

@@ -1,0 +1,65 @@
+{
+  "lines": 72924794,
+  "channels": 136470,
+  "contiguous": 136443,
+  "repeated": 27,
+  "runs": 136497,
+  "boundary": "UCicByKVUvjcDmvJ_e--unOw",
+  "boundary_span": [
+    11999978,
+    12000184,
+    1
+  ],
+  "excluded": [
+    "UCicByKVUvjcDmvJ_e--unOw",
+    "UCrwE8kVqtIUVUzKui2WVpuQ",
+    "UCyDicpSC5W69NOhbJthPSvw",
+    "UCzWrhkg9eK5I8Bm3HfV-unA"
+  ],
+  "stop_line": 12000000,
+  "stats": {
+    "usable": 11545817,
+    "unusable": 56
+  },
+  "recovery": {
+    "rule": "Exact finite nonnegative whole count, signed SQLite integer storage. Both cohorts use view_parser.normalize.",
+    "legacy_last_source_line": 8526448,
+    "distinct_source_ids": 11545873,
+    "legacy": {
+      "rows": 8200000,
+      "already_valid": 1915040,
+      "recovered_views": 6284922,
+      "still_unusable_views": 38,
+      "title_unusable": 0,
+      "recovered_posts": 6284922,
+      "still_unusable_posts": 38,
+      "unexplained": 0,
+      "reasons": {
+        "missing": 38
+      }
+    },
+    "extension": {
+      "rows": 3345873,
+      "already_valid": 0,
+      "recovered_views": 3345855,
+      "still_unusable_views": 18,
+      "title_unusable": 0,
+      "recovered_posts": 3345855,
+      "still_unusable_posts": 18,
+      "unexplained": 0,
+      "reasons": {
+        "missing": 18
+      }
+    },
+    "expected": {
+      "legacy": 8200000,
+      "extension": 3345873
+    },
+    "passed": true,
+    "coverage_pct": 16.715028944090275,
+    "limitations": "File-order prefix bias. Original skipped and malformed counts unavailable."
+  },
+  "coverage_pct": 16.715028944090275,
+  "audit_peak_bytes": 210800640,
+  "scope": "Only channel identifiers inspected after prefix. No test outcomes extracted."
+}

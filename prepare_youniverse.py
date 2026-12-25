@@ -171,8 +171,8 @@ def ingest(root):
     return all(checks.values())
 
 if __name__=='__main__':
-    sys.exit(0 if ingest(Path(r'C:\spend-it-right\data')) else 1)
-
-
-
-
+    if sys.argv[1:]==['--expand-to-4000']:
+        from expand_pool import run
+        run()
+    else:
+        raise SystemExit('Use the approved --expand-to-4000 checkpointed workflow')

@@ -1,0 +1,23 @@
+{
+  "status": "PROVISIONAL",
+  "coverage_pct": 16.715028944090275,
+  "limitations": "Snapshot lag pending mentor review. Prefix order bias, unknown legacy skip counts, cumulative outcomes and cohort selection. Development only.",
+  "results": {
+    "selected": 0.1,
+    "optimistic_five_dates": 0.1,
+    "available_dates": [
+      "2019-06-10",
+      "2019-06-17",
+      "2019-06-24",
+      "2019-07-01"
+    ],
+    "indices": {
+      "0.1": 8.097413237872537,
+      "0.25": 7.7657952325874575,
+      "0.5": 7.705273354869314,
+      "0.75": 7.924861469179394
+    },
+    "cap": 0.99,
+    "note": "Tuning-selected, optimistic. Late outcomes for sensitivity only. No retrospective hyperparameter assignment. Historical plans use the first frozen candidate and raw lower quantile."
+  }
+}

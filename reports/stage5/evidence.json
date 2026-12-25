@@ -1,0 +1,32 @@
+{
+  "status": "PROVISIONAL",
+  "coverage_pct": 16.715028944090275,
+  "limitations": "Snapshot lag pending mentor review. Prefix order bias, unknown legacy skip counts, cumulative outcomes and cohort selection. Development only.",
+  "results": {
+    "masks": {
+      "first_day": "2016-10-08",
+      "last_mature": 152,
+      "train_rows": 1071618,
+      "train_creators": 1350,
+      "reference": 539539,
+      "tuning": 14684,
+      "calibration": 10938,
+      "cal_creators": 977,
+      "last_calibration": 208
+    },
+    "caption": {
+      "proxy_short_minus_full": [
+        0.0038296393809968713,
+        0.0004702779306074544,
+        0.007299867960453382
+      ]
+    },
+    "plan": {
+      "proxy_short_minus_full": [
+        0.0049214195829514595,
+        0.001127271800927648,
+        0.009157899802585436
+      ]
+    }
+  }
+}

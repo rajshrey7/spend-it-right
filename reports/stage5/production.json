@@ -1,0 +1,100 @@
+{
+  "status": "PROVISIONAL",
+  "coverage_pct": 16.715028944090275,
+  "limitations": "Snapshot lag pending mentor review. Prefix order bias, unknown legacy skip counts, cumulative outcomes and cohort selection. Development only.",
+  "results": {
+    "parameters": {
+      "caption3": {
+        "symmetric": [
+          0.0,
+          0.0
+        ],
+        "separate": [
+          0.0,
+          0.0
+        ]
+      },
+      "caption10": {
+        "symmetric": [
+          0.0,
+          0.0
+        ],
+        "separate": [
+          0.028525495112867283,
+          0.0
+        ]
+      },
+      "plan3": {
+        "symmetric": [
+          0.0,
+          0.0
+        ],
+        "separate": [
+          0.0,
+          0.0
+        ]
+      },
+      "plan10": {
+        "symmetric": [
+          0.0,
+          0.0
+        ],
+        "separate": [
+          0.028740958310427667,
+          0.0
+        ]
+      }
+    },
+    "OOF": [
+      {
+        "cap": 0.95,
+        "limit": 8.675775524135963,
+        "edges": [
+          0.64236307395291,
+          1.133719392773922
+        ],
+        "S": [
+          1.48314390655853,
+          1.6944206228107683,
+          2.0485643464232686
+        ],
+        "rows": 77542,
+        "last_label": 208
+      },
+      {
+        "cap": 0.99,
+        "limit": 44.436599910132514,
+        "edges": [
+          0.64236307395291,
+          1.133719392773922
+        ],
+        "S": [
+          1.8395027191650948,
+          2.3581697138452635,
+          3.1670783263558095
+        ],
+        "rows": 77542,
+        "last_label": 208
+      },
+      {
+        "cap": 0.999,
+        "limit": 425.9078937500215,
+        "edges": [
+          0.64236307395291,
+          1.133719392773922
+        ],
+        "S": [
+          2.3385958382934393,
+          3.314810347902018,
+          4.739266062452542
+        ],
+        "rows": 77542,
+        "last_label": 208
+      }
+    ],
+    "calibration_start": "2019-07-08",
+    "last": "2019-07-28",
+    "for_date": "2019-08-05",
+    "note": "No interval scores on July 8\u201328. Correction only. Out-of-sample snapshots through July 28. Tuning-residual rows excluded."
+  }
+}

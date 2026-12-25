@@ -33,7 +33,7 @@ def run():
         assert all(set(p)=={'x','u','counts'} and len(p['x'])==16 and p['x'][12]==10 for p in items.values())
         meta['plan_inputs'][ds]=len(items)
     meta['hashes']={}
-    for path in [*tmp.glob('*.txt'),*tmp.glob('*.npy'),Path('splits/v2/manifest.json'),Path('config/stage5.json')]:
+    for path in [*tmp.glob('*.txt'),*tmp.glob('*.npy'),*tmp.glob('*.json'),Path('splits/v2/manifest.json'),Path('config/stage5.json')]:
         with path.open('rb') as f:meta['hashes'][path.name]=hashlib.file_digest(f,'sha256').hexdigest()
     save('verification.json',meta)
     print(meta['forward_blocks'],meta['plan_inputs'],meta['versions'],flush=True)

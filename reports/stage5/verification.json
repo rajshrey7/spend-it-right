@@ -1,0 +1,147 @@
+{
+  "status": "PROVISIONAL",
+  "coverage_pct": 16.715028944090275,
+  "limitations": "Snapshot lag pending mentor review. Prefix order bias, unknown legacy skip counts, cumulative outcomes and cohort selection. Development only.",
+  "results": {
+    "revision": "ascending-date-id",
+    "training_rows": 1071618,
+    "fit_creators": 1350,
+    "development": 1350,
+    "held": 150,
+    "versions": {
+      "lightgbm": "4.6.0",
+      "numpy": "1.26.4",
+      "scipy": "1.13.1",
+      "pyarrow": "18.1.0"
+    },
+    "grid": {
+      "seed": 42,
+      "leaves": [
+        15,
+        31
+      ],
+      "rounds": 100,
+      "rate": 0.05,
+      "min_leaf": 100,
+      "bins": 63,
+      "threads": 3,
+      "alphas": [
+        0.1,
+        0.5,
+        0.9
+      ],
+      "train_last": "2019-06-09",
+      "choose": [
+        "2019-06-10",
+        "2019-07-07"
+      ],
+      "calibrate": [
+        "2019-07-08",
+        "2019-07-28"
+      ],
+      "rehearsal": [
+        "2019-06-13",
+        "2019-06-20",
+        "2019-06-24",
+        "2019-07-01",
+        "2019-07-07"
+      ],
+      "lag": 7,
+      "oof": [
+        "2019-02-01",
+        "2019-04-01",
+        "2019-06-04"
+      ],
+      "caps": [
+        0.95,
+        0.99,
+        0.999
+      ],
+      "lambda": [
+        0.1,
+        0.25,
+        0.5,
+        0.75
+      ],
+      "risk": 0.25,
+      "bootstrap": 1000,
+      "tail_gap": 0.03,
+      "batch": 3000
+    },
+    "last_training_publication": "2019-06-02",
+    "calibration_dates": [
+      "2019-07-08",
+      "2019-07-09",
+      "2019-07-10",
+      "2019-07-11",
+      "2019-07-12",
+      "2019-07-13",
+      "2019-07-14",
+      "2019-07-15",
+      "2019-07-16",
+      "2019-07-17",
+      "2019-07-18",
+      "2019-07-19",
+      "2019-07-20",
+      "2019-07-21",
+      "2019-07-22",
+      "2019-07-23",
+      "2019-07-24",
+      "2019-07-25",
+      "2019-07-26",
+      "2019-07-27",
+      "2019-07-28"
+    ],
+    "retrospective_cutoff": "2019-08-05",
+    "no_model_input_ids": true,
+    "forward_blocks": [
+      {
+        "last_train": "2019-01-24",
+        "first_outcome": "2019-02-01",
+        "last_outcome": "2019-03-31",
+        "n": 33065
+      },
+      {
+        "last_train": "2019-03-24",
+        "first_outcome": "2019-04-01",
+        "last_outcome": "2019-06-02",
+        "n": 33539
+      }
+    ],
+    "plan_inputs": {
+      "2019-06-10": 378,
+      "2019-06-17": 386,
+      "2019-06-24": 382,
+      "2019-07-01": 379,
+      "2019-07-08": 380
+    },
+    "hashes": {
+      "caption_15_0.1.txt": "7dff4ffe81a89c107b624b11d06b8b6ecb1b15ac9161f04887d66fc5923f9912",
+      "caption_15_0.5.txt": "65545c265621e4ff92a6f4d435123105d2a0ea226f96ef9875ed24d921105fba",
+      "caption_15_0.9.txt": "430507e21bd2f0c9b31a26687fae776ff323fb70bab1477dbec54caa7369ddc0",
+      "caption_31_0.1.txt": "d8d62fb4f7a06ccfb06efbd15c15387daae9a03a2c3d8ec29de5eee7a9174719",
+      "caption_31_0.5.txt": "a8e73bc6f4602cb6c844d709f1665ad340f7cab3eebe70ed45b4c759b33e583b",
+      "caption_31_0.9.txt": "672c345c6f7e00d180780eb4b465ed1c62410c20f864a8cc9dd49ee07bdc1671",
+      "n.txt": "1c538c8466d54c60cdbd2e8f19611151dc5a74d0c9c9f345ee03e44bc1249356",
+      "plan_15_0.1.txt": "1191bc323fca22c99a32699586928ff7b28b5c99c9925226b35d4d22c127ceb1",
+      "plan_15_0.5.txt": "09bfbc0a58eb8fb2034f33d205936ff605b837d710402234c85272ecd125e21b",
+      "plan_15_0.9.txt": "b2373388499a0da34094750512299cb8f765e724147a39a22529cd23e8ebf555",
+      "plan_31_0.1.txt": "26e06c5d056a3be9b4598a21c49760592e880a67c787c0e2659a39e76b5a82d0",
+      "plan_31_0.5.txt": "50af1d353d5a034ed181cc66a6373e030e3ddce78de6399c4e2b044c8dfb1fbc",
+      "plan_31_0.9.txt": "d78e5469a2f62324e6f9877c292a362e326804ce409c44f832d4e27adb50c406",
+      "caption-15.npy": "4216b9f2f99578d323a7950cc2286d95a0a83f96790fb3cd55c3d1a7c81df8a2",
+      "caption-31.npy": "1aa9b98a7d86b330672a4a0d11284cc0c7dfb56a62ac455124a5860f26bb2568",
+      "oof-15.npy": "0042a5d0e5d4ecfdcede7dba449e21d099d6bcc8861315fe55e4e2d4685ab132",
+      "oof-31.npy": "b9ba5f4a6f142fdd231cbce13fabf6b28fce7e91a6ce017778cf3d8b81a17f52",
+      "plan-15.npy": "1575a6bc549d3b48bc3277fa23559b01dd1cc6af13400d7393c32583e07a4f6f",
+      "plan-31.npy": "4e1ee6d426851367dbcd283879f69dc8d2a4650ed14b54eb5d63458ae2480f56",
+      "proxy-caption.npy": "a4d78a22c686f0220ebd29afb36d05120e0c3f2a0d2ef2b4e45c71874efb2e33",
+      "proxy-plan.npy": "3d89814ed5b7febf74ec361749fe4e7bad7ac3f174e33ff90ff7f10ff9f796bb",
+      "rows.npy": "9bdfa9dfb684922a671c80d93fc9cf52b2ca653067fd8bd8e35231440566f97e",
+      "dates.json": "e068b83fd35d9ec7ed9d90f8fbecc0c5e5580d62ef5fd793c8a50b59406bc80d",
+      "labels.json": "07186fd928065b89f6ed9da4511db85d09f4706b77394a5b1445f486ce906f25",
+      "manifest.json": "4645824fe7b5fce1bd3fe253a44a6da2c0fda3769ae9eef7434924e0e408be6d",
+      "stage5.json": "6e8ca409d0369c0129655c0835eeaf4ca10ed0bbf7a0a37c141518d1b9c70d92"
+    }
+  }
+}

@@ -3,6 +3,16 @@ from stage5.features import features,histories,plan_names,caption_names,clean
 from stage5.windows import np,settings,day,start,end,cal,stop,lag,cfg,split,correction_indices,mature,correction
 from stage2.prepare import guard
 class Guards(unittest.TestCase):
+    def test_replay_publication_probability_matches_frozen_planner(self):
+        from stage5.features import publication_counts
+        from stage4.planner import snapshot
+        from datetime import date,timedelta
+        d=date(2019,7,1)
+        ages=[-1,0,1,2,3,4,5,6,7,8,27,28,28,56,84,112,113]
+        rows=[(d-timedelta(days=a),str(i),1,'gaming','') for i,a in enumerate(ages)]
+        counts=publication_counts(100-np.array(ages),100)
+        self.assertEqual(counts,[9,2,1,1])
+        self.assertEqual([sum(n>=k for n in counts)/4 for k in (1,2,3)],snapshot(rows,d)[2])
     def test_plan_uses_capped_expected_views_and_positive_penalty(self):
         from stage5.spending import values,predict_slots
         scale={'edges':[1,2], 'S':[1.5,2,3]}

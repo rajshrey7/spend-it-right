@@ -51,6 +51,11 @@ def stream(dev,held):
 def ordered(records):
     return sorted(records,key=lambda x:(x[0],x[1]))
 
+def publication_counts(days,d):
+    # Reproduce the locked Stage 4 age bins, including exact 28-day boundaries.
+    ages=d-days[days<d]
+    return np.bincount(ages[ages<4*cfg['days']]//cfg['days'],minlength=4).tolist()
+
 def build():
     dev,held=partition()
     assert len(dev)==1350 and len(held)==150
@@ -94,7 +99,7 @@ def build():
             if sum(x[0]>=d-cfg['days'] for x in recent)<cfg['activity']:continue
             if sum(bool(TOPIC.search(r[4])) for r in recent)<cfg['fit']*len(recent) or sum(bool(AVOID.search(r[4])) for r in recent)>cfg['avoid']*len(recent):continue
             if len(vis)<10:raise RuntimeError('No fallback')
-            plans.setdefault(day_s,{})[ch]=dict(x=features(vis,prior[-56:],d),u=median([r[2] for r in vis]),counts=[sum(d-(i+1)*28<=x[0]<d-i*28 for x in prior) for i in range(4)])
+            plans.setdefault(day_s,{})[ch]=dict(x=features(vis,prior[-56:],d),u=median([r[2] for r in vis]),counts=publication_counts(days,d))
             outcomes.setdefault(day_s,{})[ch]=[x[2] for x in sorted(posts,key=lambda x:(x[0],x[1])) if d<=x[0]<d+28][:3]
             plans[day_s][ch]['x'][9:12]=[sum(x[0]>=d-w for x in prior) for w in (7,28,56)]
         if ix%200==0:print('Creator index',ix,'rows',pos,flush=True)

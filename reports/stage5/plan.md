@@ -1,6 +1,6 @@
 # Stage 5 proposal | Creator performance
 
-**PROVISIONAL • Approved with amendments. All view metrics are PROVISIONAL.** The approved v2 prefix covers 22,811 of 136,470 reference channels (16.7150%). File order, cumulative crawl totals, unequal exposure time and development-wide cohort selection may bias the results. Original skip counts are unavailable. Stage 4 closed at b976fa2. Approved with amendments on 2026-12-25. See DECISIONS.md.
+**PROVISIONAL | Approved with amendments. All view metrics are PROVISIONAL.** The approved v2 prefix covers 22,811 of 136,470 reference channels (16.7150%). File order, cumulative crawl totals, unequal exposure time and development-wide cohort selection may bias the results. Original skip counts are unavailable. Stage 4 closed at b976fa2. Approved with amendments on 2026-12-25. See DECISIONS.md.
 
 ## Data contract
 
@@ -73,4 +73,4 @@ Lock the exact model ID, generation settings, prompt, sampling procedure, invali
 
 ### Approved Stage 5 amendments
 
-PROVISIONAL. Seed 42 and the small grid were frozen in d1407b4. Caption is primary for post scores. Plan is the sole model feeding the allocation comparison. Compute tail-specific misses by week and dispersion. Compare 90% per-side calibration and symmetric calibration in the rehearsal, and keep production July 8–28 outcomes out of the scorecard. S uses forward out-of-fold residuals only, capped at the 95th, 99th or 99.9th percentile. Compare positive lambda settings on five overlapping development windows. Mark all choices optimistic. No allocation uses its own outcomes. Final-test data and prompted-LLM calls are forbidden.
+PROVISIONAL. Seed 42 and the small grid were frozen in d1407b4. Caption is primary for post scores. Plan is the sole model feeding the allocation comparison. Compute tail-specific misses by week and dispersion. Compare 90% per-side calibration and symmetric calibration in the rehearsal, and keep production July 8 through 28 outcomes out of the scorecard. S uses forward out-of-fold residuals only, capped at the 95th, 99th or 99.9th percentile. Compare positive lambda settings on five overlapping development windows. Mark all choices optimistic. No allocation uses its own outcomes. Final-test data and prompted-LLM calls are forbidden.

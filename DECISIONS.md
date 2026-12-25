@@ -22,3 +22,6 @@ Stage 1 CLOSED under decision B. Stage 2 begins with plan review.
 
 ## Stage 2 creator split
 Python 3.11 Random(42).sample on 532 sorted distinct channel IDs, without replacement, rounded to 53 unseen and 479 development. The first draw gave 24, 17, 9 and 3 in ascending represented follower bands. Every populated band met the minimum of two, so retain the uniform draw. Under 10,000 has zero cohort members and cannot be stratified. Freeze the list and SHA-256 manifest in splits/. Keep all unseen IDs out of training, tuning and calibration. View visibility pending mentor clarification.
+
+## 2026-12-25, approved by Shreyansh — Decision B reversed
+Reopen Stage 1. Require at least 4,000 qualifying candidates before seed-42 sampling of exactly 4,000. The 479/53 split and stage2-split (e63d179) are superseded and preserved in Git. Never train on either split pending approval of v2. Retain the 8.2M committed IDs, bootstrap the first uncompressed gzip offset by streaming from the start and ignoring duplicate IDs. Check the 50% rule every 500,000 physical lines. Stop automatically at the first passing checkpoint. All reports must include observed distinct channel coverage against the channel reference, prefix bias and the unavailable original malformed/skipped counts. New counters describe the rescan only.

@@ -1,0 +1,50 @@
+{
+  "status": "PROVISIONAL",
+  "prefix_pct": 16.715028944090275,
+  "results": {
+    "dates": {
+      "2019-06-10": {
+        "ridge": 1,
+        "lightgbm": 5,
+        "last_month": 3,
+        "random": 4,
+        "intel_scout": "ridge",
+        "eligible": 80
+      },
+      "2019-06-17": {
+        "ridge": 5,
+        "lightgbm": 5,
+        "last_month": 1,
+        "random": 1,
+        "intel_scout": "ridge",
+        "eligible": 80
+      },
+      "2019-06-24": {
+        "ridge": 2,
+        "lightgbm": 3,
+        "last_month": 0,
+        "random": 2,
+        "intel_scout": "ridge",
+        "eligible": 80
+      },
+      "2019-07-01": {
+        "ridge": 5,
+        "lightgbm": 6,
+        "last_month": 0,
+        "random": 0,
+        "intel_scout": "ridge",
+        "eligible": 80
+      },
+      "2019-07-08": {
+        "ridge": 5,
+        "lightgbm": 4,
+        "last_month": 1,
+        "random": 2,
+        "intel_scout": "ridge",
+        "eligible": 80
+      }
+    },
+    "perturbation": "PASS on both models at all five dates",
+    "random_expectation": 2
+  }
+}

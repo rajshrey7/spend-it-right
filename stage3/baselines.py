@@ -138,12 +138,12 @@ def jump(rows):
         return math.inf if x[2]>0 else 0
     return max(min(ratio(a),ratio(b)) for a,b in zip(rows,rows[1:]))
 
-def audit(records):
+def audit(records, *, draws_count=None, evaluate=None):
     # Development seeds only. Preserve each row's timestamp for swaps.
     histories={k:[x for x in rows if x[0]<dates[-1]] for k,rows in records.items()}
     label={k:Counter(x[5] for x in rows).most_common(1)[0][0] for k,rows in histories.items()}
     draws=[]
-    for seed in range(params['draws']):
+    for seed in range(params['draws'] if draws_count is None else draws_count):
         rng=Random(seed)
         sample=rng.sample(sorted(histories),params['draw_size'])
         edited={k:list(histories[k]) for k in sample}
@@ -182,6 +182,8 @@ def audit(records):
         flags=sorted(sample,key=lambda k:(-jump(edited[k]),k))[:params['top']]
         found=Counter(types[ch] for ch in flags if ch in types)
         draws.append(dict(seed=seed,total=sum(found.values()),**{k:found[k] for k in ('spike','deletion','swap')}))
+        if evaluate is not None:
+            draws[-1]['detectors']=evaluate(edited,types)
     return draws
 
 def run():

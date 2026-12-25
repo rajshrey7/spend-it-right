@@ -52,3 +52,6 @@ Mentor clarification about the October 29 through November 23, 2019 collection w
 
 ## 2026-12-25 | Stage 4 approved by team lead
 Build the baseline planner with independent allocation checks, editable budgets and creator exclusions, and a plain local UI. Test four-creator failures and alternative budgets. Mark all numeric outputs PROVISIONAL with the 2019 plan date and pending collection-window decision. No generative calls in the prototype. Do not train models or proceed to Stage 5. Retain the ten-result rule and approved v2 holdout.
+
+## 2026-12-25, approved by Shreyansh | Stage 4 closed
+Accept the local spending planner, UI, allocation tests and replay at b976fa2. The next deliverable is a Stage 5 plan for team-lead review. Training, LLM inference and final-test access remain paused. The approved v2 split, seed, log target, MAE and challenge limits remain fixed. The mentor decision on the October 29 to November 23, 2019 collection window is pending. All view-based results are PROVISIONAL.

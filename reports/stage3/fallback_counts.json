@@ -1,0 +1,67 @@
+{
+  "status": "PROVISIONAL",
+  "enabled": false,
+  "coverage_pct": 16.715028944090275,
+  "plans": {
+    "2019-06-10": {
+      "1000000": {
+        "purchased": 20,
+        "creator_fallback": 0,
+        "band_fallback": 0
+      },
+      "600000": {
+        "purchased": 13,
+        "creator_fallback": 0,
+        "band_fallback": 0
+      }
+    },
+    "2019-06-17": {
+      "1000000": {
+        "purchased": 12,
+        "creator_fallback": 0,
+        "band_fallback": 0
+      },
+      "600000": {
+        "purchased": 13,
+        "creator_fallback": 0,
+        "band_fallback": 0
+      }
+    },
+    "2019-06-24": {
+      "1000000": {
+        "purchased": 13,
+        "creator_fallback": 0,
+        "band_fallback": 0
+      },
+      "600000": {
+        "purchased": 11,
+        "creator_fallback": 0,
+        "band_fallback": 0
+      }
+    },
+    "2019-07-01": {
+      "1000000": {
+        "purchased": 13,
+        "creator_fallback": 0,
+        "band_fallback": 0
+      },
+      "600000": {
+        "purchased": 11,
+        "creator_fallback": 0,
+        "band_fallback": 0
+      }
+    },
+    "2019-07-08": {
+      "1000000": {
+        "purchased": 13,
+        "creator_fallback": 0,
+        "band_fallback": 0
+      },
+      "600000": {
+        "purchased": 11,
+        "creator_fallback": 0,
+        "band_fallback": 0
+      }
+    }
+  }
+}

@@ -20,7 +20,23 @@ Last-month growth averaged 1.00 hits against the challenge random expectation of
 
 Most-followed totals across overlapping windows: 18,395,013 and 2,096,074 views. The historical follower snapshot orders purchases. Spend, per-creator cap, minimum four creators, maximum three posts and large-channel limits were checked. The first purchased posts in each following 28 days provide evaluation outcomes only. The July 8 window ends August 4. Summing overlapping windows can repeat outcomes. Cumulative views reflect unequal time to grow.
 
-The baseline planner lacks a defined usual result for some eligible creators. All five dates remain blocked for that strategy pending approval. No invented outcomes or narrowed eligible list. The preliminary brief fit uses the existing earlier-title and tag rules.
+## Corrected usual-result plan
+
+The earlier planner applied the 30-post brief-fit window before looking up views. This hid older outcomes after upload bursts. Only brief fit and activity retain that window. Search all earlier posts at least seven days old, then take the latest ten. No fallback was enabled. Usual is the median, the low end uses the training 10th percentile, and publication chances are empirical frequencies over four prior 28-day blocks. Risk weight 0.25.
+
+| Date | Eligible | Earlier false shortages | Usual views INR 1M | Usual views INR 600k | Creator median fallback | Band fallback |
+|---|---:|---:|---:|---:|---:|---:|
+| 2019-06-10 | 378 | 9 | 4,829,313 | 2,195,638 | 0 | 0 |
+| 2019-06-17 | 386 | 7 | 3,305,674 | 1,620,280 | 0 | 0 |
+| 2019-06-24 | 382 | 9 | 4,629,187 | 2,520,864 | 0 | 0 |
+| 2019-07-01 | 379 | 9 | 3,830,668 | 1,882,580 | 0 | 0 |
+| 2019-07-08 | 380 | 6 | 4,334,869 | 1,402,606 | 0 | 0 |
+
+INR 1,000,000 across five overlapping windows produced 20,929,711 views on 71 purchased slots. Every slot used ten earlier visible results.
+
+INR 600,000 across five overlapping windows produced 9,621,968 views on 59 purchased slots. Every slot used ten earlier visible results.
+
+Earlier date-level shortfalls are preserved in before_history_fix.json. The per-creator ledger is in history.csv.
 
 ## Jump baseline
 

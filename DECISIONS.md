@@ -37,3 +37,9 @@ Leave the existing writer and staging table untouched. Future writers and the co
 PROVISIONAL v1 baseline only. Approved to use frozen stage2-split development exports during audit. The 53 unseen IDs remain excluded. Scores are isolated from v2. Prefix coverage 11.77%, legacy skip counts unknown, file-order bias and snapshot assumptions apply.
 ## 2026-12-25 | Team lead approved split v2
 Accept stage2-split-v2 at f2ebe30, seed 42, 1,350 development and 150 unseen. Proceed to Stage 3 baselines and scoring only. Snapshot policy remains provisional. Exclude unseen creators and all test dates. Score June 10 through July 7 for usual results. For the five mandated planning and topic dates only, use their 28-day development outcomes through August 4 for evaluation. No calibration fitting.
+
+## 2026-12-25 | Stage 3 history audit and pending planner rule
+
+The 30-post cap applies to brief fit and activity. Apply the provisional seven-day visibility rule across all earlier retained posts before taking the latest ten for the usual result. An upload burst previously hid valid older observations. The audit found 40 incorrect short histories across 15 creators, including 16 false zeroes. The shortest corrected case had 444 visible results. The minimum development history is 12 complete calendar months by August 4. Earlier qualification alone does not guarantee ten outcomes on any given plan date.
+
+Proposed by the team lead, pending approval and disabled. For planning only, with one to nine visible posts use the median of the creator's own visible posts. With zero genuine visible posts use the same price band's development creators only, with earlier visible outcomes only. In the zero case confirm the aggregation convention before activation. Preserve the ten-post requirement for all official post scoring. Both proposed paths would affect zero of the 71 and 59 post purchases across five dates in the corrected provisional usual-result plans. Wait for review.

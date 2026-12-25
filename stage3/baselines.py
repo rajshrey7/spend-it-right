@@ -55,7 +55,13 @@ def fit_history(rows,day):
     previous=sorted((r for r in rows if r[0]<day),key=lambda r:(-r[0].toordinal(),r[1]))[:cfg['history']]
     if sum(x[0]>=day-window for x in previous)<cfg['activity']:return None
     if sum(r[3] for r in previous)<cfg['fit']*len(previous) or sum(r[4] for r in previous)>cfg['avoid']*len(previous):return None
-    return [r[2] for r in previous if (day-r[0]).days>=visibility['lag']][:params['usual']]
+    # Activity and brief fit use 30 posts. The median uses the latest ten
+    # visible outcomes across the entire earlier history, even after bursts.
+    if visibility['policy']!='snapshot':
+        raise ValueError('Planner needs an approved source of observed histories')
+    cutoff=day-timedelta(days=visibility['lag'])
+    visible=sorted((r for r in rows if r[0]<=cutoff),key=lambda r:(-r[0].toordinal(),r[1]))
+    return [r[2] for r in visible[:params['usual']]]
 
 def allowed(plan,ch,people,budget):
     followers,cost=people[ch]

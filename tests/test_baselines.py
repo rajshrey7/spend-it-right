@@ -40,3 +40,12 @@ class Baselines(unittest.TestCase):
         for budget in params['budgets']:
             self.assertNotIn('views',result[budget]['usual'])
             self.assertEqual(result[budget]['followers']['creators'],10)
+    def test_burst_does_not_hide_older_visible_posts(self):
+        from stage3.baselines import params,cfg,visibility
+        day=dates[0]
+        burst=[(day-timedelta(days=1),str(i),100000,True,False,'games') for i in range(cfg['history'])]
+        prior=[(day-timedelta(days=visibility['lag']+i),str(i),i,False,True,'other') for i in range(14)]
+        self.assertEqual(fit_history(burst,day),[])
+        self.assertEqual(fit_history(burst+prior,day),list(range(params['usual'])))
+        self.assertEqual(fit_history(burst+prior[:4],day),[0,1,2,3])
+        self.assertIsNone(fit_history([(d,key,v,False,True,cat) for d,key,v,t,a,cat in burst]+prior,day))

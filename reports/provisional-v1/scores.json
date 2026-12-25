@@ -1,0 +1,34 @@
+{
+  "status": "PROVISIONAL",
+  "policy": "snapshot",
+  "lag_days": 7,
+  "training_reference_posts": 210820,
+  "creators": 374,
+  "posts": 5620,
+  "prediction": 0,
+  "mae": 0.801699867439336,
+  "interval": [
+    -1.4008931605410433,
+    1.6740634188242816
+  ],
+  "coverage": 0.8516014234875445,
+  "mean_width": 3.074956579365325,
+  "cohort": "stage2-split (superseded)",
+  "development": 479,
+  "held_out": 53,
+  "held_out_overlap": 0,
+  "prefix_coverage_pct": 11.770352458415768,
+  "interval_source": "Pre-June 10 eligible targets only",
+  "tuning_window": [
+    "2019-06-10",
+    "2019-07-07"
+  ],
+  "limitations": "File-order bias, original skip counts unavailable, cumulative snapshots with varying crawl dates, development-window selection. Mentor interpretation pending.",
+  "inputs": {
+    "splits\\unseen_creators.csv": "e250d4f1cb60a3b33db1a4e05b33d47baf6e77a941b620eb96c66f8f671917a2",
+    "config\\base.yaml": "6e5f549375edadafe614da518c75922ca5bf6e2ed1e68264b40cb8eba5e3233e",
+    "data\\processed\\creators.parquet": "45dd5086faaf2c64cc1748f2fedc6f916449d24a454d67e10326fa8b53d64d5d",
+    "data\\processed\\posts.parquet": "c3565cdaf61c201ed5b68f8d2ed3d444c8e5d2bb1be8c7fb9c178f3f934c8003"
+  },
+  "peak_bytes": 105463808
+}

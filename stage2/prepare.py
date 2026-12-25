@@ -25,6 +25,7 @@ def guard(channels,held):
 
 def datasets():
     dev,held=partition()
+    last=json.loads(Path('config/stage5.json').read_text())['calibrate'][1]
     groups={k:defaultdict(list) for k in ('training','tuning','calibration')}
     for batch in pq.ParquetFile('data/processed/posts.parquet').iter_batches(columns=['ch','d','id','title','tags'],batch_size=2000):
         for ch,d,key,title,tags in zip(*(col.to_pylist() for col in batch.columns)):
@@ -34,6 +35,8 @@ def datasets():
                 continue
             if ch not in dev:
                 raise ValueError('Unknown creator')
+            # Last week is reserved for retrospective plan outcomes, not calibration.
+            if d>last:continue
             part='training' if d<cfg['tuning'][0] else 'tuning' if d<cfg['tuning'][-1] else 'calibration'
             groups[part][ch].append((d,key,title,tags))
     for group in groups.values():

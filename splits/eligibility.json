@@ -1,0 +1,17 @@
+{
+  "eligible": {
+    "2019-06-10": 141,
+    "2019-06-17": 136,
+    "2019-06-24": 143,
+    "2019-07-01": 139,
+    "2019-07-08": 142
+  },
+  "rows": {
+    "training": 217642,
+    "tuning": 5620,
+    "calibration": 5754
+  },
+  "minimum": 100,
+  "passed": true,
+  "limitations": "Truncated prefix of 8.2M retained records covering 11.77% of channels, possible prefix bias, unavailable malformed/skipped counts, 532 creators below the 1,500 cap. Preliminary full-development cohort selection."
+}

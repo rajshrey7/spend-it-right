@@ -1,2 +1,4 @@
 splits/unseen_creators.csv -text
 config/base.yaml -text
+splits/v2/*.csv -text
+config/visibility.json -text

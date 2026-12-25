@@ -38,7 +38,7 @@ def freeze():
         writer=csv.writer(f,lineterminator='\n')
         writer.writerow(['ch','band'])
         writer.writerows((ch,bands[ch]) for ch in sorted(held))
-    inputs=[path,Path('config/base.yaml'),*sorted(Path('data/processed').glob('*.parquet'))]
+    inputs=[path,Path('config/base.yaml'),Path('config/visibility.json'),*sorted(Path('data/processed').glob('*.parquet'))]
     info=dict(seed=cfg['seed'],method='Python 3.11 Random.sample on sorted unique IDs, without replacement',development=len(ids)-len(held),held=len(held),bands=Counter(bands[x] for x in held),sha256={str(p):digest(p) for p in inputs})
     Path('splits/v2/manifest.json').write_text(json.dumps(info,indent=2))
     metrics=json.loads(Path('outputs/acceptance.json').read_text())['metrics']

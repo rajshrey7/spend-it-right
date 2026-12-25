@@ -30,7 +30,12 @@ def milestone(msg,tag=False):
 
 if any(folder.iterdir()):
     raise SystemExit('Existing v2 results require review')
+step('source_structure.py')
 step('expanded_audit.py')
+evidence=json.loads((out/'structure.json').read_text())
+evidence['coverage_pct']=json.loads((out/'acceptance.json').read_text())['metrics']['coverage_pct']
+(out/'structure.json').write_text(json.dumps(evidence,indent=2))
+shutil.copyfile(out/'structure.json',folder/'structure.json')
 r=json.loads((out/'acceptance.json').read_text())
 m=r['metrics']
 coverage=f"{m['raw_creators']:,} of {m['channels_in_reference']:,} reference channels ({m['coverage_pct']:.4f}%)"
@@ -52,5 +57,7 @@ lines.extend(['','Training awaits approval. View visibility pending mentor respo
 for p in folder.iterdir():
     shutil.copyfile(p,out/p.name)
 shutil.copyfile(folder/'report.md',out/'Stage1.md')
+step('review_gate.py')
 milestone('Freeze the expanded seed-42 holdout after all leakage checks pass',True)
 print('WAITING FOR SPLIT APPROVAL',flush=True)
+

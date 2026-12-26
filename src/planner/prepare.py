@@ -62,7 +62,7 @@ def build():
             recent=sorted(prior,key=lambda r:(-r[0].toordinal(),r[1]))[:30]
             texts=[r[3]+' '+(r[4] or '') for r in recent]
             shares=[forecast[t] for r in recent[:10] for t in sorted(tags(r[4])) if t in forecast]
-            table[ds][aliases[ch]]=dict(person=people[ch],scores=item['scores'],expected=item['expected'].tolist(),low=item['lower'].tolist(),trend=float(np.mean(shares)) if shares else 0.,raw=signals(visible,lo,origin-timedelta(days=7)),texts=texts)
+            table[ds][aliases[ch]]=dict(person=people[ch],scores=item['scores'],expected=item['expected'].tolist(),low=item['lower'].tolist(),upper=item['upper'].tolist(),trend=float(np.mean(shares)) if shares else 0.,raw=signals(visible,lo,origin-timedelta(days=7)),texts=texts)
     reference=np.sort(training,axis=0)
     for ds,pool in table.items():
         assert len(pool)==len(states[ds])

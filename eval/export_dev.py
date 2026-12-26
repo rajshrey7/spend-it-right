@@ -5,8 +5,8 @@ from pathlib import Path
 
 def export():
     ids,people=development()
-    dest=Path('work/development')
-    dest.mkdir(exist_ok=True)
+    dest=Path('work/development_copy')
+    dest.mkdir(exist_ok=False)
     pq.write_table(pa.Table.from_pylist(people),dest/'creators.parquet')
     columns=['ch','d','id','views','title','tags','cat']
     names=['ch','d','id','views','title','tags','cat']

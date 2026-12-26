@@ -39,8 +39,10 @@ def predict_slots(history,raw,scale,risk):
         expected,lower=values(q,state['u'],state['x'][4],scale)
         prob=[sum(n>=k for n in state['counts'])/len(state['counts']) for k in range(1,params['max_posts']+1)]
         weights=np.cumsum(prob)
+        # Display scenario only. The expected value may exceed q90 for heavy tails.
+        upper=max(0.,(state['u']+1)*math.exp(max(q))-1)
         objective=expected-risk*(expected-lower)
-        pool[ch]=dict(scores=list(weights*objective),expected=weights*expected,lower=weights*lower)
+        pool[ch]=dict(scores=list(weights*objective),expected=weights*expected,lower=weights*lower,upper=weights*upper)
     return pool
 
 def run():

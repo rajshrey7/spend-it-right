@@ -13,21 +13,18 @@ def development():
     # Sorted by channel in the frozen exporter. Only the development positions are projected.
     meta=json.loads(Path('splits/v2/manifest.json').read_text())
     assert (meta['development'],meta['held'],meta['seed'])==(1350,150,42)
-    if Path('work/development/creators.parquet').is_file():
-        table=ds.dataset('work/development/creators.parquet')
-        selected=table.to_table(columns=['ch','followers','price']).to_pylist()
-        ids=[r['ch'] for r in selected]
-        if len(ids)!=1350 or ids!=sorted(set(ids)):raise ValueError('Projection mismatch')
-        return {ch:f'C{i:04d}' for i,ch in enumerate(ids,1)},selected
-    skip=set(random.Random(42).sample(range(1500),150))
-    table=ds.dataset('data/processed/creators.parquet')
-    selected=table.take([i for i in range(1500) if i not in skip],columns=['ch','followers','price']).to_pylist()
+    from src.planner.integrity import verify_projection
+    verify_projection()
+    table=ds.dataset('work/development/creators.parquet')
+    selected=table.to_table(columns=['ch','followers','price']).to_pylist()
     ids=[r['ch'] for r in selected]
-    assert ids==sorted(set(ids)) and len(ids)==1350
+    if len(ids)!=1350 or ids!=sorted(set(ids)):raise ValueError('Projection mismatch')
     return {ch:f'C{i:04d}' for i,ch in enumerate(ids,1)},selected
 
 def stream(ids,columns):
-    table=ds.dataset('work/development/posts.parquet' if Path('work/development/creators.parquet').is_file() else 'data/processed/posts.parquet')
+    roster,_=development()
+    if not set(ids)<=roster.keys():raise ValueError('Unknown development channel')
+    table=ds.dataset('work/development/posts.parquet')
     where=ds.field('ch').isin(sorted(ids)) & (ds.field('d')<cfg['cutoff']) & (ds.field('d')>=cfg['start'])
     for batch in table.to_batches(columns=columns,filter=where,use_threads=False,batch_size=4096):
         yield from zip(*(c.to_pylist() for c in batch.columns))

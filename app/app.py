@@ -5,6 +5,13 @@ from secrets import token_urlsafe
 from threading import Lock
 from copy import deepcopy
 
+from decimal import Decimal
+
+def update_cost(p,events):
+    p['calls'].extend(events)
+    amounts=[e['incremental_usd'] for e in p['calls']]
+    p['llm_cost_usd']=None if None in amounts else str(sum(map(Decimal,amounts),Decimal(0)))
+
 versions={}
 pending={}
 mutex=Lock()
@@ -21,7 +28,8 @@ def handle(data,offline=False):
         with mutex:state,check_calls=pending.pop(data['ticket'])
         state.pop('rules')
         p=plan(**state,adapter=a)
-        p['calls']=check_calls+a.events
+        p['calls']=[]
+        update_cost(p,check_calls+a.events)
         with mutex:versions[p['version']]=p
         return p
     else:
@@ -31,7 +39,9 @@ def handle(data,offline=False):
         change=edit(data['text'],a)
         key,val=change['intent'],change['value']
         if key.startswith('why'):
-            return dict(answer=why(p,val or p['items'][0][0],a),calls=a.events)
+            answer=why(p,val or p['items'][0][0],a)
+            with mutex:update_cost(p,a.events)
+            return dict(answer=answer,calls=a.events,llm_cost_usd=p['llm_cost_usd'])
         state=dict(ds=p['date'],brief=deepcopy(p['brief']),limits=p['limits'].copy(),forced=p['forced'][:])
         b=state['brief']
         if key=='set_budget':b['budget_inr']=val

@@ -6,7 +6,8 @@ from functools import reduce
 
 @lru_cache(maxsize=1)
 def snapshots():
-    return json.loads(Path('work/scenarios.json').read_text())
+    from src.planner.integrity import load_snapshot
+    return load_snapshot('scenarios.json')
 
 def simulate(order,history,seed=42,draws=2000):
     totals=np.zeros(draws)

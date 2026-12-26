@@ -24,6 +24,7 @@ class Guards(unittest.TestCase):
         x[4]=1.5
         history={'c':dict(x=x,u=99,counts=[1,1,1,1])}
         row=predict_slots(history,[q],scale,.25)['c']
+        self.assertAlmostEqual(row['upper'][0],199)
         self.assertAlmostEqual(row['scores'][0],expected-.25*(expected-lower))
         self.assertEqual(values(np.log([.01,.02,.03]),0,0,scale),(0,0))
         with self.assertRaises(ValueError):predict_slots(history,[q],scale,0)

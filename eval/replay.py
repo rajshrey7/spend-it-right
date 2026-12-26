@@ -26,9 +26,9 @@ def examples():
                 f=row['facts']
                 action='cap_1' if float(f['f2'][:-1])>=90 or float(f['f4'][:-1])>=7 else 'keep'
                 add('resolver',f,RULE,dict(creator_id=f['f1'],action=action,cited_fact_ids=['f1','f2','f3','f4'],reason='Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.'))
-            for j in range(0,len(p['facts']),6):
-                facts={k:p['facts'][k] for k in list(p['facts'])[j:j+6]}
-                add('why',facts,WHY,dict(text='Creator %s has %s posts costing %s with %s expected views, relevance %s and lower estimate %s.'%tuple('{{'+k+'}}' for k in facts)))
+            for j in range(0,len(p['facts']),7):
+                facts={k:p['facts'][k] for k in list(p['facts'])[j:j+7]}
+                add('why',facts,WHY,dict(text='Creator %s has %s posts costing %s with %s expected views, relevance %s, lower estimate %s and upper estimate %s.'%tuple('{{'+k+'}}' for k in facts)))
     for s in ('budget 6 lakh','budget 10 lakh','why'):
         change=edit(s,a)
         change['value']=str(change['value'])

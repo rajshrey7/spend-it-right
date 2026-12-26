@@ -5,7 +5,18 @@ import time,hashlib
 from collections import Counter,defaultdict
 
 NOTE='PROVISIONAL · YouNiverse snapshot assumption: 2019-09-29 anchor, seven-day lag. Mentor Q&A unavailable. Crawl 29 Oct–23 Nov 2019. Prefix coverage 16.715%. Monthly drift check: median log ratio −0.0562 in June vs −0.0350 in July 1–7 (partial month). Historical associations only. Brief fit is rule-based; human labels pending.'
-pools=json.loads(Path('work/stage7_pool.json').read_text(encoding='utf8'))
+from src.planner.integrity import load_snapshot
+from collections.abc import Mapping
+from functools import cached_property
+
+class DevelopmentPools(Mapping):
+    @cached_property
+    def data(self):return load_snapshot('stage7_pool.json')
+    def __getitem__(self,key):return self.data[key]
+    def __iter__(self):return iter(self.data)
+    def __len__(self):return len(self.data)
+
+pools=DevelopmentPools()
 from src.planner.portfolio import simulate,flips,snapshots
 
 def solve(pool,budget,limits,forced):
@@ -45,7 +56,7 @@ def plan(ds,brief,adapter,limits=None,forced=(),enabled=True,source=None,diagnos
     context=pools[ds] if source is None else source
     limits=limits or LIMITS
     budget=brief['budget_inr']
-    require(ds in pools and type(budget)==int and 0<budget<=10**10)
+    require((source is not None or ds in pools) and type(budget)==int and 0<budget<=10**10)
     require(set(limits)==LIMITS.keys() and all(type(v)==int and 0<=v<=dict(max_posts=3,min_creators=30,max_large=30,share=100)[k] for k,v in limits.items()))
     require(limits['min_creators'] and limits['max_posts'] and limits['share'])
     require(brief['topics'] and brief['goal'].lower()=='views')
@@ -94,7 +105,7 @@ def plan(ds,brief,adapter,limits=None,forced=(),enabled=True,source=None,diagnos
     facts={}; items=[];why={}
     for ch,n in sorted(after.items()):
         r=pool[ch]
-        values=[ch,n,'₹'+format(cost(ch)*n,','),round(r['expected'][n-1]),format(r['fit'],'.2%'),round(r['low'][n-1])]
+        values=[ch,n,'₹'+format(cost(ch)*n,','),round(r['expected'][n-1]),format(r['fit'],'.2%'),round(r['low'][n-1]),round(r['upper'][n-1])]
         ids=['f'+str(len(facts)+j+1) for j in range(len(values))]
         facts.update(zip(ids,values))
         items.append(values)
@@ -106,6 +117,10 @@ def plan(ds,brief,adapter,limits=None,forced=(),enabled=True,source=None,diagnos
     if diagnostics:
         history=snapshots()[ds]
         result['range']=simulate(after,history)
+        result['range']['label']='Exploratory simulation (3/10 tuning plans covered; 92/115 selected posts fell below conditional median)'
+        result['creator_estimates']={ch:dict(expected_views=v,lower_views=l,upper_views=u)
+                                     for ch,n,c,v,f,l,u in items}
+        result['estimate_method']='Publication-weighted q10 and q90 scenarios. The mean can exceed q90. No coverage guarantee.'
         result['flips']=flips(pool,after,budget,limits,forced,history,params['large'],ledger,solve)
     result['version']=hashlib.sha256(json.dumps(result,sort_keys=True).encode()).hexdigest()[:16]
     return result
@@ -113,8 +128,8 @@ def plan(ds,brief,adapter,limits=None,forced=(),enabled=True,source=None,diagnos
 def why(result,ch,adapter):
     for i,row in enumerate(result['items']):
         if row[0]==ch:
-            keys=list(result['facts'])[i*6:i*6+6]
-            template='Creator %s has %s posts costing %s with %s expected views, relevance %s and lower estimate %s.'%tuple('{{'+k+'}}' for k in keys)
+            keys=list(result['facts'])[i*7:i*7+7]
+            template='Creator %s has %s posts costing %s with %s expected views, relevance %s, lower estimate %s and upper estimate %s.'%tuple('{{'+k+'}}' for k in keys)
             return explain(adapter,{k:result['facts'][k] for k in keys},template)
     for item in result.get('flips',[]):
         if item['creator']==ch:

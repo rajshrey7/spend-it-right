@@ -88,7 +88,7 @@ def altered():
         features=[changed[ch]['x'] for ch in sorted(changed)]
         scores=predict_slots(changed,np.column_stack([predict(m,features) for m in models]),snapshots()[ds]['scale'],.10)
         for ch,v in scores.items():
-            edited_pool[ch]=dict(pool[ch],**info[ch],scores=v['scores'],expected=list(v['expected']),low=list(v['lower']))
+            edited_pool[ch]=dict(pool[ch],**info[ch],scores=v['scores'],expected=list(v['expected']),low=list(v['lower']),upper=list(v['upper']))
         yield ds,edited_pool,{k:v[0] for k,v in edits.items()},len(valid)
 
 def baseline_history(ds,h):
@@ -133,7 +133,7 @@ def run():
             item=h['details'][ch]
             u=item['usual'];l=max(0,(u+1)*np.exp(low)-1)
             w=np.cumsum(item['prob'])
-            usual[ch]=dict(r,scores=list(w*(.9*u+.1*l)),low=list(w*l),expected=list(w*u))
+            usual[ch]=dict(r,scores=list(w*(.9*u+.1*l)),low=list(w*l),expected=list(w*u),upper=list(w*max(0,(u+1)*np.exp(h['baseline'][1])-1)))
         naive=baseline_history(ds,h)
         for b in (600000,1000000):
             for variant in ('full','minus_trend','minus_intel','minus_auditor'):

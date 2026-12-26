@@ -60,10 +60,13 @@ function show(i){
   return
  }
  let p=current;add('p',stats(p))
+ add('p','LLM cost for this version including questions: '+(p.llm_cost_usd===null?'unknown':'USD '+p.llm_cost_usd))
  if(i===2){
-  add('h2','Simulated 80% range · '+fmt(p.range.p10)+' to '+fmt(p.range.p90)+' views')
+  add('p',p.range.label)
+  add('p',p.estimate_method)
+  add('h2','Simulated 10th to 90th percentile · '+fmt(p.range.p10)+' to '+fmt(p.range.p90)+' views')
   add('p',p.range.draws+' draws · latest residual publication '+p.range.latest_label+' · '+p.range.assumption)
-  table(['Creator','Posts','Cost','Expected views','Lower estimate','Reason'],p.items.map(([id,n,c,v,f,l])=>[id,n,c,fmt(v),fmt(l),f+' relevant · '+(p.ledger.find(r=>r.creator_id===id)?.action||'eligible')]))
+  table(['Creator','Posts','Cost','Expected views','Lower estimate','Upper estimate','Reason'],p.items.map(([id,n,c,v,f,l,u])=>[id,n,c,fmt(v),fmt(l),fmt(u),f+' relevant · '+(p.ledger.find(r=>r.creator_id===id)?.action||'eligible')]))
   add('p',p.eligible+' eligible · '+money(p.brief.budget_inr-p.spent)+' unspent')
  }
  if(i===3){
@@ -110,7 +113,7 @@ function show(i){
 }
 function ask(text){run(async()=>{
  const r=await api({op:'edit',text,version:current.version})
- if(r.answer){show(3);root.prepend(add('p',r.answer));add('pre',JSON.stringify(r.calls))}else{draft=r;show(1)}
+ if(r.answer){current.llm_cost_usd=r.llm_cost_usd;current.calls.push(...r.calls);show(3);root.prepend(add('p',r.answer));add('pre',JSON.stringify(r.calls))}else{draft=r;show(1)}
 })}
 tabs.forEach((s,i)=>add('button',s,document.querySelector('nav')).onclick=()=>{if(!busy)show(i)})
 el('parse').onclick=()=>run(async()=>{draft=await api({op:'brief',date:el('dates').value,text:el('brief').value});show(1)})

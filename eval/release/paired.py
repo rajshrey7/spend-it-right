@@ -45,7 +45,6 @@ def check_row(r,cohort,policy):
     return visible[-10:]
 
 def choose(rows,roster,policy):
-    rng=random.Random(policy['seed'])
     pools=defaultdict(list); unique={}; inventory=Counter(); duplicates=0
     for row in rows:
         history=check_row(row,roster,policy)
@@ -58,12 +57,16 @@ def choose(rows,roster,policy):
         if len(history)==10:
             inventory[row['creator']]+=1
             pools[roster[row['creator']]].append((row,history))
+    return sample(pools,policy),dict(duplicates=duplicates,distinct=len(unique),eligible={k:inventory[k] for k in roster})
+
+def sample(pools,policy):
+    rng=random.Random(policy['seed'])
     selected=[]
     for name in ('seen','unseen'):
         choices=sorted(pools[name],key=lambda v:v[0]['post'])
         need(len(choices)>=policy['per_stratum'],'Insufficient posts in a stratum')
         selected+=rng.sample(choices,policy['per_stratum'])
-    return selected,dict(duplicates=duplicates,distinct=len(unique),eligible={k:inventory[k] for k in roster})
+    return selected
 
 def prompt_for(r,h,policy):
     payload=dict(caption=r['caption'],date=r['date'],history=[t['visible_views'] for t in reversed(h)])
@@ -76,12 +79,16 @@ def extract(obj):
     def unique(pairs):
         need(len(set(k for k,_ in pairs))==len(pairs),'Duplicate fields')
         return dict(pairs)
+    if answer.strip().startswith('```'):
+        match=re.fullmatch(r'\s*```(?:json)?[ \t]*\r?\n(.*?)\r?\n```\s*',answer,re.I|re.S)
+        need(match is not None,'Bad fence')
+        answer=match[1]
     parsed=json.loads(answer,object_pairs_hook=unique)
     need(type(parsed)==dict and set(parsed)=={'views'} and integer(parsed['views']),'Invalid count')
     return parsed['views']
 
 def comparison(cases,outcomes):
-    # This function belongs on the independent scorer and has no path to private outcomes.
+    # Join only the 200 paired keys to the separately supplied outcome mapping.
     need(isinstance(outcomes,dict),'Sealed mapping expected')
     groups=defaultdict(list)
     missing=[]
@@ -93,10 +100,11 @@ def comparison(cases,outcomes):
         need(integer(observed),'Bad hidden count')
         target=math.log((observed+1)/(1+p['usual']))
         scores=[abs(target-p[k]) for k in ('zero','caption','gemini')]
-        groups[p['stratum']].append(scores);groups['all'].append(scores)
+        for group in (p['stratum'],'all'):groups[group].append((p['creator'],scores))
     result={}
     for key,errors in groups.items():
-        result[key]=dict(n=len(errors),**{k:statistics.mean(v) for k,v in zip(('zero','caption','gemini'),zip(*errors))})
+        from eval.release.metrics import means
+        result[key]=means(errors,['zero','caption','gemini'],1)
     intervals=[p['low']<=math.log((outcomes[p['post']]+1)/(p['usual']+1))<=p['high'] for p in cases if outcomes.get(p['post']) is not None]
     return dict(mae=result,observed_coverage=statistics.mean(intervals) if intervals else None,missing=missing,invalid=sum(r['invalid'] for r in cases),
                 status='INCOMPLETE' if missing or len(cases)!=200 else 'COMPLETE')
@@ -130,6 +138,6 @@ def benchmark(selected,roster,policy,caption,send,charge,record):
             y=math.log((value+1)/(usual+1));invalid=False
         except (ValueError,KeyError,TypeError,PermissionError,IndexError):
             y=0.;invalid=True
-        records.append(dict(post=row['post'],stratum=roster[row['creator']],usual=usual,zero=0.,caption=intel[1],
+        records.append(dict(post=row['post'],creator=row['creator'],stratum=roster[row['creator']],usual=usual,zero=0.,caption=intel[1],
                             low=intel[0],high=intel[2],gemini=y,invalid=invalid))
     return records

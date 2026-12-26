@@ -1,10 +1,9 @@
-"""Lead-controlled one-shot benchmark. No outcome reader, development fallback or automatic retry."""
+"""Lead-controlled one-shot comparison. No training or automatic retries."""
 import json,os,re
-from collections import Counter
 from pathlib import Path
 from datetime import date,timedelta
-from eval.release.gate import unlock,need,checksum
-from eval.release.paired import choose,benchmark
+from eval.release import gate
+from eval.release.gate import need,checksum
 
 def caption_model():
     from src.intel.features import features,clean,day,caption_names
@@ -33,63 +32,121 @@ def caption_model():
         return [q[0]-offsets[0],q[1],q[2]+offsets[1]]
     return infer
 
-def main():
-    # No provider imports, private inputs or model loads before authorization.
-    package,approval,vault=unlock()
-    # The authorized environment uses only its reviewed interpreter; never import local dependency overlays.
-    from src.llm.adapter import config,generate_raw,charge
-    # Keep local work/deps and raw data off the isolated release machine.
-    from importlib.metadata import version
-    for pin in Path('requirements.txt').read_text().splitlines():
-        if '==' in pin:
-            package_name,number=pin.strip().split('==')
-            need(version(package_name)==number,'Pinned environment mismatch')
-    policy=json.loads(Path('config/release_policy.json').read_text())
-    baseline=json.loads(Path('config/base.yaml').read_text())
-    visibility=json.loads(Path('config/visibility.json').read_text())
-    need(policy['start']==baseline['cutoff'] and visibility['lag']==policy['lag']==7 and visibility['policy']=='snapshot','Date rule changed')
-    need(json.loads(package['tariffs.json'])==config and config['temperature']==policy['temperature'],'Price or settings mismatch')
-    need(approval['dates']==[policy['start'],policy['end']] and approval['model']==config['model'],'Unapproved dates or model')
-    policy['model']=config['model']
-    from eval.release.gate import TAG
-    need(policy['seed']==42 and policy['per_stratum']==100 and policy['tag']==TAG,'Sampling drift')
-    need(policy['end']==str(date.fromisoformat(policy['start'])+timedelta(days=55)),'Invalid evaluation span')
-    need(config['model'] and approval['price_checked'] is True and approval['redaction_reviewed'] is True,'Rate or caption review missing')
-    source=json.loads(package['source.json'])
-    need(isinstance(source['sha256'],str) and isinstance(approval['archive_sha256'],str),'Source digest required')
-    need(source['sha256']==approval['archive_sha256'] and source['complete_frame'] is True and source['privacy_checked'] is True and source['history_verified'] is True,'Projection attestation missing')
-    need(re.fullmatch('[0-9a-f]{64}',source['sha256']) and source['split_commit']==approval['commit'] and source['frozen_roster_verified'] is True,'Frozen cohort evidence')
-    need(isinstance(source['missing'],dict) and source['prefix_coverage'] and source['provenance'],'Missing source QA')
-    roster=json.loads(package['roster.json'])
+def validate_policy(policy,approval):
     from src.ingest.rules import cfg
-    need(len(roster)==cfg['keep'] and all(re.fullmatch('[0-9a-f]{64}',k) for k in roster) and Counter(roster.values())==dict(seen=1350,unseen=150),'Frozen strata mismatch')
-    rows=(json.loads(line) for line in package['candidates.jsonl'].splitlines())
-    pairs,inventory=choose(rows,roster,policy)
-    need(len(set(row['post'] for row,h in pairs))==200,'Repeated sampled key')
-    need(approval['sample_sha256']==checksum(json.dumps([row['post'] for row,h in pairs],separators=(',',':')).encode()),'Pre-reviewed sample mismatch')
-    need(source['projected_rows']==inventory['distinct']+inventory['duplicates'],'Candidate count mismatch')
-    # Validate the campaign handoff without accepting outcome fields or creator attributes.
-    brief=json.loads(package['brief.json'])
-    need(type(brief)==dict and brief.get('reviewed') is True and brief.get('campaign'),'Missing reviewed campaign brief')
-    del package
-    audit=vault/'private.jsonl'
-    with audit.open('x',encoding='utf8') as f:
-        def record(kind,data):
-            f.write(json.dumps(dict(kind=kind,data=data),allow_nan=False)+'\n')
-            f.flush();os.fsync(f.fileno())
-        record('provenance',dict(commit=approval['commit'],files=approval['files'],source=source,inventory=inventory,settings=policy))
-        def send(prompt):
-            from datetime import datetime,timezone
-            need(datetime.now(timezone.utc)<datetime.fromisoformat(approval['expires_utc']),'Authorization expired')
-            opts={k:policy[k] for k in ('temperature','maxOutputTokens','topP')}
-            return generate_raw(prompt,config['timeout_seconds'],opts)
-        predictions=benchmark(pairs,roster,policy,caption_model(),send,charge,record)
-        output=vault/'predictions.json'
-        with output.open('xb') as result:
-            result.write(json.dumps(predictions,allow_nan=False).encode())
-            result.flush();os.fsync(result.fileno())
-        signature=checksum(output.read_bytes())
-        record('complete',dict(count=len(predictions),sha256=signature))
-    print('Journal complete. Prediction SHA-256',signature)
-    print('Prediction receipt recorded. Sealed scoring belongs to the lead.')
+    from src.llm.adapter import config
+    visibility=json.loads(Path('config/visibility.json').read_bytes())
+    need(policy['start']==cfg['cutoff'] and policy['end']==str(date.fromisoformat(policy['start'])+timedelta(days=55)),
+         'Evaluation dates changed')
+    need(policy['lag']==visibility['lag']==7 and visibility['policy']=='snapshot','Visibility changed')
+    need(policy['seed']==42 and policy['per_stratum']==100 and policy['tag']==gate.TAG,'Sampling drift')
+    need(policy['temperature']==config['temperature'] and config['model']==approval['model'],'Provider drift')
+    need(approval['price_checked'] is True and approval['redaction_reviewed'] is True,'Disclosure review missing')
+    policy['model']=config['model']
+
+
+def prepare(data,policy,models,lo,early,review):
+    from eval.release import intel,agents,campaign
+    people,roster,histories,stats=data
+    need(set(people)==set(roster)==set(histories) and len(people)>=50,'Roster mismatch')
+    need(len(set(models['topics']))==len(models['topics'])==80,'Topic drift')
+    need(len(models['interval'])==2 and models['scale']['cap']==.99,'Invalid corrections')
+    need(date.fromisoformat(policy['end'])==date.fromisoformat(policy['start'])+timedelta(days=55),'Projection dates')
+    need(all(rows and rows==sorted(rows,key=lambda r:r[:2]) for rows in histories.values()),'Invalid chronology')
+    need(len({r[5] for rows in histories.values() for r in rows})>=2,'No swap donor')
+    origins=[date.fromisoformat(policy['start'])+timedelta(weeks=i) for i in range(5)]
+    pools=intel.candidates(histories,roster,policy)
+    selected=intel.prepare_sample(pools,histories,policy,review)
+    need(all(len(h)==10 for r,h in selected),'History mismatch')
+    # No scoring, final Auditor random draws or API requests during preparation.
+    ref=agents.reference(histories,roster,lo,early)
+    frozen=agents.forecasts(histories,models['topics'],origins,models['scout'])
+    plans=campaign.allocate(histories,people,models,frozen,ref,lo)
+    return dict(roster=roster,histories=histories,stats=stats,models=models,policy=policy,
+                lo=lo,pools=pools,selected=selected,reference=ref,forecasts=frozen,plans=plans)
+
+
+def preflight(approval):
+    need(gate.phase.get()==('prepare',approval),'Preflight requires operator consent')
+    from eval.release import projection,intel
+    from src.ingest.rules import cfg
+    from eval.release.paired import scrub
+    policy=json.loads(Path('config/release_policy.json').read_bytes())
+    validate_policy(policy,approval)
+    models=intel.frozen()
+    data=projection.load(approval,policy)
+    def review(post,title):
+        # Operator checks free-text channel names which URL filtering cannot identify.
+        cleaned=re.sub(r'\d{7,}',' ',title)
+        try:default=scrub(cleaned)
+        except PermissionError:default=''
+        print(post[:12],ascii(default),flush=True)
+        replacement=input('Enter to approve, or type a redacted title. CTRL+C cancels. ')
+        return scrub(replacement or default)
+    result=prepare(data,policy,models,date.fromisoformat(cfg['start']),
+                   date.fromisoformat(cfg['tuning'][-1])-timedelta(days=365),review)
+    result['approval']=approval
+    return result
+
+
+def evaluate(bundle,vault,seeds,send,charge):
+    from eval.release import intel,agents,campaign
+    from eval.release.paired import benchmark,comparison
+    from decimal import Decimal
+    from src.planner.plan import NOTE
+    policy=bundle['policy']
+    histories=bundle['histories']
+    roster=bundle['roster']
+    to_json=lambda obj:json.dumps(obj,allow_nan=False,default=lambda v:v.item())
+    def store(name,obj):
+        content=to_json(obj).encode()
+        with (vault/name).open('xb') as f:
+            f.write(content)
+            f.flush()
+            os.fsync(f.fileno())
+        return checksum(content)
+    with (vault/'private.jsonl').open('x',encoding='utf8') as journal:
+        def record(kind,content):
+            journal.write(to_json(dict(kind=kind,data=content))+'\n')
+            journal.flush()
+            os.fsync(journal.fileno())
+        record('inputs',dict(policy=policy,projection=bundle['stats'],approval_commit=bundle.get('approval',{}).get('commit')))
+        report,cases=intel.score(bundle['pools'],histories,bundle['models'])
+        record('intel_predictions',store('intel.json',cases))
+        result=dict(note=NOTE,intel=report,projection=bundle['stats'],
+                    uncertainty='1000 paired creator resamples, seed 42. Fixed forecasts, topic eligibility, flags and allocations. Overlapping dates. Auditor also includes draw intervals.',
+                    trend=agents.trend_results(histories,bundle['models']['topics'],bundle['forecasts']),
+                    spending=campaign.score(bundle['plans'],histories),
+                    auditor=agents.auditor(histories,bundle['lo'],date.fromisoformat(policy['end'])+timedelta(days=1),
+                                           bundle['reference'],seeds))
+        record('local_results',store('local.json',result))
+        charges=[]
+        def metered(kind,payload):
+            record(kind,payload)
+            if kind=='response' and payload['charge'] is not None:charges.append(Decimal(payload['charge']))
+        rows=benchmark(bundle['selected'],roster,policy,lambda row,h:cases[row['post']][0],send,charge,metered)
+        record('paired_predictions',store('predictions.json',rows))
+        result['paired']=comparison(rows,{k:v for k,(_,v) in cases.items()})
+        result['paired'].update(model=policy['model'],prompt=policy['prompt'],cost_usd=str(sum(charges)))
+        record('complete',dict(sha256=store('results.json',result),calls=len(charges)))
+        return result
+
+
+def release(bundle,vault):
+    from src.llm.adapter import config,generate_raw,charge
+    from datetime import datetime,timezone
+    need(gate.phase.get()==('claimed',vault) and (vault/'day12.once').is_file() and os.getenv('FINAL')=='1','Unclaimed attempt')
+    def send(prompt):
+        need(datetime.now(timezone.utc)<datetime.fromisoformat(bundle['approval']['expires_utc']),'Approval expired')
+        options={k:bundle['policy'][k] for k in ('temperature','maxOutputTokens','topP')}
+        # A one-shot benchmark cannot retry. The interactive UI deadline does not apply.
+        options['responseSchema']={'type':'OBJECT','properties':{'views':{'type':'INTEGER'}},'required':['views']}
+        return generate_raw(prompt,60,options)
+    return evaluate(bundle,vault,range(1000,1020),send,charge)
+
+
+def main():
+    gate.execute(preflight,release)
+    print('Evaluation complete. Preserve the private journal and review results.json locally.')
+
 if __name__=='__main__':main()

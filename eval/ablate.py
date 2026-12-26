@@ -12,7 +12,7 @@ from bisect import bisect_right
 import csv
 
 folder=Path('reports/stage8')
-folder.mkdir(exist_ok=True,parents=True)
+
 def eligible(row):
     texts=row['texts']
     yes,no=(pattern(briefs['headset'][k]) for k in ('topic','avoid'))

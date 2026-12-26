@@ -155,7 +155,7 @@ def audit(records, *, draws_count=None, evaluate=None, observe_spike=None):
         draws.append(dict(seed=seed,**result))
     return draws
 
-def _draw(histories,label,rng,evaluate=None,observe_spike=None):
+def _draw(histories,label,rng,evaluate=None,observe_spike=None,observe_flags=None):
     sample=rng.sample(sorted(histories),params['draw_size'])
     edited={k:list(histories[k]) for k in sample}
     types={}
@@ -192,6 +192,7 @@ def _draw(histories,label,rng,evaluate=None,observe_spike=None):
                 break
             else:raise ValueError('Unable to plant all issues')
     flags=sorted(sample,key=lambda k:(-jump(edited[k]),k))[:params['top']]
+    if observe_flags:observe_flags(flags)
     found=Counter(types[ch] for ch in flags if ch in types)
     result=dict(total=sum(found.values()),**{k:found[k] for k in ('spike','deletion','swap')})
     if evaluate is not None:

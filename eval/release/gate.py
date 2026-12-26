@@ -1,9 +1,11 @@
 """Fail closed. Trust root and write-once journal are provisioned by the human lead."""
 import json,os,re,subprocess,hashlib,sys
+from contextvars import ContextVar
 from pathlib import Path
 from datetime import datetime,timezone
 
 
+phase=ContextVar('release_phase',default=None)
 ROOT=Path.home()/'.spend-it-right-release'
 TAG='day12-freeze'
 
@@ -56,7 +58,10 @@ def claim(vault,receipt):
     return path
 
 def verify_assets():
+    # Check the same package search order as the project runtime on Windows.
+    from src.intel import settings
     from importlib.metadata import version
+    need(settings['bootstrap']==1000 and settings['seed']==42,'Bootstrap drift')
     for pin in Path('requirements.txt').read_text().splitlines():
         if '==' in pin:
             name,number=pin.strip().split('==')
@@ -92,7 +97,11 @@ def unlock():
 
 def execute(prepare,run):
     approval,receipt,vault=unlock()
-    prepared=prepare(approval)
+    token=phase.set(('prepare',approval))
+    try:
+        prepared=prepare(approval)
+    finally:
+        phase.reset(token)
     need(input('Type RUN ONCE to confirm 200 paid requests and final scoring: ')=='RUN ONCE','Cancelled')
     head,tag=repo()
     need(evidence(ROOT)==(approval,receipt),'Release evidence changed')
@@ -100,4 +109,8 @@ def execute(prepare,run):
     verify_assets()
     need(not any(vault.iterdir()),'Prior attempt or output')
     claim(vault,receipt)
-    return run(prepared,vault)
+    token=phase.set(('claimed',vault))
+    try:
+        return run(prepared,vault)
+    finally:
+        phase.reset(token)

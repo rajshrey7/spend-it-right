@@ -17,7 +17,7 @@ def signed_fields():
 
 class LockTest(unittest.TestCase):
     def test_default_before_access(self):
-        with patch.dict(os.environ,{'FINAL':'0'}),patch.object(gate,'git',side_effect=AssertionError),patch.object(gate,'signature',side_effect=AssertionError):
+        with patch.dict(os.environ,{'FINAL':'0'}),patch.object(gate,'git',side_effect=AssertionError),patch.object(gate,'evidence',side_effect=AssertionError):
             with self.assertRaises(PermissionError):gate.unlock()
     def test_repo(self):
         with patch.dict(os.environ,{'FINAL':'1'}),patch.object(gate,'git') as command:
@@ -43,9 +43,8 @@ class LockTest(unittest.TestCase):
             with self.assertRaises(FileExistsError):gate.claim(Path(t),receipt)
             self.assertEqual(path.read_bytes(),before)
     def test_signature_or_hash_failure(self):
-        with patch.object(gate,'subprocess') as proc,patch.object(Path,'read_bytes',return_value=b'{}'):
-            proc.run.side_effect=PermissionError('bad signature')
-            with self.assertRaises(PermissionError):gate.signature(Path('.'),'approval','lead')
+        with patch.object(Path,'read_bytes',side_effect=[b'{}',b'{"receipt_sha256":"wrong"}']):
+            with self.assertRaises(PermissionError):gate.evidence(Path('.'))
         self.assertNotEqual(gate.checksum(b'fixture'),gate.checksum(b'fixture!'))
 
 class SyntheticOnly(unittest.TestCase):

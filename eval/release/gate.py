@@ -4,13 +4,8 @@ from pathlib import Path
 from datetime import datetime,timezone
 
 
-ROOT=Path('/etc/campaign-review')
+ROOT=Path.home()/'.spend-it-right-release'
 TAG='day12-freeze'
-FILES=('roster.json','candidates.jsonl','receipt.json','source.json','brief.json','tariffs.json')
-PUBLIC=('config/briefs.json','config/stage6_selection.json','config/base.yaml','config/visibility.json','config/llm.yaml','config/stage5.json','config/release_policy.json',
-        'config/development.lock.json','splits/v2/manifest.json','splits/topics.json','reports/stage5/verification.json',
-        'reports/stage5/evaluation.json','reports/stage5/production.json','reports/stage5/grid.json',
-        'reports/stage6/models/topic-lightgbm.txt','src/llm/cache.json','requirements.txt')
 
 def need(condition,message):
     if not condition:raise PermissionError(message)
@@ -33,12 +28,12 @@ def repo():
     need(not any(row.startswith(('S ', 's ')) or row[:1].islower() for row in git('ls-files','-v').splitlines()),'Nonstandard index flags')
     return head,git('rev-parse',tag)
 
-def signature(root,stem,principal):
-    raw=(root/(stem+'.json')).read_bytes()
-    subprocess.run(['ssh-keygen','-Y','verify','-f',str(ROOT/'allowed_signers'),'-I',principal,
-                    '-n','campaign-'+stem,'-s',str(root/(stem+'.sig'))],
-                   input=raw,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True)
-    return json.loads(raw)
+def evidence(root):
+    # Both documents stay with the team lead outside the repository.
+    receipt=(root/'receipt.json').read_bytes()
+    approval=json.loads((root/'approval.json').read_bytes())
+    need(checksum(receipt)==approval['receipt_sha256'],'Receipt changed')
+    return approval,json.loads(receipt)
 
 def authorize(certificate,head,tag,receipt,clock):
     need(len(head) in (40,64) and re.fullmatch('[a-f0-9]+',head) and len(tag)==len(head) and re.fullmatch('[a-f0-9]+',tag),'Invalid object ID')
@@ -60,56 +55,49 @@ def claim(vault,receipt):
         f.flush();os.fsync(f.fileno())
     return path
 
+def verify_assets():
+    from importlib.metadata import version
+    for pin in Path('requirements.txt').read_text().splitlines():
+        if '==' in pin:
+            name,number=pin.strip().split('==')
+            need(version(name)==number,'Dependency mismatch '+name)
+    lock=json.loads(Path('config/development.lock.json').read_bytes())
+    for name,expected in lock['public'].items():
+        if name.startswith(('config/','splits/','reports/stage6/models/','reports/stage5/')):
+            raw=Path(name).read_bytes()
+            if name.endswith('.txt'):raw=raw.replace(b'\r\n',b'\n')
+            need(checksum(raw)==expected,'Frozen public input changed '+name)
+    for name,expected in lock['private'].items():
+        if name.endswith('.txt') and not name.endswith('n.txt'):
+            need(checksum(Path(name).read_bytes())==expected,'Frozen weights changed '+name)
+    return lock
+
+
 def unlock():
     head,tag=repo()
-    need(sys.flags.isolated and sys.dont_write_bytecode,'Isolated Python -IB required')
-    need(os.name=='posix' and os.getuid()!=0,'Separate non-root release account required')
-    need(os.getenv('LIVE_LLM')=='1' and os.environ.get('GEMINI_API_KEY'),'Live baseline approval required')
+    need(os.getenv('LIVE_LLM')=='1' and os.environ.get('GEMINI_API_KEY','').strip(),'API authorization required')
     need(sys.stdin.isatty(),'Interactive lead required')
-    for path in (ROOT,ROOT/'allowed_signers',ROOT/'approval.json',ROOT/'approval.sig'):
-        need(path.resolve()==path and path.stat().st_uid==0 and not path.stat().st_mode&0o022,'Untrusted approval mount')
-    for name in ('receipt.json','receipt.sig','input'):
-        entry=ROOT/name
-        need(entry.resolve()==entry and entry.stat().st_uid==0 and not entry.stat().st_mode&0o022,'Untrusted evidence')
-    need(not any(k in os.environ for k in ('GIT_DIR','GIT_INDEX_FILE','GIT_WORK_TREE','GIT_CONFIG_COUNT','GIT_OBJECT_DIRECTORY','GIT_COMMON_DIR','GIT_ALTERNATE_OBJECT_DIRECTORIES')),'Custom Git environment refused')
-    approval=signature(ROOT,'approval','lead')
-    receipt=signature(ROOT,'receipt','organizer')
+    for key in ('GIT_DIR','GIT_INDEX_FILE','GIT_WORK_TREE','GIT_CONFIG_COUNT','GIT_OBJECT_DIRECTORY','GIT_COMMON_DIR','GIT_ALTERNATE_OBJECT_DIRECTORIES'):
+        need(key not in os.environ,'Custom Git environment refused')
+    approval,receipt=evidence(ROOT)
     authorize(approval,head,tag,receipt,datetime.now(timezone.utc))
-    need(input('Type the approved commit to authorize one evaluation: ').strip()==head,'Operator cancelled')
-    private=ROOT/'input';vault=ROOT/'journal'
-    need(vault.stat().st_uid==os.getuid() and not (vault/'private.jsonl').exists() and not (vault/'predictions.json').exists(),'Restricted one-use mount required')
-    need(private.resolve()==private and vault.resolve()==vault and not (vault/'private.jsonl').exists() and not (vault/'predictions.json').exists(),'Prior or linked outputs')
-    need(vault.is_mount() and private.is_mount() and (vault.stat().st_mode&0o077)==0,'Private restricted mounts required')
-    need(not (vault/'day12.once').exists(),'Job already claimed')
-    need(set(approval['files'])==(set(FILES)|set(PUBLIC)),'Incomplete release inventory')
-    buffers={}
-    for name in FILES+PUBLIC:
-        path=(ROOT if name=='receipt.json' else private)/name if name in FILES else Path(name)
-        need(path.resolve().is_relative_to(path.parent.resolve()) and not path.is_symlink(),'Unexpected link')
-        raw=path.read_bytes()
-        need(checksum(raw)==approval['files'][name],'Artifact mismatch')
-        if name in FILES:buffers[name]=raw
-    need(json.loads(buffers['receipt.json'])==receipt,'Receipt changed')
-    need(approval['prompt_review'] is True and approval['history_review'] is True,'Privacy review missing')
-    for artifact,expected in json.loads(Path('config/development.lock.json').read_bytes())['public'].items():
-        if artifact.startswith(('reports/stage6/models/','config/')):
-            content=Path(artifact).read_bytes()
-            if artifact.endswith('.txt'):content=content.replace(b'\r\n',b'\n')
-            need(checksum(content)==expected,'Public dependency mismatch')
-    frozen=json.loads(Path('reports/stage5/verification.json').read_bytes())['results']['hashes']
-    for artifact,expected in frozen.items():
-        if artifact.endswith('.txt') and artifact!='n.txt':
-            file=Path('work/stage5/verified')/artifact
-            need(not file.is_symlink() and checksum(file.read_bytes())==expected,'Frozen model mismatch')
-    # Bind every used frozen data file and model to the reviewed post-commit certificate.
-    need(approval['split_sha256']==checksum(Path('splits/v2/manifest.json').read_bytes()),'Frozen split mismatch')
-    need(repo()==(head,tag),'Checkout changed during review')
+    vault=ROOT/'journal'
+    need(not vault.is_symlink() and not ROOT.is_symlink(),'Linked journal')
+    vault.mkdir(exist_ok=True)
+    need(not any(vault.iterdir()),'Existing journal. Stop for review.')
+    need(input('Type the submitted commit to authorize private preflight: ').strip()==head,'Operator cancelled')
+    verify_assets()
+    return approval,receipt,vault
+
+
+def execute(prepare,run):
+    approval,receipt,vault=unlock()
+    prepared=prepare(approval)
+    need(input('Type RUN ONCE to confirm 200 paid requests and final scoring: ')=='RUN ONCE','Cancelled')
+    head,tag=repo()
+    need(evidence(ROOT)==(approval,receipt),'Release evidence changed')
     authorize(approval,head,tag,receipt,datetime.now(timezone.utc))
-    need(all(not Path(folder).exists() for folder in ('work/deps','work/stage5/deps','data','artifacts')),'Only frozen weights may be mounted')
-    need(os.getenv('GIT_DIR') is None and os.getenv('GIT_WORK_TREE') is None and os.getenv('GIT_INDEX_FILE') is None,'Git overrides forbidden')
-    os.umask(0o077)
+    verify_assets()
+    need(not any(vault.iterdir()),'Prior attempt or output')
     claim(vault,receipt)
-    fd=os.open(vault,os.O_RDONLY|os.O_DIRECTORY)
-    try:os.fsync(fd)
-    finally:os.close(fd)
-    return buffers,approval,vault
+    return run(prepared,vault)

@@ -6,118 +6,313 @@
 <link rel="icon" href="data:,">
 <title>Spend It Right | Campaign review</title>
 <style>
-:root{--ink:#142f34;--deep:#102e33;--muted:#53686c;--accent:#006953;--rule:#dae2df;--mist:#f0f5f2;--amber:#88500d}
+:root{
+  --ink:#152830;--muted:#5b6b77;--line:#dee5e7;--thin:#eaf0f1;--base:#f5f7f8;
+  --green:#007354;--mint:#e6f6ef;--amber:#8b540c;--sand:#fff5df;--red:#ad3e46;
+  --mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;
+  --shadow:0 1px 2px #162f3a06,0 3px 8px #182e3803;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#f5f7f6;color:var(--ink);font:15px/1.5 'Segoe UI',system-ui,sans-serif;font-variant-numeric:tabular-nums}
-.wrap{width:min(1180px,93%);margin:auto}
-header{background:var(--deep);color:white}
-header .wrap,nav,.line,.row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-header .wrap{padding:21px 0;gap:30px}
-.brand{margin-right:auto;font:26px Georgia,serif;letter-spacing:-.8px}
-header small{display:block;color:#bdd2d2;font-size:12px}
-header strong{font-size:16px;font-weight:600}
-.badge{color:#ffe4a6;background:#463c29;padding:5px 9px;font-size:11px;letter-spacing:1px;border:1px solid #836e43;border-radius:4px;font-weight:700}
-nav{gap:26px;overflow:auto;flex-wrap:nowrap}
-.strip{background:white;border-bottom:1px solid var(--rule)}
-button,input,textarea,select{font:inherit;color:inherit;border-radius:6px;background:white;border:1px solid #b5c7c3;padding:10px 15px}
-button,summary,a{cursor:pointer;font-weight:600}
-button:hover:not(:disabled){border-color:var(--accent);color:var(--accent);background:var(--mist)}
-button:disabled{cursor:default;color:#74817e}
-button.primary{background:var(--accent);border-color:var(--accent);color:white}
-button.primary:hover:not(:disabled){background:#005341;color:white}
-nav button{padding:16px 1px 13px;border:none;border-bottom:3px solid transparent;white-space:nowrap;border-radius:0;font-size:14px}
-nav button[aria-current=page]{color:var(--accent);border-color:var(--accent)}
-:focus-visible{outline:3px solid #3889c3;outline-offset:3px}
-main{padding:30px 0}
-h1,h2,h3,p{margin:0 0 12px}
-h1{font:34px/1.25 Georgia,serif;letter-spacing:-.7px}
-h2{font-size:18px;letter-spacing:-.35px}
-h3{font-size:15px}
-.row{justify-content:space-between}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
-#entry{grid-template-columns:1.55fr 1fr;align-items:stretch}
-.panel,.metrics,.scroll{border:1px solid var(--rule);background:white;border-radius:10px;min-width:0}
-.panel{padding:24px}
-label{font-weight:600;display:block}
-textarea{width:100%;margin:10px 0 14px;min-height:138px;resize:vertical;font-size:17px;line-height:1.5}
-textarea,input,select{font-weight:400}
-select{margin-left:8px}
-ul{padding-left:1.2em;margin:12px 0 0}
-li{margin:9px 0}
-p,small,li,footer,summary{color:var(--muted)}
-small,footer{font-size:13px}
-footer{margin:24px 0 8px;line-height:1.65}
-#rule{color:var(--accent);font-weight:600}
-#rule.warn,.warn{color:var(--amber)}
-.metrics{display:flex;flex-wrap:wrap;margin:8px 0 16px}
-.metric{flex:1 1 143px;padding:16px 20px}
-.metric strong{display:block;font-size:23px;letter-spacing:-.6px;font-weight:600}
-.scroll{overflow:auto;margin-bottom:15px}
-table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap;text-align:right}
-th,td{border-bottom:1px solid #e9eeed;padding:12px 15px}
-th{font-size:13px;background:var(--mist);color:#415958;font-weight:600}
-tr:last-child td{border:0}
-th:first-child,td:first-child,.plan :is(th,td):last-child{text-align:left}
-.plan td:nth-child(5){color:var(--accent);font-weight:700}
-.plan td:last-child{font-size:13px;color:var(--muted)}
-td:first-child{font-weight:600}
-.notice,#status:not(:empty){background:#fff4dd;color:#744508;border-left:3px solid #cb8930;padding:13px 17px;margin:14px 0}
-#status:not(:empty){position:sticky;top:6px;z-index:2;box-shadow:0 3px 15px #102e3310}
-#status[data-error=true]{background:#ffece8;color:#892e1a;border-color:#ab381d}
-#status[data-error=false]:not(:empty)::before{content:'';display:inline-block;margin-right:10px;border:2px solid #d6c7af;border-top-color:#80521b;border-radius:50%;width:12px;height:12px;animation:spin 1s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-article{padding:15px 0;border-top:1px solid var(--rule);overflow-wrap:anywhere}
-article:last-child{padding-bottom:0}
-article .row{font-weight:600;margin-bottom:6px}
-article p{font-size:14px;margin-bottom:6px}
-article small{display:block}
-details{margin-top:15px}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
-a,.link{color:var(--accent)}
-.link{padding:0;border:none;text-decoration:underline;text-underline-offset:3px}
-#actions{margin-top:20px}
-#actions .line{margin:8px 0}
-input{flex:1;min-width:160px}
-#actions button{white-space:nowrap}
-#actions label{font-size:14px}
-#answer{background:#e2f2eb;padding:16px;border-left:3px solid var(--accent);margin-bottom:16px}
-dl{margin:0 0 14px}
-dt{font-size:13px;color:var(--muted)}
-dd{margin:2px 0 12px;overflow-wrap:anywhere}
 [hidden]{display:none!important}
-@media(max-width:790px){.grid,#entry{grid-template-columns:1fr}header .wrap{gap:12px 22px}.brand{flex-basis:55%;font-size:22px}header strong{font-size:14px}nav{gap:18px}.panel{padding:18px}.metric strong{font-size:20px}h1{font-size:30px}.line{gap:10px}main{padding-top:20px}th,td{padding:10px}}
+body{margin:0;background:var(--base);color:var(--ink);font:14px/1.5 'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:min(1240px,94%);margin:auto}
+button,select,textarea,input{font:inherit;color:inherit}
+button,select,summary,a,input[type=checkbox]{cursor:pointer}
+button,.btn,select{display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.3;font-weight:550;font-size:13px;border:1px solid #d8e0e2;border-radius:8px;background:white;padding:10px 15px;text-decoration:none;box-shadow:var(--shadow);transition:background .15s,border-color .15s}
+button:hover:not(:disabled),select:hover,.btn:hover{background:#f2f7f6;border-color:#acbdbc}
+button:disabled{cursor:default;opacity:.55}
+.primary,.primary:hover:not(:disabled){background:var(--green);border-color:var(--green);color:white}
+.primary:hover:not(:disabled){background:#005e46}
+:focus-visible{outline:3px solid #4eb89f;outline-offset:3px}
+h1:focus{outline:0}
+svg{display:block;flex:none}
+.num,td,pre,.value,select{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+.num{white-space:nowrap}
+small,.sub{color:var(--muted);font-size:12px}
+h1,h2,h3,p,dl,dd{margin:0}
+h1,h2,h3,.brand{font-family:'Segoe UI Variable Display','Segoe UI',system-ui,sans-serif;font-weight:650}
+h1{font-size:30px;line-height:1.22;letter-spacing:-1.1px}
+h2{font-size:17px;line-height:1.4;letter-spacing:-.4px}
+h3{font-size:14px}
+.row,.line,.pill,.brand,nav,.head,.creator,.key,.tag,.links{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row{justify-content:space-between}
+.push{margin-left:auto}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 7px #163a3703}
+.head{width:min(1460px,96%);min-height:68px;margin:auto;gap:clamp(12px,1.8vw,30px)}
+.brand{font-size:18px;letter-spacing:-.7px;gap:9px;white-space:nowrap;flex-wrap:nowrap}
+nav{gap:3px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+nav button,.link{box-shadow:none;background:none;border:0;padding:9px 12px;font-size:13px;color:#51616c;white-space:nowrap}
+nav button[aria-current=page]{color:var(--green);background:var(--mint);font-weight:650}
+.headerStats{gap:7px;margin-left:auto}
+.pill,.tag{width:fit-content;max-width:100%;display:inline-flex;flex-wrap:nowrap;line-height:1.35;gap:6px;border-radius:20px;background:#f1f4f6;color:#485e6d;padding:5px 9px;font-size:12px;font-weight:550}
+.tag{border-radius:6px;padding:4px 7px}
+.headerStats .pill{border:1px solid var(--line);background:#fff;padding:6px 10px;font-size:12px}
+.headerStats .badge,.warn,.gold{color:var(--amber);background:var(--sand);border-color:#f5e5c3}
+.headerStats .badge,.uppercase{font-size:10.5px;font-weight:700;letter-spacing:.65px}
+.good,.headerStats .usage{background:var(--mint);color:var(--green);border-color:#d6efe3}
+.bad{background:#ffedef;color:var(--red)}
+.dot{height:6px;width:6px;display:inline-block;background:currentColor;border-radius:50%}
+main{padding:31px 0 36px}
+#headingRow{margin-bottom:22px;gap:18px}
+#subtitle{color:var(--muted);font-size:13px;margin-top:6px}
+#rule:empty,#tools:empty{display:none}
+.panel,.metric,article,.tablebox,details.evidence{border:1px solid var(--line);background:#fff;border-radius:14px;box-shadow:var(--shadow);min-width:0}
+.panel{padding:24px}
+.grid,.metrics,.split{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.grid>*,.split>*{min-width:0}
+#entry{grid-template-columns:1.75fr 1fr;align-items:stretch}
+#briefForm{padding:28px}
+label,.label{font-weight:600;font-size:13px;display:block}
+textarea,input[type=text]{display:block;width:100%;border:1px solid #d3dee0;background:#fcfdfd;padding:12px 14px;border-radius:9px}
+textarea{resize:vertical;min-height:131px;font-size:16px;margin:10px 0 20px}
+.samples{gap:8px;margin:10px 0 26px}
+.samples button,.links button{font-size:12px;padding:7px 11px;border-radius:18px;gap:5px;box-shadow:none}
+.samples button:hover,.links button:hover{color:var(--green);border-color:#95cebc}
+.formfoot{border-top:1px solid var(--thin);padding-top:20px}
+aside.panel{background:#103c36;position:relative;color:white;overflow:hidden;padding:30px}
+aside:before{content:"";position:absolute;right:-164px;top:-196px;width:390px;height:390px;border-radius:50%;border:1px solid #ffffff16;box-shadow:0 0 0 24px #103c36,0 0 0 25px #ffffff15,0 0 0 49px #103c36,0 0 0 50px #ffffff14;pointer-events:none}
+aside>*{position:relative}
+aside .key svg{color:#90e6c6}
+aside h2{font-size:21px;margin:22px 0 14px}
+aside .row{border-top:1px solid #ffffff23;padding:14px 0;font-size:13px;color:#d5e8e5}
+aside strong{color:white;font-size:16px}
+aside .key{background:#ffffff13;color:#90e6c6;display:inline-flex;padding:10px;border-radius:12px}
+dl{margin-top:14px}
+dl .row{padding:13px 0;border-top:1px solid var(--thin);align-items:baseline;flex-wrap:nowrap}
+dt{color:var(--muted);font-size:13px;min-width:115px}
+dd{text-align:right;overflow-wrap:anywhere}
+.tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.metrics{grid-template-columns:1fr 1fr 1.22fr 1fr;gap:14px;margin-bottom:20px;align-items:stretch}
+.metric{padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.key{font-weight:550;font-size:13px;color:#50616c;gap:8px}
+.key svg{color:var(--green)}
+.value{font-size:clamp(23px,2.15vw,31px);line-height:1.2;letter-spacing:-1.2px;font-weight:600}
+.metric .bottom{margin-top:auto;font-size:12px;color:var(--muted);display:grid;gap:7px}
+.metric .pill{font-size:11px}
+.range .value{font-size:clamp(19px,1.6vw,24px);line-height:1.58}
+.bar{height:6px;background:#e9eeef;border-radius:15px;overflow:hidden}
+.bar i{display:block;height:100%;background:#139574;border-radius:inherit}
+.bar.gold i{background:#d39941}
+.whisker,.spark{width:100%;height:16px;display:block}
+.spark{height:24px}
+.tablebox{overflow:hidden}
+.section{padding:18px 22px}
+.section p,.caption{font-size:12px;color:var(--muted);margin-top:4px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap;font-size:13px}
+th,td{border-top:1px solid var(--thin);padding:13px 16px;vertical-align:middle}
+th{background:#f8fafb;font-size:12px;color:#51616e;font-weight:600;padding-block:11px}
+tr>*:first-child{padding-left:22px}
+tr>*:last-child{padding-right:22px}
+tbody tr:hover{background:#f8fbfa}
+td .link{color:var(--ink);font-weight:600;padding:4px 0;font-family:var(--mono)}
+.link:hover{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.creator,.slots{display:flex;align-items:center;gap:9px;flex-wrap:nowrap}
+.creator{font-weight:600}
+.creator svg{border-radius:9px}
+.slots{gap:5px}
+.slots i{border-radius:50%;width:8px;height:8px;border:1px solid #bbcbd0}
+.slots i.filled{background:#0a8969;border-color:#0a8969}
+.slots b{margin-left:4px;font-weight:500}
+.spend{display:grid;gap:5px;min-width:90px}
+.spend .bar{height:4px}
+.plot{min-width:125px}
+.plan th:nth-child(7){text-align:center}
+.plan td:nth-child(5),.plan th:nth-child(5),.plan th:nth-child(6),.plan th:nth-child(8){text-align:right}
+.plan td:nth-child(6),.plan td:nth-child(8){font-size:13px}
+.plan tbody,.comparison tbody{font-size:14px}
+.plan .tag,.comparison .pill,.plan .pill{font-size:12px}
+.ledger .subrow+.row{margin-bottom:12px}
+.precise{white-space:normal;overflow-wrap:anywhere}
+#subtitle{overflow-wrap:anywhere}
+#status[data-error=true]{position:static;transform:none;width:100%;max-width:100%}
+#status:empty{display:none}
+.usageTable{font-size:13px}
+.legend{display:flex;align-items:center;gap:6px}
+.plan td:nth-child(5){font-weight:650;color:var(--green);font-size:14px}
+.plan td:nth-child(6),.plan td:nth-child(8){color:var(--muted);text-align:right}
+.plan td:last-child,.tags,.plain{font-family:'Segoe UI',system-ui,sans-serif;letter-spacing:normal}
+.tablefoot{padding:14px 21px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+.tablefoot .line{gap:5px}
+.footlinks{margin-top:18px}
+.split{grid-template-columns:1.12fr 1fr;gap:22px}
+.split .threshold{margin:12px 0}
+.ledger .creator,.split .creator .link{font-size:15px}
+.ledger .tags{margin-top:12px}
+.ledger summary{font-size:12px}
+.sectionTitle{margin-bottom:14px}
+.sectionTitle h2{font-size:18px}
+article{padding:18px 20px;overflow-wrap:anywhere;margin-bottom:12px}
+article .creator{font:600 15px var(--mono)}
+article .pill.uppercase{padding:5px 10px}
+article .line{gap:7px}
+article .subrow{margin-top:14px;font-size:13px}
+article .bar{margin:6px 0 13px;height:5px}
+article .tags{justify-content:flex-start}
+summary{font-size:13px;font-weight:550;color:var(--green)}
+details{margin-top:14px}
+details p,article p{font-size:13px;color:var(--muted);margin-top:8px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:#f6f8f9;padding:12px;border-radius:8px;max-height:350px;overflow:auto}
+.threshold{margin:15px 0 11px;padding:12px 14px;background:#f2f8f6;border-radius:9px}
+.threshold .value{font-size:22px;color:var(--green)}
+.threshold p{margin:2px 0;color:#36534b}
+.links{margin-top:15px}
+.diff{grid-template-columns:repeat(4,1fr)}
+.diff .value{font-size:23px}
+.pos{color:var(--green)}
+.neg{color:var(--red)}
+.allocation{display:flex;align-items:center;gap:12px}
+.allocation .bar{width:85px}
+.old .bar i{background:#93a4b5}
+.receipt{grid-template-columns:1fr 1fr;align-items:stretch;margin-bottom:20px}
+.receipt .line{margin:16px 0}
+.receipt .value{color:var(--green)}
+#actions{margin:20px 0 12px;padding:18px 22px}
+#actions .line{margin:10px 0}
+#change{flex:1;min-width:180px}
+.evidence{padding:14px 22px}
+footer{margin-top:25px;border-top:1px solid #d6dfe2;color:#5e6e76;padding:17px 0;font-size:12px;line-height:1.7}
+footer strong{color:#42545c;display:block;margin-bottom:5px}
+body[data-page="5"] footer{padding:18px 22px;background:#fff7e8;border:1px solid #f1dfbb;color:#674817;border-radius:12px}
+.notice,#status:not(:empty),#answer{background:#fff4df;color:#744508;padding:14px 18px;margin:14px 0;border:1px solid #efdcb5;border-radius:10px}
+#status:not(:empty){position:fixed;top:80px;left:50%;transform:translateX(-50%);box-shadow:0 4px 18px #22363715;z-index:9;width:max-content;max-width:94%}
+#answer{background:var(--mint);color:#145942;border-color:#b4dece}
+#status[data-error=true]{background:#fff1ec;color:#892e1a;border-color:#e9bbac}
+#status[data-error=false]:not(:empty):before{content:'';display:inline-block;margin-right:10px;border:2px solid #d6c7af;border-top-color:#80521b;border-radius:50%;width:12px;height:12px;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:1170px){
+  .head{padding:10px 0;gap:7px}.headerStats{order:2}nav{order:3;width:100%}
+  th,td{padding:12px 10px}.metric{padding:15px}.range .value{font-size:18px}
+}
+@media(max-width:990px){
+  .tablebox .plan,.plan tbody{display:block}
+  .plan thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+  .plan tbody tr{border-top:1px solid var(--line);padding:16px;display:grid;align-items:center;grid-template-columns:auto 1fr auto;gap:14px 10px}
+  .plan tbody td{padding:0;border:0}
+  .plan tbody td:nth-child(4),.plan tbody td:nth-child(5){grid-row:2}
+  .plan tbody td:nth-child(4){grid-column:1/3;max-width:160px}
+  .plan tbody td:nth-child(5){grid-column:3}
+  .plan tbody td:nth-child(6){text-align:left}
+  .plan tbody td:nth-child(9){grid-column:1/-1}
+  .plan .plot{min-width:50px}
+  .plan tbody td:is(:nth-child(4),:nth-child(5),:nth-child(6),:nth-child(8)):before{
+    content:attr(data-label);display:block;color:var(--muted);font:12px 'Segoe UI',sans-serif;margin-bottom:3px
+  }
+  .plan .slots{justify-content:flex-end}
+  .plan .creator{gap:6px}
+  .plan .pill{font-size:11px}
+  .plan .key{font-size:11px}
+  .metric .bottom .num{white-space:normal}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #entry,.split,.receipt{grid-template-columns:1fr}
+  .range .value{font-size:22px}
+}
+@media(max-width:700px){
+  .wrap,.head{width:92%}.grid{grid-template-columns:1fr}
+  .headerStats{margin:0;width:100%;gap:5px;flex-wrap:wrap}
+  .headerStats .pill{padding:4px 6px;font-size:11px}
+  .headerStats .badge{position:absolute;top:14px;right:4%;font-size:10px}
+  nav{gap:0;justify-content:space-between;scrollbar-width:none}
+  nav button{padding:8px 6px;font-size:12px}
+  nav button:last-child{font-size:0;gap:0}
+  nav button:last-child:after{content:'Export';font-size:12px}
+  .comparison,.comparison tbody,.usageTable,.usageTable tbody{display:block}
+  .usageTable thead,.comparison thead,.plan thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+  .comparison tbody tr,.usageTable tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:14px;border-top:1px solid var(--line)}
+  .comparison tbody td,.usageTable tbody td{border:0;padding:0}
+  .comparison tbody td:nth-child(6){grid-row:1;grid-column:2;justify-self:end}
+  .comparison tbody td:nth-child(4){grid-row:2;grid-column:2}
+  .comparison tbody td:is(:nth-child(2),:nth-child(4)):before,.usageTable td:before{content:attr(data-label);font:11px 'Segoe UI',sans-serif;color:var(--muted);display:block}
+  .comparison .allocation{flex-direction:column-reverse;align-items:stretch;gap:4px}
+  .comparison .bar{width:95%}
+  .usageTable td:nth-child(2){grid-column:1/-1;grid-row:1}
+  .usageTable td{white-space:normal;overflow-wrap:anywhere}
+  main{padding-top:22px}h1{font-size:26px}
+  .metrics{gap:9px}.metric{gap:7px;padding:13px}.key{font-size:12px;gap:5px}
+  .metric .value{font-size:20px}.range .value{font-size:17px;white-space:normal;line-height:1.2}
+  .range .value span{display:block}
+  .plan tbody tr{gap:12px 5px}
+  .metric .key{line-height:1.3;flex-wrap:nowrap}
+  .metric .key svg{width:14px}
+  .metric .pill{white-space:normal}
+  .metric .spark,.metric .whisker,.plot .whisker{min-width:0}
+  .metric .bottom{grid-template-columns:minmax(0,1fr)}
+  .metric .bottom .row{gap:3px}
+  .headerStats .usage{max-width:100%}
+  .grid .row dd{min-width:0}
+  .grid .row dd.num{white-space:normal}
+  .plan .creator svg{width:26px;height:26px}
+  .range .num,.bottom .num{white-space:normal}.metric .bottom{font-size:11px}
+  .section,article,.panel,#briefForm{padding:16px}.panel .formfoot label{width:100%}
+  .samples{gap:6px}.receipt .value{font-size:25px}#headingRow{gap:12px}
+  #status:not(:empty){top:137px;width:92%}.tablefoot{padding:13px}
+  .footlinks{justify-content:flex-start}.num{overflow-wrap:anywhere}
+}
+@media(max-width:360px){.metrics{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-<div class="brand">Spend It Right</div><span class="badge" title="Historical snapshot and seven-day visibility assumptions">PROVISIONAL</span>
-<div><small>Plan date</small><strong id="date">—</strong></div>
-<div><small>Budget</small><strong id="budget">—</strong></div>
-<div><small>LLM cost per plan</small><strong id="cost">—</strong></div>
-</div></header>
-<div class="strip"><nav class="wrap" aria-label="Campaign review"></nav></div>
+<header>
+  <div class="head">
+    <div class="brand">
+      <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32">
+        <rect width="32" height="32" rx="9" fill="#00775a"/>
+        <path d="M7 21l5-10h4l-5 10zm6 0 5-10h4l-5 10zm6 0 3-6h4l-3 6z" fill="white"/>
+      </svg>Spend It Right
+    </div>
+    <nav aria-label="Campaign review"></nav>
+    <div class="line headerStats">
+      <span class="pill" title="Plan date" data-icon="calendar"><span class="num" id="date">—</span></span>
+      <span class="pill" title="Campaign budget" data-icon="wallet"><span class="num" id="budget">—</span></span>
+      <span class="pill badge" title="Historical snapshot and seven-day visibility assumptions"><i class="dot"></i>PROVISIONAL</span>
+      <span class="pill usage" title="Aggregate incremental LLM cost for this plan">LLM <span class="num" id="cost">—</span></span>
+    </div>
+  </div>
+</header>
 <main class="wrap">
 <div id="status" role="status" aria-live="polite"></div>
 <div id="content">
-<div class="row"><h1 id="heading" tabindex="-1">Campaign brief</h1><p id="rule"></p></div>
+<div class="row" id="headingRow">
+  <div>
+    <div class="line"><h1 id="heading" tabindex="-1">Campaign brief</h1><span id="rule"></span></div>
+    <p id="subtitle"></p>
+  </div>
+  <div class="line" id="tools"></div>
+</div>
 <div id="entry" class="grid">
-<form class="panel" id="briefForm">
-<label for="brief">What should the campaign achieve?</label>
-<textarea id="brief" maxlength="1500" required>Acme gaming headset 6 lakh</textarea>
-<div class="row"><label>Plan date <select id="dates" required></select></label><button class="primary" id="parse">Check brief</button></div>
-</form>
-<aside class="panel"><h2>Buying limits</h2>
-<ul><li>Back at least four creators.</li><li>Choose up to two with a million or more followers.</li><li>Buy up to three posts per creator.</li><li>Spend up to 35% of the budget on any creator.</li></ul>
-</aside></div>
+  <form id="briefForm" class="panel">
+    <label for="brief">What should the campaign achieve?</label>
+    <textarea id="brief" maxlength="1500" required>Acme gaming headset 6 lakh</textarea>
+    <div class="label">Try a sample brief</div>
+    <div class="line samples">
+      <button type="button" data-brief="Acme gaming headset 6 lakh">Gaming headset <span class="num">₹6L</span></button>
+      <button type="button" data-brief="Acme gaming headset 10 lakh">Gaming headset <span class="num">₹10L</span></button>
+      <button type="button" data-brief="Acme sunscreen 6 lakh">Sunscreen <span class="num">₹6L</span><span class="tag gold">Shortage demo</span></button>
+    </div>
+    <div class="row formfoot">
+      <div class="line"><label for="dates">Plan date</label><select id="dates" required></select></div>
+      <button class="primary" id="parse">Check brief</button>
+    </div>
+  </form>
+  <aside class="panel">
+    <div class="key" data-icon="shield"></div>
+    <h2>Default buying limits</h2>
+    <div class="row">Creators per campaign<strong class="num">4 minimum</strong></div>
+    <div class="row">Creators with 1M+ followers<strong class="num">2 max</strong></div>
+    <div class="row">Posts per creator<strong class="num">3 max</strong></div>
+    <div class="row">Budget per creator<strong class="num">35% max</strong></div>
+  </aside>
+</div>
 <div id="body"></div>
 <form class="panel" id="actions" hidden>
-<label for="change">Ask about this plan or propose an edit</label>
-<div class="line"><input id="change" placeholder="Cut the budget to ₹6,00,000" required maxlength="500"><button class="primary">Review request</button></div>
-<small id="examples"></small>
+  <label for="change">Ask about this plan or propose an edit</label>
+  <div class="line"><input type="text" id="change" placeholder="Cut the budget to ₹6,00,000" required maxlength="500"><button class="primary">Review request</button></div>
+  <small id="examples"></small>
 </form>
-<details id="evidence" hidden><summary>Model usage and supporting facts</summary><pre id="log"></pre></details>
+<details class="evidence" id="evidence" hidden><summary>Model usage and supporting facts</summary><pre id="log"></pre></details>
 </div>
-<footer id="note"></footer>
+<footer><strong>Data assumptions and limitations</strong><div id="note"></div></footer>
 </main>
 <script>
 const el=id=>document.getElementById(id)
@@ -167,30 +362,137 @@ async function run(message,fn){
     el('content').inert=false
     el('content').setAttribute('aria-busy','false')
     if(!status.textContent)el('heading').focus({preventScroll:true})
+    else window.scrollTo(0,0)
     busy=false
   }
 }
-function table(names,rows,cls=''){
-  const t=add('table','',add('div','',root,'scroll'),cls)
+function table(names,rows,cls='',parent=root){
+  const t=add('table','',add('div','',parent,'scroll'),cls)
   const header=t.createTHead().insertRow()
   for(const name of names)add('th',name,header).scope='col'
   const body=t.createTBody()
   for(const row of rows){
     const tr=body.insertRow()
-    for(const value of row){
+    for(const [index,value] of row.entries()){
       const td=tr.insertCell()
+      td.dataset.label=names[index]
       if(value instanceof Node)td.append(value)
       else td.textContent=value
     }
   }
 }
-function metrics(p){
-  const bar=add('div','',root,'metrics')
-  for(const [label,value] of [['Spend',money(p.spent)],['Remaining',money(p.brief.budget_inr-p.spent)],['Creators',fmt(p.items.length)],['Posts',fmt(p.items.reduce((s,r)=>s+r[1],0))],['Expected views',fmt(Math.round(p.expected))]]){
-    const cell=add('div','',bar,'metric')
-    add('small',label,cell)
-    add('strong',value,cell)
+
+// Only static icon geometry and numeric coordinates enter the SVG helpers.
+const paths={
+  calendar:'M4 5h16v16H4z M8 3v4m8-4v4M4 10h16',
+  wallet:'M20 7H5a2 2 0 0 1 0-4h13v4M3 5v14q0 2 2 2h15V7m0 5h-5v4h5',
+  shield:'M12 2 3.5 6v5q0 7 8.5 11Q20.5 18 20.5 11V6zM8 12l3 3 5-6',
+  chart:'M3 20h18M5 16v-4m6 4V4m6 12V8',
+  users:'M11 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M1 20v-2q0-4 6-4t6 4v2M15 4q6 3 0 7m2 3q5 .5 5 6',
+  range:'M3 7v10M21 7v10M3 12h6m6 0h6M12 9a3 3 0 1 0 .01 0',
+  arrow:'M4 12h16m-6-6 6 6-6 6',
+  check:'M4 12l5 5L20 6',
+  pen:'M4 16 16 4q2-2 4 0t0 4L8 20l-5 1zM14 6l4 4',
+  download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5'
+}
+function shape(parent,name,attrs){
+  const node=document.createElementNS('http://www.w3.org/2000/svg',name)
+  for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v)
+  parent.append(node)
+  return node
+}
+function icon(parent,name,size=16){
+  const svg=shape(parent,'svg',{width:size,height:size,viewBox:'0 0 24 24','aria-hidden':true})
+  shape(svg,'path',{d:paths[name],fill:'none',stroke:'currentColor','stroke-width':1.8,'stroke-linejoin':'round','stroke-linecap':'round'})
+  return svg
+}
+function graphic(parent,cls,label){
+  return shape(parent,'svg',{class:cls,viewBox:'0 0 200 16',role:'img','aria-label':label,preserveAspectRatio:'none'})
+}
+function whisker(parent,low,mean,high,max){
+  // The conditional mean may exceed q90. Leave space for all three values.
+  const svg=graphic(parent,'whisker','Lower '+fmt(low)+', expected '+fmt(mean)+', upper '+fmt(high))
+  const x=v=>5+190*v/Math.max(1,max)
+  const line=(x1,y1,x2,y2,color,w)=>shape(svg,'line',{x1,y1,x2,y2,stroke:color,'stroke-width':w,'stroke-linecap':'round'})
+  line(5,8,195,8,'#e7edef',2)
+  line(x(low),8,x(high),8,'#68bba4',3)
+  for(const v of [low,high])line(x(v),3.5,x(v),12.5,'#399b80',2)
+  shape(svg,'circle',{cx:x(mean),cy:8,r:4.9,fill:'#007354',stroke:'white','stroke-width':1.6})
+}
+function bars(parent,items){
+  const svg=graphic(parent,'spark','Expected views by creator, in table order')
+  const w=200/items.length,max=Math.max(1,...items.map(r=>r[3]))
+  items.forEach((r,i)=>{
+    const h=16*r[3]/max
+    shape(svg,'rect',{x:i*w,y:16-h,width:w*.83,height:h,rx:1.2,fill:r[3]===max?'#008564':'#89cbb9'})
+  })
+}
+function progress(parent,fraction,label,cls=''){
+  const bar=add('div','',parent,'bar '+cls)
+  bar.title=label
+  add('i','',bar).style.width=Math.max(0,Math.min(100,fraction*100))+'%'
+}
+const frag=()=>document.createDocumentFragment()
+const costOf=r=>Number(r[2].replace(/[^0-9]/g,''))
+const posts=p=>p.items.reduce((s,r)=>s+r[1],0)
+const usd=v=>v==null?'Unknown':'$'+v
+const outside=p=>p.rules==='outside default rules'
+const textNum=(parent,label,value)=>{add('span',label,parent);add('span',value,parent,'num')}
+function identity(parent,id,clickable=false){
+  const box=add('div','',parent,'creator')
+  // Abstract monograms are keyed by pseudonym and carry no rating.
+  const index=Number(id.slice(1))
+  const colors=[['#ddf3eb','#178269'],['#e2edfa','#527bb3'],['#f0eafa','#8963b5'],['#faeddb','#b67f37'],['#def2f5','#2a879a']]
+  const [bg,fg]=colors[index%colors.length]
+  const svg=shape(box,'svg',{width:31,height:31,viewBox:'0 0 32 32','aria-hidden':true})
+  shape(svg,'rect',{width:32,height:32,fill:bg})
+  const g=shape(svg,'g',{transform:'rotate('+(index%8*45)+' 16 16)'})
+  for(const [x,y,a] of [[7,7,1],[16,7,.55],[7,16,.55],[16,16,1]]){
+    shape(g,'rect',{x,y,width:9,height:9,rx:index%3===0?4.5:1,fill:fg,opacity:a})
   }
+  if(clickable)button(id,()=>ask('why '+id),box,'link').setAttribute('aria-label','Why '+id+'?')
+  else add('span',id,box,'num')
+  return box
+}
+function makeMetric(grid,label,symbol,value,cls=''){
+  const card=add('div','',grid,'metric '+cls)
+  const title=add('div','',card,'key')
+  if(symbol)icon(title,symbol,17)
+  add('span',label,title)
+  add('div',value,card,'value')
+  return add('div','',card,'bottom')
+}
+function rulesBadge(parent,p){
+  const chip=add('span',outside(p)?p.rules:'Constraints passed',parent,'pill '+(outside(p)?'warn':'good'))
+  if(!outside(p))chip.prepend(icon(chip,'check',14))
+}
+function tools(label,handler,primary,symbol){
+  const b=button(label,handler,el('tools'),primary?'primary':'')
+  if(symbol)b.prepend(icon(b,symbol,15))
+  else icon(b,'arrow')
+}
+function editPlan(){
+  el('change').focus({preventScroll:true})
+  el('actions').scrollIntoView({block:'center'})
+}
+function headline(i,p,inputs){
+  document.body.dataset.page=i
+  el('tools').replaceChildren()
+  const b=p?.brief||inputs?.brief
+  const label=b?[b.brand,b.topics.slice(0,2).join(' / ')].filter(Boolean).join(' · '):''
+  el('subtitle').textContent=[
+    'Describe your audience, product and budget. Review the details before allocating spend.',
+    'Check the interpreted brief and campaign limits before solving.',
+    label+' · '+fmt(p?.eligible||0)+' eligible creators',
+    'Review the rulings and see what would change the allocation.',
+    'Changes from the previous confirmed plan to the current one.',
+    'Review the spending decision, assumptions and usage before exporting.'
+  ][i]
+  if(i>=2&&i<5)tools('Edit plan',editPlan,false,'pen')
+  if(i===2)tools('Review decisions',()=>show(3),true)
+  if(i===3)tools('Compare plans',()=>show(4),true)
+  if(i===4)tools('Approve / Export',()=>show(5),true)
+  window.scrollTo(0,0)
 }
 function show(i){
   root.replaceChildren()
@@ -203,14 +505,16 @@ function show(i){
     b.disabled=k===1?!draft:k>1&&!current
     b.setAttribute('aria-current',i===k?'page':'false')
   })
+  document.querySelector('nav [aria-current=page]').scrollIntoView({block:'nearest',inline:'nearest'})
   const p=i>1?current:null
   const inputs=i===1?draft.inputs:null
   const rules=p?.rules||inputs?.rules||''
-  el('rule').textContent=rules
-  el('rule').className=rules==='outside default rules'?'warn':''
+  headline(i,p,inputs)
+  el('rule').textContent=rules==='outside default rules'?rules:''
+  el('rule').className=rules==='outside default rules'?'pill warn':''
   el('date').textContent=dateLabel(p?.date||inputs?.ds||el('dates').value)
-  el('budget').textContent=i?money((p||inputs).brief.budget_inr):'Awaiting check'
-  el('cost').textContent=p?(p.llm_cost_usd===null?'Unknown':'USD '+p.llm_cost_usd):'—'
+  el('budget').textContent=i?money((p||inputs).brief.budget_inr):'Pending'
+  el('cost').textContent=p?usd(p.llm_cost_usd):'—'
   if(i===0)return
   if(i===1)return check()
   el('log').textContent=JSON.stringify({facts:p.facts,calls:p.calls},null,2)
@@ -228,20 +532,24 @@ function check(){
     add('h2',heading,panel)
     const dl=add('dl','',panel)
     for(const [label,value] of items){
-      add('dt',label,dl)
-      add('dd',value||'None',dl)
+      const row=add('div','',dl,'row')
+      add('dt',label,row)
+      if(Array.isArray(value)&&value.length){
+        const list=add('dd','',row,'tags')
+        for(const word of value)add('span',word,list,'tag '+(label==='Topics'?'good':''))
+      }else add('dd',String(value)||'None',row,/\d/.test(value)?'num':'')
     }
   }
-  fields(b.brand||'Campaign',[['Goal',b.goal],['Topics',b.topics.join(', ')],['Avoid',b.avoid.join(', ')],['Excluded creators',b.excluded_creators.join(', ')],['Required creators',forced.join(', ')]])
+  fields(b.brand||'Campaign',[['Goal',b.goal],['Topics',b.topics],['Avoid',b.avoid],['Excluded creators',b.excluded_creators.join(', ')],['Required creators',forced.join(', ')]])
   fields('Campaign limits',[['Budget',money(b.budget_inr)],['Minimum creators',String(l.min_creators)],['Million-plus creators','Up to '+l.max_large],['Posts per creator','Up to '+l.max_posts],['Spend per creator','Up to '+l.share+'%']])
   if(b.unsupported.length)add('p','Unsupported or incomplete requirements: '+b.unsupported.join(', '),root,'notice')
-  if(draft.preview.intent)add('p','Requested change: '+draft.preview.intent.replaceAll('_',' ')+' · '+JSON.stringify(draft.preview.value))
+  if(draft.preview.intent)add('p','Requested change: '+draft.preview.intent.replaceAll('_',' ')+' · '+JSON.stringify(draft.preview.value),root,'notice')
   const controls=add('div','',root,'line')
   controls.style.marginTop='18px'
   button('Confirm and solve',()=>run('Calculating allocations and flip points…',async()=>{
     let next
     try{next=await api({op:'solve',ticket:draft.ticket})}
-    catch(error){draft=null;show(current?2:0);throw error}
+    catch(error){const edit=!!draft.preview.intent;draft=null;show(edit?2:0);throw error}
     previous=current
     current=next
     draft=null
@@ -251,93 +559,227 @@ function check(){
   }),controls)
   button('Go back',()=>show(draft.preview.intent?2:0),controls,'')
 }
-const ruling={keep:'Keep',cap_1:'Limit to one post',exclude:'Exclude'}
+const ruling={keep:'KEEP',cap_1:'CAP 1',exclude:'EXCLUDE'}
+const tone={keep:'good',cap_1:'gold',exclude:'bad'}
+function section(parent,title,caption){
+  const box=add('div','',parent,'tablebox')
+  const head=add('div','',box,'section row')
+  const text=add('div','',head)
+  add('h2',title,text)
+  if(caption)add('p',caption,text)
+  return {box,head}
+}
 function plan(p){
-  metrics(p)
-  table(['Creator','Posts','Cost','Lower views','Expected views','Upper views','Reason'],p.items.map(([id,n,c,v,f,l,u])=>{
-    const action=p.ledger.find(r=>r.creator_id===id)?.action
-    const link=button(id,()=>ask('why '+id),document.createDocumentFragment(),'link')
-    link.setAttribute('aria-label','Why '+id+'?')
-    return [link,n,money(Number(c.replace(/[^0-9]/g,''))),fmt(l),fmt(v),fmt(u),f+' relevant'+(action?' · '+ruling[action]:'')]
-  }),'plan')
-  add('small',p.estimate_method)
-  const note=add('div','',root,'notice')
-  add('strong',fmt(p.range.p10)+' – '+fmt(p.range.p90)+' portfolio views · '+fmt(p.range.draws)+' draws',note)
-  add('div',p.range.label+'. The range shows simulated percentiles 10–90.',note)
-  button('Review decisions',()=>show(3))
+  const grid=add('div','',root,'metrics')
+  const budget=p.brief.budget_inr
+  const spend=makeMetric(grid,'Allocated spend','wallet',money(p.spent))
+  const pct=(p.spent*100/budget).toFixed(1)+'%'
+  progress(spend,p.spent/budget,pct+' of budget')
+  const use=add('div','',spend,'row')
+  add('span',pct+' used',use,'num')
+  add('span',money(budget-p.spent)+' left',use,'num')
+  const views=makeMetric(grid,'Expected views','chart',fmt(Math.round(p.expected)))
+  bars(views,p.items)
+  add('span','Expected views by creator',views)
+  const {p10,p90,draws}=p.range
+  const range=makeMetric(grid,'Exploratory 80% portfolio range','range',fmt(p10)+' – ','range')
+  add('span',fmt(p90),range.previousSibling)
+  whisker(range,p10,p.expected,p90,Math.max(p90,p.expected))
+  const coverage=p.range.label.match(/covered (\d+\/\d+) tuning.*Stage 5 reference: (\d+\/\d+)/)
+  add('span',coverage?coverage[1]+' tuning covered · Stage 5 was '+coverage[2]:p.range.label,range,'num')
+  const selected=makeMetric(grid,'Creators selected','users',fmt(p.items.length))
+  rulesBadge(selected,p)
+  add('span',fmt(posts(p))+' posts across '+fmt(p.items.length)+' creators',selected,'num')
+  const {box,head}=section(root,'Creator allocation','Select a creator to see the reasoning behind the purchase.')
+  const key=add('div','',head,'legend')
+  const legend=shape(key,'svg',{width:52,height:16,'aria-hidden':true})
+  shape(legend,'path',{d:'M3 8h46M3 3v10M49 3v10',stroke:'#399b80','stroke-width':1.8})
+  shape(legend,'circle',{cx:26,cy:8,r:4,fill:'#007354',stroke:'white'})
+  add('small','Lower · Expected · Upper',key)
+  const scale=Math.max(...p.items.flatMap(r=>[r[3],r[6]]))
+  // The fixed price ladder in config/base.yaml uniquely identifies the follower band.
+  const bands={5000:'<10K',12000:'10K–50K',40000:'50K–250K',120000:'250K–1M',300000:'1M+'}
+  const rows=p.items.map(r=>{
+    const [id,n,,mean,fit,low,high]=r
+    const price=costOf(r)
+    const who=identity(frag(),id,true)
+    const tier=add('span',bands[price/n]||'Unknown',frag(),'pill num')
+    tier.title=money(price/n)+' per post · follower band includes its lower bound'
+    const slots=add('div','',frag(),'slots')
+    for(let j=0;j<p.limits.max_posts;j++)add('i','',slots,j<n?'filled':'')
+    add('b',fmt(n),slots)
+    const cost=add('div','',frag(),'spend')
+    add('span',money(price),cost)
+    progress(cost,price/budget,(100*price/budget).toFixed(1)+'% of budget')
+    const plot=add('div','',frag(),'plot')
+    whisker(plot,low,mean,high,scale)
+    const reasons=add('div','',frag(),'line')
+    const action=p.ledger.find(e=>e.creator_id===id)?.action
+    add('span',fit+' relevant',reasons,'tag good num')
+    if(action)add('span',ruling[action],reasons,'tag '+tone[action])
+    return [who,tier,slots,cost,fmt(mean),fmt(low),plot,fmt(high),reasons]
+  })
+  table(['Creator','Followers','Posts','Spend','Expected','Lower','View range','Upper','Reason'],rows,'plan',box)
+  add('div',p.estimate_method,box,'tablefoot')
+  const more=add('details','',root)
+  add('summary','Portfolio assumptions · '+fmt(draws)+' draws',more)
+  add('p',p.range.label+' '+p.range.assumption,more)
+  add('p','Each bar spans the 10th to 90th percentiles. The dot marks expected views. Creator rows share one scale.',more)
 }
 function why(p){
-  const grid=add('div','',root,'grid')
-  const left=add('div','',grid,'panel')
-  const right=add('div','',grid,'panel')
-  add('h2','Disagreement ledger',left)
-  add('p',money(p.moved_inr)+' reassigned · '+p.ledger.length+' rulings',left)
+  const grid=add('div','',root,'split')
+  function column(title,sub){
+    const col=add('div','',grid)
+    const head=add('div','',col,'sectionTitle')
+    add('h2',title,head)
+    add('p',sub,head,'caption')
+    return col
+  }
+  const left=column('Disagreement ledger',money(p.moved_inr)+' reassigned across the plan · '+fmt(p.ledger.length)+' rulings')
+  const right=column('Top flip points','What would bring a rejected creator into the plan?')
   const names={f1:'Creator',f2:'Distrust',f3:'Relevance',f4:'Avoidance',f5:'Risk-adjusted views per ₹',f6:'Forecast log growth'}
-  for(const r of p.ledger){
-    const card=add('article','',left)
-    const row=add('div','',card,'row')
-    add('span',r.creator_id+' · '+ruling[r.action],row)
-    add('span',delta(r.delta_inr,money),row)
-    add('p',r.rendered,card)
-    add('small',r.before+' → '+r.after+' posts · Triggered by '+r.trigger.join(' and '),card)
-    add('small',r.cited_fact_ids.map(id=>names[id]+' '+r.facts[id]).join(' · '),card)
+  // Start with decisions that moved spend, preserving the server's ledger in the receipt.
+  for(const r of [...p.ledger].sort((a,b)=>Math.abs(b.delta_inr)-Math.abs(a.delta_inr))){
+    const card=add('article','',left,'ledger')
+    const top=add('div','',card,'row')
+    identity(top,r.creator_id)
+    add('span',ruling[r.action],top,'pill uppercase '+tone[r.action])
+    const info=add('div','',card,'row subrow')
+    textNum(info,'Distrust percentile',r.facts.f2)
+    const d=parseFloat(r.facts.f2)/100
+    progress(card,d,r.facts.f2,d>=.9?'gold':'')
+    const flow=add('div','',card,'row')
+    add('strong',r.before+' → '+r.after+' posts',flow,'num')
+    add('span',money(Math.abs(r.delta_inr))+(r.delta_inr<0?' moved out':r.delta_inr>0?' moved in':' moved'),flow,'num')
+    const chips=add('div','',card,'tags subrow')
+    for(const id of r.cited_fact_ids){
+      const chip=add('span','',chips,'tag')
+      textNum(chip,names[id],r.facts[id])
+      chip.title='Cited fact '+id
+    }
     const facts=add('details','',card)
-    add('summary','Ruling evidence',facts)
+    add('summary','Ruling evidence · '+r.trigger.join(' and '),facts)
+    add('p',r.rendered,facts)
     add('pre',JSON.stringify(r,null,2),facts)
   }
-  if(!p.ledger.length)add('p','No conflicts triggered.',left)
-  add('h2','Top flip points',right)
-  add('p','What would bring a rejected creator into the plan?',right)
+  if(!p.ledger.length)add('p','No conflicts triggered.',left,'panel')
   for(const f of p.flips){
     const card=add('article','',right)
-    add('h3',f.creator+(f.posts?' · '+f.posts+(f.posts===1?' post':' posts')+' if required':''),card)
-    add('p',f.reason||('Break-even requires an increase of '+fmt(Math.ceil(f.lower_change))+' lower-estimate views per post.'),card)
-    if(f.posts){
-      const displaced=Object.entries(f.displaced).map(([k,n])=>k+' × '+n).join(', ')
-      add('small','Objective loss '+fmt(Math.round(f.loss))+' · Displaced posts '+(displaced||'none'),card)
+    const top=add('div','',card,'row')
+    identity(top,f.creator,true)
+    add('span','Rank '+f.rank,top,'pill num')
+    const gain=add('div','',card,'threshold')
+    if(f.lower_change!=null){
+      const exact=add('div','+'+fmt(Math.ceil(f.lower_change)),gain,'value')
+      exact.title='Exact break-even gain '+String(f.lower_change)
+      add('p','Lower views per post needed, rounded up · '+f.threshold_posts+(f.threshold_posts===1?' slot':' slots'),gain)
+      const detail=add('details','',gain)
+      add('summary','Exact break-even values',detail)
+      add('p','Gain '+String(f.lower_change)+' · Lower estimate '+String(f.break_even_lower),detail,'num precise')
+    }else{
+      add('h3',f.posts?'No reachable flip point':'No feasible allocation',gain)
+      add('p',f.reason,gain)
     }
-    if('remove_cap_selects' in f)add('small','Selected if cap is removed: '+(f.remove_cap_selects?'yes':'no'),card)
+    if(f.displaced){
+      const row=add('div','',card,'line')
+      add('small','Posts displaced by '+f.posts+(f.posts===1?' forced slot':' forced slots'),row)
+      for(const [id,n] of Object.entries(f.displaced))add('span',id+' −'+n,row,'tag bad num')
+      if(!Object.keys(f.displaced).length)add('span','None',row)
+      const details=add('details','',card)
+      add('summary','Forced allocation details',details)
+      add('p','Objective loss '+fmt(f.loss),details)
+      for(const [id,v] of Object.entries(f.spend_change))add('p',id+'  '+delta(v,money),details,'num')
+    }
+    if('remove_cap_selects' in f)add('p','Selected if cap is removed · '+(f.remove_cap_selects?'Yes':'No'),card)
   }
-  if(!p.flips.length)add('p','No other eligible candidates.',right)
-  const info=add('details','',right)
+  if(!p.flips.length)add('p','No other eligible candidates.',right,'panel')
+  const info=add('details','',right,'panel')
   add('summary','How review is triggered',info)
   add('p','Top ten by first-post value per rupee or trend, plus distrust at least 90%, relevance 40–45% or avoidance 7–10%.',info)
-  const links=add('div','',root,'line')
-  links.style.marginTop='16px'
+  const links=add('div','',root,'links')
   add('span','Ask why',links)
-  for(const [id] of p.items)button(id,()=>ask('why '+id),links,'link')
+  for(const [id] of p.items)button(id,()=>ask('why '+id),links,'')
 }
 function compare(p){
   if(!previous){
-    add('p','Confirm a budget or creator edit below to compare it with this plan.')
+    const panel=add('div','',root,'panel')
+    add('h2','Your first plan is ready',panel)
+    add('p','Confirm an edit to compare its impact on spend and expected views.',panel,'caption')
+    const amount=p.brief.budget_inr===600000?10:6
+    button('Review a ₹'+amount+' lakh budget',()=>ask('budget '+amount+' lakh'),add('div','',panel,'footlinks'))
     return
   }
-  const rows=[['Budget',q=>q.brief.budget_inr,money],['Spend',q=>q.spent,money],['Expected views',q=>Math.round(q.expected),fmt],['Creators',q=>q.items.length,fmt]]
-  table(['Measure','Previous','Current','Change'],[
-    ['Plan date',dateLabel(previous.date),dateLabel(p.date),'—'],
-    ...rows.map(([label,get,format])=>[label,format(get(previous)),format(get(p)),delta(get(p)-get(previous),format)]),
-    ['Limits',previous.rules,p.rules,'—']
-  ])
-  if([p,previous].some(q=>q.rules==='outside default rules'))add('p','At least one version is outside default rules. Check the limits before approving.',root,'notice')
-  const buys=q=>Object.fromEntries(q.items.map(r=>[r[0],r[1]]))
-  const a=buys(previous),b=buys(p)
-  const changed=[...new Set([...Object.keys(a),...Object.keys(b)])].filter(k=>a[k]!==b[k])
-  if(changed.length)table(['Creator','Previous posts','Current posts','Change'],changed.map(k=>[k,a[k]||0,b[k]||0,delta((b[k]||0)-(a[k]||0))]))
-  else add('p','Both versions buy the same posts.')
+  const grid=add('div','',root,'metrics diff')
+  for(const [name,get,format] of [['Budget',q=>q.brief.budget_inr,money],['Spend',q=>q.spent,money],['Expected views',q=>Math.round(q.expected),fmt]]){
+    const a=get(previous),b=get(p)
+    const bottom=makeMetric(grid,name+' Δ',null,delta(b-a,format))
+    bottom.previousSibling.classList.add(b>a?'pos':b<a?'neg':'flat')
+    add('span',format(a)+' → '+format(b),bottom,'num')
+  }
+  const status=add('div','',grid,'metric')
+  add('span','Rules status',status,'key')
+  rulesBadge(status,p)
+  add('small','Previous · '+previous.rules,status)
+  if([previous,p].some(outside))add('p','At least one version is outside default rules. Check the limits before approving.',root,'notice')
+  const a=new Map(previous.items.map(r=>[r[0],r])),b=new Map(p.items.map(r=>[r[0],r]))
+  const ids=[...new Set([...a.keys(),...b.keys()])]
+  const difference=id=>(b.has(id)?costOf(b.get(id)):0)-(a.has(id)?costOf(a.get(id)):0)
+  ids.sort((x,y)=>Math.abs(difference(y))-Math.abs(difference(x)))
+  const {box,head}=section(root,'Allocation changes',fmt(previous.items.length)+' → '+fmt(p.items.length)+' creators')
+  add('span',fmt(ids.filter(id=>difference(id)).length)+' changed',head,'pill')
+  const scale=Math.max(...[...a.values(),...b.values()].map(costOf))
+  function allocation(row,old){
+    if(!row)return '—'
+    const line=add('div','',frag(),'allocation'+(old?' old':''))
+    const amount=costOf(row)
+    progress(line,amount/scale,money(amount))
+    add('span',money(amount),line)
+    return line
+  }
+  const rows=ids.map(id=>{
+    const first=a.get(id),second=b.get(id),d=difference(id)
+    const change=add('span',d?delta(d,money):'Unchanged',frag(),'pill '+(d>0?'good num':d<0?'bad num':'plain'))
+    return [identity(frag(),id),first?.[1]||'—',allocation(first,true),second?.[1]||'—',allocation(second,false),change]
+  })
+  table(['Creator','Old posts','Previous · '+dateLabel(previous.date),'New posts','Current · '+dateLabel(p.date),'Spend Δ'],rows,'comparison',box)
 }
+let receiptUrl
 function approve(p){
-  metrics(p)
-  const card=add('div','',root,'panel')
-  add('h2','Campaign receipt',card)
-  add('p','Save the allocation, assumptions, decision ledger and usage records in a JSON file. Approval records your decision locally.',card)
+  const grid=add('div','',root,'grid receipt')
+  const card=add('div','',grid,'panel')
+  const head=add('div','',card,'row')
+  add('h2','Campaign receipt',head)
+  rulesBadge(head,p)
+  add('p',dateLabel(p.date)+' · '+p.plan_hash,card,'caption num')
+  const list=add('dl','',card)
+  for(const [key,v] of [['Budget',money(p.brief.budget_inr)],['Allocated spend',money(p.spent)],['Expected views',fmt(Math.round(p.expected))],['Creators / posts',p.items.length+' / '+posts(p)]]){
+    const row=add('div','',list,'row')
+    add('dt',key,row)
+    add('dd',v,row,'num')
+  }
+  const actions=add('div','',grid,'panel')
+  add('h2','Approve this version',actions)
+  add('p','The JSON receipt includes the allocation, assumptions, decisions and usage. Approval is recorded locally.',actions,'caption')
+  add('p',p.range.label,actions,'notice')
   const download=button('Approve and download JSON',()=>run('Preparing receipt…',async()=>{
     const receipt=await api({op:'approve',version:p.version})
-    const a=add('a','Download approved receipt again',card)
-    a.href=URL.createObjectURL(new Blob([JSON.stringify(receipt,null,2)],{type:'application/json'}))
+    if(receiptUrl)URL.revokeObjectURL(receiptUrl)
+    receiptUrl=URL.createObjectURL(new Blob([JSON.stringify(receipt,null,2)],{type:'application/json'}))
+    const a=add('a','Download approved JSON again',actions,'btn primary')
+    a.href=receiptUrl
     a.download='campaign-'+p.date+'-'+p.plan_hash+'.json'
+    icon(a,'download')
     download.remove()
     a.click()
-  }),card)
+  }),actions)
+  icon(download,'download')
+  const {box,head:usage}=section(root,'LLM usage',p.calls.length+' calls · Dashes indicate unreported tokens.')
+  add('span',usd(p.llm_cost_usd)+' total',usage,'pill good num')
+  const token=v=>v==null?'—':fmt(v)
+  table(['Task','Model','Mode','Input tokens','Output tokens','Latency','Cost (USD)'],p.calls.map(e=>[
+    e.task,e.model,add('span',e.mode,frag(),'tag plain'),token(e.input_tokens),token(e.output_tokens),
+    e.elapsed_ms==null?'—':e.elapsed_ms+' ms',usd(e.incremental_usd)
+  ]),'usageTable',box)
 }
 function ask(text){
   run('Reviewing request…',async()=>{
@@ -357,6 +799,12 @@ function ask(text){
     window.scrollTo(0,0)
   })
 }
+document.querySelectorAll('[data-icon]').forEach(node=>node.prepend(icon(node,node.dataset.icon,node.closest('aside')?24:14)))
+icon(el('parse'),'arrow')
+document.querySelectorAll('[data-brief]').forEach(chip=>chip.onclick=()=>{
+  el('brief').value=chip.dataset.brief
+  el('briefForm').requestSubmit()
+})
 tabs.forEach((label,i)=>button(label,()=>{if(!busy){el('status').textContent='';show(i)}},document.querySelector('nav'),''))
 el('dates').onchange=()=>show(0)
 el('briefForm').onsubmit=e=>{

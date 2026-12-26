@@ -44,12 +44,16 @@ def parse(text,adapter):
     clean=re.sub(r'\bC\d{4}\b','',text,flags=re.I)
     unsupported=[name for name,regex in dict(age=r'age|teen|years? old|\d+\s*[-–]\s*\d+',gender='gender|women|men|female|male|girls|boys',location='location|city|country|india|delhi|mumbai|region|geo|based in',conversions='conversions?|sales|purchases|roi|roas|leads').items() if re.search(r'\b(?:'+regex+r')\b',clean,re.I)]
     amounts=re.sub(r'\d+\s*[-–]\s*\d+|\d+\s*years? old','',clean)
+    # Keep explicit avoidance terms in addition to the safety vocabulary.
+    avoid=re.search(r'\b(?:avoid|without)\s+([^;\n]+)',clean,re.I)
     name=re.search(r'(?:brand[: ]+|^)([A-Za-z][\w-]*)',text)
     base=dict(brand=name[1] if name else '',goal='views',topics=[],avoid=[],budget_inr=money(amounts),excluded_creators=excluded,unsupported=unsupported)
     try:
         spec=catalog[profile(text)]
         base.update(topics=spec['topic'],avoid=spec['avoid'])
     except ValueError:base['unsupported'].append('Specify topic keywords')
+    if avoid:
+        base['avoid']=base['avoid']+[term.strip() for term in avoid[1].split(',') if term.strip()]
     def check(obj):
         require(isinstance(obj,dict) and obj.keys()==base.keys())
         require(all(isinstance(obj[k],str) for k in ['brand','goal']))
@@ -57,6 +61,8 @@ def parse(text,adapter):
             require(isinstance(obj[k],list) and all(isinstance(v,str) and v.strip() for v in obj[k]))
         require(obj['budget_inr']==base['budget_inr'] and obj['excluded_creators']==excluded)
         obj['unsupported']=sorted(set(obj['unsupported']+unsupported))
+        require(obj['topics'] and obj['goal'].lower()=='views')
+        obj['avoid']=list(dict.fromkeys(base['avoid']+obj['avoid']))
         return obj
     return adapter.ask('brief',dict(text=text),BRIEF,check,lambda:base)
 

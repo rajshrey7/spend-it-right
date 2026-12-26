@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spend It Right · Campaign studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#162d30;font:16px/1.55 'Segoe UI',sans-serif}main{max-width:1100px;margin:auto;padding:3vw}header,nav,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}strong{letter-spacing:-.03em;font-size:22px}h1{font:normal 40px Georgia;margin:0 0 18px}nav{margin:24px 0;gap:6px}
+button,input,select,textarea{font:inherit;padding:10px 14px;border:1px solid #cad4cc;border-radius:6px;background:white;color:inherit}button{cursor:pointer;font-weight:600}button:hover{border-color:#087466}button:disabled{opacity:.4;cursor:default}button.active,.primary{background:#10584f;color:white}section{background:#fff;padding:clamp(14px,3vw,38px);border:1px solid #dce1d9;border-radius:14px;overflow:auto}aside{font-size:14px;background:#fff2d6;padding:13px 18px;border-left:4px solid #bf812c}textarea{width:100%;min-height:110px}input{flex:1;min-width:150px}table{width:100%;border-collapse:collapse;text-align:right}td,th{padding:12px 6px;border-bottom:1px solid #e3e9e4}td:first-child,th:first-child{text-align:left}small{color:#46645c}#status{color:#92351b}pre{white-space:pre-wrap;overflow-wrap:anywhere}summary{cursor:pointer}footer{margin:18px 0}
+</style>
+<main><header><strong>Spend It Right</strong><span id="version"></span></header>
+<aside id="note"></aside><nav></nav><div id="status" role="status"></div>
+<section><h1 id="heading">Brief</h1>
+<div id="entry"><label>Campaign and budget<textarea id="brief">Acme gaming headset 6 lakh</textarea></label>
+<div class="line"><select id="dates" aria-label="Plan date"></select><button class="primary" id="parse">Check brief</button></div>
+<p>Try a gaming headset, sunscreen or protein snack. Check the extracted keywords before spending.</p></div>
+<div id="body"></div>
+<div id="actions" hidden><hr><label for="change">Edit or ask about this version</label><div class="line"><input id="change" placeholder="budget 10 lakh"><button id="preview">Preview edit</button></div>
+<small>Try exclude C0001 · include C0001 · change topics to gaming, esports · max posts 2 · why · why not C0001</small></div></section>
+<footer id="foot"></footer></main>
+<script>
+const el=id=>document.getElementById(id), root=el('body'), tabs=['Brief','Check','Plan','Why','Compare','Approve / Export']
+let current,previous,draft,busy=false
+function add(tag,text,parent=root){let x=document.createElement(tag); x.textContent=text;parent.append(x);return x}
+const fmt=n=>n.toLocaleString('en-IN'), money=n=>'₹'+fmt(n)
+async function api(data){
+ const r=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+ const obj=await r.json();if(!r.ok)throw Error(obj.error);return obj
+}
+async function run(fn){
+ if(busy)return
+ busy=true;el('status').textContent='Working…'
+ try{await fn();el('status').textContent=''}catch(e){el('status').textContent=e.message}finally{busy=false}
+}
+function table(names,rows){
+ let t=add('table','')
+ for(let [i,row] of [names,...rows].entries()){
+  let tr=add('tr','',t)
+  for(let v of row)add(i?'td':'th',v,tr)
+ }
+}
+function stats(p){return p.date+' · '+p.rules+' · '+money(p.spent)+' spent of '+money(p.brief.budget_inr)+' · '+fmt(Math.round(p.expected))+' expected views'}
+function show(i){
+ el('heading').textContent=tabs[i];root.replaceChildren()
+ el('entry').hidden=i!==0;el('actions').hidden=!current||i<2
+ document.querySelectorAll('nav button').forEach((b,k)=>{b.disabled=k===1?!draft:k>1&&!current;b.classList.toggle('active',i===k)})
+ if(i===0)return
+ if(i===1){
+  const {brief:b,limits:l}=draft.inputs
+  add('b',draft.inputs.rules)
+  if(b.unsupported.length)add('p','Unsupported by YouNiverse or requiring clarification: '+b.unsupported.join(', '))
+  add('pre',JSON.stringify(draft.preview,null,2))
+  add('pre',JSON.stringify(draft.inputs,null,2))
+  add('p','Default limits: at least four creators, up to three posts each, at most two million-plus creators and 35% per creator.')
+  add('p','Unsupported requirements are omitted. Contact the team for a new brief if these are essential.')
+  let go=add('button','Confirm and solve');go.className='primary'
+  go.onclick=()=>run(async()=>{
+   let next=await api({op:'solve',ticket:draft.ticket})
+   previous=current;current=next;draft=null
+   el('version').textContent=current.version+' · '+current.date+' · '+current.rules
+   show(2)
+  })
+  return
+ }
+ let p=current;add('p',stats(p))
+ if(i===2){
+  table(['Creator','Posts','Cost','Expected views','Lower estimate','Reason'],p.items.map(([id,n,c,v,f,l])=>[id,n,c,fmt(v),fmt(l),f+' relevant · '+(p.ledger.find(r=>r.creator_id===id)?.action||'eligible')]))
+  add('p',p.eligible+' eligible · '+money(p.brief.budget_inr-p.spent)+' unspent')
+ }
+ if(i===3){
+  add('p','Trigger: top ten by first-post value per rupee or trend, plus distrust at least 90%, relevance 40–45%, or avoidance 7–10%.')
+  add('p','Evidence keys: creator, distrust, relevance, avoidance, risk-adjusted views per rupee, forecast log growth. Each ruling has its own fact scope.')
+  for(let row of p.items){
+   const b=add('button','Why '+row[0])
+   b.onclick=()=>ask('why '+row[0])
+  }
+  add('p','Disagreement ledger · '+money(p.moved_inr)+' reassigned')
+  for(let r of p.ledger){
+   let d=add('details','');add('summary',r.creator_id+' · '+r.action+' · '+money(r.delta_inr),d)
+   add('p',r.rendered,d);add('pre',JSON.stringify(r,null,2),d)
+  }
+  if(!p.ledger.length)add('p','No conflicts triggered.')
+ }
+ if(i===4){
+  if(!previous)add('p','Confirm a revision to compare purchases.')
+  else{
+   add('p','Change in spending '+money(p.spent-previous.spent)+' · Change in estimated views '+fmt(Math.round(p.expected-previous.expected)))
+   add('p','Previous · '+stats(previous))
+   let buys=q=>Object.fromEntries(q.items.map(r=>[r[0],r[1]])),a=buys(previous),b=buys(p)
+   table(['Creator','Earlier posts','Current posts'],[...new Set([...Object.keys(a),...Object.keys(b)])].filter(k=>a[k]!==b[k]).map(k=>[k,a[k]||0,b[k]||0]))
+  }
+ }
+ if(i===5){
+  add('p','Review campaign rules and evidence before saving this version. Approval exports a local JSON receipt.')
+  let b=add('button','Approve and export');b.className='primary'
+  b.onclick=()=>run(async()=>{
+    const receipt=await api({op:'approve',version:p.version})
+    const a=add('a','Download receipt')
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(receipt,null,2)],{type:'application/json'}))
+    a.download='campaign-'+p.version+'.json';a.click()
+  })
+ }
+ const log=add('details','');add('summary','Model usage and evidence',log);add('pre',JSON.stringify({facts:p.facts,calls:p.calls},null,2),log)
+}
+function ask(text){run(async()=>{
+ const r=await api({op:'edit',text,version:current.version})
+ if(r.answer){show(3);root.prepend(add('p',r.answer));add('pre',JSON.stringify(r.calls))}else{draft=r;show(1)}
+})}
+tabs.forEach((s,i)=>add('button',s,document.querySelector('nav')).onclick=()=>{if(!busy)show(i)})
+el('parse').onclick=()=>run(async()=>{draft=await api({op:'brief',date:el('dates').value,text:el('brief').value});show(1)})
+el('preview').onclick=()=>ask(el('change').value)
+run(async()=>{const init=await api({op:'start'});el('note').textContent=init.note;for(let d of init.dates)add('option',d,el('dates'));show(0)})
+</script></html>

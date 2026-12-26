@@ -30,7 +30,9 @@ def examples():
                 facts={k:p['facts'][k] for k in list(p['facts'])[j:j+6]}
                 add('why',facts,WHY,dict(text='Creator %s has %s posts costing %s with %s expected views, relevance %s and lower estimate %s.'%tuple('{{'+k+'}}' for k in facts)))
     for s in ('budget 6 lakh','budget 10 lakh','why'):
-        add('edit',dict(text=s),EDIT,edit(s,a))
+        change=edit(s,a)
+        change['value']=str(change['value'])
+        add('edit',dict(text=s),EDIT,change)
     cache_path.write_text(json.dumps(fixtures,indent=2,sort_keys=True))
     print('fixtures',len(fixtures),flush=True)
 

@@ -16,7 +16,7 @@
   },
   "05a83e209dc7e175d4456fd19f910a91052364f6308519b16976f7cf60aad497": {
     "origin": "authored offline example",
-    "response": "{\"intent\": \"set_budget\", \"value\": 1000000}",
+    "response": "{\"intent\": \"set_budget\", \"value\": \"1000000\"}",
     "usage": {}
   },
   "07a30c83476dd8e8bc9ab71d0317f097d53f4e97678771bb30ba8e21d99e69b5": {
@@ -126,7 +126,7 @@
   },
   "34aefcc759d82d7ba9e6d38256d8e70f383aa10f94e2f266e61d6b429448715f": {
     "origin": "authored offline example",
-    "response": "{\"intent\": \"set_budget\", \"value\": 600000}",
+    "response": "{\"intent\": \"set_budget\", \"value\": \"600000\"}",
     "usage": {}
   },
   "3500229d039ba618b0bc11b1fe5ec004b81aaf2295a9ce26cf42c8b76b20e7a1": {

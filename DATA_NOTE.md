@@ -10,3 +10,6 @@ Seed 42 selects 4,000 from the channels with at least half of retained earlier v
 
 The earlier prefix covered 11.77% of the channel reference. Expanded prefix coverage is 16.715%. File order, English-language selection, subscriber thresholds, deleted videos, missing counts, and longer accumulation times for older posts limit interpretation. Legacy skipped and malformed counts are unavailable. Eligibility is preliminary because selection uses the development window. Crawl-time views are cumulative snapshots. The challenge permits reporting historical association only.
 
+
+## Stage 8 | Human audit pending
+The blind export has 200 pre-choice development titles. No reviewed pair has been received. Relevance and avoidance remain rule-based. No automatic labels or threshold changes. Independently append gaming_headset and violence_adult as binary fields to both original CSVs in original order. A third file in that format resolves disagreements. Importing human judgements evaluates the frozen rules and never silently promotes a revised brief.

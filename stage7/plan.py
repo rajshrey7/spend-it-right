@@ -4,7 +4,7 @@ from stage4.planner import params,verify,pattern
 import time,hashlib
 from collections import Counter,defaultdict
 
-NOTE='PROVISIONAL · YouNiverse snapshot assumption: 2019-09-29 anchor, seven-day lag. Mentor Q&A unavailable. Crawl 29 Oct–23 Nov 2019. Prefix coverage 16.715%. Monthly drift check: median log ratio −0.0562 in June vs −0.0350 in July 1–7 (partial month). Historical associations only.'
+NOTE='PROVISIONAL · YouNiverse snapshot assumption: 2019-09-29 anchor, seven-day lag. Mentor Q&A unavailable. Crawl 29 Oct–23 Nov 2019. Prefix coverage 16.715%. Monthly drift check: median log ratio −0.0562 in June vs −0.0350 in July 1–7 (partial month). Historical associations only. Brief fit is rule-based; human labels pending.'
 pools=json.loads(Path('work/stage7_pool.json').read_text(encoding='utf8'))
 from stage7.portfolio import simulate,flips,snapshots
 

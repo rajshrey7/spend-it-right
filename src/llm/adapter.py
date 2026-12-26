@@ -61,7 +61,7 @@ class Adapter:
         self.recording=recording
         self.deadline=time.monotonic()+budget_seconds
     def ask(self,task,payload,instruction,validate,fallback,retries=0):
-        from src.llm.language import ResolverError
+        from src.llm.language import ResolverError,REPAIRS
         collect=self.recording and task=='resolver'
         if collect:
             retries=1
@@ -98,8 +98,11 @@ class Adapter:
                     error='ValueError: invalid_json'
                 else:
                     error=type(exc).__name__
-                # Retain the original replay key when a recording succeeds on retry.
-                if not collect:
+                if task=='resolver' and isinstance(exc,ValueError):
+                    code='invalid_json' if isinstance(exc,json.JSONDecodeError) else getattr(exc,'code',None)
+                    hint=REPAIRS.get(code,'validation_failed: Regenerate the ruling under the supplied schema.')
+                    payload=dict(payload,repair=hint)
+                elif not collect:
                     payload=dict(payload,repair='Correct invalid response according to schema')
             finally:
                 self.log(task,key,source,usage,start,error,attempt)

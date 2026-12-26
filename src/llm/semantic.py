@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 from .adapter import request_key,config
-from .language import RULE,ResolverError
+from .language import RULE,ResolverError,REPAIRS
 
 FIELDS={
     'creator':'f1','audit_distrust_percentile':'f2','topic_fit':'f3',
@@ -13,24 +13,38 @@ FIELDS={
 }
 PROMPT=RULE+"""
 The schema keys are creator_id, action, cited_fact_ids and reason.
-Copy facts.f1 verbatim into creator_id. In cited_fact_ids list bare keys
-such as "f1", "f2", "f6", "f8". In reason write exactly the same set
-with double braces. Include the creator, an audit percentile, a trend fact,
-and an Intel fact. Never write literal digits, percentages, currency,
-actions containing digits or creator IDs in reason. Return one JSON object.
-Example reason: "Limit {{f1}} because distrust {{f2}} outweighs forecast
-growth {{f6}} and expected views {{f8}}."
+Copy facts.f1 verbatim into creator_id. Write reason FIRST, then derive
+cited_fact_ids from reason alone. Only reason counts as explanation text.
+Do not count creator_id, action, the agents map, the input facts or examples.
+Use double braces around each value reference in reason, including {{f1}}
+for the candidate. Cite a distrust percentile, trend and Intel evidence.
+Every placeholder used in reason must have its bare ID in cited_fact_ids.
+Every listed ID must appear in reason. No extra IDs, no missing IDs.
+List each ID once even if its placeholder occurs more than once.
+Never write literal digits, percentages, currency, actions containing digits
+or creator IDs in reason. Return one JSON object.
+Paired example for the reason and its complete citation list:
+"reason": "Limit {{f1}} because distrust {{f2}} outweighs growth {{f6}} and expected views {{f8}}.",
+"cited_fact_ids": ["f1", "f2", "f6", "f8"]
+If adding a signal such as {{f12}} to the reason, also add its bare ID to
+the list. Omit all unused facts from the list.
 
 Use agents as a field-to-fact map. Read values only from facts. Higher log growth,
 lower rank and higher expected views favor buying. Weigh downside and interval
 width against distrust and avoidance. A strongest signal describes relative rank,
 not proof of misconduct. Explain the tradeoff. Cite Intel, Trend and Audit facts
-when available. Use only placeholders like {{f12}} for values in prose.
+when available. Check exact equality of both sets before returning.
 """
 
 def resolve(adapter,facts,validate,safe):
     payload=dict(agents={k:v for k,v in FIELDS.items() if v in facts},facts=facts)
     key,prompt=request_key('resolver',payload,PROMPT)
+    # A repaired prompt has its own receipt key. Match the exact authorized
+    # variant and revalidate the reply against this candidate before use.
+    variants={prompt:key}
+    for hint in REPAIRS.values():
+        repair_key,repair_prompt=request_key('resolver',dict(payload,repair=hint),PROMPT)
+        variants[repair_prompt]=repair_key
     replayed=False
     if not adapter.live and not getattr(adapter,'offline',False):
         path=Path('work/gemini_resolver.jsonl')
@@ -38,8 +52,8 @@ def resolve(adapter,facts,validate,safe):
             for line in reversed(path.read_bytes().splitlines()):
                 try:
                     row=json.loads(line)
-                    if row['prompt']==prompt and row['model']==config['model'] and row['receipt']['mode']=='live':
-                        if row['receipt']['key']!=key or row['receipt']['error']:
+                    if row['prompt'] in variants and row['model']==config['model'] and row['receipt']['mode']=='live':
+                        if row['receipt']['key']!=variants[row['prompt']] or row['receipt']['error']:
                             continue
                         adapter.cache[key]=dict(response=row['response'],usage=row['usage'])
                         replayed=True

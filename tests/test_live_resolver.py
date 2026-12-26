@@ -92,6 +92,39 @@ class ResolverTests(unittest.TestCase):
         self.assertIn('TimeoutError',output.getvalue())
         self.assertNotIn('mock-private-value',output.getvalue()+(self.folder/'stage7_calls.jsonl').read_text())
 
+    def test_exact_citations_and_corrective_replay(self):
+        # The repeated signal counts once. Neither creator_id nor action is prose.
+        facts=candidate()
+        good=reply()
+        good['reason']+=' Consider {{f12}}.'
+        for cited in (good['cited_fact_ids'][:-1],good['cited_fact_ids']+['f3']):
+            bad=json.dumps(dict(good,cited_fact_ids=cited))
+            a=Adapter(provider=lambda *_:(bad,{}),cache={})
+            self.assertTrue(ruling(a,facts)['fallback'])
+            self.assertEqual(a.events[0]['error'],'ValueError: citation_mismatch')
+
+        prompts=[]
+        def fake_gemini(prompt,timeout):
+            prompts.append(json.loads(prompt))
+            return (bad if len(prompts)==1 else json.dumps(good)),{}
+        with patch('src.llm.adapter.gemini',fake_gemini):
+            a=Adapter(provider=fake_gemini,cache={},recording=True)
+            decision=ruling(a,facts)
+        self.assertFalse(decision.get('fallback'))
+        self.assertEqual([e['error'] for e in a.events],['ValueError: citation_mismatch',None])
+        self.assertNotEqual(a.events[0]['key'],a.events[1]['key'])
+        self.assertEqual(len(prompts),2)
+        hint=prompts[1]['input'].pop('repair')
+        self.assertIn('citation_mismatch',hint)
+        self.assertIn('cited_fact_ids',hint)
+        self.assertIn('{{fN}}',hint)
+        self.assertEqual(prompts[0],prompts[1])
+        self.assertIn('Only reason counts',prompts[0]['instruction'])
+        with patch.dict(os.environ,{'LIVE_LLM':'0'}),patch('src.llm.semantic.Path',lambda path:self.folder/Path(path).name):
+            replay=Adapter(cache={})
+            self.assertEqual(ruling(replay,facts)['rendered'],decision['rendered'])
+            self.assertEqual(replay.events[-1]['mode'],'cache')
+
     def test_interactive_shared_budget(self):
         clock=[0.]
         attempts=[]

@@ -136,6 +136,24 @@ class ResolverError(ValueError):
 ACTIONS=('keep','cap_1','exclude')
 
 
+# Never construct repair requests from provider text or exception messages.
+REPAIRS={
+    'invalid_fields':'invalid_fields: Return exactly the four required fields.',
+    'invalid_creator_id':'invalid_creator_id: Copy facts.f1 verbatim into creator_id.',
+    'invalid_action':'invalid_action: Select an action from the schema enum.',
+    'invalid_reason':'invalid_reason: Write a short grounded string in reason.',
+    'ungrounded_reason':'ungrounded_reason: Use only allowed placeholders for creators and quantities in reason.',
+    'citation_mismatch':(
+        'citation_mismatch: Read only reason. Set cited_fact_ids to exactly the distinct '
+        'bare IDs from its {{fN}} placeholders. No missing or unused IDs.'),
+    'invalid_fact_id':'invalid_fact_id: Use only fact keys present in facts.',
+    'raw_digit_in_text':'raw_digit_in_text: Replace every quantity in reason with a supplied {{fN}} placeholder.',
+    'missing_agent_citations':'missing_agent_citations: Cite Intel, Trend and Audit in both reason and cited_fact_ids.',
+    'missing_required_citations':'missing_required_citations: Cite the creator and audit percentile in both fields.',
+    'invalid_json':'invalid_json: Return one complete JSON object with all required fields.',
+}
+
+
 def resolver_schema(facts):
     fields={
         'creator_id':dict(type='STRING',enum=[facts['f1']]),
@@ -143,7 +161,8 @@ def resolver_schema(facts):
         'cited_fact_ids':dict(type='ARRAY',items=dict(type='STRING',enum=sorted(facts))),
         'reason':dict(type='STRING',description='Use {{fN}} tokens for every cited value. No literal digits or percentages in prose.')
     }
-    return dict(type='OBJECT',properties=fields,required=list(fields))
+    return dict(type='OBJECT',properties=fields,required=list(fields),
+                propertyOrdering=['creator_id','action','reason','cited_fact_ids'])
 
 
 def ruling(adapter,facts):

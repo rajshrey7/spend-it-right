@@ -34,32 +34,30 @@ def title_shift(rows):
     return float(shift)
 
 def local_lift(days,values):
-    # Slide by calendar day. Sample up to 31 equally spaced post ranks per segment
-    # so highly active channels cannot create an unbounded window matrix.
     starts=np.arange(days[0]-13,days[-1]+1)
     a,b,c,e=(np.searchsorted(days,starts+offset) for offset in (-42,0,14,56))
     n=c-b
-    keep=(n>=2)&(b-a>=2)&(e-c>=2)
+    keep=(n>=2)&(e-a-n>=4)
     if not np.any(keep):return 0.
     a,b,c,e,n=(v[keep] for v in (a,b,c,e,n))
+    # Sample uniform ranks for busy channels, preserving both endpoints.
     def sample(left,right):
         offsets=(right-left-1)[:,None]*np.linspace(0,1,31)
-        return values[left[:,None]+np.rint(offsets).astype(int)]
+        return values[np.minimum(left[:,None]+np.rint(offsets).astype(int),len(values)-1)]
     before,inside,after=sample(a,b),sample(b,c),sample(c,e)
     left=np.median(before,axis=1);right=np.median(after,axis=1)
-    low=np.quantile(inside,.25,axis=1)
-    spread=np.median(np.abs(np.column_stack((before-left[:,None],after-right[:,None]))),axis=1)
-    lift=np.maximum(0,low-np.maximum(left,right))
-    # Favor the stipulated step size over arbitrary extremes. A separate strong
-    # excursion is evidence that bursts are ordinary for this creator.
-    step=math.log(5)
-    middle=np.median(inside,axis=1)-(left+right)/2
-    agreement=np.exp(-abs(middle-step)/(.55+spread))
-    contrast=np.minimum(step,lift)*agreement/(.35+spread)*np.sqrt(np.minimum(n,6)/6)
-    best=int(np.argmax(contrast))
-    independent=abs(starts[keep]-starts[keep][best])>=28
-    typical_peak=contrast[independent].max(initial=0.)
-    return float(contrast[best]/(.45+typical_peak))
+    baseline=np.maximum(np.where(b>a,left,-np.inf),np.where(e>c,right,-np.inf))
+    # At a boundary extrapolate the available flank's two half-block medians.
+    for mask,block,direction in ((b==a,after,-1),(e==c,before,1)):
+        slope=np.median(block[mask,16:],axis=1)-np.median(block[mask,:15],axis=1)
+        baseline[mask]+=np.maximum(0,direction*slope*4/3)
+    def mad(block,center):return np.median(abs(block-center[:,None]),axis=1)
+    noise=((b-a)*mad(before,left)+(e-c)*mad(after,right))/(e-a-n)
+    scale=np.maximum(.30,1.4826*noise)
+    lift=(np.median(inside,axis=1)-baseline)/scale
+    fraction=np.mean(inside>baseline[:,None]+.5*scale[:,None],axis=1)
+    # Bound outlier influence and reward a majority of elevated posts.
+    return float(np.max(np.minimum(4.,lift)*np.sqrt(n)*np.maximum(0.,2*fraction-1),initial=0.))
 
 def hole_score(days,lo,hi):
     dates=np.unique(days)
@@ -98,11 +96,22 @@ def run():
     reference=np.sort([signals(old,begin,early) for rows in histories.values() if len(old:=[r for r in rows if r[0]<early])>=10],axis=0)
     def score(rows):
         return max(np.searchsorted(reference[:,j],v,side='left')/len(reference) for j,v in enumerate(signals(rows,begin,end)))
+    cases=json.loads((out/'auditor_misses.json').read_text())['results']['spike']
+    aliases={f'C{i:04d}':ch for i,ch in enumerate(sorted(histories),1)}
+    replay=[]
+    seed=0
     clean={k:score(rows) for k,rows in histories.items()}
     def evaluate(edited,truth):
         # The same score function runs on every presented history. Reuse an exact clean copy's score.
         scores={k:clean[k] if rows==histories[k] else score(rows) for k,rows in edited.items()}
         flags=sorted(scores,key=lambda k:(-scores[k],k))[:10]
+        nonlocal seed
+        for case in cases:
+            if case['seed']!=seed:continue
+            ch=aliases[case['creator']]
+            assert truth[ch]=='spike'
+            replay.append(dict(seed=seed,creator=case['creator'],caught=ch in flags))
+        seed+=1
         found=Counter(truth[k] for k in flags if k in truth)
         return dict(total=sum(found.values()),**{k:found[k] for k in ('spike','deletion','swap')})
     draws=audit(histories,draws_count=100,evaluate=evaluate)
@@ -116,6 +125,7 @@ def run():
     ci={method:{name:interval([getter(r)[name] for r in draws]) for name in ('total','spike','deletion','swap')} for method,getter in [('jump',lambda r:r),('auditor',lambda r:r['detectors'])]}
     prior=json.loads((out/'auditor_original.json').read_text())['results']['draws']
     assert all(all(a[k]==b[k] for k in ('seed','total','spike','deletion','swap')) for a,b in zip(draws,prior)) and len(prior)==len(draws)==100
-    report('auditor.json',dict(summary=summary,draws=draws,ci95=ci,paired_gain_ci=interval(diff),gain_over_original_ci=interval([a['detectors']['total']-b['detectors']['total'] for a,b in zip(draws,prior)]),clean_reference=len(reference)))
+    assert len(replay)==10
+    report('auditor.json',dict(original_spike_cases=replay,summary=summary,draws=draws,ci95=ci,paired_gain_ci=interval(diff),gain_over_original_ci=interval([a['detectors']['total']-b['detectors']['total'] for a,b in zip(draws,prior)]),clean_reference=len(reference)))
     print(summary)
 if __name__=='__main__':run()

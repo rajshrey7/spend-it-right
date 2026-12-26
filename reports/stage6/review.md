@@ -51,7 +51,7 @@ Each of 100 matched draws contains three spikes, three deletions and four swaps 
 | Method | Spikes | Deletions | Swaps | Hits | False positives |
 |---|---:|---:|---:|---:|
 | jump | 0.57 | 0.54 | 1.11 | 2.22 | 7.78 |
-| auditor | 0.61 | 2.33 | 2.86 | 5.80 | 4.20 |
+| auditor | 0.47 | 2.29 | 2.89 | 5.65 | 4.35 |
 
 The revised Auditor missed the 6/10 development gate. The same development draws informed the revision. See auditor.json for seed-bootstrap intervals and auditor_misses.json for the original missed cases. The final seeds remain sealed.
 

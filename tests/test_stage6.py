@@ -5,6 +5,17 @@ from stage6.auditor import signals
 from stage6.data import tags
 
 class Stage6Guards(unittest.TestCase):
+    def test_boxcar_edges_and_duration(self):
+        from stage6.auditor import local_lift
+        days=np.arange(100)
+        def scan(start,count,height):
+            values=np.zeros(100)
+            values[start:start+count]=height
+            return local_lift(days,values)
+        self.assertEqual(scan(42,1,12),0)
+        self.assertGreater(scan(42,14,np.log(5)),scan(42,2,12))
+        for pos in (0,86):
+            self.assertGreater(scan(pos,14,3),scan(pos,14,1))
     def test_sustained_local_lift(self):
         from stage6.auditor import local_lift
         days=np.arange(180)

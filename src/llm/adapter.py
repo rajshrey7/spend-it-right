@@ -33,8 +33,14 @@ def decode(raw):
     return json.loads(match[1] if match else raw)
 
 def gemini(prompt,timeout):
-    from src.llm.language import BRIEF_SCHEMA
-    extra={'responseSchema':BRIEF_SCHEMA} if json.loads(prompt).get('task')=='brief' else {}
+    from src.llm.language import BRIEF_SCHEMA,resolver_schema
+    request=json.loads(prompt)
+    extra={}
+    if request['task']=='brief':
+        extra['responseSchema']=BRIEF_SCHEMA
+    elif request['task']=='resolver':
+        payload=request['input']
+        extra['responseSchema']=resolver_schema(payload.get('facts',payload))
     obj=generate_raw(prompt,timeout,extra)
     return ''.join(p.get('text','') for p in obj.get('candidates',[{}])[0].get('content',{}).get('parts',[]) if not p.get('thought')),obj.get('usageMetadata',{})
 
@@ -44,21 +50,30 @@ def charge(usage):
                Decimal(str(config['usd_per_output_token_including_thoughts']))*(usage['candidatesTokenCount']+usage.get('thoughtsTokenCount',0)))
 
 class Adapter:
-    def __init__(self,offline=False,provider=gemini,cache=None):
+    def __init__(self,offline=False,provider=gemini,cache=None,*,recording=False,budget_seconds=4):
         self.live=not offline and os.getenv('LIVE_LLM')=='1' and bool(os.getenv('GEMINI_API_KEY','').strip())
         self.cache={} if offline else (json.loads(cache_path.read_text()) if cache is None else cache)
         self.provider=provider
         self.events=[]
-        self.deadline=time.monotonic()+4
+        self.semantic={}
+        self.offline=offline
+        # The recorder makes sequential private calls. The web budget stays shared.
+        self.recording=recording
+        self.deadline=time.monotonic()+budget_seconds
     def ask(self,task,payload,instruction,validate,fallback,retries=0):
+        from src.llm.language import ResolverError,REPAIRS
+        collect=self.recording and task=='resolver'
+        if collect:
+            retries=1
         for attempt in range(retries+1):
             key,prompt=request_key(task,payload,instruction)
             start=time.monotonic()
             source='offline'; usage={}; error=None
             try:
-                if self.live and start<self.deadline and os.environ.get('GEMINI_API_KEY'):
+                if self.live and (collect or start<self.deadline) and os.environ.get('GEMINI_API_KEY'):
                     source='live'
-                    raw,usage=self.provider(prompt,min(config['timeout_seconds'],self.deadline-start))
+                    timeout=12 if collect else min(config['timeout_seconds'],self.deadline-start)
+                    raw,usage=self.provider(prompt,timeout)
                 elif not self.live and task=='brief' and key not in self.cache:
                     # Reuse only exact historical inputs. Validate again with the current schema.
                     from src.llm.language import OLD_BRIEF
@@ -73,10 +88,22 @@ class Adapter:
                     raw=entry['response'];usage=entry.get('usage',{})
                 else:break
                 value=validate(decode(raw))
+                if task=='resolver' and source=='live' and 'agents' in payload and self.provider is gemini:
+                    self.semantic[key]=dict(prompt=prompt,response=raw,usage=usage,model=config['model'])
                 return value
             except Exception as exc:
-                error=type(exc).__name__
-                payload=dict(payload,repair='Correct invalid response according to schema')
+                if isinstance(exc,ResolverError):
+                    error='ValueError: '+exc.code
+                elif isinstance(exc,json.JSONDecodeError):
+                    error='ValueError: invalid_json'
+                else:
+                    error=type(exc).__name__
+                if task=='resolver' and isinstance(exc,ValueError):
+                    code='invalid_json' if isinstance(exc,json.JSONDecodeError) else getattr(exc,'code',None)
+                    hint=REPAIRS.get(code,'validation_failed: Regenerate the ruling under the supplied schema.')
+                    payload=dict(payload,repair=hint)
+                elif not collect:
+                    payload=dict(payload,repair='Correct invalid response according to schema')
             finally:
                 self.log(task,key,source,usage,start,error,attempt)
         if source!='offline':self.log(task,key,'offline',{},time.monotonic(),None,attempt)
@@ -88,4 +115,8 @@ class Adapter:
                    usage=usage,elapsed_ms=round((time.monotonic()-start)*1000,4),
                    original_usd=charge(usage),incremental_usd=charge(usage) if source=='live' else '0')
         self.events.append(event)
+        if key in self.semantic and source=='live' and not error:
+            record=dict(self.semantic[key],receipt=event)
+            with lock,Path('work/gemini_resolver.jsonl').open('a',encoding='utf8') as dst:
+                dst.write(json.dumps(record)+'\n')
         with lock,Path('work/stage7_calls.jsonl').open('a') as f:f.write(json.dumps(event)+'\n')

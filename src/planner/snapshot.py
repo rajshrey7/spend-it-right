@@ -31,14 +31,16 @@ def stream(ids,columns):
 
 from src.intel import boost
 
-def state(history,d,rich=True):
+def state(history,d,rich=True,delay=lag):
     days=np.array([r[0] for r in history])
-    visible,prior=histories((days,history),d,10,True)
+    end_visible=int(np.searchsorted(days,d-delay))
+    visible=history[max(0,end_visible-10):end_visible]
+    prior=history[:np.searchsorted(days,d)]
     if len(visible)<10 or sum(r[0]>=d-28 for r in prior[-30:])<3:return None
     x=features(visible,prior[-56:],d)
     x[9:12]=[sum(r[0]>=d-w for r in prior) for w in (7,28,56)]
     if rich:
-        recent,_=histories((days,history),d,20,True)
+        recent=history[max(0,end_visible-20):end_visible]
         x.extend(boost.history(recent,d))
     return dict(x=x,u=median(r[2] for r in visible),counts=publication_counts(days,d))
 

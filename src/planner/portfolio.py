@@ -13,7 +13,7 @@ def snapshots():
     from src.planner.integrity import load_snapshot
     return load_snapshot('scenarios.json')
 
-def simulate(order,history,seed=42,draws=2000):
+def simulate(order,history,seed=42,draws=2000,target=None):
     totals=np.zeros(draws)
     for ch,k in sorted(order.items()):
         r=history['details'][ch]
@@ -26,7 +26,10 @@ def simulate(order,history,seed=42,draws=2000):
         views=np.maximum(0.,r['location']*rng.choice(errors,(draws,k))-1)
         totals+=(views*publishes).sum(axis=1)
     p10,p90=np.quantile(totals,[.10,.90])
-    return dict(p10=round(p10),p90=round(p90),seed=seed,draws=draws,
+    threshold=float(p10 if target is None else target)
+    tail=np.sort(totals)[:max(1,draws//10)]
+    return dict(target=threshold,downside=float(np.mean(totals<threshold)),es=float(tail.mean()),
+                shortfall=float(np.maximum(threshold-tail,0).mean()),p10=round(p10),p90=round(p90),seed=seed,draws=draws,
                 latest_label=history['last'],source=history['source'],group_sizes=list(map(len,history['groups'])),
                 assumption='Nested slots per creator, independent creators and conditional residual draws. Empirical simulation. Five of ten full Stage 9A tuning plans were inside the range. No coverage guarantee.')
 
@@ -67,7 +70,7 @@ def alternatives(pool,budget,limits,forced,target,large):
                 count-=int(k>0);big-=is_large;spent-=cost*abs(k)
         yield float(block.max()+v),order
 
-def flips(pool,order,budget,limits,forced,history,large,ledger,solve):
+def flips(pool,order,budget,limits,forced,history,large,ledger,solve,risk=.10):
     def objective(allocation):
         return sum(pool[k]['scores'][n-1] for k,n in allocation.items())
     optimum=objective(order)
@@ -84,14 +87,14 @@ def flips(pool,order,budget,limits,forced,history,large,ledger,solve):
         item.update(posts=allocation[ch],loss=max(0.,optimum-best),displaced={k:v-allocation.get(k,0) for k,v in order.items() if allocation.get(k,0)<v},
                     spend_change={k:(allocation.get(k,0)-order.get(k,0))*pool[k]['person'][1] for k in sorted(set(allocation)|set(order)) if allocation.get(k,0)!=order.get(k,0)})
         p=history['details'][ch]['prob']
-        candidates=[(max(0.,optimum-v)/(.10*sum(p[:a[ch]])),a[ch]) for v,a in choices if sum(p[:a[ch]])>0]
+        candidates=[(max(0.,optimum-v)/(risk*sum(p[:a[ch]])),a[ch]) for v,a in choices if sum(p[:a[ch]])>0]
         item['lower_change']=None
         if candidates:
             delta,k=min(candidates)
             room=(r['expected'][0]-r['low'][0])/p[0]
             if delta<=room:
                 def enters(change):
-                    return max(v+.10*sum(p[:o[ch]])*change for v,o in choices)>optimum
+                    return max(v+risk*sum(p[:o[ch]])*change for v,o in choices)>optimum
                 eps=max(.01,delta*1e-6)
                 assert not enters(delta-eps) and enters(delta+eps)
                 item.update(lower_change=delta,break_even_lower=r['low'][0]/p[0]+delta,threshold_posts=k)

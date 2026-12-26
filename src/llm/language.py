@@ -126,17 +126,80 @@ def explain(adapter,facts,template):
         return ground(obj['text'],facts)
     return adapter.ask('why',facts,WHY,validate,lambda:ground(template,facts),1)
 
+class ResolverError(ValueError):
+    # Only internal, fixed diagnostic codes may leave the validator.
+    def __init__(self,code):
+        self.code=code
+        super().__init__(code)
+
+
+ACTIONS=('keep','cap_1','exclude')
+
+
+# Never construct repair requests from provider text or exception messages.
+REPAIRS={
+    'invalid_fields':'invalid_fields: Return exactly the four required fields.',
+    'invalid_creator_id':'invalid_creator_id: Copy facts.f1 verbatim into creator_id.',
+    'invalid_action':'invalid_action: Select an action from the schema enum.',
+    'invalid_reason':'invalid_reason: Write a short grounded string in reason.',
+    'ungrounded_reason':'ungrounded_reason: Use only allowed placeholders for creators and quantities in reason.',
+    'citation_mismatch':(
+        'citation_mismatch: Read only reason. Set cited_fact_ids to exactly the distinct '
+        'bare IDs from its {{fN}} placeholders. No missing or unused IDs.'),
+    'invalid_fact_id':'invalid_fact_id: Use only fact keys present in facts.',
+    'raw_digit_in_text':'raw_digit_in_text: Replace every quantity in reason with a supplied {{fN}} placeholder.',
+    'missing_agent_citations':'missing_agent_citations: Cite Intel, Trend and Audit in both reason and cited_fact_ids.',
+    'missing_required_citations':'missing_required_citations: Cite the creator and audit percentile in both fields.',
+    'invalid_json':'invalid_json: Return one complete JSON object with all required fields.',
+}
+
+
+def resolver_schema(facts):
+    fields={
+        'creator_id':dict(type='STRING',enum=[facts['f1']]),
+        'action':dict(type='STRING',enum=list(ACTIONS)),
+        'cited_fact_ids':dict(type='ARRAY',items=dict(type='STRING',enum=sorted(facts))),
+        'reason':dict(type='STRING',description='Use {{fN}} tokens for every cited value. No literal digits or percentages in prose.')
+    }
+    return dict(type='OBJECT',properties=fields,required=list(fields),
+                propertyOrdering=['creator_id','action','reason','cited_fact_ids'])
+
+
 def ruling(adapter,facts):
     def validate(obj):
-        require(set(obj)=={'creator_id','action','cited_fact_ids','reason'})
-        require(obj['creator_id']==facts['f1'] and obj['action'] in ('keep','cap_1','exclude'))
+        if not isinstance(obj,dict) or set(obj)!={'creator_id','action','cited_fact_ids','reason'}:
+            raise ResolverError('invalid_fields')
+        if obj['creator_id']!=facts['f1']:
+            raise ResolverError('invalid_creator_id')
+        if obj['action'] not in ACTIONS:
+            raise ResolverError('invalid_action')
         cites=obj['cited_fact_ids']
-        require(isinstance(cites,list) and 'f1' in cites and set(cites)<=facts.keys() and set(cites)&{'f2','f3','f4'})
-        require(set(TOKEN.findall(obj['reason']))==set(cites))
-        return dict(**obj,rendered=ground(obj['reason'],facts,cites))
+        if not isinstance(cites,list) or not all(isinstance(i,str) and i in facts for i in cites):
+            raise ResolverError('invalid_fact_id')
+        if 'f1' not in cites or not set(cites).intersection(('f2','f3','f4')):
+            raise ResolverError('missing_required_citations')
+        reason=obj['reason']
+        if not isinstance(reason,str):
+            raise ResolverError('invalid_reason')
+        tokens=set(TOKEN.findall(reason))
+        if not tokens<=facts.keys():
+            raise ResolverError('invalid_fact_id')
+        if any(c.isdigit() for c in TOKEN.sub('',reason)):
+            raise ResolverError('raw_digit_in_text')
+        if tokens!=set(cites):
+            raise ResolverError('citation_mismatch')
+        try:
+            rendered=ground(reason,facts,cites)
+        except ValueError as exc:
+            raise ResolverError('ungrounded_reason') from exc
+        return dict(**obj,rendered=rendered)
     def safe():
         if 'f2' not in facts:
             return dict(validate(dict(creator_id=facts['f1'],action='cap_1',cited_fact_ids=['f1','f3','f4'],reason='Limit {{f1}} given relevance {{f3}} and avoidance {{f4}}.')),fallback=True)
         return dict(validate(dict(creator_id=facts['f1'],action='cap_1',cited_fact_ids=['f1','f2','f3','f4'],reason='Limit {{f1}} given distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.')),fallback=True)
+    from src.llm.adapter import Adapter
+    if 'f12' in facts and isinstance(adapter,Adapter) and type(adapter).ask is Adapter.ask:
+        from src.llm.semantic import resolve
+        return resolve(adapter,facts,validate,safe)
     return adapter.ask('resolver',facts,RULE,validate,safe)
 

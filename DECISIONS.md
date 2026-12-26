@@ -128,3 +128,11 @@ Promote **9A only** on main from adac5e0. Preserve the Stage 5 reference under w
 * **Reject 9C.** The bin-boundary experiment alone gave 33,642,361 views versus 33,860,000 previously. Combining the bin change and shrinkage gave 34,659,769, a gain of 799,769 with paired 95% interval [-278,412, 1,877,950] and unchanged 3/10 portfolio coverage. Keep the original publication bins, risk penalty 0.10 and allocation objective. Only the Plan inputs and their derived estimates change.
 
 No release tag or final evaluation is authorized by this promotion.
+
+## Stage 10 experiment | 2026-12-27
+
+Shreyansh requested development-only sensitivity, evidence-led review, scenarios and risk reporting on exp/stage10-ux-agents from cb0cdbb. Use the existing Stage 9A weights and the Stage 6 auditor (5.80 vs corrected jump 2.12). The original lag is seven days. Stress 14 and 21 days at inference with identical dates, training and forecast models. At 14 days and INR 600,000 the full plan lost 422,869 views to the usual-result planner. See reports/stage10/summary.md for every omission. Coverage remains exploratory at five of ten tuning portfolios.
+
+For comparable historical decisions use MatchedReview in each full arm. The interactive semantic resolver uses first-slot publication-weighted scenarios, rank among all eligible creators, current distrust and its strongest reference signal, and relevance/avoidance. Counterfactuals relax one ruling holding all other actions fixed. Before and after compare complete allocations, so redistribution can move a kept creator. Risk preference is a user scenario only. The default 10% penalty remains the official comparison. The UI offers 25% and the parser accepts 50% for stress. Recompute the same objective and break-even sensitivities under the selected penalty. All plans still require human approval.
+
+Stage 10 is pending review. Gemini recording uses the development-only private receipt store. A semantic prompt test uses a synthetic provider. Live receipts require credentials.

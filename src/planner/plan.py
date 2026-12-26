@@ -52,8 +52,11 @@ def solve(pool,budget,limits,forced):
 def concern(r):
     return r['distrust']>=.9 or .40<=r['fit']<=.45 or .07<=r['avoid']<=.10
 
-def plan(ds,brief,adapter,limits=None,forced=(),enabled=True,source=None,diagnostics=True,trend_enabled=True,audit_enabled=True):
+def plan(ds,brief,adapter,limits=None,forced=(),enabled=True,source=None,diagnostics=True,trend_enabled=True,audit_enabled=True,risk=.10):
     context=pools[ds] if source is None else source
+    require(risk in (.10,.25,.50))
+    if risk!=.10:
+        context={ch:dict(r,scores=[e-risk*(e-l) for e,l in zip(r['expected'],r['low'])]) for ch,r in context.items()}
     limits=limits or LIMITS
     budget=brief['budget_inr']
     require((source is not None or ds in pools) and type(budget)==int and 0<budget<=10**10)
@@ -82,10 +85,19 @@ def plan(ds,brief,adapter,limits=None,forced=(),enabled=True,source=None,diagnos
         for ch in sorted(pool,key=lambda k:(-pool[k][metric],k))[:10]:
             pool[ch].setdefault('priority',[]).append(metric)
     if enabled:
+        ranks={k:i for i,k in enumerate(sorted(pool,key=lambda k:(-pool[k]['trend'],k)),1)}
+        evidence=Path('snapshot/agent_signals.json') if Path('snapshot/agent_signals.json').exists() else Path('work/agent_signals.json')
+        signals={}
+        if diagnostics and source is None and evidence.exists():
+            signals=json.loads(evidence.read_bytes()).get(ds,{})
+        reviewed=dict(pool)
         for ch,r in list(pool.items()):
             if not audit_enabled:r['distrust']=0.
             if not r.get('priority') or not concern(r):continue
             facts={'f1':ch,'f2':format(r['distrust'],'.3%'),'f3':format(r['fit'],'.3%'),'f4':format(r['avoid'],'.3%'),'f5':r['value'],'f6':r['trend']}
+            if diagnostics and source is None and trend_enabled and audit_enabled:
+                facts.update(f7=ranks[ch],f8=r['expected'][0],f9=r['low'][0],f10=r['upper'][0],
+                             f11=r['upper'][0]-r['low'][0],f12=signals.get(ch,'Signal unavailable'))
             if not trend_enabled:facts.pop('f6')
             if not audit_enabled:facts.pop('f2')
             i=len(adapter.events)
@@ -116,12 +128,23 @@ def plan(ds,brief,adapter,limits=None,forced=(),enabled=True,source=None,diagnos
     result=dict(date=ds,brief=brief,limits=limits,forced=sorted(forced),rules='outside default rules' if outside else 'default rules',note=NOTE,eligible=len(pool),facts=facts,items=items,reasons=reasons,ledger=ledger,changes=changes,moved_inr=sum(max(0,v) for v in changes.values()),unspent_change=-sum(changes.values()),spent=sum(r[1]*cost(r[0]) for r in items),expected=sum(pool[ch]['expected'][n-1] for ch,n in after.items()))
     if diagnostics:
         history=snapshots()[ds]
-        result['range']=simulate(after,history)
+        result['range']=simulate(after,history,target=result['expected'])
+        result['risk']=risk
+        result['exposure']=sum(cost(ch)*n*context[ch]['distrust'] for ch,n in after.items())/result['spent']
+        result['concentration']=max(cost(ch)*n for ch,n in after.items())/result['spent']
+        for rec in ledger:
+            key=rec['creator_id']
+            relaxed=dict(pool)
+            relaxed[key]=dict(reviewed[key],scores=reviewed[key]['uncapped'])
+            alt=solve(relaxed,budget,limits,forced) if rec['action']!='keep' else after
+            rec['without']={k:v for k,v in alt.items() if v}
+            rec['reallocated']=sum(max(0,cost(k)*(alt[k]-after[k])) for k in alt)
+            rec['counter_delta']={k:cost(k)*(alt[k]-after[k]) for k in sorted(set(alt)|set(after)) if alt[k]!=after[k]}
         result['range']['label']='Exploratory simulation. Stage 9A covered 5/10 tuning plans, with 69/104 selected posts below the conditional median. Stage 5 reference: 3/10 covered and 92/115 below.'
         result['creator_estimates']={ch:dict(expected_views=v,lower_views=l,upper_views=u)
                                      for ch,n,c,v,f,l,u in items}
         result['estimate_method']='Publication-weighted q10 and q90 scenarios. The mean can exceed q90. No coverage guarantee.'
-        result['flips']=flips(pool,after,budget,limits,forced,history,params['large'],ledger,solve)
+        result['flips']=flips(pool,after,budget,limits,forced,history,params['large'],ledger,solve,risk)
     result['version']=hashlib.sha256(json.dumps(result,sort_keys=True).encode()).hexdigest()[:16]
     return result
 

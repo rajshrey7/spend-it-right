@@ -1,0 +1,631 @@
+{
+  "columns": [
+    "full",
+    "planner",
+    "followers"
+  ],
+  "rows": [
+    {
+      "delay": 7,
+      "budget": 600000,
+      "dates": [
+        "2019-06-10",
+        "2019-06-17",
+        "2019-06-24",
+        "2019-07-01",
+        "2019-07-08"
+      ],
+      "views": [
+        [
+          1978987,
+          2109028,
+          306812
+        ],
+        [
+          2954018,
+          1620280,
+          485241
+        ],
+        [
+          2564746,
+          2520864,
+          476633
+        ],
+        [
+          1747333,
+          1882580,
+          310923
+        ],
+        [
+          1651367,
+          1402606,
+          516465
+        ]
+      ],
+      "total": [
+        10896451,
+        9535358,
+        2096074
+      ],
+      "omit": [
+        [
+          8917464,
+          7426330,
+          1789262
+        ],
+        [
+          7942433,
+          7915078,
+          1610833
+        ],
+        [
+          8331705,
+          7014494,
+          1619441
+        ],
+        [
+          9149118,
+          7652778,
+          1785151
+        ],
+        [
+          9245084,
+          8132752,
+          1579609
+        ]
+      ]
+    },
+    {
+      "delay": 7,
+      "budget": 1000000,
+      "dates": [
+        "2019-06-10",
+        "2019-06-17",
+        "2019-06-24",
+        "2019-07-01",
+        "2019-07-08"
+      ],
+      "views": [
+        [
+          3018022,
+          4742703,
+          936718
+        ],
+        [
+          2998287,
+          3119227,
+          1689339
+        ],
+        [
+          4193596,
+          4629187,
+          1445474
+        ],
+        [
+          10048096,
+          3830668,
+          947741
+        ],
+        [
+          9682480,
+          4334869,
+          13375741
+        ]
+      ],
+      "total": [
+        29940481,
+        20656654,
+        18395013
+      ],
+      "omit": [
+        [
+          26922459,
+          15913951,
+          17458295
+        ],
+        [
+          26942194,
+          17537427,
+          16705674
+        ],
+        [
+          25746885,
+          16027467,
+          16949539
+        ],
+        [
+          19892385,
+          16825986,
+          17447272
+        ],
+        [
+          20258001,
+          16321785,
+          5019272
+        ]
+      ]
+    },
+    {
+      "delay": 14,
+      "budget": 600000,
+      "dates": [
+        "2019-06-10",
+        "2019-06-17",
+        "2019-06-24",
+        "2019-07-01",
+        "2019-07-08"
+      ],
+      "views": [
+        [
+          2037343,
+          2195638,
+          306812
+        ],
+        [
+          1580655,
+          1620280,
+          485241
+        ],
+        [
+          1770050,
+          2319916,
+          476633
+        ],
+        [
+          2485744,
+          1930331,
+          310923
+        ],
+        [
+          1172110,
+          1402606,
+          516465
+        ]
+      ],
+      "total": [
+        9045902,
+        9468771,
+        2096074
+      ],
+      "omit": [
+        [
+          7008559,
+          7273133,
+          1789262
+        ],
+        [
+          7465247,
+          7848491,
+          1610833
+        ],
+        [
+          7275852,
+          7148855,
+          1619441
+        ],
+        [
+          6560158,
+          7538440,
+          1785151
+        ],
+        [
+          7873792,
+          8066165,
+          1579609
+        ]
+      ]
+    },
+    {
+      "delay": 14,
+      "budget": 1000000,
+      "dates": [
+        "2019-06-10",
+        "2019-06-17",
+        "2019-06-24",
+        "2019-07-01",
+        "2019-07-08"
+      ],
+      "views": [
+        [
+          3148222,
+          3159495,
+          936718
+        ],
+        [
+          3308054,
+          4350391,
+          1689339
+        ],
+        [
+          3163555,
+          4184728,
+          1445474
+        ],
+        [
+          10602862,
+          3830668,
+          947741
+        ],
+        [
+          9730059,
+          3291051,
+          13375741
+        ]
+      ],
+      "total": [
+        29952752,
+        18816333,
+        18395013
+      ],
+      "omit": [
+        [
+          26804530,
+          15656838,
+          17458295
+        ],
+        [
+          26644698,
+          14465942,
+          16705674
+        ],
+        [
+          26789197,
+          14631605,
+          16949539
+        ],
+        [
+          19349890,
+          14985665,
+          17447272
+        ],
+        [
+          20222693,
+          15525282,
+          5019272
+        ]
+      ]
+    },
+    {
+      "delay": 21,
+      "budget": 600000,
+      "dates": [
+        "2019-06-10",
+        "2019-06-17",
+        "2019-06-24",
+        "2019-07-01",
+        "2019-07-08"
+      ],
+      "views": [
+        [
+          3906662,
+          3964759,
+          306812
+        ],
+        [
+          1647416,
+          2001337,
+          485241
+        ],
+        [
+          3449666,
+          2319916,
+          476633
+        ],
+        [
+          1693884,
+          1940981,
+          310923
+        ],
+        [
+          1970765,
+          1456973,
+          516465
+        ]
+      ],
+      "total": [
+        12668393,
+        11683966,
+        2096074
+      ],
+      "omit": [
+        [
+          8761731,
+          7719207,
+          1789262
+        ],
+        [
+          11020977,
+          9682629,
+          1610833
+        ],
+        [
+          9218727,
+          9364050,
+          1619441
+        ],
+        [
+          10974509,
+          9742985,
+          1785151
+        ],
+        [
+          10697628,
+          10226993,
+          1579609
+        ]
+      ]
+    },
+    {
+      "delay": 21,
+      "budget": 1000000,
+      "dates": [
+        "2019-06-10",
+        "2019-06-17",
+        "2019-06-24",
+        "2019-07-01",
+        "2019-07-08"
+      ],
+      "views": [
+        [
+          4499585,
+          5024599,
+          936718
+        ],
+        [
+          3259801,
+          3298826,
+          1689339
+        ],
+        [
+          3163555,
+          4117928,
+          1445474
+        ],
+        [
+          10031638,
+          3724774,
+          947741
+        ],
+        [
+          10344838,
+          3291051,
+          13375741
+        ]
+      ],
+      "total": [
+        31299417,
+        19457178,
+        18395013
+      ],
+      "omit": [
+        [
+          26799832,
+          14432579,
+          17458295
+        ],
+        [
+          28039616,
+          16158352,
+          16705674
+        ],
+        [
+          28135862,
+          15339250,
+          16949539
+        ],
+        [
+          21267779,
+          15732404,
+          17447272
+        ],
+        [
+          20954579,
+          16166127,
+          5019272
+        ]
+      ]
+    }
+  ],
+  "risk": [
+    {
+      "date": "2019-06-10",
+      "budget": 600000,
+      "target": 6431102.288337136,
+      "downside": 0.6385,
+      "es": 2248490.0903835227,
+      "shortfall": 4182612.197953613,
+      "p10": 2667727,
+      "p90": 18136459,
+      "seed": 42,
+      "draws": 2000,
+      "latest_label": "2019-06-02",
+      "source": "earlier forward folds",
+      "group_sizes": [
+        22202,
+        22201,
+        22201
+      ],
+      "assumption": "Nested slots per creator, independent creators and conditional residual draws. Empirical simulation. Five of ten full Stage 9A tuning plans were inside the range. No coverage guarantee."
+    },
+    {
+      "date": "2019-06-10",
+      "budget": 1000000,
+      "target": 10376403.35610682,
+      "downside": 0.6505,
+      "es": 3268109.8093793974,
+      "shortfall": 7108293.546727422,
+      "p10": 3912108,
+      "p90": 27631189,
+      "seed": 42,
+      "draws": 2000,
+      "latest_label": "2019-06-02",
+      "source": "earlier forward folds",
+      "group_sizes": [
+        22202,
+        22201,
+        22201
+      ],
+      "assumption": "Nested slots per creator, independent creators and conditional residual draws. Empirical simulation. Five of ten full Stage 9A tuning plans were inside the range. No coverage guarantee."
+    },
+    {
+      "date": "2019-06-17",
+      "budget": 600000,
+      "target": 5950807.434110014,
+      "downside": 0.607,
+      "es": 2387676.157847349,
+      "shortfall": 3563131.2762626647,
+      "p10": 2753063,
+      "p90": 17438273,
+      "seed": 42,
+      "draws": 2000,
+      "latest_label": "2019-06-02",
+      "source": "earlier forward folds",
+      "group_sizes": [
+        22202,
+        22201,
+        22201
+      ],
+      "assumption": "Nested slots per creator, independent creators and conditional residual draws. Empirical simulation. Five of ten full Stage 9A tuning plans were inside the range. No coverage guarantee."
+    },
+    {
+      "date": "2019-06-17",
+      "budget": 1000000,
+      "target": 10761680.503806738,
+      "downside": 0.682,
+      "es": 3330426.6153299,
+      "shortfall": 7431253.888476837,
+      "p10": 3986677,
+      "p90": 25029988,
+      "seed": 42,
+      "draws": 2000,
+      "latest_label": "2019-06-02",
+      "source": "earlier forward folds",
+      "group_sizes": [
+        22202,
+        22201,
+        22201
+      ],
+      "assumption": "Nested slots per creator, independent creators and conditional residual draws. Empirical simulation. Five of ten full Stage 9A tuning plans were inside the range. No coverage guarantee."
+    },
+    {
+      "date": "2019-06-24",
+      "budget": 600000,
+      "target": 5647586.716411937,
+      "downside": 0.798,
+      "es": 1839612.9091792733,
+      "shortfall": 3807973.8072326635,
+      "p10": 2076894,
+      "p90": 9066737,
+      "seed": 42,
+      "draws": 2000,
+      "latest_label": "2019-06-16",
+      "source": "tuning",
+      "group_sizes": [
+        1277,
+        1214,
+        1225
+      ],
+      "assumption": "Nested slots per creator, independent creators and conditional residual draws. Empirical simulation. Five of ten full Stage 9A tuning plans were inside the range. No coverage guarantee."
+    },
+    {
+      "date": "2019-06-24",
+      "budget": 1000000,
+      "target": 10200897.131315913,
+      "downside": 0.768,
+      "es": 2660633.7493740916,
+      "shortfall": 7540263.381941821,
+      "p10": 3178340,
+      "p90": 18878152,
+      "seed": 42,
+      "draws": 2000,
+      "latest_label": "2019-06-16",
+      "source": "tuning",
+      "group_sizes": [
+        1277,
+        1214,
+        1225
+      ],
+      "assumption": "Nested slots per creator, independent creators and conditional residual draws. Empirical simulation. Five of ten full Stage 9A tuning plans were inside the range. No coverage guarantee."
+    },
+    {
+      "date": "2019-07-01",
+      "budget": 600000,
+      "target": 5399782.033479027,
+      "downside": 0.7695,
+      "es": 1987577.2606123262,
+      "shortfall": 3412204.7728667017,
+      "p10": 2267444,
+      "p90": 9225916,
+      "seed": 42,
+      "draws": 2000,
+      "latest_label": "2019-06-23",
+      "source": "tuning",
+      "group_sizes": [
+        2648,
+        2512,
+        2246
+      ],
+      "assumption": "Nested slots per creator, independent creators and conditional residual draws. Empirical simulation. Five of ten full Stage 9A tuning plans were inside the range. No coverage guarantee."
+    },
+    {
+      "date": "2019-07-01",
+      "budget": 1000000,
+      "target": 9488946.372676529,
+      "downside": 0.7885,
+      "es": 2569462.861284412,
+      "shortfall": 6919483.511392117,
+      "p10": 3072608,
+      "p90": 18002286,
+      "seed": 42,
+      "draws": 2000,
+      "latest_label": "2019-06-23",
+      "source": "tuning",
+      "group_sizes": [
+        2648,
+        2512,
+        2246
+      ],
+      "assumption": "Nested slots per creator, independent creators and conditional residual draws. Empirical simulation. Five of ten full Stage 9A tuning plans were inside the range. No coverage guarantee."
+    },
+    {
+      "date": "2019-07-08",
+      "budget": 600000,
+      "target": 5175814.9473305885,
+      "downside": 0.7675,
+      "es": 1961131.694944548,
+      "shortfall": 3214683.25238604,
+      "p10": 2216131,
+      "p90": 8415541,
+      "seed": 42,
+      "draws": 2000,
+      "latest_label": "2019-06-30",
+      "source": "tuning",
+      "group_sizes": [
+        4078,
+        3724,
+        3329
+      ],
+      "assumption": "Nested slots per creator, independent creators and conditional residual draws. Empirical simulation. Five of ten full Stage 9A tuning plans were inside the range. No coverage guarantee."
+    },
+    {
+      "date": "2019-07-08",
+      "budget": 1000000,
+      "target": 9207639.113813449,
+      "downside": 0.7575,
+      "es": 2595720.7959034117,
+      "shortfall": 6611918.317910037,
+      "p10": 3042320,
+      "p90": 17761027,
+      "seed": 42,
+      "draws": 2000,
+      "latest_label": "2019-06-30",
+      "source": "tuning",
+      "group_sizes": [
+        4078,
+        3724,
+        3329
+      ],
+      "assumption": "Nested slots per creator, independent creators and conditional residual draws. Empirical simulation. Five of ten full Stage 9A tuning plans were inside the range. No coverage guarantee."
+    }
+  ]
+}

@@ -26,7 +26,7 @@ The Windows release runner uses the existing pinned packages, CPython 3.11 stand
 - **OpenAI Codex** assisted with design, implementation, debugging, automated tests, deployment packaging, documentation and the audit report.
 - **GPT-6.2 Sol** appears in the earlier implementation record. The lead requested it for planner, test and UI work. The available records do not verify routing for each task.
 - **Astra** performed the pre-freeze review of 0b30c25 according to the team lead. The exact model ID for that review was not reported.
-- **Claude** has no verified contribution in the available project records. Team confirmation is outstanding.
+- **Claude** was not used in this project, as confirmed by team lead Shreyansh.
 - **GPT-6 Luna** was requested for documentation. Routing was not verified.
 - **Google Gemini** uses `gemini-3.1-flash-lite` for optional live brief parsing, edits, explanations and conflict rulings. The separate 200-post comparison remains locked. See config/llm.yaml for model and pricing.
 

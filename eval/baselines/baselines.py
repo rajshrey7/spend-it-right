@@ -132,60 +132,71 @@ def plans(people,records,day,lo,hi,verify=None):
     return result
 
 def jump(rows):
-    usual=median(x[2] for x in rows)
-    def ratio(x):
-        if usual:return x[2]/usual
-        return math.inf if x[2]>0 else 0
-    return max(min(ratio(a),ratio(b)) for a,b in zip(rows,rows[1:]))
+    from src.guard.usual import rolling
+    # Each member of a consecutive pair has its own as-of denominator.
+    previous=None
+    best=0.
+    for row,usual in rolling(rows,visibility['lag']):
+        ratio=row[2]/usual if usual else (math.inf if row[2] else 0.)
+        if previous is not None:best=max(best,min(previous,ratio))
+        previous=ratio
+    return best
 
 def audit(records, *, draws_count=None, evaluate=None, observe_spike=None):
     # Development seeds only. Preserve each row's timestamp for swaps.
     histories={k:[x for x in rows if x[0]<dates[-1]] for k,rows in records.items()}
     label={k:Counter(x[5] for x in rows).most_common(1)[0][0] for k,rows in histories.items()}
     draws=[]
-    for seed in range(params['draws'] if draws_count is None else draws_count):
-        rng=Random(seed)
-        sample=rng.sample(sorted(histories),params['draw_size'])
-        edited={k:list(histories[k]) for k in sample}
-        types={}
-        for kind in ('spike','deletion','swap'):
-            for _ in range(params[kind]):
-                candidates=[k for k in sample if k not in types]
-                rng.shuffle(candidates)
-                for ch in candidates:
-                    rows=edited[ch]
-                    first,last=rows[0][0],rows[-1][0]
-                    if kind=='spike':
-                        from bisect import bisect_right
-                        days=[x[0] for x in rows]
-                        delta=timedelta(days=params['spike_days'])
-                        starts=[first+timedelta(days=j) for j in range((last-first).days-delta.days+2)]
-                        starts=[s for s in starts if bisect_right(days,s+delta-timedelta(days=1))-bisect_right(days,s-timedelta(days=1))>=2]
-                        if not starts:continue
-                        begin=rng.choice(starts)
-                        changed=[(d,key,v*params['multiplier'] if begin<=d<begin+delta else v,t,a,c) for d,key,v,t,a,c in rows]
-                        if observe_spike is not None:observe_spike(seed,ch,begin,rows,changed)
-                    elif kind=='deletion':
-                        length=((last-first).days+1)//3
-                        begin=first+timedelta(days=rng.randrange((last-first).days-length+2))
-                        changed=[x for x in rows if not begin<=x[0]<begin+timedelta(days=length)]
-                        if len(changed)<2 or len(changed)==len(rows):continue
-                    else:
-                        n=params['swap_posts']
-                        donors=[k for k in sorted(histories) if label[k]!=label[ch] and len(histories[k])>=n]
-                        if not donors:continue
-                        donor=histories[rng.choice(donors)]
-                        changed=rows[:-n]+[(r[0],*v[1:]) for r,v in zip(rows[-n:],donor[-n:])]
-                    edited[ch]=changed
-                    types[ch]=kind
-                    break
-                else:raise ValueError('Unable to plant all issues')
-        flags=sorted(sample,key=lambda k:(-jump(edited[k]),k))[:params['top']]
-        found=Counter(types[ch] for ch in flags if ch in types)
-        draws.append(dict(seed=seed,total=sum(found.values()),**{k:found[k] for k in ('spike','deletion','swap')}))
-        if evaluate is not None:
-            draws[-1]['detectors']=evaluate(edited,types)
+    count=params['draws'] if draws_count is None else draws_count
+    if type(count)!=int or not 1<=count<=100:raise ValueError('Development draws must be 1 through 100')
+    for seed in range(count):
+        result=_draw(histories,label,Random(seed),evaluate,
+                     (lambda *args:observe_spike(seed,*args)) if observe_spike else None)
+        draws.append(dict(seed=seed,**result))
     return draws
+
+def _draw(histories,label,rng,evaluate=None,observe_spike=None):
+    sample=rng.sample(sorted(histories),params['draw_size'])
+    edited={k:list(histories[k]) for k in sample}
+    types={}
+    for kind in ('spike','deletion','swap'):
+        for _ in range(params[kind]):
+            candidates=[k for k in sample if k not in types]
+            rng.shuffle(candidates)
+            for ch in candidates:
+                rows=edited[ch]
+                first,last=rows[0][0],rows[-1][0]
+                if kind=='spike':
+                    from bisect import bisect_right
+                    days=[x[0] for x in rows]
+                    delta=timedelta(days=params['spike_days'])
+                    starts=[first+timedelta(days=j) for j in range((last-first).days-delta.days+2)]
+                    starts=[s for s in starts if bisect_right(days,s+delta-timedelta(days=1))-bisect_right(days,s-timedelta(days=1))>=2]
+                    if not starts:continue
+                    begin=rng.choice(starts)
+                    changed=[(d,key,v*params['multiplier'] if begin<=d<begin+delta else v,t,a,c) for d,key,v,t,a,c in rows]
+                    if observe_spike is not None:observe_spike(ch,begin,rows,changed)
+                elif kind=='deletion':
+                    length=((last-first).days+1)//3
+                    begin=first+timedelta(days=rng.randrange((last-first).days-length+2))
+                    changed=[x for x in rows if not begin<=x[0]<begin+timedelta(days=length)]
+                    if len(changed)<2 or len(changed)==len(rows):continue
+                else:
+                    n=params['swap_posts']
+                    donors=[k for k in sorted(histories) if label[k]!=label[ch] and len(histories[k])>=n]
+                    if not donors:continue
+                    donor=histories[rng.choice(donors)]
+                    changed=rows[:-n]+[(r[0],*v[1:]) for r,v in zip(rows[-n:],donor[-n:])]
+                edited[ch]=changed
+                types[ch]=kind
+                break
+            else:raise ValueError('Unable to plant all issues')
+    flags=sorted(sample,key=lambda k:(-jump(edited[k]),k))[:params['top']]
+    found=Counter(types[ch] for ch in flags if ch in types)
+    result=dict(total=sum(found.values()),**{k:found[k] for k in ('spike','deletion','swap')})
+    if evaluate is not None:
+        result['detectors']=evaluate(edited,types)
+    return result
 
 def run():
     people,records,held,training,counts=read()

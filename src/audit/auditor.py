@@ -157,7 +157,10 @@ def run():
         return dict(total=sum(found.values()),**{k:found[k] for k in ('spike','deletion','swap')})
 
     draws=audit(histories,draws_count=100,evaluate=evaluate)
-    for got,prior in zip(draws,ref['draws']):
+    rolling=json.loads(Path('reports/stage8/rolling_jump.json').read_bytes())['draws']
+    assert draws==rolling and len(draws)==100
+    historical=json.loads((out/'auditor.json').read_text())['results']['draws']
+    for got,prior in zip(historical,ref['draws']):
         assert {k:got[k] for k in prior}==prior
     summary={k:{name:np.mean([getter(r)[name] for r in draws]) for name in ('total','spike','deletion','swap')} for k,getter in [('jump',lambda r:r),('auditor',lambda r:r['detectors'])]}
     diff=np.array([r['detectors']['total']-r['total'] for r in draws])
@@ -166,9 +169,9 @@ def run():
         return np.quantile(np.array(values)[weights].mean(1),[.025,.975]).tolist()
     ci={method:{name:interval([getter(r)[name] for r in draws]) for name in ('total','spike','deletion','swap')} for method,getter in [('jump',lambda r:r),('auditor',lambda r:r['detectors'])]}
     prior=json.loads((out/'auditor_original.json').read_text())['results']['draws']
-    assert all(all(a[k]==b[k] for k in ('seed','total','spike','deletion','swap')) for a,b in zip(draws,prior)) and len(prior)==len(draws)==100
+    assert all(all(a[k]==b[k] for k in ('seed','total','spike','deletion','swap')) for a,b in zip(historical,prior)) and len(prior)==len(draws)==100
     assert len(replay)==10
-    report('auditor.json',dict(original_spike_cases=replay,summary=summary,draws=draws,ci95=ci,paired_gain_ci=interval(diff),gain_over_original_ci=interval([a['detectors']['total']-b['detectors']['total'] for a,b in zip(draws,prior)]),clean_reference=len(reference)))
+    report('auditor_rolling.json',dict(original_spike_cases=replay,summary=summary,draws=draws,ci95=ci,paired_gain_ci=interval(diff),gain_over_original_ci=interval([a['detectors']['total']-b['detectors']['total'] for a,b in zip(draws,prior)]),clean_reference=len(reference)))
     print(summary)
     report('spike_only.json',dict(counts=solo_hits,mean=np.mean(solo_hits),ci=interval(solo_hits)))
 if __name__=='__main__':run()

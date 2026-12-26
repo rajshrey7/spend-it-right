@@ -17,8 +17,21 @@ class Baselines(unittest.TestCase):
                 self.assertLessEqual(sum(people[k][0]>=1000000 for k in p),2)
                 self.assertTrue(all(n<=3 and n*people[k][1]<=b*.35 for k,n in p.items()))
     def test_jump(self):
-        rows=[(None,None,v) for v in [2,2,10,8,2]]
+        # Keep the original 2,2,10,8,2 pair test with the required earlier history.
+        rows=[(dates[0]+timedelta(days=i),str(i),v) for i,v in enumerate([2]*16+[2,2,10,8,2])]
         self.assertEqual(jump(rows),4)
+    def test_jump_prefix_is_causal(self):
+        from src.guard.usual import rolling
+        from eval.baselines.baselines import audit
+        history=[(dates[0]+timedelta(days=i),str(i),2) for i in range(10)]
+        pair=[(dates[0]+timedelta(days=i),str(i),v) for i,v in [(16,10),(17,8)]]
+        later=[(dates[0]+timedelta(days=i),str(i),100000) for i in range(18,42)]
+        rows=history+pair
+        self.assertEqual(list(rolling(rows+later,7))[:2],[(pair[0],2),(pair[1],2)])
+        self.assertEqual(jump(rows),4)
+        self.assertEqual(jump(history+pair[:1]),0)
+        with self.assertRaises(ValueError):audit({},draws_count=101)
+
     def test_topics(self):
         t=dates[0]
         words=[str(i) for i in range(80)]

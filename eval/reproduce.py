@@ -40,7 +40,7 @@ def run(fast):
         previous=json.loads(Path('reports/stage7/replay.json').read_text())['results']
         current=json.loads(Path('reports/stage8/cache_replay/replay.json').read_text())['results']
         assert len(previous)==len(current)==10 and all(all(a[k]==b[k] for k in ('date','budget','spent','on','off','moved')) for a,b in zip(current,previous))
-        launch('src.audit.auditor')
+        launch('eval.jump')
         launch('eval.ablate')
         # Compare all published replay decisions and interval endpoints before redrawing tables.
         check('fast')

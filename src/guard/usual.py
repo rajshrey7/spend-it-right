@@ -7,20 +7,21 @@ from src.guard.prepare import partition,guard
 from src.ingest.rules import cfg
 from src.ingest.storage import pq
 
-def targets(rows,lag,policy):
+def rolling(rows,lag):
+    """Yield each scorable row and its ten-post reference in chronological order."""
     if type(lag)!=int or lag<1:raise ValueError('Positive whole-day delay required')
-    if policy not in ('snapshot','observed'):raise ValueError('Unknown visibility policy')
-    history=[]
-    for day,key,value in sorted(rows,key=lambda x:(x[0],x[1])):
-        recent=[]
-        for earlier,views in reversed(history):
-            if (day-earlier).days>=lag and policy=='snapshot':
-                recent.append(views)
-                if len(recent)==10:break
-            if policy=='observed':break  # No historical observations in the retained snapshots.
-        if len(recent)==10:
-            yield day,math.log((value+1)/(median(recent)+1))
-        history.append((day,value))
+    ordered=sorted(rows,key=lambda x:(x[0],x[1]))
+    end=0
+    for row in ordered:
+        while end<len(ordered) and (row[0]-ordered[end][0]).days>=lag:
+            end+=1
+        if end>=10:
+            yield row,median(r[2] for r in ordered[end-10:end])
+
+def targets(rows,lag,policy):
+    if policy=='snapshot':
+        for (day,key,value),usual in rolling(rows,lag):
+            yield day,math.log((value+1)/(usual+1))
 
 def score(groups,held,lag,policy):
     guard(groups,held)

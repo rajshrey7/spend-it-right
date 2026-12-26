@@ -1,0 +1,112 @@
+"""Only structural fields carry numbers. Generated prose is checked before rendering."""
+import re,json,unicodedata
+from pathlib import Path
+
+catalog=json.loads(Path('config/briefs.json').read_text())['briefs']
+TOKEN=re.compile(r'{{(f[0-9]+)}}')
+PROFILE={'headset':['gaming','headset','gaming headset'],'snack':['snack','protein'],'sunscreen':['sunscreen','spf']}
+LIMITS=dict(max_posts=3,min_creators=4,max_large=2,share=35)
+BRIEF='Return JSON {brand:string,goal:string,topics:string[],avoid:string[],budget_inr:integer,excluded_creators:string[],unsupported:string[]}. Extract only explicit requirements. Age, gender, location and conversions are unsupported.'
+EDIT='Return JSON {intent:string,value:string}. Use set_budget, exclude, include, change_topics, change_limit, why or why_not. Preserve literal values.'
+WHY='Return JSON {text:string}. Explain using only supplied {{fact_id}} placeholders for every quantity and creator. No literal identifiers or numbers.'
+RULE='Return JSON {creator_id:string,action:keep|cap_1|exclude,cited_fact_ids:string[],reason:string}. Use the candidate value, cite the evidence and refer to creators and quantities only via {{fact_id}} in reason. Prefer cap_1 for uncertainty.'
+
+def require(ok):
+    if not ok:raise ValueError('Unrecognized or inconsistent request')
+
+def ground(message,facts,allowed=None):
+    require(isinstance(message,str) and 0<len(message.strip())<=600)
+    ids=TOKEN.findall(message)
+    rest=TOKEN.sub(' ',message)
+    require(ids and all(i in facts and (allowed is None or i in allowed) for i in ids))
+    require(not any(c.isdigit() or unicodedata.category(c)=='Sc' or c in '{}%％' for c in rest))
+    require(not any(str(facts[i]) in rest for i in facts if re.fullmatch('C[0-9]+',str(facts[i]))))
+    return TOKEN.sub(lambda m:str(facts[m[1]]),message)
+
+def money(s):
+    matches=re.findall(r'(?<![\w.])(?:₹\s*|rs\.?\s*|inr\s*)?(\d[\d,]*(?:\.\d+)?)\s*(lakhs?|lac|l|k)?\b',s.lower())
+    require(len(matches)==1)
+    from decimal import Decimal
+    raw,unit=matches[0]
+    require(',' not in raw or re.fullmatch(r'\d{1,3}(?:,\d{2})*,\d{3}|\d{1,3}(?:,\d{3})+',raw))
+    value=Decimal(raw.replace(',',''))*({'':1,'k':1000}.get(unit,100000))
+    require(value==int(value) and 0<value<=10**10)
+    return int(value)
+
+def profile(text):
+    matches=[p for p,keywords in PROFILE.items() if any(re.search(r'\b'+k+r'\b',text.lower()) for k in keywords)]
+    require(len(matches)==1)
+    return matches[0]
+
+def parse(text,adapter):
+    require(isinstance(text,str) and 0<len(text)<=1500)
+    excluded=re.findall(r'\bC\d{4}\b',text.upper())
+    clean=re.sub(r'\bC\d{4}\b','',text,flags=re.I)
+    unsupported=[name for name,regex in dict(age=r'age|teen|years? old|\d+\s*[-–]\s*\d+',gender='gender|women|men|female|male|girls|boys',location='location|city|country|india|delhi|mumbai|region|geo|based in',conversions='conversions?|sales|purchases|roi|roas|leads').items() if re.search(r'\b(?:'+regex+r')\b',clean,re.I)]
+    amounts=re.sub(r'\d+\s*[-–]\s*\d+|\d+\s*years? old','',clean)
+    name=re.search(r'(?:brand[: ]+|^)([A-Za-z][\w-]*)',text)
+    base=dict(brand=name[1] if name else '',goal='views',topics=[],avoid=[],budget_inr=money(amounts),excluded_creators=excluded,unsupported=unsupported)
+    try:
+        spec=catalog[profile(text)]
+        base.update(topics=spec['topic'],avoid=spec['avoid'])
+    except ValueError:base['unsupported'].append('Specify topic keywords')
+    def check(obj):
+        require(isinstance(obj,dict) and obj.keys()==base.keys())
+        require(all(isinstance(obj[k],str) for k in ['brand','goal']))
+        for k in ['topics','avoid','excluded_creators','unsupported']:
+            require(isinstance(obj[k],list) and all(isinstance(v,str) and v.strip() for v in obj[k]))
+        require(obj['budget_inr']==base['budget_inr'] and obj['excluded_creators']==excluded)
+        obj['unsupported']=sorted(set(obj['unsupported']+unsupported))
+        return obj
+    return adapter.ask('brief',dict(text=text),BRIEF,check,lambda:base)
+
+def edit(text,adapter):
+    s=text.strip().lower()
+    def offline():
+        found=re.search(r'\bc\d{4}\b',s)
+        if s.startswith('why'):return dict(intent='why_not' if s.startswith(('why not','why_not')) else 'why',value=found[0].upper() if found else '')
+        if s.startswith(('exclude','include','remove','add')):
+            require(found and len(re.findall(r'\bc\d{4}\b',s))==1)
+            return dict(intent='exclude' if s.startswith(('exclude','remove')) else 'include',value=found[0].upper())
+        if 'topic' in s:return dict(intent='change_topics',value=re.split(r'topics?\s*(?:to|:|=)?\s*',s)[-1])
+        for name,terms in [('max_posts','posts'),('min_creators','minimum creators|min_creators'),('max_large','large|million'),('share','share|%')]:
+            if re.search(terms,s):
+                nums=re.findall(r'\d+',s)
+                require(len(nums)==1)
+                return dict(intent='change_limit',value=name+'='+nums[0])
+        return dict(intent='set_budget',value=str(money(s)))
+    def check(obj):
+        require(set(obj)=={'intent','value'} and isinstance(obj['value'],str))
+        require(obj['intent'] in ('why','why_not','set_budget','exclude','include','change_topics','change_limit'))
+        return obj
+    result=adapter.ask('edit',dict(text=text),EDIT,check,offline)
+    key,v=result['intent'],result['value']
+    if key=='set_budget':result['value']=money(v)
+    elif key=='change_limit':
+        k,num=v.split('=')
+        require(k in LIMITS and num.isdecimal() and int(num)<=dict(max_posts=3,min_creators=30,max_large=30,share=100)[k] and (int(num)>0 or k=='max_large'))
+        result['value']={k:int(num)}
+    elif key=='change_topics':
+        result['value']=[t.strip() for t in v.split(',') if t.strip()]
+        require(result['value'])
+    else:require((not v and key=='why') or re.fullmatch(r'C\d{4}',v))
+    return result
+
+def explain(adapter,facts,template):
+    def validate(obj):
+        require(set(obj)=={'text'} and set(TOKEN.findall(obj['text']))==set(facts))
+        return ground(obj['text'],facts)
+    return adapter.ask('why',facts,WHY,validate,lambda:ground(template,facts),1)
+
+def ruling(adapter,facts):
+    def validate(obj):
+        require(set(obj)=={'creator_id','action','cited_fact_ids','reason'})
+        require(obj['creator_id']==facts['f1'] and obj['action'] in ('keep','cap_1','exclude'))
+        cites=obj['cited_fact_ids']
+        require(isinstance(cites,list) and 'f1' in cites and set(cites)<=facts.keys() and set(cites)&{'f2','f3','f4'})
+        require(set(TOKEN.findall(obj['reason']))==set(cites))
+        return dict(**obj,rendered=ground(obj['reason'],facts,cites))
+    def safe():
+        return dict(validate(dict(creator_id=facts['f1'],action='cap_1',cited_fact_ids=['f1','f2','f3','f4'],reason='Limit {{f1}} given distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.')),fallback=True)
+    return adapter.ask('resolver',facts,RULE,validate,safe)
+

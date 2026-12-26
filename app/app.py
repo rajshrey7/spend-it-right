@@ -1,4 +1,6 @@
-"""Loopback-only review console. Versions are scoped to the running process."""
+"""Single-process campaign review service using verified development snapshots."""
+import os
+from urllib.parse import urlsplit
 from src.planner.plan import *
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from secrets import token_urlsafe
@@ -16,6 +18,24 @@ versions={}
 pending={}
 mutex=Lock()
 
+
+def remember(store,key,value):
+    # Limit the lifetime of abandoned previews and old receipts on a shared host.
+    with mutex:
+        if len(store)>=256:
+            store.pop(next(iter(store)))
+        store[key]=value
+
+
+def same_origin(host,origin):
+    if not host:
+        return False
+    if origin is None:
+        return True
+    parsed=urlsplit(origin)
+    return parsed.scheme in ('http','https') and parsed.netloc.lower()==host.lower()
+
+
 def handle(data,offline=False):
     a=Adapter(offline=offline)
     op=data['op']
@@ -30,7 +50,10 @@ def handle(data,offline=False):
         p=plan(**state,adapter=a)
         p['calls']=[]
         update_cost(p,check_calls+a.events)
-        with mutex:versions[p['version']]=p
+        # A receipt handle must be unguessable even for identical briefs.
+        p['plan_hash']=p['version']
+        p['version']=token_urlsafe(24)
+        remember(versions,p['version'],p)
         return p
     else:
         p=versions[data['version']]
@@ -54,7 +77,7 @@ def handle(data,offline=False):
             else:forced.discard(val);exclusions.add(val)
             state['forced']=sorted(forced);b['excluded_creators']=sorted(exclusions)
     ticket=token_urlsafe(16)
-    with mutex:pending[ticket]=(state,a.events)
+    remember(pending,ticket,(state,a.events))
     l=state['limits']
     state['rules']='outside default rules' if l['share']>35 or l['max_large']>2 or l['min_creators']<4 or l['max_posts']>3 else 'default rules'
     return dict(ticket=ticket,preview=change,inputs=state,calls=a.events)
@@ -74,7 +97,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         try:
             require(self.path=='/api' and self.headers.get_content_type()=='application/json')
-            require(self.headers.get('Host')=='127.0.0.1:8077' and self.headers.get('Origin','http://127.0.0.1:8077')=='http://127.0.0.1:8077')
+            if not same_origin(self.headers.get('Host'),self.headers.get('Origin')):
+                return self.send(b'{"error":"Origin rejected"}','application/json',403)
             size=int(self.headers['Content-Length'])
             require(0<size<=8192)
             result=handle(json.loads(self.rfile.read(size)))
@@ -83,5 +107,11 @@ class Handler(BaseHTTPRequestHandler):
             self.send(json.dumps(dict(error=str(err) if isinstance(err,ValueError) else 'Check the change or reopen the brief')).encode(),'application/json',400)
 
 if __name__=='__main__':
-    print('http://127.0.0.1:8077',flush=True)
-    ThreadingHTTPServer(('127.0.0.1',8077),Handler).serve_forever()
+    port=int(os.environ.get('PORT','8077'))
+    Path('work').mkdir(exist_ok=True)
+    # Validate both artifacts before accepting any HTTP requests.
+    if list(pools)!=list(snapshots()):
+        raise ValueError('Snapshot dates disagree')
+    server=ThreadingHTTPServer(('0.0.0.0',port),Handler)
+    print(f'Campaign studio listening on port {server.server_port}',flush=True)
+    server.serve_forever()

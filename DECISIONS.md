@@ -103,3 +103,15 @@ The native Windows gate replaces external signature and Linux mount requirements
 Keep the approved splits, seed, objective, risk penalty, 99th-percentile residual cap, weights and three detectors unchanged. The corrected rolling jump uses each post's last ten visible results. PROVISIONAL development mean is 2.12 against 5.80 on draws 0 through 99. The previous whole-history baseline of 2.22 is retained as history. The ten replay summaries matched. Publication-weighted upper scenarios are informational. The portfolio simulation covered 3/10 tuning plans, with 92/115 purchase observations below their median. Prefix coverage remains 16.715% and windows overlap.
 
 The production comparison uses the chosen frozen caption and plan grids, July 8 through 28 corrections, the locked LightGBM topic forecast and the same deterministic matched review rule as tuning. The 100 plus 100 paired selection uses one Random(42) stream, ten history values and operator-reviewed titles. Synthetic execution uses substitute seeds, fake providers and fictional dates only. Hold for review before any tag or real evaluation.
+
+## Stage 8.2 | Pre-freeze checks, 2026-12-26
+
+Shreyansh supplied the verified live Gemini smoke result below. It supersedes the earlier failed parsing check for this example. No new provider request was made for this prep pass.
+
+```json
+{"model": "gemini-3.1-flash-lite", "http_status": 200, "input_tokens": 152, "output_tokens": 73, "thoughts": null, "cost_usd": "0.00014750", "validated": true, "ms": 1106.68}
+```
+
+Keep the frozen allocation and grounding logic. The private UI package contains the verified development pools and portfolio scenarios only, plus code, configuration and the reviewed cache. Default to replay when live use is disabled or the credential is absent. Display the PROVISIONAL assumptions, per-plan charge and exploratory coverage alongside decisions.
+
+The Day 12 receipt helper requires human approval. The separate post-freeze preflight stops before the one-time claim and provider requests. Neither change authorizes a tag or evaluation.

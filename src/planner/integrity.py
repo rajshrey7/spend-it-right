@@ -27,8 +27,13 @@ def load_snapshot(name):
     lock=json.loads(Path('config/development.lock.json').read_bytes())
     if fingerprint(lock)!=manifest['lock']:raise ValueError('Development lock mismatch')
     verify('config/base.yaml',lock['public']['config/base.yaml'])
-    raw=Path('work',name).read_bytes()
-    table=json.loads(raw)
+    packaged=Path('snapshot',name+'.gz')
+    if packaged.exists():
+        import gzip
+        with gzip.open(packaged,'rt',encoding='utf8') as stream:
+            table=json.load(stream)
+    else:
+        table=json.loads(Path('work',name).read_bytes())
     if fingerprint(table)!=manifest['files'][name]:
         raise ValueError('Snapshot hash mismatch')
     if list(table)!=json.loads(Path('config/base.yaml').read_bytes())['tuning']:

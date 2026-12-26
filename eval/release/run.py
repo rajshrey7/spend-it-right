@@ -146,7 +146,14 @@ def release(bundle,vault):
 
 
 def main():
-    gate.execute(preflight,release)
-    print('Evaluation complete. Preserve the private journal and review results.json locally.')
+    import argparse
+    parser=argparse.ArgumentParser(allow_abbrev=False)
+    parser.add_argument('--preflight',action='store_true',help='Check readiness and exit before claiming the attempt')
+    args=parser.parse_args()
+    gate.execute(preflight,release,check_only=args.preflight)
+    if args.preflight:
+        print('Preflight passed. Attempt available. No provider requests.')
+    else:
+        print('Evaluation complete. Preserve the private journal and review results.json locally.')
 
 if __name__=='__main__':main()

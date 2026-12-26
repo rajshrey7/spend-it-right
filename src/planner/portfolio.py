@@ -1,5 +1,9 @@
 """Campaign distributions and exact one-coordinate break-even tests."""
-from src.intel import np,Path,json
+import sys
+from pathlib import Path
+if not sys.flags.isolated and Path('work/stage5/deps').is_dir():
+    sys.path.insert(0,str(Path('work/stage5/deps').resolve()))
+import numpy as np
 from functools import lru_cache
 from math import gcd
 from functools import reduce

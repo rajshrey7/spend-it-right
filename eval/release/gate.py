@@ -95,19 +95,22 @@ def unlock():
     return approval,receipt,vault
 
 
-def execute(prepare,run):
+def execute(prepare,run,*,check_only=False):
     approval,receipt,vault=unlock()
     token=phase.set(('prepare',approval))
     try:
         prepared=prepare(approval)
     finally:
         phase.reset(token)
-    need(input('Type RUN ONCE to confirm 200 paid requests and final scoring: ')=='RUN ONCE','Cancelled')
+    if not check_only:
+        need(input('Type RUN ONCE to confirm 200 paid requests and final scoring: ')=='RUN ONCE','Cancelled')
     head,tag=repo()
     need(evidence(ROOT)==(approval,receipt),'Release evidence changed')
     authorize(approval,head,tag,receipt,datetime.now(timezone.utc))
     verify_assets()
     need(not any(vault.iterdir()),'Prior attempt or output')
+    if check_only:
+        return
     claim(vault,receipt)
     token=phase.set(('claimed',vault))
     try:

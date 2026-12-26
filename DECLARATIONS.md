@@ -23,7 +23,19 @@ The Windows release runner uses the existing pinned packages, CPython 3.11 stand
 
 ## AI assistance and attribution
 
-- OpenAI Codex assisted with design, code, debugging, tests, documentation and the audit report. Earlier records identify GPT-6.2 Sol. The lead requested Sol for planner, tests and UI tasks. Per-task model routing cannot be independently confirmed.
-- The team lead attributes the pre-freeze review of 0b30c25 to Astra. No separate model ID was reported for that review.
-- Claude usage and any role in the blueprint have not been established by the available project records. Confirm with the team before submission. GPT-6 Luna was requested for documentation, with no verified routing record.
-- Google Gemini Developer API, gemini-3.1-flash-lite, handles optional live brief intake, edits, explanations and conflict rulings. The same provider is configured for the 200-post benchmark. Team-reported live HTTP success included a validation failure. Repairs were tested with synthetic responses only. The model, prices and source remain in config/llm.yaml.
+- **OpenAI Codex** assisted with design, implementation, debugging, automated tests, deployment packaging, documentation and the audit report.
+- **GPT-6.2 Sol** appears in the earlier implementation record. The lead requested it for planner, test and UI work. The available records do not verify routing for each task.
+- **Astra** performed the pre-freeze review of 0b30c25 according to the team lead. The exact model ID for that review was not reported.
+- **Claude** has no verified contribution in the available project records. Team confirmation is outstanding.
+- **GPT-6 Luna** was requested for documentation. Routing was not verified.
+- **Google Gemini** uses `gemini-3.1-flash-lite` for optional live brief parsing, edits, explanations and conflict rulings. The separate 200-post comparison remains locked. See config/llm.yaml for model and pricing.
+
+## Stage 8.2 | Verified live smoke result
+
+The team lead supplied this successful brief validation after the earlier HTTP 200 validation failure. It represents one smoke request. The Stage 8.2 development checks used cached or synthetic responses.
+
+```json
+{"model": "gemini-3.1-flash-lite", "http_status": 200, "input_tokens": 152, "output_tokens": 73, "thoughts": null, "cost_usd": "0.00014750", "validated": true, "ms": 1106.68}
+```
+
+The private web package uses Python 3.11 (standard library including http.server, secrets, gzip, shutil, threading, hashlib and pathlib), NumPy 1.26.4, HTML, CSS, JavaScript and the existing development snapshots and response cache. Node.js and Chrome were used for UI checks. The Docker recipe uses python:3.11-slim. No new dataset, learned weights or inference provider.

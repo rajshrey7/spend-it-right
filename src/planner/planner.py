@@ -2,7 +2,7 @@
 from collections import Counter
 from datetime import date,timedelta
 from statistics import median
-import json,math,re
+import json,math
 from pathlib import Path
 from eval.baselines.baselines import params,visibility,window,risk_plan,popular,dates
 from src.guard.prepare import partition
@@ -12,9 +12,7 @@ from src.ingest.storage import pq
 briefs=json.loads(Path('config/briefs.json').read_text())['briefs']
 interval=json.loads(Path('splits/v2/PROVISIONAL.json').read_text())['interval']
 
-def pattern(words):
-    if not words or any(not x.strip() for x in words):raise ValueError('Enter keywords for both lists.')
-    return re.compile(r'\b('+'|'.join(map(re.escape,words))+r')\b',re.I)
+from src.planner.constraints import pattern,verify
 
 def snapshot(rows,day):
     prior=sorted((x for x in rows if x[0]<day),key=lambda x:(-x[0].toordinal(),x[1]))
@@ -71,13 +69,6 @@ def eligible(history,brief):
         pool[ch]=dict(hits=hits,history=len(texts),median=usual,prob=prob,scores=[value*p for p in weights],
                       estimates=[[lo*p for lo in (low,usual,high)] for p in weights])
     return pool
-
-def verify(plan,people,budget):
-    if len(plan)<4 or sum(people[ch][0]>=1000000 for ch in plan)>2:raise ValueError('Creator limit')
-    if any(type(n)!=int or not 1<=n<=3 or n*people[ch][1]*100>35*budget for ch,n in plan.items()):raise ValueError('Post or share limit')
-    cost=sum(n*people[ch][1] for ch,n in plan.items())
-    if cost>budget:raise ValueError('Overspent')
-    return cost
 
 def allocate(pool,people,budget,exclude=(),method='usual',force=None):
     if type(budget)!=int or budget<=0:raise ValueError('Enter a positive whole rupee budget.')

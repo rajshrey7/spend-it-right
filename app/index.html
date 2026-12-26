@@ -1,122 +1,381 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Spend It Right · Campaign studio</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Spend It Right | Campaign review</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#162d30;font:16px/1.55 'Segoe UI',sans-serif}main{max-width:1100px;margin:auto;padding:3vw}header,nav,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}strong{letter-spacing:-.03em;font-size:22px}h1{font:normal 40px Georgia;margin:0 0 18px}nav{margin:24px 0;gap:6px}
-button,input,select,textarea{font:inherit;padding:10px 14px;border:1px solid #cad4cc;border-radius:6px;background:white;color:inherit}button{cursor:pointer;font-weight:600}button:hover{border-color:#087466}button:disabled{opacity:.4;cursor:default}button.active,.primary{background:#10584f;color:white}section{background:#fff;padding:clamp(14px,3vw,38px);border:1px solid #dce1d9;border-radius:14px;overflow:auto}aside{font-size:14px;background:#fff2d6;padding:13px 18px;border-left:4px solid #bf812c}textarea{width:100%;min-height:110px}input{flex:1;min-width:150px}table{width:100%;border-collapse:collapse;text-align:right}td,th{padding:12px 6px;border-bottom:1px solid #e3e9e4}td:first-child,th:first-child{text-align:left}small{color:#46645c}#status{color:#92351b}pre{white-space:pre-wrap;overflow-wrap:anywhere}summary{cursor:pointer}footer{margin:18px 0}
+:root{--ink:#142f34;--deep:#102e33;--muted:#53686c;--accent:#006953;--rule:#dae2df;--mist:#f0f5f2;--amber:#88500d}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f6;color:var(--ink);font:15px/1.5 'Segoe UI',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:min(1180px,93%);margin:auto}
+header{background:var(--deep);color:white}
+header .wrap,nav,.line,.row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header .wrap{padding:21px 0;gap:30px}
+.brand{margin-right:auto;font:26px Georgia,serif;letter-spacing:-.8px}
+header small{display:block;color:#bdd2d2;font-size:12px}
+header strong{font-size:16px;font-weight:600}
+.badge{color:#ffe4a6;background:#463c29;padding:5px 9px;font-size:11px;letter-spacing:1px;border:1px solid #836e43;border-radius:4px;font-weight:700}
+nav{gap:26px;overflow:auto;flex-wrap:nowrap}
+.strip{background:white;border-bottom:1px solid var(--rule)}
+button,input,textarea,select{font:inherit;color:inherit;border-radius:6px;background:white;border:1px solid #b5c7c3;padding:10px 15px}
+button,summary,a{cursor:pointer;font-weight:600}
+button:hover:not(:disabled){border-color:var(--accent);color:var(--accent);background:var(--mist)}
+button:disabled{cursor:default;color:#74817e}
+button.primary{background:var(--accent);border-color:var(--accent);color:white}
+button.primary:hover:not(:disabled){background:#005341;color:white}
+nav button{padding:16px 1px 13px;border:none;border-bottom:3px solid transparent;white-space:nowrap;border-radius:0;font-size:14px}
+nav button[aria-current=page]{color:var(--accent);border-color:var(--accent)}
+:focus-visible{outline:3px solid #3889c3;outline-offset:3px}
+main{padding:30px 0}
+h1,h2,h3,p{margin:0 0 12px}
+h1{font:34px/1.25 Georgia,serif;letter-spacing:-.7px}
+h2{font-size:18px;letter-spacing:-.35px}
+h3{font-size:15px}
+.row{justify-content:space-between}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+#entry{grid-template-columns:1.55fr 1fr;align-items:stretch}
+.panel,.metrics,.scroll{border:1px solid var(--rule);background:white;border-radius:10px;min-width:0}
+.panel{padding:24px}
+label{font-weight:600;display:block}
+textarea{width:100%;margin:10px 0 14px;min-height:138px;resize:vertical;font-size:17px;line-height:1.5}
+textarea,input,select{font-weight:400}
+select{margin-left:8px}
+ul{padding-left:1.2em;margin:12px 0 0}
+li{margin:9px 0}
+p,small,li,footer,summary{color:var(--muted)}
+small,footer{font-size:13px}
+footer{margin:24px 0 8px;line-height:1.65}
+#rule{color:var(--accent);font-weight:600}
+#rule.warn,.warn{color:var(--amber)}
+.metrics{display:flex;flex-wrap:wrap;margin:8px 0 16px}
+.metric{flex:1 1 143px;padding:16px 20px}
+.metric strong{display:block;font-size:23px;letter-spacing:-.6px;font-weight:600}
+.scroll{overflow:auto;margin-bottom:15px}
+table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap;text-align:right}
+th,td{border-bottom:1px solid #e9eeed;padding:12px 15px}
+th{font-size:13px;background:var(--mist);color:#415958;font-weight:600}
+tr:last-child td{border:0}
+th:first-child,td:first-child,.plan :is(th,td):last-child{text-align:left}
+.plan td:nth-child(5){color:var(--accent);font-weight:700}
+.plan td:last-child{font-size:13px;color:var(--muted)}
+td:first-child{font-weight:600}
+.notice,#status:not(:empty){background:#fff4dd;color:#744508;border-left:3px solid #cb8930;padding:13px 17px;margin:14px 0}
+#status:not(:empty){position:sticky;top:6px;z-index:2;box-shadow:0 3px 15px #102e3310}
+#status[data-error=true]{background:#ffece8;color:#892e1a;border-color:#ab381d}
+#status[data-error=false]:not(:empty)::before{content:'';display:inline-block;margin-right:10px;border:2px solid #d6c7af;border-top-color:#80521b;border-radius:50%;width:12px;height:12px;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+article{padding:15px 0;border-top:1px solid var(--rule);overflow-wrap:anywhere}
+article:last-child{padding-bottom:0}
+article .row{font-weight:600;margin-bottom:6px}
+article p{font-size:14px;margin-bottom:6px}
+article small{display:block}
+details{margin-top:15px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+a,.link{color:var(--accent)}
+.link{padding:0;border:none;text-decoration:underline;text-underline-offset:3px}
+#actions{margin-top:20px}
+#actions .line{margin:8px 0}
+input{flex:1;min-width:160px}
+#actions button{white-space:nowrap}
+#actions label{font-size:14px}
+#answer{background:#e2f2eb;padding:16px;border-left:3px solid var(--accent);margin-bottom:16px}
+dl{margin:0 0 14px}
+dt{font-size:13px;color:var(--muted)}
+dd{margin:2px 0 12px;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:790px){.grid,#entry{grid-template-columns:1fr}header .wrap{gap:12px 22px}.brand{flex-basis:55%;font-size:22px}header strong{font-size:14px}nav{gap:18px}.panel{padding:18px}.metric strong{font-size:20px}h1{font-size:30px}.line{gap:10px}main{padding-top:20px}th,td{padding:10px}}
 </style>
-<main><header><strong>Spend It Right</strong><span id="version"></span></header>
-<aside id="note"></aside><nav></nav><div id="status" role="status"></div>
-<section><h1 id="heading">Brief</h1>
-<div id="entry"><label>Campaign and budget<textarea id="brief">Acme gaming headset 6 lakh</textarea></label>
-<div class="line"><select id="dates" aria-label="Plan date"></select><button class="primary" id="parse">Check brief</button></div>
-<p>Try a gaming headset, sunscreen or protein snack. Check the extracted keywords before spending.</p></div>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand">Spend It Right</div><span class="badge" title="Historical snapshot and seven-day visibility assumptions">PROVISIONAL</span>
+<div><small>Plan date</small><strong id="date">—</strong></div>
+<div><small>Budget</small><strong id="budget">—</strong></div>
+<div><small>LLM cost per plan</small><strong id="cost">—</strong></div>
+</div></header>
+<div class="strip"><nav class="wrap" aria-label="Campaign review"></nav></div>
+<main class="wrap">
+<div id="status" role="status" aria-live="polite"></div>
+<div id="content">
+<div class="row"><h1 id="heading" tabindex="-1">Campaign brief</h1><p id="rule"></p></div>
+<div id="entry" class="grid">
+<form class="panel" id="briefForm">
+<label for="brief">What should the campaign achieve?</label>
+<textarea id="brief" maxlength="1500" required>Acme gaming headset 6 lakh</textarea>
+<div class="row"><label>Plan date <select id="dates" required></select></label><button class="primary" id="parse">Check brief</button></div>
+</form>
+<aside class="panel"><h2>Buying limits</h2>
+<ul><li>Back at least four creators.</li><li>Choose up to two with a million or more followers.</li><li>Buy up to three posts per creator.</li><li>Spend up to 35% of the budget on any creator.</li></ul>
+</aside></div>
 <div id="body"></div>
-<div id="actions" hidden><hr><label for="change">Edit or ask about this version</label><div class="line"><input id="change" placeholder="budget 10 lakh"><button id="preview">Preview edit</button></div>
-<small>Try exclude C0001 · include C0001 · change topics to gaming, esports · max posts 2 · why · why not C0001</small></div></section>
-<footer id="foot"></footer></main>
+<form class="panel" id="actions" hidden>
+<label for="change">Ask about this plan or propose an edit</label>
+<div class="line"><input id="change" placeholder="Cut the budget to ₹6,00,000" required maxlength="500"><button class="primary">Review request</button></div>
+<small id="examples"></small>
+</form>
+<details id="evidence" hidden><summary>Model usage and supporting facts</summary><pre id="log"></pre></details>
+</div>
+<footer id="note"></footer>
+</main>
 <script>
-const el=id=>document.getElementById(id), root=el('body'), tabs=['Brief','Check','Plan','Why','Compare','Approve / Export']
+const el=id=>document.getElementById(id)
+const root=el('body')
+const tabs=['Brief','Check','Plan','Why','Compare','Approve / Export']
+const headings=['Campaign brief','Review the brief','Media plan','Why this plan?','Compare plans','Approve and export']
+const fmt=n=>n.toLocaleString('en-IN')
+const money=n=>(n<0?'−':'')+'₹'+fmt(Math.abs(n))
+const delta=(n,format=fmt)=>(n>0?'+':'')+format(n)
+const dateLabel=d=>new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})
+const add=(tag,text,parent=root,cls='')=>{
+  const x=document.createElement(tag)
+  x.textContent=text
+  x.className=cls
+  parent.append(x)
+  return x
+}
+function button(label,handler,parent=root,cls='primary'){
+  const control=add('button',label,parent,cls)
+  control.type='button'
+  control.onclick=handler
+  return control
+}
 let current,previous,draft,busy=false
-function add(tag,text,parent=root){let x=document.createElement(tag); x.textContent=text;parent.append(x);return x}
-const fmt=n=>n.toLocaleString('en-IN'), money=n=>'₹'+fmt(n)
 async function api(data){
- const r=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
- const obj=await r.json();if(!r.ok)throw Error(obj.error);return obj
+  const response=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+  if(!response.headers.get('content-type')?.includes('application/json'))throw Error('Service unavailable. Try again shortly.')
+  const result=await response.json()
+  if(!response.ok)throw Error(result.error)
+  return result
 }
-async function run(fn){
- if(busy)return
- busy=true;el('status').textContent='Working…'
- try{await fn();el('status').textContent=''}catch(e){el('status').textContent=e.message}finally{busy=false}
+async function run(message,fn){
+  if(busy)return
+  busy=true
+  const status=el('status')
+  status.dataset.error='false'
+  status.textContent=message
+  el('content').inert=true
+  el('content').setAttribute('aria-busy','true')
+  try{
+    await fn()
+    status.textContent=''
+  }catch(error){
+    status.dataset.error='true'
+    status.textContent=error.message
+  }finally{
+    el('content').inert=false
+    el('content').setAttribute('aria-busy','false')
+    if(!status.textContent)el('heading').focus({preventScroll:true})
+    busy=false
+  }
 }
-function table(names,rows){
- let t=add('table','')
- for(let [i,row] of [names,...rows].entries()){
-  let tr=add('tr','',t)
-  for(let v of row)add(i?'td':'th',v,tr)
- }
+function table(names,rows,cls=''){
+  const t=add('table','',add('div','',root,'scroll'),cls)
+  const header=t.createTHead().insertRow()
+  for(const name of names)add('th',name,header).scope='col'
+  const body=t.createTBody()
+  for(const row of rows){
+    const tr=body.insertRow()
+    for(const value of row){
+      const td=tr.insertCell()
+      if(value instanceof Node)td.append(value)
+      else td.textContent=value
+    }
+  }
 }
-function stats(p){return p.date+' · '+p.rules+' · '+money(p.spent)+' spent of '+money(p.brief.budget_inr)+' · '+fmt(Math.round(p.expected))+' expected views'}
+function metrics(p){
+  const bar=add('div','',root,'metrics')
+  for(const [label,value] of [['Spend',money(p.spent)],['Remaining',money(p.brief.budget_inr-p.spent)],['Creators',fmt(p.items.length)],['Posts',fmt(p.items.reduce((s,r)=>s+r[1],0))],['Expected views',fmt(Math.round(p.expected))]]){
+    const cell=add('div','',bar,'metric')
+    add('small',label,cell)
+    add('strong',value,cell)
+  }
+}
 function show(i){
- el('heading').textContent=tabs[i];root.replaceChildren()
- el('entry').hidden=i!==0;el('actions').hidden=!current||i<2
- document.querySelectorAll('nav button').forEach((b,k)=>{b.disabled=k===1?!draft:k>1&&!current;b.classList.toggle('active',i===k)})
- if(i===0)return
- if(i===1){
-  const {brief:b,limits:l}=draft.inputs
-  add('b',draft.inputs.rules)
-  if(b.unsupported.length)add('p','Unsupported by YouNiverse or requiring clarification: '+b.unsupported.join(', '))
-  add('pre',JSON.stringify(draft.preview,null,2))
-  add('pre',JSON.stringify(draft.inputs,null,2))
-  add('p','Default limits: at least four creators, up to three posts each, at most two million-plus creators and 35% per creator.')
-  add('p','Unsupported requirements are omitted. Contact the team for a new brief if these are essential.')
-  let go=add('button','Confirm and solve');go.className='primary'
-  go.onclick=()=>run(async()=>{
-   let next=await api({op:'solve',ticket:draft.ticket})
-   previous=current;current=next;draft=null
-   el('version').textContent=current.version+' · '+current.date+' · '+current.rules
-   show(2)
+  root.replaceChildren()
+  el('heading').textContent=headings[i]
+  el('entry').hidden=i!==0
+  el('actions').hidden=i<2
+  el('evidence').hidden=i<2
+  el('evidence').open=false
+  document.querySelectorAll('nav button').forEach((b,k)=>{
+    b.disabled=k===1?!draft:k>1&&!current
+    b.setAttribute('aria-current',i===k?'page':'false')
   })
-  return
- }
- let p=current;add('p',stats(p))
- add('p','LLM cost for this version including questions: '+(p.llm_cost_usd===null?'unknown':'USD '+p.llm_cost_usd))
- if(i===2){
-  add('p',p.range.label)
-  add('p',p.estimate_method)
-  add('h2','Simulated 10th to 90th percentile · '+fmt(p.range.p10)+' to '+fmt(p.range.p90)+' views')
-  add('p',p.range.draws+' draws · latest residual publication '+p.range.latest_label+' · '+p.range.assumption)
-  table(['Creator','Posts','Cost','Expected views','Lower estimate','Upper estimate','Reason'],p.items.map(([id,n,c,v,f,l,u])=>[id,n,c,fmt(v),fmt(l),fmt(u),f+' relevant · '+(p.ledger.find(r=>r.creator_id===id)?.action||'eligible')]))
-  add('p',p.eligible+' eligible · '+money(p.brief.budget_inr-p.spent)+' unspent')
- }
- if(i===3){
-  add('h2','What would change this allocation?')
-  for(const f of p.flips){
-   add('b',f.creator+' · '+(f.posts?f.posts+' posts if required':'infeasible'))
-   add('p',f.reason||('Lower estimate must rise by '+fmt(Math.ceil(f.lower_change))+' views per post to cross break-even.'))
-   if(f.posts)add('p','Objective loss '+fmt(Math.round(f.loss))+' · displaced slots '+JSON.stringify(f.displaced))
-   if('remove_cap_selects' in f)add('p','Removing the review cap selects this creator: '+(f.remove_cap_selects?'yes':'no'))
-  }
-  add('p','Trigger: top ten by first-post value per rupee or trend, plus distrust at least 90%, relevance 40–45%, or avoidance 7–10%.')
-  add('p','Evidence keys: creator, distrust, relevance, avoidance, risk-adjusted views per rupee, forecast log growth. Each ruling has its own fact scope.')
-  for(let row of p.items){
-   const b=add('button','Why '+row[0])
-   b.onclick=()=>ask('why '+row[0])
-  }
-  add('p','Disagreement ledger · '+money(p.moved_inr)+' reassigned')
-  for(let r of p.ledger){
-   let d=add('details','');add('summary',r.creator_id+' · '+r.action+' · '+money(r.delta_inr),d)
-   add('p',r.rendered,d);add('pre',JSON.stringify(r,null,2),d)
-  }
-  if(!p.ledger.length)add('p','No conflicts triggered.')
- }
- if(i===4){
-  if(!previous)add('p','Confirm a revision to compare purchases.')
-  else{
-   add('p','Change in spending '+money(p.spent-previous.spent)+' · Change in estimated views '+fmt(Math.round(p.expected-previous.expected)))
-   add('p','Previous · '+stats(previous))
-   let buys=q=>Object.fromEntries(q.items.map(r=>[r[0],r[1]])),a=buys(previous),b=buys(p)
-   table(['Creator','Earlier posts','Current posts'],[...new Set([...Object.keys(a),...Object.keys(b)])].filter(k=>a[k]!==b[k]).map(k=>[k,a[k]||0,b[k]||0]))
-  }
- }
- if(i===5){
-  add('p','Review campaign rules and evidence before saving this version. Approval exports a local JSON receipt.')
-  let b=add('button','Approve and export');b.className='primary'
-  b.onclick=()=>run(async()=>{
-    const receipt=await api({op:'approve',version:p.version})
-    const a=add('a','Download receipt')
-    a.href=URL.createObjectURL(new Blob([JSON.stringify(receipt,null,2)],{type:'application/json'}))
-    a.download='campaign-'+p.version+'.json';a.click()
-  })
- }
- const log=add('details','');add('summary','Model usage and evidence',log);add('pre',JSON.stringify({facts:p.facts,calls:p.calls},null,2),log)
+  const p=i>1?current:null
+  const inputs=i===1?draft.inputs:null
+  const rules=p?.rules||inputs?.rules||''
+  el('rule').textContent=rules
+  el('rule').className=rules==='outside default rules'?'warn':''
+  el('date').textContent=dateLabel(p?.date||inputs?.ds||el('dates').value)
+  el('budget').textContent=i?money((p||inputs).brief.budget_inr):'Awaiting check'
+  el('cost').textContent=p?(p.llm_cost_usd===null?'Unknown':'USD '+p.llm_cost_usd):'—'
+  if(i===0)return
+  if(i===1)return check()
+  el('log').textContent=JSON.stringify({facts:p.facts,calls:p.calls},null,2)
+  el('examples').textContent='Try “Why '+p.items[0][0]+'?” or “Max posts 2”. Confirm changes before recalculating.'
+  if(i===2)plan(p)
+  if(i===3)why(p)
+  if(i===4)compare(p)
+  if(i===5)approve(p)
 }
-function ask(text){run(async()=>{
- const r=await api({op:'edit',text,version:current.version})
- if(r.answer){current.llm_cost_usd=r.llm_cost_usd;current.calls.push(...r.calls);show(3);root.prepend(add('p',r.answer));add('pre',JSON.stringify(r.calls))}else{draft=r;show(1)}
-})}
-tabs.forEach((s,i)=>add('button',s,document.querySelector('nav')).onclick=()=>{if(!busy)show(i)})
-el('parse').onclick=()=>run(async()=>{draft=await api({op:'brief',date:el('dates').value,text:el('brief').value});show(1)})
-el('preview').onclick=()=>ask(el('change').value)
-run(async()=>{const init=await api({op:'start'});el('note').textContent=init.note;for(let d of init.dates)add('option',d,el('dates'));show(0)})
-</script></html>
+function check(){
+  const {brief:b,limits:l,forced}=draft.inputs
+  const grid=add('div','',root,'grid')
+  const fields=(heading,items)=>{
+    const panel=add('div','',grid,'panel')
+    add('h2',heading,panel)
+    const dl=add('dl','',panel)
+    for(const [label,value] of items){
+      add('dt',label,dl)
+      add('dd',value||'None',dl)
+    }
+  }
+  fields(b.brand||'Campaign',[['Goal',b.goal],['Topics',b.topics.join(', ')],['Avoid',b.avoid.join(', ')],['Excluded creators',b.excluded_creators.join(', ')],['Required creators',forced.join(', ')]])
+  fields('Campaign limits',[['Budget',money(b.budget_inr)],['Minimum creators',String(l.min_creators)],['Million-plus creators','Up to '+l.max_large],['Posts per creator','Up to '+l.max_posts],['Spend per creator','Up to '+l.share+'%']])
+  if(b.unsupported.length)add('p','Unsupported or incomplete requirements: '+b.unsupported.join(', '),root,'notice')
+  if(draft.preview.intent)add('p','Requested change: '+draft.preview.intent.replaceAll('_',' ')+' · '+JSON.stringify(draft.preview.value))
+  const controls=add('div','',root,'line')
+  controls.style.marginTop='18px'
+  button('Confirm and solve',()=>run('Calculating allocations and flip points…',async()=>{
+    let next
+    try{next=await api({op:'solve',ticket:draft.ticket})}
+    catch(error){draft=null;show(current?2:0);throw error}
+    previous=current
+    current=next
+    draft=null
+    el('change').value=''
+    show(2)
+    window.scrollTo(0,0)
+  }),controls)
+  button('Go back',()=>show(draft.preview.intent?2:0),controls,'')
+}
+const ruling={keep:'Keep',cap_1:'Limit to one post',exclude:'Exclude'}
+function plan(p){
+  metrics(p)
+  table(['Creator','Posts','Cost','Lower views','Expected views','Upper views','Reason'],p.items.map(([id,n,c,v,f,l,u])=>{
+    const action=p.ledger.find(r=>r.creator_id===id)?.action
+    const link=button(id,()=>ask('why '+id),document.createDocumentFragment(),'link')
+    link.setAttribute('aria-label','Why '+id+'?')
+    return [link,n,money(Number(c.replace(/[^0-9]/g,''))),fmt(l),fmt(v),fmt(u),f+' relevant'+(action?' · '+ruling[action]:'')]
+  }),'plan')
+  add('small',p.estimate_method)
+  const note=add('div','',root,'notice')
+  add('strong',fmt(p.range.p10)+' – '+fmt(p.range.p90)+' portfolio views · '+fmt(p.range.draws)+' draws',note)
+  add('div',p.range.label+'. The range shows simulated percentiles 10–90.',note)
+  button('Review decisions',()=>show(3))
+}
+function why(p){
+  const grid=add('div','',root,'grid')
+  const left=add('div','',grid,'panel')
+  const right=add('div','',grid,'panel')
+  add('h2','Disagreement ledger',left)
+  add('p',money(p.moved_inr)+' reassigned · '+p.ledger.length+' rulings',left)
+  const names={f1:'Creator',f2:'Distrust',f3:'Relevance',f4:'Avoidance',f5:'Risk-adjusted views per ₹',f6:'Forecast log growth'}
+  for(const r of p.ledger){
+    const card=add('article','',left)
+    const row=add('div','',card,'row')
+    add('span',r.creator_id+' · '+ruling[r.action],row)
+    add('span',delta(r.delta_inr,money),row)
+    add('p',r.rendered,card)
+    add('small',r.before+' → '+r.after+' posts · Triggered by '+r.trigger.join(' and '),card)
+    add('small',r.cited_fact_ids.map(id=>names[id]+' '+r.facts[id]).join(' · '),card)
+    const facts=add('details','',card)
+    add('summary','Ruling evidence',facts)
+    add('pre',JSON.stringify(r,null,2),facts)
+  }
+  if(!p.ledger.length)add('p','No conflicts triggered.',left)
+  add('h2','Top flip points',right)
+  add('p','What would bring a rejected creator into the plan?',right)
+  for(const f of p.flips){
+    const card=add('article','',right)
+    add('h3',f.creator+(f.posts?' · '+f.posts+(f.posts===1?' post':' posts')+' if required':''),card)
+    add('p',f.reason||('Break-even requires an increase of '+fmt(Math.ceil(f.lower_change))+' lower-estimate views per post.'),card)
+    if(f.posts){
+      const displaced=Object.entries(f.displaced).map(([k,n])=>k+' × '+n).join(', ')
+      add('small','Objective loss '+fmt(Math.round(f.loss))+' · Displaced posts '+(displaced||'none'),card)
+    }
+    if('remove_cap_selects' in f)add('small','Selected if cap is removed: '+(f.remove_cap_selects?'yes':'no'),card)
+  }
+  if(!p.flips.length)add('p','No other eligible candidates.',right)
+  const info=add('details','',right)
+  add('summary','How review is triggered',info)
+  add('p','Top ten by first-post value per rupee or trend, plus distrust at least 90%, relevance 40–45% or avoidance 7–10%.',info)
+  const links=add('div','',root,'line')
+  links.style.marginTop='16px'
+  add('span','Ask why',links)
+  for(const [id] of p.items)button(id,()=>ask('why '+id),links,'link')
+}
+function compare(p){
+  if(!previous){
+    add('p','Confirm a budget or creator edit below to compare it with this plan.')
+    return
+  }
+  const rows=[['Budget',q=>q.brief.budget_inr,money],['Spend',q=>q.spent,money],['Expected views',q=>Math.round(q.expected),fmt],['Creators',q=>q.items.length,fmt]]
+  table(['Measure','Previous','Current','Change'],[
+    ['Plan date',dateLabel(previous.date),dateLabel(p.date),'—'],
+    ...rows.map(([label,get,format])=>[label,format(get(previous)),format(get(p)),delta(get(p)-get(previous),format)]),
+    ['Limits',previous.rules,p.rules,'—']
+  ])
+  if([p,previous].some(q=>q.rules==='outside default rules'))add('p','At least one version is outside default rules. Check the limits before approving.',root,'notice')
+  const buys=q=>Object.fromEntries(q.items.map(r=>[r[0],r[1]]))
+  const a=buys(previous),b=buys(p)
+  const changed=[...new Set([...Object.keys(a),...Object.keys(b)])].filter(k=>a[k]!==b[k])
+  if(changed.length)table(['Creator','Previous posts','Current posts','Change'],changed.map(k=>[k,a[k]||0,b[k]||0,delta((b[k]||0)-(a[k]||0))]))
+  else add('p','Both versions buy the same posts.')
+}
+function approve(p){
+  metrics(p)
+  const card=add('div','',root,'panel')
+  add('h2','Campaign receipt',card)
+  add('p','Save the allocation, assumptions, decision ledger and usage records in a JSON file. Approval records your decision locally.',card)
+  const download=button('Approve and download JSON',()=>run('Preparing receipt…',async()=>{
+    const receipt=await api({op:'approve',version:p.version})
+    const a=add('a','Download approved receipt again',card)
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(receipt,null,2)],{type:'application/json'}))
+    a.download='campaign-'+p.date+'-'+p.plan_hash+'.json'
+    download.remove()
+    a.click()
+  }),card)
+}
+function ask(text){
+  run('Reviewing request…',async()=>{
+    const r=await api({op:'edit',text,version:current.version})
+    if(r.answer){
+      current.llm_cost_usd=r.llm_cost_usd
+      current.calls.push(...r.calls)
+      show(3)
+      const answer=add('div',r.answer)
+      answer.id='answer'
+      answer.setAttribute('role','status')
+      root.prepend(answer)
+    }else{
+      draft=r
+      show(1)
+    }
+    window.scrollTo(0,0)
+  })
+}
+tabs.forEach((label,i)=>button(label,()=>{if(!busy){el('status').textContent='';show(i)}},document.querySelector('nav'),''))
+el('dates').onchange=()=>show(0)
+el('briefForm').onsubmit=e=>{
+  e.preventDefault()
+  run('Checking brief and budget…',async()=>{
+    draft=await api({op:'brief',date:el('dates').value,text:el('brief').value})
+    show(1)
+  })
+}
+el('actions').onsubmit=e=>{e.preventDefault();ask(el('change').value)}
+run('Loading reviewed dates…',async()=>{
+  const init=await api({op:'start'})
+  el('note').textContent=init.note
+  for(const d of init.dates){
+    const option=add('option',dateLabel(d),el('dates'))
+    option.value=d
+  }
+  show(0)
+})
+</script>
+</body>
+</html>

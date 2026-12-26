@@ -6,14 +6,50 @@ Pre-freeze review only. No release permission is supplied here. Submit the revie
 
 Use a normal PowerShell session without custom Git environment overrides and a clean checkout at the submitted commit, with the pinned dependencies installed and frozen models at work/stage5/verified. Use the original processed v2 Parquet files and original verified metadata gzip. Keep all private material off Git. Never run development commands with FINAL enabled.
 
-Only after approval, the lead creates the standard annotated tag using `git -c tag.gpgSign=false tag -a day12-freeze -m "Day 12 reviewed submission"`. Verify HEAD and the peeled tag match the submitted commit. Do not replace an existing tag.
+Verify HEAD and the peeled annotated tag match the submitted commit. The command blocks below use the lead's local checkout.
 
 Keep two UTF-8 JSON documents in `$HOME\.spend-it-right-release`. Protect the directory with your Windows account. Use a single designated machine and account across clones. Times are UTC in YYYY-MM-DDTHH:MM:SSZ form.
 
 * receipt.json records commit, submitted (true), receipt_id, organizer, submitted_utc and freeze_utc. Preserve the original submission evidence.
 * approval.json records the same commit, tag_object (git rev-parse refs/tags/day12-freeze), receipt_sha256, organizer_freeze (same as freeze_utc), approved_utc, expires_utc, archive (absolute path), archive_sha256, model (exact ID in config/llm.yaml), authorized_requests (200), and explicit true booleans for authorized, operator_approved, sharing_approved, policy_approved, provider_approved, price_checked and redaction_reviewed. Obtain lowercase hex digests with `(Get-FileHash -Algorithm SHA256 -LiteralPath $path).Hash.ToLowerInvariant()`.
 
-The operator supplies GEMINI_API_KEY through a private environment. After authorization only, set FINAL and LIVE_LLM to 1 in the release shell. Run `py -3.11 -X utf8 -m eval.release.run` from the repository root. Close the release shell afterwards. The private working area is independent of the checkout.
+## Day 12 PowerShell commands
+
+Run each block separately. Wait for lead approval before tagging. Check the reviewed commit on main against the submitted SHA. Never replace an existing tag.
+
+```powershell
+Set-Location "$HOME\Documents\Codex\2026-12-25\you-are-the-lead-ml-engineer" -ErrorAction Stop
+$dirty = git status --porcelain
+if ($LASTEXITCODE -ne 0 -or $dirty) { throw 'Check the working tree' }
+git -c tag.gpgSign=false tag -a day12-freeze -m "Day 12 reviewed submission"
+if ($LASTEXITCODE -ne 0) { throw 'Tag creation failed' }
+git push origin refs/tags/day12-freeze
+if ($LASTEXITCODE -ne 0) { throw 'Tag push failed' }
+```
+
+After the actual organizer freeze, open a dedicated release shell. Use the real receipt details, official UTC times and absolute gzip path. Enter APPROVE only with authority for all listed checks. The helper hashes the archive and refuses to overwrite prior evidence. If both files already exist, review them and skip receipt creation. Leave FINAL enabled only in this dedicated shell.
+
+```powershell
+Set-Location "$HOME\Documents\Codex\2026-12-25\you-are-the-lead-ml-engineer" -ErrorAction Stop
+$env:FINAL = '1'
+py -3.11 -X utf8 -m eval.release.receipt
+if ($LASTEXITCODE -ne 0) { throw 'Check the receipt' }
+$env:LIVE_LLM = '1'
+if (-not $env:GEMINI_API_KEY) {
+    $env:GEMINI_API_KEY = [System.Net.NetworkCredential]::new('', (Read-Host 'Gemini API key' -AsSecureString)).Password
+}
+py -3.11 -X utf8 -m eval.release.run --preflight
+if ($LASTEXITCODE -ne 0) { throw 'Stop at preflight' }
+```
+
+Private preflight opens the protected inputs, builds the projection and allocations and asks for 200 caption reviews. It exits before scoring, paid calls and the one-time journal claim. Do not run it during development. The final command repeats these checks and reviews because no private preparation is persisted. Allow time for both passes. Only after preflight success and a second human decision, in the same shell, enter the submitted SHA when asked and type RUN ONCE only to authorize the 200 paid Gemini requests and scoring.
+
+```powershell
+py -3.11 -X utf8 -m eval.release.run
+if ($LASTEXITCODE -ne 0) { throw 'Stop and inspect the journal. Do not retry.' }
+```
+
+Close the release shell afterwards, including on error. A failure after the exclusive claim consumes the attempt. Preserve the journal for review.
 
 The gate confirms the commit interactively before private preflight. It checks Git, dependencies, model and split hashes, projection and sample readiness. Review all disclosures before typing RUN ONCE. A failed preflight or cancellation leaves the attempt unused. Exclusive creation of journal/day12.once starts the attempt. All subsequent failures consume it. Never delete a journal, retry or switch accounts. Preserve incomplete evidence for adjudication.
 

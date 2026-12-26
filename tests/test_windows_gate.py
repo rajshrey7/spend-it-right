@@ -7,6 +7,26 @@ from eval.release import gate
 
 
 class NativeGate(unittest.TestCase):
+    def test_operator_evidence_requires_approval(self):
+        from eval.release import receipt
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder)
+            archive=root/'fictional.gz'
+            archive.write_bytes(b'synthetic input')
+            head,tag='a'*40,'b'*40
+            answers=[head,'fixture','organizer','2017-01-01T00:00:00Z',
+                     '2017-01-02T00:00:00Z','2099-01-03T00:00:00Z',str(archive)]
+            with patch.object(gate,'ROOT',root), patch.object(gate,'repo',return_value=(head,tag)), patch('sys.stdin.isatty',return_value=True):
+                with patch('builtins.input',side_effect=answers+['no']):
+                    with self.assertRaises(PermissionError):receipt.main()
+                self.assertFalse((root/'receipt.json').exists())
+                with patch('builtins.input',side_effect=answers+['APPROVE']):receipt.main()
+                cert,proof=gate.evidence(root)
+                gate.authorize(cert,head,tag,proof,datetime.now(timezone.utc))
+                self.assertEqual(cert['archive_sha256'],gate.checksum(archive.read_bytes()))
+                self.assertFalse((root/'journal').exists())
+                with self.assertRaises(PermissionError):receipt.main()
+
     def test_native_receipt_and_second_attempt(self):
         head='a'*40
         tag='b'*40
@@ -40,6 +60,9 @@ class NativeGate(unittest.TestCase):
             def fail(*args):raise ValueError('projection')
             with patch.object(gate,'unlock',return_value=(approval,receipt,vault)), patch.object(gate,'repo',return_value=('a'*40,'b'*40)), patch.object(gate,'evidence',return_value=(approval,receipt)), patch.object(gate,'authorize'),patch.object(gate,'verify_assets') as verify:
                 with self.assertRaises(ValueError):gate.execute(fail,fail)
+                with patch('builtins.input',side_effect=AssertionError('Unexpected claim prompt')):
+                    gate.execute(lambda _:1,fail,check_only=True)
+                self.assertEqual(list(vault.iterdir()),[])
                 with patch('builtins.input',return_value='no'):
                     with self.assertRaises(PermissionError):gate.execute(lambda _:1,fail)
                 with patch('builtins.input',return_value='RUN ONCE'):

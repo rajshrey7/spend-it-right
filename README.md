@@ -32,6 +32,14 @@ Start make app, open http://127.0.0.1:8077 and try "Acme gaming headset 6 lakh" 
 
 For blind review return two independent copies of reports/stage6/brief_titles.csv, preserving the row order, original fields and Unicode. Append gaming_headset and violence_adult, each 0 or 1. Supply a third aligned file resolving disagreements if necessary. Run python -m eval.validation.brief_review work/a.csv work/b.csv work/adjudicated.csv. Until human review the brief is rule-based. Never commit reviewer returns or personal credentials.
 
+## Deploy to Render / HF Spaces
+
+From the prepared Windows checkout, run `py -3.11 -m app.package`. It verifies the two precomputed development snapshots and prints a private build folder and ZIP under work/. Use **only the generated folder contents** as the deployment root. Keep it private because the development snapshot contains historical text. The repository Dockerfile is for reproduction. The generated Dockerfile uses only the web app, its configuration, cache, NumPy and gzip snapshots. No archive, Parquet, model weights, release code or keys are needed.
+
+- **[Render](https://render.com/docs/docker)** — use the generated folder as a private Docker web service source. Build with `docker build -t spend-studio .` and use the image command `python -m app.app`. For a native Python 3.11 service use build command `python -m pip install -r requirements.txt` and start command `python -m app.app`. Use the service PORT.
+- **[Hugging Face Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker)** — upload the folder contents to a private Docker Space. Keep the supplied README metadata and Dockerfile. Use the same image command with `PORT=7860` and `app_port: 7860`. Test the built image locally with `docker run --rm -p 7860:7860 spend-studio`.
+- **Runtime** — bind to `0.0.0.0`, local default `PORT=8077`. Limit access to trusted reviewers, especially on a public service URL. Keep one process and one replica because previews and approvals live in memory. Keep work/ writable. Default cache mode needs no key. For paid use only, set `LIVE_LLM=1` and define `GEMINI_API_KEY` in the host secret store. An absent or blank key chooses cache replay, then local rules on misses. Never set FINAL in this service.
+
 ## Optional provider check
 
 The default path replays authored cached fixtures, falling back to deterministic rules on misses. The separate smoke command makes one paid synthetic extraction only after explicit opt-in. Supply GEMINI_API_KEY from your secret store and set LIVE_LLM=1 in the process environment. Run py -3.11 -m src.llm.smoke_live. It reports model, status, counts, milliseconds and charge. A failed or incomplete call returns nonzero. Clear LIVE_LLM after the check. The key is sent in an HTTPS header and must never appear in shell history, the image, a recording or an export. Live brief text leaves the machine. Do not use live mode for the frozen development comparisons.

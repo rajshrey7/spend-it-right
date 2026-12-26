@@ -45,7 +45,7 @@ def charge(usage):
 
 class Adapter:
     def __init__(self,offline=False,provider=gemini,cache=None):
-        self.live=not offline and os.getenv('LIVE_LLM')=='1'
+        self.live=not offline and os.getenv('LIVE_LLM')=='1' and bool(os.getenv('GEMINI_API_KEY','').strip())
         self.cache={} if offline else (json.loads(cache_path.read_text()) if cache is None else cache)
         self.provider=provider
         self.events=[]

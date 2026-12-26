@@ -1,0 +1,23 @@
+PROVISIONAL · YouNiverse snapshot assumption: 2019-09-29 anchor, seven-day lag. Mentor Q&A unavailable. Crawl 29 Oct–23 Nov 2019. Prefix coverage 16.715%. Monthly drift check: median log ratio −0.0562 in June vs −0.0350 in July 1–7 (partial month). Historical associations only.
+test_parser (test_grounding.Grounding.test_parser) ... ok
+test_render (test_grounding.Grounding.test_render) ... ok
+test_retry (test_grounding.Grounding.test_retry) ... ok
+test_ruling (test_grounding.Grounding.test_ruling) ... ok
+test_usage (test_grounding.Grounding.test_usage) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.033s
+
+OK
+
+test_boundaries (test_stage7.Campaign.test_boundaries) ... ok
+test_review_flow (test_stage7.Campaign.test_review_flow) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 4.175s
+
+OK
+
+26 Stage 5 hashes verified; blind CSV, seeds and vocabulary PASS
+
+Ten replay pairs present. No measured production API usage. Cache and offline incremental spend USD 0. See reports/stage7/ledger.json for per-ruling telemetry.

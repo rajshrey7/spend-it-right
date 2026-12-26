@@ -1,0 +1,321 @@
+{
+  "note": "PROVISIONAL \u00b7 YouNiverse snapshot assumption: 2019-09-29 anchor, seven-day lag. Mentor Q&A unavailable. Crawl 29 Oct\u201323 Nov 2019. Prefix coverage 16.715%. Monthly drift check: median log ratio \u22120.0562 in June vs \u22120.0350 in July 1\u20137 (partial month). Historical associations only.",
+  "results": {
+    "cache": {
+      "summary": {
+        "brief": {
+          "median": 1.7029912500292994,
+          "p95": 2.0848672699416055,
+          "maximum": 2.1709321999223903,
+          "breaches": 0
+        },
+        "edit": {
+          "median": 1.7632224000408314,
+          "p95": 2.0971064200042746,
+          "maximum": 2.128680399968289,
+          "breaches": 0
+        }
+      },
+      "samples": [
+        {
+          "date": "2019-06-10",
+          "operation": "brief",
+          "lakh": 6,
+          "seconds": 1.461670699995011,
+          "calls": 6
+        },
+        {
+          "date": "2019-06-10",
+          "operation": "brief",
+          "lakh": 10,
+          "seconds": 1.979676799965091,
+          "calls": 7
+        },
+        {
+          "date": "2019-06-10",
+          "operation": "edit",
+          "lakh": 6,
+          "seconds": 1.3470298999454826,
+          "calls": 6
+        },
+        {
+          "date": "2019-06-10",
+          "operation": "edit",
+          "lakh": 10,
+          "seconds": 1.7648615000071004,
+          "calls": 7
+        },
+        {
+          "date": "2019-06-17",
+          "operation": "brief",
+          "lakh": 6,
+          "seconds": 1.3804472999181598,
+          "calls": 7
+        },
+        {
+          "date": "2019-06-17",
+          "operation": "brief",
+          "lakh": 10,
+          "seconds": 2.1709321999223903,
+          "calls": 6
+        },
+        {
+          "date": "2019-06-17",
+          "operation": "edit",
+          "lakh": 6,
+          "seconds": 1.5721951000159606,
+          "calls": 7
+        },
+        {
+          "date": "2019-06-17",
+          "operation": "edit",
+          "lakh": 10,
+          "seconds": 1.9609978999942541,
+          "calls": 6
+        },
+        {
+          "date": "2019-06-24",
+          "operation": "brief",
+          "lakh": 6,
+          "seconds": 1.5895591999869794,
+          "calls": 7
+        },
+        {
+          "date": "2019-06-24",
+          "operation": "brief",
+          "lakh": 10,
+          "seconds": 1.9215462000574917,
+          "calls": 7
+        },
+        {
+          "date": "2019-06-24",
+          "operation": "edit",
+          "lakh": 6,
+          "seconds": 1.789058499969542,
+          "calls": 7
+        },
+        {
+          "date": "2019-06-24",
+          "operation": "edit",
+          "lakh": 10,
+          "seconds": 1.7615833000745624,
+          "calls": 7
+        },
+        {
+          "date": "2019-07-01",
+          "operation": "brief",
+          "lakh": 6,
+          "seconds": 1.6754270000383258,
+          "calls": 10
+        },
+        {
+          "date": "2019-07-01",
+          "operation": "brief",
+          "lakh": 10,
+          "seconds": 1.8558449000120163,
+          "calls": 9
+        },
+        {
+          "date": "2019-07-01",
+          "operation": "edit",
+          "lakh": 6,
+          "seconds": 1.3419968999223784,
+          "calls": 10
+        },
+        {
+          "date": "2019-07-01",
+          "operation": "edit",
+          "lakh": 10,
+          "seconds": 2.0585160000482574,
+          "calls": 9
+        },
+        {
+          "date": "2019-07-08",
+          "operation": "brief",
+          "lakh": 6,
+          "seconds": 1.3470121000427753,
+          "calls": 8
+        },
+        {
+          "date": "2019-07-08",
+          "operation": "brief",
+          "lakh": 10,
+          "seconds": 1.730555500020273,
+          "calls": 6
+        },
+        {
+          "date": "2019-07-08",
+          "operation": "edit",
+          "lakh": 6,
+          "seconds": 1.3451465999241918,
+          "calls": 8
+        },
+        {
+          "date": "2019-07-08",
+          "operation": "edit",
+          "lakh": 10,
+          "seconds": 2.128680399968289,
+          "calls": 6
+        }
+      ]
+    },
+    "offline": {
+      "summary": {
+        "brief": {
+          "median": 1.688147549983114,
+          "p95": 1.8833250299794597,
+          "maximum": 1.9815296999877319,
+          "breaches": 0
+        },
+        "edit": {
+          "median": 1.6055429000407457,
+          "p95": 1.8115571149392053,
+          "maximum": 1.8516400998923928,
+          "breaches": 0
+        }
+      },
+      "samples": [
+        {
+          "date": "2019-06-10",
+          "operation": "brief",
+          "lakh": 6,
+          "seconds": 1.6572514999425039,
+          "calls": 6
+        },
+        {
+          "date": "2019-06-10",
+          "operation": "brief",
+          "lakh": 10,
+          "seconds": 1.9815296999877319,
+          "calls": 7
+        },
+        {
+          "date": "2019-06-10",
+          "operation": "edit",
+          "lakh": 6,
+          "seconds": 1.531327800010331,
+          "calls": 6
+        },
+        {
+          "date": "2019-06-10",
+          "operation": "edit",
+          "lakh": 10,
+          "seconds": 1.7625667999964207,
+          "calls": 7
+        },
+        {
+          "date": "2019-06-17",
+          "operation": "brief",
+          "lakh": 6,
+          "seconds": 1.4638416999951005,
+          "calls": 7
+        },
+        {
+          "date": "2019-06-17",
+          "operation": "brief",
+          "lakh": 10,
+          "seconds": 1.7559676999226213,
+          "calls": 6
+        },
+        {
+          "date": "2019-06-17",
+          "operation": "edit",
+          "lakh": 6,
+          "seconds": 1.3874332000268623,
+          "calls": 7
+        },
+        {
+          "date": "2019-06-17",
+          "operation": "edit",
+          "lakh": 10,
+          "seconds": 1.8516400998923928,
+          "calls": 6
+        },
+        {
+          "date": "2019-06-24",
+          "operation": "brief",
+          "lakh": 6,
+          "seconds": 1.4904627000214532,
+          "calls": 7
+        },
+        {
+          "date": "2019-06-24",
+          "operation": "brief",
+          "lakh": 10,
+          "seconds": 1.725473799975589,
+          "calls": 7
+        },
+        {
+          "date": "2019-06-24",
+          "operation": "edit",
+          "lakh": 6,
+          "seconds": 1.3536479999311268,
+          "calls": 7
+        },
+        {
+          "date": "2019-06-24",
+          "operation": "edit",
+          "lakh": 10,
+          "seconds": 1.684766300022602,
+          "calls": 7
+        },
+        {
+          "date": "2019-07-01",
+          "operation": "brief",
+          "lakh": 6,
+          "seconds": 1.341274100006558,
+          "calls": 10
+        },
+        {
+          "date": "2019-07-01",
+          "operation": "brief",
+          "lakh": 10,
+          "seconds": 1.7632970999693498,
+          "calls": 9
+        },
+        {
+          "date": "2019-07-01",
+          "operation": "edit",
+          "lakh": 6,
+          "seconds": 1.3741958999307826,
+          "calls": 10
+        },
+        {
+          "date": "2019-07-01",
+          "operation": "edit",
+          "lakh": 10,
+          "seconds": 1.7310260999947786,
+          "calls": 9
+        },
+        {
+          "date": "2019-07-08",
+          "operation": "brief",
+          "lakh": 6,
+          "seconds": 1.359331400017254,
+          "calls": 8
+        },
+        {
+          "date": "2019-07-08",
+          "operation": "brief",
+          "lakh": 10,
+          "seconds": 1.7190436000237241,
+          "calls": 6
+        },
+        {
+          "date": "2019-07-08",
+          "operation": "edit",
+          "lakh": 6,
+          "seconds": 1.3194077999796718,
+          "calls": 8
+        },
+        {
+          "date": "2019-07-08",
+          "operation": "edit",
+          "lakh": 10,
+          "seconds": 1.6797580000711605,
+          "calls": 6
+        }
+      ]
+    }
+  }
+}

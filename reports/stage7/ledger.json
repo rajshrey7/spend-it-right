@@ -1,0 +1,2465 @@
+{
+  "note": "PROVISIONAL \u00b7 YouNiverse snapshot assumption: 2019-09-29 anchor, seven-day lag. Mentor Q&A unavailable. Crawl 29 Oct\u201323 Nov 2019. Prefix coverage 16.715%. Monthly drift check: median log ratio \u22120.0562 in June vs \u22120.0350 in July 1\u20137 (partial month). Historical associations only.",
+  "results": [
+    {
+      "date": "2019-06-10",
+      "budget": 600000,
+      "ledger": [
+        {
+          "creator_id": "C0074",
+          "action": "cap_1",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C0074 for distrust 91.161%, relevance 86.667% and avoidance 0.000%.",
+          "facts": {
+            "f1": "C0074",
+            "f2": "91.161%",
+            "f3": "86.667%",
+            "f4": "0.000%",
+            "f5": 1.4207418831659877,
+            "f6": 0.03540153563564938
+          },
+          "trigger": [
+            "trend"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "fd50246321b24fe0816c5fbff521ae46d4a8db11e73c61a8ee818dc5482f2aa2",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 0,
+          "after": 0,
+          "delta_inr": 0
+        },
+        {
+          "creator_id": "C0264",
+          "action": "cap_1",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C0264 for distrust 48.117%, relevance 66.667% and avoidance 10.000%.",
+          "facts": {
+            "f1": "C0264",
+            "f2": "48.117%",
+            "f3": "66.667%",
+            "f4": "10.000%",
+            "f5": 5.197666194822037,
+            "f6": 0.04748060192820816
+          },
+          "trigger": [
+            "trend"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "0c03d80c92214fb63955781cc325809741ba9f34781962dca2a0736e46e3205f",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 0,
+          "after": 0,
+          "delta_inr": 0
+        },
+        {
+          "creator_id": "C0906",
+          "action": "keep",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C0906 for distrust 60.799%, relevance 40.000% and avoidance 0.000%.",
+          "facts": {
+            "f1": "C0906",
+            "f2": "60.799%",
+            "f3": "40.000%",
+            "f4": "0.000%",
+            "f5": 10.296619901099733,
+            "f6": 0.06258682626527504
+          },
+          "trigger": [
+            "value",
+            "trend"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "718b4b265423b544e3bb738542f384d2a6acdbe0644ced735708cafa88d9356f",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 3,
+          "after": 3,
+          "delta_inr": 0
+        },
+        {
+          "creator_id": "C1288",
+          "action": "cap_1",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C1288 for distrust 98.770%, relevance 80.000% and avoidance 0.000%.",
+          "facts": {
+            "f1": "C1288",
+            "f2": "98.770%",
+            "f3": "80.000%",
+            "f4": "0.000%",
+            "f5": 19.761369676830846,
+            "f6": 0.0018920211142063048
+          },
+          "trigger": [
+            "value"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "9ab39fbc269356c48336b4dc8fdb851fbceffb0c95cb49ba8754623fd102b6d4",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 3,
+          "after": 1,
+          "delta_inr": -80000
+        }
+      ],
+      "changes": {
+        "C0716": 80000,
+        "C1288": -80000
+      },
+      "unspent_change": 0
+    },
+    {
+      "date": "2019-06-10",
+      "budget": 1000000,
+      "ledger": [
+        {
+          "creator_id": "C0074",
+          "action": "cap_1",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C0074 for distrust 91.161%, relevance 86.667% and avoidance 0.000%.",
+          "facts": {
+            "f1": "C0074",
+            "f2": "91.161%",
+            "f3": "86.667%",
+            "f4": "0.000%",
+            "f5": 1.4207418831659877,
+            "f6": 0.03540153563564938
+          },
+          "trigger": [
+            "trend"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "fd50246321b24fe0816c5fbff521ae46d4a8db11e73c61a8ee818dc5482f2aa2",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 0,
+          "after": 0,
+          "delta_inr": 0
+        },
+        {
+          "creator_id": "C0264",
+          "action": "cap_1",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C0264 for distrust 48.117%, relevance 66.667% and avoidance 10.000%.",
+          "facts": {
+            "f1": "C0264",
+            "f2": "48.117%",
+            "f3": "66.667%",
+            "f4": "10.000%",
+            "f5": 5.197666194822037,
+            "f6": 0.04748060192820816
+          },
+          "trigger": [
+            "trend"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "0c03d80c92214fb63955781cc325809741ba9f34781962dca2a0736e46e3205f",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 0,
+          "after": 0,
+          "delta_inr": 0
+        },
+        {
+          "creator_id": "C0906",
+          "action": "keep",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C0906 for distrust 60.799%, relevance 40.000% and avoidance 0.000%.",
+          "facts": {
+            "f1": "C0906",
+            "f2": "60.799%",
+            "f3": "40.000%",
+            "f4": "0.000%",
+            "f5": 10.296619901099733,
+            "f6": 0.06258682626527504
+          },
+          "trigger": [
+            "value",
+            "trend"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "718b4b265423b544e3bb738542f384d2a6acdbe0644ced735708cafa88d9356f",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 3,
+          "after": 3,
+          "delta_inr": 0
+        },
+        {
+          "creator_id": "C1198",
+          "action": "cap_1",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C1198 for distrust 91.468%, relevance 100.000% and avoidance 3.333%.",
+          "facts": {
+            "f1": "C1198",
+            "f2": "91.468%",
+            "f3": "100.000%",
+            "f4": "3.333%",
+            "f5": 9.829065327578158,
+            "f6": -0.015217866376774159
+          },
+          "trigger": [
+            "value"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "a09d261d266544bb5ae8f9cc820a67096eed788e4e915735983c1b0047b15461",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 1,
+          "after": 1,
+          "delta_inr": 0
+        },
+        {
+          "creator_id": "C1288",
+          "action": "cap_1",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C1288 for distrust 98.770%, relevance 80.000% and avoidance 0.000%.",
+          "facts": {
+            "f1": "C1288",
+            "f2": "98.770%",
+            "f3": "80.000%",
+            "f4": "0.000%",
+            "f5": 19.761369676830846,
+            "f6": 0.0018920211142063048
+          },
+          "trigger": [
+            "value"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "9ab39fbc269356c48336b4dc8fdb851fbceffb0c95cb49ba8754623fd102b6d4",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 3,
+          "after": 1,
+          "delta_inr": -80000
+        }
+      ],
+      "changes": {
+        "C1288": -80000,
+        "C0315": -12000,
+        "C0403": 300000,
+        "C0716": -80000,
+        "C0230": -120000
+      },
+      "unspent_change": -8000
+    },
+    {
+      "date": "2019-06-17",
+      "budget": 600000,
+      "ledger": [
+        {
+          "creator_id": "C0183",
+          "action": "keep",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C0183 for distrust 55.419%, relevance 40.000% and avoidance 0.000%.",
+          "facts": {
+            "f1": "C0183",
+            "f2": "55.419%",
+            "f3": "40.000%",
+            "f4": "0.000%",
+            "f5": 1.268370611210621,
+            "f6": 0.05646312904653224
+          },
+          "trigger": [
+            "trend"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "7dace3d2caadbc0f3bfe919c3cbc1f1d794eabc5070e0ea184c0f0852872de88",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 0,
+          "after": 0,
+          "delta_inr": 0
+        },
+        {
+          "creator_id": "C0249",
+          "action": "cap_1",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C0249 for distrust 96.772%, relevance 100.000% and avoidance 6.667%.",
+          "facts": {
+            "f1": "C0249",
+            "f2": "96.772%",
+            "f3": "100.000%",
+            "f4": "6.667%",
+            "f5": 1.2678136586432025,
+            "f6": 0.04959980178820253
+          },
+          "trigger": [
+            "trend"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "ecf385af35f25651924f72bfbf0bb91d8cafb9cb58411d550214115c60d3d667",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 0,
+          "after": 0,
+          "delta_inr": 0
+        },
+        {
+          "creator_id": "C0880",
+          "action": "cap_1",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C0880 for distrust 94.312%, relevance 100.000% and avoidance 0.000%.",
+          "facts": {
+            "f1": "C0880",
+            "f2": "94.312%",
+            "f3": "100.000%",
+            "f4": "0.000%",
+            "f5": 0.06645184595667589,
+            "f6": 0.05904710555013293
+          },
+          "trigger": [
+            "trend"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "421db2a3bf1f417dabce8012729ff674bedaf3fae964ade1c5771321df594902",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 0,
+          "after": 0,
+          "delta_inr": 0
+        },
+        {
+          "creator_id": "C0906",
+          "action": "keep",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C0906 for distrust 59.262%, relevance 40.000% and avoidance 0.000%.",
+          "facts": {
+            "f1": "C0906",
+            "f2": "59.262%",
+            "f3": "40.000%",
+            "f4": "0.000%",
+            "f5": 9.263134115237534,
+            "f6": 0.16702623282112308
+          },
+          "trigger": [
+            "value",
+            "trend"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "04a44532e341514340827dba4c8f731bc201ea2a2be0db82cd549c8db9bb73f8",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 3,
+          "after": 3,
+          "delta_inr": 0
+        },
+        {
+          "creator_id": "C1288",
+          "action": "cap_1",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C1288 for distrust 98.693%, relevance 76.667% and avoidance 0.000%.",
+          "facts": {
+            "f1": "C1288",
+            "f2": "98.693%",
+            "f3": "76.667%",
+            "f4": "0.000%",
+            "f5": 16.599716823270107,
+            "f6": 0.010802364436261837
+          },
+          "trigger": [
+            "value"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "043935e2bdd9efbd2368d063bef699a3157eb7dbb35376cedf433b34be6eb4d8",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 3,
+          "after": 1,
+          "delta_inr": -80000
+        }
+      ],
+      "changes": {
+        "C0716": -40000,
+        "C1288": -80000,
+        "C0230": 120000
+      },
+      "unspent_change": 0
+    },
+    {
+      "date": "2019-06-17",
+      "budget": 1000000,
+      "ledger": [
+        {
+          "creator_id": "C0183",
+          "action": "keep",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C0183 for distrust 55.419%, relevance 40.000% and avoidance 0.000%.",
+          "facts": {
+            "f1": "C0183",
+            "f2": "55.419%",
+            "f3": "40.000%",
+            "f4": "0.000%",
+            "f5": 1.268370611210621,
+            "f6": 0.05646312904653224
+          },
+          "trigger": [
+            "trend"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "7dace3d2caadbc0f3bfe919c3cbc1f1d794eabc5070e0ea184c0f0852872de88",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 0,
+          "after": 0,
+          "delta_inr": 0
+        },
+        {
+          "creator_id": "C0880",
+          "action": "cap_1",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C0880 for distrust 94.312%, relevance 100.000% and avoidance 0.000%.",
+          "facts": {
+            "f1": "C0880",
+            "f2": "94.312%",
+            "f3": "100.000%",
+            "f4": "0.000%",
+            "f5": 0.06645184595667589,
+            "f6": 0.05904710555013293
+          },
+          "trigger": [
+            "trend"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "421db2a3bf1f417dabce8012729ff674bedaf3fae964ade1c5771321df594902",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 0,
+          "after": 0,
+          "delta_inr": 0
+        },
+        {
+          "creator_id": "C0906",
+          "action": "keep",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C0906 for distrust 59.262%, relevance 40.000% and avoidance 0.000%.",
+          "facts": {
+            "f1": "C0906",
+            "f2": "59.262%",
+            "f3": "40.000%",
+            "f4": "0.000%",
+            "f5": 9.263134115237534,
+            "f6": 0.16702623282112308
+          },
+          "trigger": [
+            "value",
+            "trend"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "04a44532e341514340827dba4c8f731bc201ea2a2be0db82cd549c8db9bb73f8",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 3,
+          "after": 3,
+          "delta_inr": 0
+        },
+        {
+          "creator_id": "C1288",
+          "action": "cap_1",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C1288 for distrust 98.693%, relevance 76.667% and avoidance 0.000%.",
+          "facts": {
+            "f1": "C1288",
+            "f2": "98.693%",
+            "f3": "76.667%",
+            "f4": "0.000%",
+            "f5": 16.599716823270107,
+            "f6": 0.010802364436261837
+          },
+          "trigger": [
+            "value"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "043935e2bdd9efbd2368d063bef699a3157eb7dbb35376cedf433b34be6eb4d8",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 3,
+          "after": 1,
+          "delta_inr": -80000
+        }
+      ],
+      "changes": {
+        "C0882": 80000,
+        "C1288": -80000
+      },
+      "unspent_change": 0
+    },
+    {
+      "date": "2019-06-24",
+      "budget": 600000,
+      "ledger": [
+        {
+          "creator_id": "C0501",
+          "action": "cap_1",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C0501 for distrust 92.160%, relevance 100.000% and avoidance 0.000%.",
+          "facts": {
+            "f1": "C0501",
+            "f2": "92.160%",
+            "f3": "100.000%",
+            "f4": "0.000%",
+            "f5": 8.225812938315666,
+            "f6": 0.01618666617427059
+          },
+          "trigger": [
+            "value"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "74a43c317cdd01bcca5cc19370d7ee37bdf7bc781e7fc195ef7acd5ab8844137",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 0,
+          "after": 1,
+          "delta_inr": 120000
+        },
+        {
+          "creator_id": "C0833",
+          "action": "cap_1",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C0833 for distrust 92.467%, relevance 93.333% and avoidance 0.000%.",
+          "facts": {
+            "f1": "C0833",
+            "f2": "92.467%",
+            "f3": "93.333%",
+            "f4": "0.000%",
+            "f5": 0.044977727642364705,
+            "f6": 0.05103757405124525
+          },
+          "trigger": [
+            "trend"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "cb4d0c2f5809ecf1c99814bcf83dec2ce0a71f93715191249dfae7eaf06ea7d0",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 0,
+          "after": 0,
+          "delta_inr": 0
+        },
+        {
+          "creator_id": "C0906",
+          "action": "keep",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C0906 for distrust 58.493%, relevance 40.000% and avoidance 0.000%.",
+          "facts": {
+            "f1": "C0906",
+            "f2": "58.493%",
+            "f3": "40.000%",
+            "f4": "0.000%",
+            "f5": 8.938038032370352,
+            "f6": 0.049992063902174595
+          },
+          "trigger": [
+            "value",
+            "trend"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "9b465cd0d6eac74fefb5618d2c0a363b9764edfdd1e4e1fcd1f179ec7baa9181",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 3,
+          "after": 3,
+          "delta_inr": 0
+        },
+        {
+          "creator_id": "C1084",
+          "action": "cap_1",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C1084 for distrust 99.846%, relevance 100.000% and avoidance 3.333%.",
+          "facts": {
+            "f1": "C1084",
+            "f2": "99.846%",
+            "f3": "100.000%",
+            "f4": "3.333%",
+            "f5": 0.3773414860680323,
+            "f6": 0.04255502653730945
+          },
+          "trigger": [
+            "trend"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "e262f47dd199074d8a671ba344cc8774a94f3d8be3b0fef587a2f22bb3126d00",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 0,
+          "after": 0,
+          "delta_inr": 0
+        },
+        {
+          "creator_id": "C1288",
+          "action": "cap_1",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C1288 for distrust 98.232%, relevance 80.000% and avoidance 0.000%.",
+          "facts": {
+            "f1": "C1288",
+            "f2": "98.232%",
+            "f3": "80.000%",
+            "f4": "0.000%",
+            "f5": 14.882718401331667,
+            "f6": -0.005537153023438117
+          },
+          "trigger": [
+            "value"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "5c70ba141ddc63632a2dd89dff2374a8d0cae3de2ef1391c6be257b3b9c29bb7",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 3,
+          "after": 1,
+          "delta_inr": -80000
+        }
+      ],
+      "changes": {
+        "C0882": -40000,
+        "C1288": -80000,
+        "C0501": 120000
+      },
+      "unspent_change": 0
+    },
+    {
+      "date": "2019-06-24",
+      "budget": 1000000,
+      "ledger": [
+        {
+          "creator_id": "C0501",
+          "action": "cap_1",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C0501 for distrust 92.160%, relevance 100.000% and avoidance 0.000%.",
+          "facts": {
+            "f1": "C0501",
+            "f2": "92.160%",
+            "f3": "100.000%",
+            "f4": "0.000%",
+            "f5": 8.225812938315666,
+            "f6": 0.01618666617427059
+          },
+          "trigger": [
+            "value"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "74a43c317cdd01bcca5cc19370d7ee37bdf7bc781e7fc195ef7acd5ab8844137",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 0,
+          "after": 0,
+          "delta_inr": 0
+        },
+        {
+          "creator_id": "C0833",
+          "action": "cap_1",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C0833 for distrust 92.467%, relevance 93.333% and avoidance 0.000%.",
+          "facts": {
+            "f1": "C0833",
+            "f2": "92.467%",
+            "f3": "93.333%",
+            "f4": "0.000%",
+            "f5": 0.044977727642364705,
+            "f6": 0.05103757405124525
+          },
+          "trigger": [
+            "trend"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "cb4d0c2f5809ecf1c99814bcf83dec2ce0a71f93715191249dfae7eaf06ea7d0",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 0,
+          "after": 0,
+          "delta_inr": 0
+        },
+        {
+          "creator_id": "C0906",
+          "action": "keep",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C0906 for distrust 58.493%, relevance 40.000% and avoidance 0.000%.",
+          "facts": {
+            "f1": "C0906",
+            "f2": "58.493%",
+            "f3": "40.000%",
+            "f4": "0.000%",
+            "f5": 8.938038032370352,
+            "f6": 0.049992063902174595
+          },
+          "trigger": [
+            "value",
+            "trend"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "9b465cd0d6eac74fefb5618d2c0a363b9764edfdd1e4e1fcd1f179ec7baa9181",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 3,
+          "after": 3,
+          "delta_inr": 0
+        },
+        {
+          "creator_id": "C1084",
+          "action": "cap_1",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C1084 for distrust 99.846%, relevance 100.000% and avoidance 3.333%.",
+          "facts": {
+            "f1": "C1084",
+            "f2": "99.846%",
+            "f3": "100.000%",
+            "f4": "3.333%",
+            "f5": 0.3773414860680323,
+            "f6": 0.04255502653730945
+          },
+          "trigger": [
+            "trend"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "e262f47dd199074d8a671ba344cc8774a94f3d8be3b0fef587a2f22bb3126d00",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 0,
+          "after": 0,
+          "delta_inr": 0
+        },
+        {
+          "creator_id": "C1288",
+          "action": "cap_1",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C1288 for distrust 98.232%, relevance 80.000% and avoidance 0.000%.",
+          "facts": {
+            "f1": "C1288",
+            "f2": "98.232%",
+            "f3": "80.000%",
+            "f4": "0.000%",
+            "f5": 14.882718401331667,
+            "f6": -0.005537153023438117
+          },
+          "trigger": [
+            "value"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "5c70ba141ddc63632a2dd89dff2374a8d0cae3de2ef1391c6be257b3b9c29bb7",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 3,
+          "after": 1,
+          "delta_inr": -80000
+        }
+      ],
+      "changes": {
+        "C1288": -80000,
+        "C0882": 80000
+      },
+      "unspent_change": 0
+    },
+    {
+      "date": "2019-07-01",
+      "budget": 600000,
+      "ledger": [
+        {
+          "creator_id": "C0187",
+          "action": "cap_1",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C0187 for distrust 95.849%, relevance 100.000% and avoidance 10.000%.",
+          "facts": {
+            "f1": "C0187",
+            "f2": "95.849%",
+            "f3": "100.000%",
+            "f4": "10.000%",
+            "f5": 0.3685709915821809,
+            "f6": 0.04255502653730944
+          },
+          "trigger": [
+            "trend"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "c6462f7ae373a673c5c7c0ab3731a9336f40baff59dffad8bbc0ce18bbaca1b2",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 0,
+          "after": 0,
+          "delta_inr": 0
+        },
+        {
+          "creator_id": "C0351",
+          "action": "cap_1",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C0351 for distrust 94.620%, relevance 83.333% and avoidance 0.000%.",
+          "facts": {
+            "f1": "C0351",
+            "f2": "94.620%",
+            "f3": "83.333%",
+            "f4": "0.000%",
+            "f5": 0.12136262082694556,
+            "f6": 0.04300682977923428
+          },
+          "trigger": [
+            "trend"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "b99ad650c9ee63052dd41f6faa3d53b2b24fcb781da26c8456f1c6c01cd02913",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 0,
+          "after": 0,
+          "delta_inr": 0
+        },
+        {
+          "creator_id": "C0432",
+          "action": "cap_1",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C0432 for distrust 97.771%, relevance 100.000% and avoidance 0.000%.",
+          "facts": {
+            "f1": "C0432",
+            "f2": "97.771%",
+            "f3": "100.000%",
+            "f4": "0.000%",
+            "f5": 4.848049270788138,
+            "f6": 0.04255502653730945
+          },
+          "trigger": [
+            "trend"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "e53760e2987a8fccfaf4256d90a9a5a630c2f27d4c72dc658202dce11e506dfd",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 0,
+          "after": 0,
+          "delta_inr": 0
+        },
+        {
+          "creator_id": "C0831",
+          "action": "cap_1",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C0831 for distrust 95.388%, relevance 50.000% and avoidance 0.000%.",
+          "facts": {
+            "f1": "C0831",
+            "f2": "95.388%",
+            "f3": "50.000%",
+            "f4": "0.000%",
+            "f5": 0.25196947085631566,
+            "f6": 0.08024735399780504
+          },
+          "trigger": [
+            "trend"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "7df72e759b748fd0ae6e5e37a4891d32b8f53aec9088fc48a56ace51cdd7cbe5",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 0,
+          "after": 0,
+          "delta_inr": 0
+        },
+        {
+          "creator_id": "C0833",
+          "action": "cap_1",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C0833 for distrust 92.467%, relevance 96.667% and avoidance 0.000%.",
+          "facts": {
+            "f1": "C0833",
+            "f2": "92.467%",
+            "f3": "96.667%",
+            "f4": "0.000%",
+            "f5": 0.0418822520665533,
+            "f6": 0.056273988641315484
+          },
+          "trigger": [
+            "trend"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "41b3f3b66a0b299fd923d4444e48628dfc6baae3bcb07019ca9dcb6f5ee0007b",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 0,
+          "after": 0,
+          "delta_inr": 0
+        },
+        {
+          "creator_id": "C0906",
+          "action": "keep",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C0906 for distrust 58.263%, relevance 40.000% and avoidance 0.000%.",
+          "facts": {
+            "f1": "C0906",
+            "f2": "58.263%",
+            "f3": "40.000%",
+            "f4": "0.000%",
+            "f5": 8.955412251851602,
+            "f6": -0.059574413861624
+          },
+          "trigger": [
+            "value"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "8c4250024f453abccbc2f96deee05360babd92620a04b83f8a2279d753a2cbf5",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 3,
+          "after": 3,
+          "delta_inr": 0
+        },
+        {
+          "creator_id": "C1084",
+          "action": "cap_1",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C1084 for distrust 99.846%, relevance 100.000% and avoidance 3.333%.",
+          "facts": {
+            "f1": "C1084",
+            "f2": "99.846%",
+            "f3": "100.000%",
+            "f4": "3.333%",
+            "f5": 0.37165896305732515,
+            "f6": 0.04255502653730945
+          },
+          "trigger": [
+            "trend"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "b9cfa32a1a8317eec3d7071de7ad0cfab5037c05cdef39480e54be1bfc902ff6",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 0,
+          "after": 0,
+          "delta_inr": 0
+        },
+        {
+          "creator_id": "C1288",
+          "action": "cap_1",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C1288 for distrust 98.078%, relevance 83.333% and avoidance 0.000%.",
+          "facts": {
+            "f1": "C1288",
+            "f2": "98.078%",
+            "f3": "83.333%",
+            "f4": "0.000%",
+            "f5": 12.914309626547679,
+            "f6": -0.03550455984769436
+          },
+          "trigger": [
+            "value"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "f69c011ebc1c51d2e5042c01314698f20cfb058f405df945fc147a70a8c04257",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 3,
+          "after": 1,
+          "delta_inr": -80000
+        }
+      ],
+      "changes": {
+        "C1288": -80000,
+        "C0230": 120000,
+        "C0248": -36000
+      },
+      "unspent_change": -4000
+    },
+    {
+      "date": "2019-07-01",
+      "budget": 1000000,
+      "ledger": [
+        {
+          "creator_id": "C0351",
+          "action": "cap_1",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C0351 for distrust 94.620%, relevance 83.333% and avoidance 0.000%.",
+          "facts": {
+            "f1": "C0351",
+            "f2": "94.620%",
+            "f3": "83.333%",
+            "f4": "0.000%",
+            "f5": 0.12136262082694556,
+            "f6": 0.04300682977923428
+          },
+          "trigger": [
+            "trend"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "b99ad650c9ee63052dd41f6faa3d53b2b24fcb781da26c8456f1c6c01cd02913",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 0,
+          "after": 0,
+          "delta_inr": 0
+        },
+        {
+          "creator_id": "C0432",
+          "action": "cap_1",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C0432 for distrust 97.771%, relevance 100.000% and avoidance 0.000%.",
+          "facts": {
+            "f1": "C0432",
+            "f2": "97.771%",
+            "f3": "100.000%",
+            "f4": "0.000%",
+            "f5": 4.848049270788138,
+            "f6": 0.04255502653730945
+          },
+          "trigger": [
+            "trend"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "e53760e2987a8fccfaf4256d90a9a5a630c2f27d4c72dc658202dce11e506dfd",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 0,
+          "after": 0,
+          "delta_inr": 0
+        },
+        {
+          "creator_id": "C0831",
+          "action": "cap_1",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C0831 for distrust 95.388%, relevance 50.000% and avoidance 0.000%.",
+          "facts": {
+            "f1": "C0831",
+            "f2": "95.388%",
+            "f3": "50.000%",
+            "f4": "0.000%",
+            "f5": 0.25196947085631566,
+            "f6": 0.08024735399780504
+          },
+          "trigger": [
+            "trend"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "7df72e759b748fd0ae6e5e37a4891d32b8f53aec9088fc48a56ace51cdd7cbe5",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 0,
+          "after": 0,
+          "delta_inr": 0
+        },
+        {
+          "creator_id": "C0833",
+          "action": "cap_1",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C0833 for distrust 92.467%, relevance 96.667% and avoidance 0.000%.",
+          "facts": {
+            "f1": "C0833",
+            "f2": "92.467%",
+            "f3": "96.667%",
+            "f4": "0.000%",
+            "f5": 0.0418822520665533,
+            "f6": 0.056273988641315484
+          },
+          "trigger": [
+            "trend"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "41b3f3b66a0b299fd923d4444e48628dfc6baae3bcb07019ca9dcb6f5ee0007b",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 0,
+          "after": 0,
+          "delta_inr": 0
+        },
+        {
+          "creator_id": "C0906",
+          "action": "keep",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C0906 for distrust 58.263%, relevance 40.000% and avoidance 0.000%.",
+          "facts": {
+            "f1": "C0906",
+            "f2": "58.263%",
+            "f3": "40.000%",
+            "f4": "0.000%",
+            "f5": 8.955412251851602,
+            "f6": -0.059574413861624
+          },
+          "trigger": [
+            "value"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "8c4250024f453abccbc2f96deee05360babd92620a04b83f8a2279d753a2cbf5",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 3,
+          "after": 3,
+          "delta_inr": 0
+        },
+        {
+          "creator_id": "C1084",
+          "action": "cap_1",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C1084 for distrust 99.846%, relevance 100.000% and avoidance 3.333%.",
+          "facts": {
+            "f1": "C1084",
+            "f2": "99.846%",
+            "f3": "100.000%",
+            "f4": "3.333%",
+            "f5": 0.37165896305732515,
+            "f6": 0.04255502653730945
+          },
+          "trigger": [
+            "trend"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "b9cfa32a1a8317eec3d7071de7ad0cfab5037c05cdef39480e54be1bfc902ff6",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 0,
+          "after": 0,
+          "delta_inr": 0
+        },
+        {
+          "creator_id": "C1288",
+          "action": "cap_1",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C1288 for distrust 98.078%, relevance 83.333% and avoidance 0.000%.",
+          "facts": {
+            "f1": "C1288",
+            "f2": "98.078%",
+            "f3": "83.333%",
+            "f4": "0.000%",
+            "f5": 12.914309626547679,
+            "f6": -0.03550455984769436
+          },
+          "trigger": [
+            "value"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "f69c011ebc1c51d2e5042c01314698f20cfb058f405df945fc147a70a8c04257",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 3,
+          "after": 1,
+          "delta_inr": -80000
+        }
+      ],
+      "changes": {
+        "C1288": -80000,
+        "C1198": 300000,
+        "C0047": -120000,
+        "C0275": -24000,
+        "C0248": -36000,
+        "C0882": -40000
+      },
+      "unspent_change": 0
+    },
+    {
+      "date": "2019-07-08",
+      "budget": 600000,
+      "ledger": [
+        {
+          "creator_id": "C0264",
+          "action": "cap_1",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C0264 for distrust 70.561%, relevance 63.333% and avoidance 10.000%.",
+          "facts": {
+            "f1": "C0264",
+            "f2": "70.561%",
+            "f3": "63.333%",
+            "f4": "10.000%",
+            "f5": 5.770677994601817,
+            "f6": -0.0345599413816279
+          },
+          "trigger": [
+            "value"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "a45da4c3e6934ebffcfe4d438528cc05cfe183a5ba32ea44c81ee61167887f1c",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 0,
+          "after": 0,
+          "delta_inr": 0
+        },
+        {
+          "creator_id": "C0690",
+          "action": "cap_1",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C0690 for distrust 93.851%, relevance 100.000% and avoidance 0.000%.",
+          "facts": {
+            "f1": "C0690",
+            "f2": "93.851%",
+            "f3": "100.000%",
+            "f4": "0.000%",
+            "f5": 5.871501235160054,
+            "f6": -0.03458855667355875
+          },
+          "trigger": [
+            "value"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "be031691872e3a5b80b5288f266fa0fab5a2fe716ad544ae2748127997eece44",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 0,
+          "after": 0,
+          "delta_inr": 0
+        },
+        {
+          "creator_id": "C0831",
+          "action": "cap_1",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C0831 for distrust 95.465%, relevance 46.667% and avoidance 0.000%.",
+          "facts": {
+            "f1": "C0831",
+            "f2": "95.465%",
+            "f3": "46.667%",
+            "f4": "0.000%",
+            "f5": 0.2706004984813591,
+            "f6": 0.04191232226440719
+          },
+          "trigger": [
+            "trend"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "1d27b9d49395e0d9aaaa93da70f24f66bcfca2d02e0f5c1969b47b55a84d8afa",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 0,
+          "after": 0,
+          "delta_inr": 0
+        },
+        {
+          "creator_id": "C0906",
+          "action": "keep",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C0906 for distrust 58.032%, relevance 40.000% and avoidance 0.000%.",
+          "facts": {
+            "f1": "C0906",
+            "f2": "58.032%",
+            "f3": "40.000%",
+            "f4": "0.000%",
+            "f5": 8.947799563602985,
+            "f6": -0.02666521133672413
+          },
+          "trigger": [
+            "value"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "fd6340c65b6868f7ffd145253a902c164d233d80f36f9060c7d394e597837c81",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 3,
+          "after": 3,
+          "delta_inr": 0
+        },
+        {
+          "creator_id": "C0962",
+          "action": "cap_1",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C0962 for distrust 97.694%, relevance 100.000% and avoidance 10.000%.",
+          "facts": {
+            "f1": "C0962",
+            "f2": "97.694%",
+            "f3": "100.000%",
+            "f4": "10.000%",
+            "f5": 7.45464202096329,
+            "f6": 0.0
+          },
+          "trigger": [
+            "value"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "23dc504f280cafb9a0333a9b401a5b319a82901e7200d7a68e6173a682ef3ba7",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 0,
+          "after": 0,
+          "delta_inr": 0
+        },
+        {
+          "creator_id": "C1288",
+          "action": "cap_1",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C1288 for distrust 97.771%, relevance 86.667% and avoidance 0.000%.",
+          "facts": {
+            "f1": "C1288",
+            "f2": "97.771%",
+            "f3": "86.667%",
+            "f4": "0.000%",
+            "f5": 11.530325814335182,
+            "f6": 0.003171457327092473
+          },
+          "trigger": [
+            "value"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "28b5feba5cb0beccc0d81913423f181dd837c9d6097de10412639a965465fbc0",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 3,
+          "after": 1,
+          "delta_inr": -80000
+        }
+      ],
+      "changes": {
+        "C0882": -40000,
+        "C1288": -80000,
+        "C0230": 120000
+      },
+      "unspent_change": 0
+    },
+    {
+      "date": "2019-07-08",
+      "budget": 1000000,
+      "ledger": [
+        {
+          "creator_id": "C0831",
+          "action": "cap_1",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C0831 for distrust 95.465%, relevance 46.667% and avoidance 0.000%.",
+          "facts": {
+            "f1": "C0831",
+            "f2": "95.465%",
+            "f3": "46.667%",
+            "f4": "0.000%",
+            "f5": 0.2706004984813591,
+            "f6": 0.04191232226440719
+          },
+          "trigger": [
+            "trend"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "1d27b9d49395e0d9aaaa93da70f24f66bcfca2d02e0f5c1969b47b55a84d8afa",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 0,
+          "after": 0,
+          "delta_inr": 0
+        },
+        {
+          "creator_id": "C0906",
+          "action": "keep",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C0906 for distrust 58.032%, relevance 40.000% and avoidance 0.000%.",
+          "facts": {
+            "f1": "C0906",
+            "f2": "58.032%",
+            "f3": "40.000%",
+            "f4": "0.000%",
+            "f5": 8.947799563602985,
+            "f6": -0.02666521133672413
+          },
+          "trigger": [
+            "value"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "fd6340c65b6868f7ffd145253a902c164d233d80f36f9060c7d394e597837c81",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 3,
+          "after": 3,
+          "delta_inr": 0
+        },
+        {
+          "creator_id": "C0962",
+          "action": "cap_1",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C0962 for distrust 97.694%, relevance 100.000% and avoidance 10.000%.",
+          "facts": {
+            "f1": "C0962",
+            "f2": "97.694%",
+            "f3": "100.000%",
+            "f4": "10.000%",
+            "f5": 7.45464202096329,
+            "f6": 0.0
+          },
+          "trigger": [
+            "value"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "23dc504f280cafb9a0333a9b401a5b319a82901e7200d7a68e6173a682ef3ba7",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 0,
+          "after": 0,
+          "delta_inr": 0
+        },
+        {
+          "creator_id": "C1288",
+          "action": "cap_1",
+          "cited_fact_ids": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ],
+          "reason": "Review {{f1}} for distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.",
+          "rendered": "Review C1288 for distrust 97.771%, relevance 86.667% and avoidance 0.000%.",
+          "facts": {
+            "f1": "C1288",
+            "f2": "97.771%",
+            "f3": "86.667%",
+            "f4": "0.000%",
+            "f5": 11.530325814335182,
+            "f6": 0.003171457327092473
+          },
+          "trigger": [
+            "value"
+          ],
+          "calls": [
+            {
+              "task": "resolver",
+              "key": "28b5feba5cb0beccc0d81913423f181dd837c9d6097de10412639a965465fbc0",
+              "model": "gemini-3.1-flash-lite",
+              "mode": "cache",
+              "attempt": 0,
+              "error": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "thoughts": null,
+              "cached": null,
+              "usage": {},
+              "elapsed_ms": 0.0,
+              "original_usd": null,
+              "incremental_usd": "0"
+            }
+          ],
+          "before": 3,
+          "after": 1,
+          "delta_inr": -80000
+        }
+      ],
+      "changes": {
+        "C0047": 120000,
+        "C0882": -40000,
+        "C1288": -80000
+      },
+      "unspent_change": 0
+    }
+  ]
+}

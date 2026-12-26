@@ -86,28 +86,175 @@ dt{font-size:13px;color:var(--muted)}
 dd{margin:2px 0 12px;overflow-wrap:anywhere}
 [hidden]{display:none!important}
 @media(max-width:790px){.grid,#entry{grid-template-columns:1fr}header .wrap{gap:12px 22px}.brand{flex-basis:55%;font-size:22px}header strong{font-size:14px}nav{gap:18px}.panel{padding:18px}.metric strong{font-size:20px}h1{font-size:30px}.line{gap:10px}main{padding-top:20px}th,td{padding:10px}}
+/* Campaign workspace */
+:root{--ink:#1d2326;--deep:#191f22;--rule:#e3e3df;--muted:#62666b;--accent:#aa3718;--mist:#f6f6f3}
+body{background:#f8f8f5;font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+.wrap{width:min(1176px,92%)}
+header{color:var(--ink);background:#fff;border-bottom:1px solid var(--rule)}
+header .wrap{padding:16px 0;gap:28px}
+.brand{display:flex;gap:11px;align-items:center;font:750 22px/1.2 system-ui;letter-spacing:-1px}
+.badge{order:2;background:#fff3db;color:#88500d;border:1px solid #f1dcb1;border-radius:30px;font-size:10px;padding:5px 10px}
+header small{color:var(--muted)}
+header strong{font-size:14px}
+.session{border-left:1px solid var(--rule);padding-left:22px}
+nav{gap:32px}
+nav button,nav button:disabled{color:#737579;font-size:14px;padding:15px 2px 13px;border-bottom-width:2px}
+nav button:disabled{color:#88898c}
+nav button[aria-current=page]{color:#171c20;border-color:#fc6034}
+nav button::before{content:counter(step,decimal-leading-zero);font-size:11px;margin-right:9px;font-weight:500}
+nav{counter-reset:step}
+nav button{counter-increment:step}
+main{padding:34px 0}
+.intro{display:flex;align-items:center;justify-content:space-between;margin:0 0 24px}
+.eyebrow{color:var(--accent);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;margin-bottom:10px}
+h1{font:650 clamp(30px,3.2vw,46px)/1.13 "Segoe UI",system-ui,sans-serif;letter-spacing:-1.8px;margin-bottom:8px}
+#heading:focus{outline:none}
+#sub,#rule{margin:0}
+#rule{font-size:13px}
+.art{display:none;width:31%;height:174px}
+body[data-page="0"] .art{display:block}
+body[data-page="0"] h1{font-size:clamp(36px,4.55vw,68px);letter-spacing:-.052em;margin-bottom:14px}
+body[data-page="0"] .session:not(:nth-child(3)){display:none}
+body[data-page="0"] #sub{font-size:17px;max-width:580px}
+.panel,.scroll,.metrics{border-radius:16px;box-shadow:0 3px 5px #382e1c03}
+.panel{padding:26px}
+#entry{grid-template-columns:1.9fr 1fr;gap:22px}
+#entry .panel{padding:28px}
+#briefForm>label,h2{font-size:19px;font-weight:650;letter-spacing:-.45px}
+textarea,select,input{background:#fbfbfa;border:1px solid #d5d6d4;border-radius:10px}
+textarea{margin:15px 0 10px;min-height:122px;padding:16px;font-size:18px;display:block}
+button{border-radius:9px;border-color:#d5d6d4;font-size:14px;padding:11px 18px}
+button.primary{background:#eb5027;border-color:#eb5027;color:#fff;font-weight:650;box-shadow:0 2px 3px #88220919}
+button.primary:hover:not(:disabled){background:#cc411f;border-color:#cc411f}
+.presets{gap:8px}
+.chip{padding:5px 11px;border-radius:24px;font-size:12px;color:#484c50;font-weight:500}
+.buy{border-top:1px solid var(--rule);margin-top:22px;padding-top:20px}
+.buy label{font-size:14px}
+.caps,.panel dl{display:grid;grid-template-columns:1fr auto;gap:0 14px;margin:0 0 16px}
+.panel dl>*{padding:12px 0;border-bottom:1px solid var(--rule);margin:0;font-size:14px}
+.panel dd{text-align:right;font-weight:600;max-width:32ch}
+#entry aside{background:#24272a;color:#fff;border:0}
+#entry aside :is(dt,small){color:#c7c9ca}
+#entry aside dl>*{border-color:#414548;padding:14px 0}
+.caps dd{color:#ffb393}
+footer{font-size:12px;max-width:105ch}
+.metrics{border:0;gap:12px;background:none;box-shadow:none;margin:12px 0 18px}
+.metric{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:17px}
+.metric:last-child{background:#24272a;color:white;border-color:#24272a}
+.metric:last-child small{color:#f6b69e}
+.metric strong{font-size:clamp(19px,1.9vw,28px);letter-spacing:-1px}
+.allocation{margin-bottom:18px;padding:18px 22px}
+.allocation h2{margin:0;font-size:16px}
+.track{display:flex;gap:0;background:#eee;height:17px;overflow:hidden;margin:14px 0;border-radius:6px}
+.track span{box-shadow:inset -2px 0 white}
+.legend{display:flex;flex-wrap:wrap;gap:9px 19px}
+.key{font-size:12px;padding:0 6px;border:0;border-left:4px solid;border-radius:0}
+.usage{display:block;color:var(--muted);font-size:13px;margin-bottom:12px}
+th{color:#56595f}
+tbody tr:hover{background:#fff9f5}
+.notice,#status:not(:empty),#answer{border-radius:9px}
+#answer{background:#fff1eb}
+#actions .line{margin-top:10px}
+article .row span:last-child{color:var(--accent)}
+@media(max-width:860px){
+#entry,.grid{grid-template-columns:1fr}
+body[data-page="0"] .art{display:none}
+header .wrap{gap:12px}
+.brand{font-size:19px;flex-basis:auto}
+.session{border:0;padding:0;order:3}
+nav{gap:21px}
+nav button::before{display:none}
+.panel,#entry .panel{padding:17px}
+main{padding-top:24px}
+.buy{gap:14px}
+.buy button{flex:auto}
+#actions input{width:100%}
+#entry textarea{font-size:16px}
+.metric{flex-basis:125px;padding:12px}
+.panel dl>*{min-width:0;overflow-wrap:anywhere}
+.panel dl{grid-template-columns:1fr minmax(0,1.1fr)}
+.presets small{flex-basis:100%}
+#actions button{flex:auto}
+select{margin-left:4px}
+}
+#heading{scroll-margin-top:12px}
+.usage{display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap;padding:4px 11px;background:#ecece7;border-radius:7px;color:#474b4e}
+.usage::before{content:"";height:7px;width:7px;border-radius:50%;background:#73777a}
+.usage.ok::before{background:#24765c}
+.usage.warn::before{background:#b85e15}
+#body>.line{margin-top:16px}
+#entry .caps dd{color:#ffbd9c}
+#entry .caps dt{color:#e0e1e1}
+#content[aria-busy=true]{opacity:.78}
+#status:not(:empty){position:fixed;top:14px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;margin:0;box-shadow:0 8px 26px #31240e22}
+@media(max-width:700px){
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0 6px}
+nav button{padding:9px 0;font-size:12px}
+nav button:disabled{color:#747579}
+header .wrap{padding:12px 0}
+header .brand{font-size:17px;gap:7px}
+header svg{width:28px;height:28px}
+header .badge{margin-left:auto;font-size:9px;order:0}
+header .session{flex:auto}
+header small{font-size:11px}
+header strong{overflow-wrap:anywhere}
+body[data-page="0"] .session{display:none}
+main{padding-top:21px}
+#entry .caps{grid-template-columns:1fr auto}
+#entry textarea{min-height:100px}
+#sub,body[data-page="0"] #sub{font-size:14px}
+.intro{margin-bottom:16px}
+.metric{flex:1 1 41%}
+.plan,.plan tbody,.plan tr{display:block;white-space:normal}
+.plan thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+.plan tr{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:15px;border-bottom:1px solid var(--rule)}
+.plan td{display:block;text-align:left;border:0;padding:0;overflow-wrap:anywhere}
+.plan td:first-child button{font-size:15px}
+.plan td:not(:first-child)::before{display:block;content:attr(data-label);color:var(--muted);font-size:12px;font-weight:400}
+.plan td:last-child{grid-column:1/-1}
+.plan td:last-child::before{display:none}
+.scroll:has(.plan){overflow:visible}
+#actions input{flex-basis:100%}
+#body .line button{flex:auto}
+}
+@media(prefers-reduced-motion:reduce){#status::before{animation:none!important}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-<div class="brand">Spend It Right</div><span class="badge" title="Historical snapshot and seven-day visibility assumptions">PROVISIONAL</span>
-<div><small>Plan date</small><strong id="date">—</strong></div>
-<div><small>Budget</small><strong id="budget">—</strong></div>
-<div><small>LLM cost per plan</small><strong id="cost">—</strong></div>
+<div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#fa6037"/><path d="M7 22h5v6H7zm8-6h5v12h-5zm8-6h5v18h-5z" fill="#fff"/></svg>Spend It Right</div><span class="badge" title="Historical snapshot and seven-day visibility assumptions">PROVISIONAL</span>
+<div class="session"><small>Plan date</small><strong id="date">—</strong></div>
+<div class="session"><small>Budget</small><strong id="budget">—</strong></div>
+<div class="session"><small>LLM cost per plan</small><strong id="cost">—</strong></div>
 </div></header>
 <div class="strip"><nav class="wrap" aria-label="Campaign review"></nav></div>
 <main class="wrap">
 <div id="status" role="status" aria-live="polite"></div>
 <div id="content">
-<div class="row"><h1 id="heading" tabindex="-1">Campaign brief</h1><p id="rule"></p></div>
+<div class="intro"><div><div class="eyebrow" id="eyebrow"></div><div class="row"><h1 id="heading" tabindex="-1">Campaign brief</h1><p id="rule"></p></div><p id="sub"></p></div>
+<svg class="art" viewBox="0 0 390 190" aria-hidden="true">
+<defs>
+<linearGradient id="metal"><stop stop-color="#bb3916"/><stop offset=".22" stop-color="#ff8051"/><stop offset=".38" stop-color="#ffa06b"/><stop offset=".6" stop-color="#ff6434"/><stop offset="1" stop-color="#ad3010"/></linearGradient>
+<linearGradient id="face" x2=".8" y2="1"><stop stop-color="#ffbc86"/><stop offset="1" stop-color="#ff6035"/></linearGradient>
+<g id="coin"><path d="M-62 0v12a62 23 0 0 0 124 0V0" fill="url(#metal)" stroke="#bb421e"/><ellipse rx="62" ry="23" fill="url(#face)" stroke="#ef5729"/><ellipse rx="54" ry="18" fill="none" stroke="#ffcca5"/></g>
+</defs>
+<ellipse cx="196" cy="145" rx="178" ry="36" fill="none" stroke="#cbc7bd" stroke-dasharray="4 5"/>
+<path d="M40 112L136 57l72 24L341 17m-35-6 35 6-10 31" fill="none" stroke="#262a29" stroke-width="4" stroke-linejoin="round"/>
+<g transform="translate(256 135)"><use href="#coin"/><use href="#coin" y="-16"/><use href="#coin" y="-32"/><use href="#coin" y="-48"/><use href="#coin" y="-64"/></g>
+<g transform="translate(137 148) rotate(-24) scale(.87)"><use href="#coin"/><use href="#coin" y="-15"/></g>
+<g transform="translate(154 83) rotate(22)"><circle cx="8" cy="1" r="55" fill="url(#metal)" stroke="#c8451f"/><circle r="55" fill="url(#face)" stroke="#ca4b25"/><circle r="47" fill="none" stroke="#ffd6b6" stroke-width="2"/><path d="M-18-24H18M-18-12H18M-10-24C14-24 14 1-10 1H-16L10 28" fill="none" stroke="#9f3014" stroke-width="7" stroke-linejoin="round"/></g>
+<path d="M56 45v26m-13-13h26m274 49v18m-9-9h18" stroke="#fa6037" stroke-width="3"/>
+</svg></div>
 <div id="entry" class="grid">
 <form class="panel" id="briefForm">
-<label for="brief">What should the campaign achieve?</label>
-<textarea id="brief" maxlength="1500" required>Acme gaming headset 6 lakh</textarea>
-<div class="row"><label>Plan date <select id="dates" required></select></label><button class="primary" id="parse">Check brief</button></div>
+<label for="brief">Campaign brief</label>
+<textarea id="brief" maxlength="1500" required placeholder="Enter a brand, product, budget and exclusions">Acme gaming headset 6 lakh</textarea>
+<div class="line presets"><small>Try a brief</small></div>
+<div class="row buy"><label>Plan date <select id="dates" required></select></label><button class="primary" id="parse">Review brief &#8594;</button></div>
 </form>
-<aside class="panel"><h2>Buying limits</h2>
-<ul><li>Back at least four creators.</li><li>Choose up to two with a million or more followers.</li><li>Buy up to three posts per creator.</li><li>Spend up to 35% of the budget on any creator.</li></ul>
+<aside class="panel"><h2>Campaign rules</h2>
+<dl class="caps"><dt>Minimum creators</dt><dd>4</dd><dt>Million-plus creators</dt><dd>Up to 2</dd><dt>Posts per creator</dt><dd>Up to 3</dd><dt>Budget per creator</dt><dd>Up to 35%</dd></dl>
+<small>Check any changes to these limits before approving a plan.</small>
 </aside></div>
 <div id="body"></div>
 <form class="panel" id="actions" hidden>
@@ -123,7 +270,8 @@ dd{margin:2px 0 12px;overflow-wrap:anywhere}
 const el=id=>document.getElementById(id)
 const root=el('body')
 const tabs=['Brief','Check','Plan','Why','Compare','Approve / Export']
-const headings=['Campaign brief','Review the brief','Media plan','Why this plan?','Compare plans','Approve and export']
+const headings=['Plan your creator spend.','Review the brief','Media plan','Why this plan?','Compare plans','Approve and export']
+const descriptions=['Turn a brief into a creator shortlist, a budget breakdown and a view forecast.','Check the interpretation before allocating your budget.','Review the spend, forecast and risks for each creator.','Inspect the rulings and see what could change the allocation.','See where the budget moved and how the forecast changed.','Save the approved plan with its evidence and assumptions.']
 const fmt=n=>n.toLocaleString('en-IN')
 const money=n=>(n<0?'−':'')+'₹'+fmt(Math.abs(n))
 const delta=(n,format=fmt)=>(n>0?'+':'')+format(n)
@@ -179,6 +327,7 @@ function table(names,rows,cls=''){
     const tr=body.insertRow()
     for(const value of row){
       const td=tr.insertCell()
+      td.dataset.label=names[td.cellIndex]
       if(value instanceof Node)td.append(value)
       else td.textContent=value
     }
@@ -194,6 +343,11 @@ function metrics(p){
 }
 function show(i){
   root.replaceChildren()
+  document.body.dataset.page=i
+  el('eyebrow').textContent='Campaign studio  /  '+String(i+1).padStart(2,'0')+' of 06'
+  el('sub').textContent=descriptions[i]
+  el('heading').focus({preventScroll:true})
+  window.scrollTo(0,0)
   el('heading').textContent=headings[i]
   el('entry').hidden=i!==0
   el('actions').hidden=i<2
@@ -206,11 +360,22 @@ function show(i){
   const p=i>1?current:null
   const inputs=i===1?draft.inputs:null
   const rules=p?.rules||inputs?.rules||''
-  el('rule').textContent=rules
+  el('rule').textContent=rules==='default rules'?'Default limits':rules
   el('rule').className=rules==='outside default rules'?'warn':''
   el('date').textContent=dateLabel(p?.date||inputs?.ds||el('dates').value)
   el('budget').textContent=i?money((p||inputs).brief.budget_inr):'Awaiting check'
   el('cost').textContent=p?(p.llm_cost_usd===null?'Unknown':'USD '+p.llm_cost_usd):'—'
+  if(p){
+    const modes=new Set(p.calls.map(e=>e.mode))
+    const badge=add('span',Array.from(modes).map(k=>({live:'Live API',cache:'Cached example',offline:'Local rules'}[k]||k)).join(' + '),root,'usage')
+    if(modes.has('live')&&p.calls.some(e=>e.mode==='live'&&!e.error))badge.classList.add('ok')
+    if(p.calls.some(e=>e.error)){
+      badge.classList.add('warn')
+      badge.textContent+=' · Request failed, see usage details'
+    }
+    if(modes.has('live')&&p.calls.filter(e=>e.mode==='live').every(e=>e.error))badge.textContent=badge.textContent.replace('Live API','Live API failed')
+    if(!modes.size)badge.textContent='Local calculation'
+  }
   if(i===0)return
   if(i===1)return check()
   el('log').textContent=JSON.stringify({facts:p.facts,calls:p.calls},null,2)
@@ -222,6 +387,7 @@ function show(i){
 }
 function check(){
   const {brief:b,limits:l,forced}=draft.inputs
+  if(current&&current.brief.budget_inr!==b.budget_inr)add('p','Current budget '+money(current.brief.budget_inr)+' → Proposed budget '+money(b.budget_inr),root,'notice')
   const grid=add('div','',root,'grid')
   const fields=(heading,items)=>{
     const panel=add('div','',grid,'panel')
@@ -235,7 +401,7 @@ function check(){
   fields(b.brand||'Campaign',[['Goal',b.goal],['Topics',b.topics.join(', ')],['Avoid',b.avoid.join(', ')],['Excluded creators',b.excluded_creators.join(', ')],['Required creators',forced.join(', ')]])
   fields('Campaign limits',[['Budget',money(b.budget_inr)],['Minimum creators',String(l.min_creators)],['Million-plus creators','Up to '+l.max_large],['Posts per creator','Up to '+l.max_posts],['Spend per creator','Up to '+l.share+'%']])
   if(b.unsupported.length)add('p','Unsupported or incomplete requirements: '+b.unsupported.join(', '),root,'notice')
-  if(draft.preview.intent)add('p','Requested change: '+draft.preview.intent.replaceAll('_',' ')+' · '+JSON.stringify(draft.preview.value))
+  if(draft.preview.intent&&draft.preview.intent!=='set_budget')add('p','Requested change: '+draft.preview.intent.replaceAll('_',' ')+' · '+JSON.stringify(draft.preview.value))
   const controls=add('div','',root,'line')
   controls.style.marginTop='18px'
   button('Confirm and solve',()=>run('Calculating allocations and flip points…',async()=>{
@@ -254,6 +420,21 @@ function check(){
 const ruling={keep:'Keep',cap_1:'Limit to one post',exclude:'Exclude'}
 function plan(p){
   metrics(p)
+  const chart=add('section','',root,'panel allocation')
+  const title=add('div','',chart,'row')
+  add('h2','Budget allocation',title)
+  add('small',money(p.spent)+' of '+money(p.brief.budget_inr)+' committed',title)
+  const track=add('div','',chart,'track')
+  const key=add('div','',chart,'legend')
+  const colors=['#fe6739','#242f39','#3b8471','#e1ad4d','#7686c0','#bc6658','#707c8c','#5d577a']
+  p.items.forEach(([id,n,c],i)=>{
+    const share=100*Number(c.replace(/[^0-9]/g,''))/p.brief.budget_inr
+    const segment=add('span','',track)
+    segment.style.width=share+'%'
+    const tag=button(id+'  '+Number(share.toFixed(2))+'%',()=>ask('why '+id),key,'key')
+    segment.style.background=tag.style.borderLeftColor=colors[i%colors.length]
+    segment.title=tag.textContent
+  })
   table(['Creator','Posts','Cost','Lower views','Expected views','Upper views','Reason'],p.items.map(([id,n,c,v,f,l,u])=>{
     const action=p.ledger.find(r=>r.creator_id===id)?.action
     const link=button(id,()=>ask('why '+id),document.createDocumentFragment(),'link')
@@ -264,7 +445,10 @@ function plan(p){
   const note=add('div','',root,'notice')
   add('strong',fmt(p.range.p10)+' – '+fmt(p.range.p90)+' portfolio views · '+fmt(p.range.draws)+' draws',note)
   add('div',p.range.label+'. The range shows simulated percentiles 10–90.',note)
-  button('Review decisions',()=>show(3))
+  const tools=add('div','',root,'line')
+  if(previous)button('Compare with previous',()=>show(4),tools,'primary')
+  for(const amount of [600000,1000000])if(p.brief.budget_inr!==amount)button('Preview '+money(amount),()=>ask('budget '+amount/100000+' lakh'),tools,'')
+  button('Review decisions',()=>show(3),tools,previous?'':'primary')
 }
 function why(p){
   const grid=add('div','',root,'grid')
@@ -312,6 +496,22 @@ function compare(p){
     add('p','Confirm a budget or creator edit below to compare it with this plan.')
     return
   }
+  const overview=add('div','',root,'metrics')
+  for(const [name,get,render] of [['Budget change',r=>r.brief.budget_inr,money],['Spend change',r=>r.spent,money],['Expected view change',r=>Math.round(r.expected),fmt]]){
+    const tile=add('div','',overview,'metric')
+    add('small',name,tile)
+    add('strong',delta(get(p)-get(previous),render),tile)
+  }
+  const plot=add('section','',root,'panel allocation')
+  add('h2','Expected views by version',plot)
+  for(const [label,r] of [['Previous',previous],['Current',p]]){
+    const row=add('div','',plot,'row')
+    add('span',label+' · '+money(r.brief.budget_inr),row)
+    add('strong',fmt(Math.round(r.expected))+' views',row)
+    const bar=add('div','',add('div','',plot,'track'))
+    bar.style.width=100*r.expected/Math.max(p.expected,previous.expected,1)+'%'
+    bar.style.background=r===p?'#ef592b':'#28383e'
+  }
   const rows=[['Budget',q=>q.brief.budget_inr,money],['Spend',q=>q.spent,money],['Expected views',q=>Math.round(q.expected),fmt],['Creators',q=>q.items.length,fmt]]
   table(['Measure','Previous','Current','Change'],[
     ['Plan date',dateLabel(previous.date),dateLabel(p.date),'—'],
@@ -358,6 +558,9 @@ function ask(text){
   })
 }
 tabs.forEach((label,i)=>button(label,()=>{if(!busy){el('status').textContent='';show(i)}},document.querySelector('nav'),''))
+for(const [name,text] of [['Gaming headset','Acme gaming headset 6 lakh'],['Sunscreen','Acme sunscreen 6 lakh'],['Protein snack','Acme protein snack 6 lakh']]){
+  button(name,()=>{el('brief').value=text;el('brief').focus()},document.querySelector('.presets'),'chip')
+}
 el('dates').onchange=()=>show(0)
 el('briefForm').onsubmit=e=>{
   e.preventDefault()

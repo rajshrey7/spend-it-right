@@ -138,7 +138,7 @@ def jump(rows):
         return math.inf if x[2]>0 else 0
     return max(min(ratio(a),ratio(b)) for a,b in zip(rows,rows[1:]))
 
-def audit(records, *, draws_count=None, evaluate=None):
+def audit(records, *, draws_count=None, evaluate=None, observe_spike=None):
     # Development seeds only. Preserve each row's timestamp for swaps.
     histories={k:[x for x in rows if x[0]<dates[-1]] for k,rows in records.items()}
     label={k:Counter(x[5] for x in rows).most_common(1)[0][0] for k,rows in histories.items()}
@@ -164,6 +164,7 @@ def audit(records, *, draws_count=None, evaluate=None):
                         if not starts:continue
                         begin=rng.choice(starts)
                         changed=[(d,key,v*params['multiplier'] if begin<=d<begin+delta else v,t,a,c) for d,key,v,t,a,c in rows]
+                        if observe_spike is not None:observe_spike(seed,ch,begin,rows,changed)
                     elif kind=='deletion':
                         length=((last-first).days+1)//3
                         begin=first+timedelta(days=rng.randrange((last-first).days-length+2))

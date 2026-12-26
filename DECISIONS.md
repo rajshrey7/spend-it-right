@@ -87,3 +87,6 @@ C0890 had two boosted log1p views (7.30, 8.90), both below the immediate surroun
 
 ## 2026-12-26 | Stage 7 approved by Shreyansh
 Mentor Q&A is unavailable this round. Adopt 2019-09-29 as the assumed observation anchor with seven-day visibility. The 29 Oct to 23 Nov 2019 crawl gives cumulative counts with unequal exposure. Prefix coverage 16.715%. Check monthly drift with reports/stage5/monthly.csv. Keep PROVISIONAL throughout. Freeze base.yaml. Use top ten by first-slot risk-adjusted value per rupee or Scout, and at least one of distrust >=90%, fit 40–45%, or avoidance 7–10%. Use maximum clean-reference percentile, frozen plan-mode Intel and no direct growth multiplier. Stage 8 requires review.
+
+## 2026-12-26 | Stage 7 approved by Shreyansh
+Accept and freeze the Stage 7 implementation at 6e22803 following the team lead's local UI and live Gemini check. The committed timing and cost evidence covers cache and offline runs. Stage 8 planning only pending approval. Preserve the development boundary, held-out roster, final Auditor seeds and human-operated Day 12 release gate.

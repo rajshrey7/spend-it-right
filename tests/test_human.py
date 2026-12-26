@@ -1,6 +1,6 @@
 import unittest,tempfile,csv
 from pathlib import Path
-from stage6.brief_review import evaluate,load,fields,blind,read_rows
+from eval.validation.brief_review import evaluate,load,fields,blind,read_rows
 class HumanReview(unittest.TestCase):
     def test_blind_file(self):
         self.assertEqual(evaluate([])['titles'],200)

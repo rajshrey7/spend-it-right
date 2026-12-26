@@ -2,10 +2,10 @@ import unittest,json,csv
 from pathlib import Path
 from collections import Counter
 from datetime import date
-from stage3.baselines import dates,plans,fit_history,read,params,cfg
-from stage2.prepare import datasets,partition,guard
-from acceptance import keywords
-from storage import pq
+from eval.baselines.baselines import dates,plans,fit_history,read,params,cfg
+from src.guard.prepare import datasets,partition,guard
+from src.ingest.acceptance import keywords
+from src.ingest.storage import pq
 
 def validate(plan,people,budget):
     if len(plan)<4 or sum(people[ch][0]>=1000000 for ch in plan)>2:

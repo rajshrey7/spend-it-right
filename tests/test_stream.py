@@ -1,6 +1,6 @@
 import unittest,gzip,tempfile,json
 from pathlib import Path
-from prepare_youniverse import stream
+from src.ingest.prepare_youniverse import stream
 class StreamTests(unittest.TestCase):
     def test_cutoff(self):
         with tempfile.TemporaryDirectory() as folder:

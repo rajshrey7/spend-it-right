@@ -1,5 +1,5 @@
 import unittest,math
-from rules import allowed,expected
+from src.ingest.rules import allowed,expected
 class Checks(unittest.TestCase):
     def test_dates(self):
         self.assertTrue(allowed("2019-08-04 23:59:59"))

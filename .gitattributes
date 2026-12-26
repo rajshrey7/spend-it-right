@@ -3,3 +3,29 @@ config/base.yaml -text
 splits/v2/*.csv -text
 config/visibility.json -text
 splits/topics.json -text
+
+# Preserve frozen Windows working-tree bytes while keeping repository blobs intact.
+splits/v2/manifest.json text eol=crlf
+splits/v2/PROVISIONAL.json text eol=crlf
+reports/stage5/verification.json text eol=crlf
+reports/stage6/brief_titles.csv text eol=crlf
+reports/stage5/plans.csv text eol=crlf
+reports/stage3/scores.json text eol=crlf
+reports/stage5/grid.json text eol=crlf
+reports/stage7/replay.json text eol=crlf
+reports/stage6/models/*.txt text eol=lf
+reports/stage6/models/ridge.json text eol=crlf
+config/briefs.json text eol=crlf
+config/stage3.json text eol=crlf
+config/stage5.json text eol=crlf
+reports/stage8/ablation.json -text
+reports/stage8/tuning.npz -text
+src/llm/cache.json -text
+reports/stage5/evaluation.json text eol=crlf
+config/stage6_selection.json -text
+config/llm.yaml -text
+reports/stage6/auditor_original.json text eol=crlf
+reports/stage6/scout.json text eol=crlf
+reports/stage6/topics.json text eol=crlf
+reports/stage6/sampling.json text eol=crlf
+reports/stage6/auditor_misses.json text eol=crlf

@@ -1,6 +1,6 @@
 import unittest,sqlite3,gzip,json,tempfile
 from pathlib import Path
-from expand_pool import scan
+from src.ingest.expand_pool import scan
 
 class Expansion(unittest.TestCase):
     def test_replay_and_checkpoint(self):

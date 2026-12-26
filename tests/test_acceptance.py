@@ -1,6 +1,6 @@
 import unittest,sqlite3
-from acceptance import audit
-from rules import cfg
+from src.ingest.acceptance import audit
+from src.ingest.rules import cfg
 
 class Acceptance(unittest.TestCase):
     def test_thresholds(self):

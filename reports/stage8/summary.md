@@ -1,6 +1,6 @@
 # Tuning replay | PROVISIONAL
 
-PROVISIONAL · YouNiverse snapshot assumption: 2019-09-29 anchor, seven-day lag. Mentor Q&A unavailable. Crawl 29 Oct–23 Nov 2019. Prefix coverage 16.715%. Monthly drift check: median log ratio −0.0562 in June vs −0.0350 in July 1–7 (partial month). Historical associations only.
+PROVISIONAL · YouNiverse snapshot assumption: 2019-09-29 anchor, seven-day lag. Mentor Q&A unavailable. Crawl 29 Oct–23 Nov 2019. Prefix coverage 16.715%. Monthly drift check: median log ratio −0.0562 in June vs −0.0350 in July 1–7 (partial month). Historical associations only. Brief fit is rule-based; human labels pending.
 
 Fixed 99th percentile, penalty 0.10, same deterministic fixture policy on all arms: restrict high distrust or borderline avoidance to one slot and retain relevance-only cases. Seeds 42 through 46. Altered histories are drawn once per date before budget eligibility, rounded to nearest creator. Three spikes, three deletions and four title swaps per complete ten, cycling through the remaining positions. Eligibility, first-slot scores, publication activity, brief match, creator topic mix and distrust are recomputed. The global dated forecast and clean historical reference stay locked. Any altered purchase earns zero. The 28-day windows overlap by 21 days.
 

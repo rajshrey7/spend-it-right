@@ -1,6 +1,6 @@
 import unittest
-from stage7.app import handle,versions
-from stage7.plan import concern,Adapter,plan,parse,LIMITS
+from app.app import handle,versions
+from src.planner.plan import concern,Adapter,plan,parse,LIMITS
 from unittest.mock import patch
 
 class Campaign(unittest.TestCase):

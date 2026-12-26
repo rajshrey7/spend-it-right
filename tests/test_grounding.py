@@ -1,7 +1,7 @@
 import unittest,os,json
 from unittest.mock import patch
-from stage7.language import *
-from stage7.adapter import Adapter,charge,request_key
+from src.llm.language import *
+from src.llm.adapter import Adapter,charge,request_key
 
 class Grounding(unittest.TestCase):
     def test_render(self):

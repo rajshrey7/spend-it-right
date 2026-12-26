@@ -90,3 +90,6 @@ Mentor Q&A is unavailable this round. Adopt 2019-09-29 as the assumed observatio
 
 ## 2026-12-26 | Stage 7 approved by Shreyansh
 Accept and freeze the Stage 7 implementation at 6e22803 following the team lead's local UI and live Gemini check. The committed timing and cost evidence covers cache and offline runs. Stage 8 planning only pending approval. Preserve the development boundary, held-out roster, final Auditor seeds and human-operated Day 12 release gate.
+
+## 2026-12-26 | Stage 8 development decisions
+Approved by Shreyansh. Preserve model and split identities. Fit-free replay only. Trend ranks separately. Use paired development draws and dated mature residuals. Keep the resolver policy identical in each ablation so omitted fields cannot induce extra fallback behavior. The portfolio interval is exploratory, covering three of ten tuning campaigns. The brief CSV remains unlabelled. Use the annotated tag day12-freeze with independent human release authorization. No tag, submission, final run or live smoke during this milestone.

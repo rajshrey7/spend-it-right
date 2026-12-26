@@ -1,0 +1,43 @@
+# Spend It Right
+
+Local campaign planner and reproducible development replay. **PROVISIONAL**. A 16.715% file prefix, different exposure times, lagged snapshot assumptions and overlapping campaign windows limit interpretation. See [DATA_NOTE](DATA_NOTE.md), [decisions](DECISIONS.md), [architecture](ARCHITECTURE.md) and [declarations](DECLARATIONS.md).
+
+## First run
+
+Use a fresh Git checkout honoring .gitattributes with original bytes, CPython 3.11 x64, and a virtual environment. Run at the repository root. On Windows use the Python launcher through PowerShell. On Linux use python3.11 in place of py -3.11. GNU Make defaults to python on PATH. Install OpenMP (libgomp1 on Debian).
+
+    py -3.11 -m venv .venv
+    .\.venv\Scripts\Activate.ps1
+    python -m pip install -r requirements.txt
+    python -m eval.reproduce --fast
+
+With the checked-in predictions this last command equals **make reproduce-fast**. No private export, provider, key, ingest, fitting or evaluation-period data is needed. It checks the public and prediction SHA-256 manifests, recomputes paired creator and date bootstrap results and recreates reports/stage8/{summary.md,bootstrap.json,replay.png}. Windows PowerShell alternatives to the other targets are below.
+
+| GNU Make | Activated Python 3.11 equivalent | Requirements |
+|---|---|---|
+| make reproduce | python -m eval.reproduce | Approved private development bundle |
+| make test | python -m eval.dev_tests | Full development prerequisites and prepared work folder |
+| make app | python -m app.app | Prepared snapshots |
+| make smoke-live | py -3.11 -m src.llm.smoke_live | Opt-in environment and API authorization |
+
+## Full frozen build
+
+Use a separate, authorized **development-only** directory. Copy exactly the private section of config/development.lock.json preserving relative paths into work/. The private dependency is large. Ask the team lead for the reviewed projection and the matched work files. The development projection contains the 1,350 allowlisted channels and pre-cutoff posts. It is generated on the authorized preparation host only. The signed-off model, residual and prediction directory work/stage5/verified and the historical Ridge coefficients must come from the original build. Do not mount the source archive, final runner, unseen CSV, credentials or outcome vault. Keep at least 8 GB free RAM and 4 GB disk available. A missing bundle fails closed. Git alone supports fast reproduction. Neither target replaces a fit or downloads raw history.
+
+Full replay starts at the authorized filtered prefix and saved fits. It verifies checksums, scores historical Intel, reconstructs weekly posts and activity, scores both locked trend models, rebuilds as-of UI pools and residual groups, checks all ten campaigns against the stored reference, runs the development Auditor and 60 allocations, then rebuilds fast outputs. Original pre-split extraction and training remain archived and outside this command. Only Stage 7 snapshot replay may use the committed cache. The matched ablation fixes the reviewed policy across every arm. Reproduction forces offline operation regardless of ambient secrets. Run tests after full reproduction. An isolated replay fixture uses the 1,350 development histories and opaque empty stand-ins to exercise all split and allocation checks with the production holdout inaccessible. The original split verifier and config hashes remain in force; fixture hashes live only in a temporary directory.
+
+## Campaign review
+
+Start make app, open http://127.0.0.1:8077 and try "Acme gaming headset 6 lakh" then "budget 10 lakh". Confirm each change, compare versions and approve the local JSON. See [operating notes](app/README.md). Plan displays 2,000 campaign draws. Publication slots share a creator draw and volatility-group residuals use only labels mature before the date. The lower/upper empirical deciles captured just 3/10 tuning portfolios. Why shows three rejected candidates with conditional changes in the lower view estimate and spend displacements. Removing a resolver cap is a separate feasibility experiment.
+
+For blind review return two independent copies of reports/stage6/brief_titles.csv, preserving the row order, original fields and Unicode. Append gaming_headset and violence_adult, each 0 or 1. Supply a third aligned file resolving disagreements if necessary. Run python -m eval.validation.brief_review work/a.csv work/b.csv work/adjudicated.csv. Until human review the brief is rule-based. Never commit reviewer returns or personal credentials.
+
+## Optional provider check
+
+The default path replays authored cached fixtures, falling back to deterministic rules on misses. The separate smoke command makes one paid synthetic extraction only after explicit opt-in. Supply GEMINI_API_KEY from your secret store and set LIVE_LLM=1 in the process environment. Run py -3.11 -m src.llm.smoke_live. It reports model, status, counts, milliseconds and charge. A failed or incomplete call returns nonzero. Clear LIVE_LLM after the check. The key is sent in an HTTPS header and must never appear in shell history, the image, a recording or an export. Live brief text leaves the machine. Do not use live mode for the frozen development comparisons.
+
+## Independent clean-machine check
+
+Build with docker build -t campaign-dev . then docker run --rm --network none campaign-dev. The build runs the offline fast path. For a complete replay, populate a new writable work mount from the private lock only and run docker run --rm --network none -v "$PWD/work:/campaign/work" campaign-dev make reproduce from that isolated copy. Follow with make test using the same mount. Check 14,684 paired tuning examples, five origins, 60 scored rows, ten frozen baseline matches, and no hash drift. Compare numerical intervals to 1e-9 relative tolerance. Plot pixels may vary by font. For Windows use the native Python commands above. The UI binds only to loopback and is intended to run directly on the host.
+
+No build target releases the final window. See [Day 12 controls](DAY12.md). Do not tag or submit until team review.

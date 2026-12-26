@@ -1,8 +1,8 @@
 from datetime import date,timedelta
 from decimal import Decimal
 import json,math,unittest
-from stage2.usual import score,targets
-from source_structure import inspect,whole
+from src.guard.usual import score,targets
+from src.ingest.source_structure import inspect,whole
 
 class Review(unittest.TestCase):
     def test_boundary_and_reentry(self):
@@ -39,9 +39,9 @@ class Review(unittest.TestCase):
     def test_provisional_pipeline(self):
         import tempfile,os,shutil
         from pathlib import Path
-        from storage import pa,pq
-        from stage2.split import freeze
-        from stage2.usual import run
+        from src.ingest.storage import pa,pq
+        from src.guard.split import freeze
+        from src.guard.usual import run
         # Isolated Parquet and manifest, independent of production and the running writer.
         with tempfile.TemporaryDirectory() as tmp:
             here=Path.cwd()

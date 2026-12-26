@@ -1,10 +1,10 @@
 import json,sqlite3,unittest,gzip,tempfile
 from pathlib import Path
 from decimal import Decimal
-from source_structure import inspect
-from recovery import initialize,reconcile,require_recovery
-from view_parser import normalize,decode
-from expand_pool import scan
+from src.ingest.source_structure import inspect
+from src.ingest.recovery import initialize,reconcile,require_recovery
+from src.ingest.view_parser import normalize,decode
+from src.ingest.expand_pool import scan
 
 class RecoveryAudit(unittest.TestCase):
     def test_numbers(self):

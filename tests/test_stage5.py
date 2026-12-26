@@ -1,11 +1,11 @@
 import unittest
-from stage5.features import features,histories,plan_names,caption_names,clean
-from stage5.windows import np,settings,day,start,end,cal,stop,lag,cfg,split,correction_indices,mature,correction
-from stage2.prepare import guard
+from src.intel.features import features,histories,plan_names,caption_names,clean
+from src.intel.windows import np,settings,day,start,end,cal,stop,lag,cfg,split,correction_indices,mature,correction
+from src.guard.prepare import guard
 class Guards(unittest.TestCase):
     def test_replay_publication_probability_matches_frozen_planner(self):
-        from stage5.features import publication_counts
-        from stage4.planner import snapshot
+        from src.intel.features import publication_counts
+        from src.planner.planner import snapshot
         from datetime import date,timedelta
         d=date(2019,7,1)
         ages=[-1,0,1,2,3,4,5,6,7,8,27,28,28,56,84,112,113]
@@ -14,7 +14,7 @@ class Guards(unittest.TestCase):
         self.assertEqual(counts,[9,2,1,1])
         self.assertEqual([sum(n>=k for n in counts)/4 for k in (1,2,3)],snapshot(rows,d)[2])
     def test_plan_uses_capped_expected_views_and_positive_penalty(self):
-        from stage5.spending import values,predict_slots
+        from src.intel.spending import values,predict_slots
         scale={'edges':[1,2], 'S':[1.5,2,3]}
         q=np.log([.5,1,2])
         expected,lower=values(q,99,1.5,scale)
@@ -80,7 +80,7 @@ class Guards(unittest.TestCase):
         self.assertTrue(np.isnan(features(a[-3:],a[-3:],50)[3]))
         self.assertEqual(features(a,b,50,'gaming 42?')[-4:-2],[1,1])
     def test_future_residuals(self):
-        from stage5.spending import smear
+        from src.intel.spending import smear
         d=np.arange(0,60)
         rows=np.column_stack((d,d/10,d/50))
         take=mature(d,50,True)
@@ -89,7 +89,7 @@ class Guards(unittest.TestCase):
         self.assertEqual(smear(rows[take],.99),original)
         self.assertLess(original['last_label']+lag,50)
     def test_frozen_feature_set(self):
-        from stage5.fit import fit
+        from src.intel.fit import fit
         for col in ('channel','followers','id','ch','price','post_age','crawl_date','band'):
             with self.assertRaises(ValueError):fit(np.zeros((1,1)),np.ones(1),.5,15,[col])
     def test_exact_frozen_dates(self):
@@ -97,7 +97,7 @@ class Guards(unittest.TestCase):
         self.assertEqual(day(settings['train_last']),start-1)
         self.assertEqual(cfg['seed'],42)
     def test_same_day_median_matches_frozen_order(self):
-        from stage5.features import ordered
+        from src.intel.features import ordered
         import statistics
         items=[(i,str(i),i*10,'t','') for i in range(1,10)]+[(10,'z',2,'t',''),(10,'a',500,'t','')]
         ordered_rows=ordered(items)
@@ -118,7 +118,7 @@ class Guards(unittest.TestCase):
             hidden=copy[:56]+short
             np.testing.assert_equal(original,features(hidden[-3:],hidden[-3:],day0,'review'))
     def test_creator_resampling(self):
-        from stage5.evaluate import ci_scores
+        from src.intel.evaluate import ci_scores
         q=np.tile([-1.,0.,1.],(4,1))
         scores=ci_scores(np.array([1,1,1,2]),np.array([1.,1.,1.,3.]),dict(zero=q,model=q.copy()))
         self.assertEqual(scores['creators'],2)

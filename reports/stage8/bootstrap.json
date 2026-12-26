@@ -1,5 +1,5 @@
 {
-  "note": "PROVISIONAL \u00b7 YouNiverse snapshot assumption: 2019-09-29 anchor, seven-day lag. Mentor Q&A unavailable. Crawl 29 Oct\u201323 Nov 2019. Prefix coverage 16.715%. Monthly drift check: median log ratio \u22120.0562 in June vs \u22120.0350 in July 1\u20137 (partial month). Historical associations only.",
+  "note": "PROVISIONAL \u00b7 YouNiverse snapshot assumption: 2019-09-29 anchor, seven-day lag. Mentor Q&A unavailable. Crawl 29 Oct\u201323 Nov 2019. Prefix coverage 16.715%. Monthly drift check: median log ratio \u22120.0562 in June vs \u22120.0350 in July 1\u20137 (partial month). Historical associations only. Brief fit is rule-based; human labels pending.",
   "scores": {
     "rows": 14684,
     "creators": 1036,

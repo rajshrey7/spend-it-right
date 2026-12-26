@@ -1,12 +1,12 @@
 import unittest
 from datetime import date,timedelta
-from stage6.scout import history_activity,np
-from stage6.auditor import signals
-from stage6.data import tags
+from src.trend.scout import history_activity,np
+from src.audit.auditor import signals
+from src.trend.data import tags
 
 class Stage6Guards(unittest.TestCase):
     def test_boxcar_edges_and_duration(self):
-        from stage6.auditor import local_lift
+        from src.audit.auditor import local_lift
         days=np.arange(100)
         def scan(start,count,height):
             values=np.zeros(100)
@@ -17,7 +17,7 @@ class Stage6Guards(unittest.TestCase):
         for pos in (0,86):
             self.assertGreater(scan(pos,14,3),scan(pos,14,1))
     def test_sustained_local_lift(self):
-        from stage6.auditor import local_lift
+        from src.audit.auditor import local_lift
         days=np.arange(180)
         growth=3+.01*days
         single=growth.copy(); single[90]+=8
@@ -26,7 +26,7 @@ class Stage6Guards(unittest.TestCase):
         self.assertGreater(local_lift(days,planted),local_lift(days,single))
 
     def test_title_signal_agrees_with_original(self):
-        from stage6.auditor import original_signals
+        from src.audit.auditor import original_signals
         lo=date(2018,1,1);hi=lo+timedelta(days=90)
         rows=[(lo+timedelta(days=i),str(i),12,'snow' if i<85 else 'moon') for i in range(90)]
         self.assertEqual(original_signals(rows,lo,hi)[2],signals(rows,lo,hi)[2])

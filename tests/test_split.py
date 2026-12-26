@@ -1,5 +1,5 @@
 import unittest
-from stage2.prepare import partition,datasets,guard
+from src.guard.prepare import partition,datasets,guard
 class SplitTests(unittest.TestCase):
     def test_split(self):
         dev,held=partition()

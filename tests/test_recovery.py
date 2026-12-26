@@ -1,8 +1,8 @@
 import unittest,tempfile,gzip,json,sqlite3
 from pathlib import Path
 from collections import Counter
-from prepare_youniverse import load_rows
-from finish_stage1 import months
+from src.ingest.prepare_youniverse import load_rows
+from src.ingest.finish_stage1 import months
 
 class Recovery(unittest.TestCase):
     def test_replay(self):

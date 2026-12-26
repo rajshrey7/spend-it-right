@@ -1,6 +1,6 @@
 import unittest
-from stage7.portfolio import simulate,alternatives
-from stage7.plan import LIMITS,params,solve
+from src.planner.portfolio import simulate,alternatives
+from src.planner.plan import LIMITS,params,solve
 
 class Portfolio(unittest.TestCase):
     def test_shared_publish_draw(self):

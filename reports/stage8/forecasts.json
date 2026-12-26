@@ -1,0 +1,27 @@
+{
+  "2019-06-10": {
+    "ridge": 1,
+    "lightgbm": 5,
+    "last_month": 3
+  },
+  "2019-06-17": {
+    "ridge": 5,
+    "lightgbm": 5,
+    "last_month": 1
+  },
+  "2019-06-24": {
+    "ridge": 2,
+    "lightgbm": 3,
+    "last_month": 0
+  },
+  "2019-07-01": {
+    "ridge": 5,
+    "lightgbm": 6,
+    "last_month": 0
+  },
+  "2019-07-08": {
+    "ridge": 5,
+    "lightgbm": 4,
+    "last_month": 1
+  }
+}

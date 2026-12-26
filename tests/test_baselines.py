@@ -1,5 +1,5 @@
 import unittest
-from stage3.baselines import fit_history,risk_plan,popular,dates,timedelta,jump,topic_hits,Counter,params,window
+from eval.baselines.baselines import fit_history,risk_plan,popular,dates,timedelta,jump,topic_hits,Counter,params,window
 
 class Baselines(unittest.TestCase):
     def test_history(self):
@@ -29,7 +29,7 @@ class Baselines(unittest.TestCase):
         self.assertEqual(first['predicted'],second['predicted'])
         self.assertNotEqual(first['fastest'],second['fastest'])
     def test_incomplete_history_does_not_get_a_score(self):
-        from stage3.baselines import plans,cfg
+        from eval.baselines.baselines import plans,cfg
         from unittest.mock import patch
         day=dates[0]
         rows=[(day-timedelta(days=i),str(i),i,True,False,'gaming') for i in range(1,11)]
@@ -41,7 +41,7 @@ class Baselines(unittest.TestCase):
             self.assertNotIn('views',result[budget]['usual'])
             self.assertEqual(result[budget]['followers']['creators'],10)
     def test_burst_does_not_hide_older_visible_posts(self):
-        from stage3.baselines import params,cfg,visibility
+        from eval.baselines.baselines import params,cfg,visibility
         day=dates[0]
         burst=[(day-timedelta(days=1),str(i),100000,True,False,'games') for i in range(cfg['history'])]
         prior=[(day-timedelta(days=visibility['lag']+i),str(i),i,False,True,'other') for i in range(14)]

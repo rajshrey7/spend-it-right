@@ -1,8 +1,8 @@
 import unittest,gzip,json,tempfile,sqlite3
 from collections import Counter
 from pathlib import Path
-from prepare_youniverse import load_rows
-from storage import export,pq
+from src.ingest.prepare_youniverse import load_rows
+from src.ingest.storage import export,pq
 from unittest.mock import patch
 
 class StorageTests(unittest.TestCase):
@@ -22,11 +22,11 @@ class StorageTests(unittest.TestCase):
             self.assertEqual(categories,{'Science & Technology':1})
             self.assertFalse(db.in_transaction)
             db.execute('create table posts as select * from videos')
-            with patch('storage.Path',return_value=root):
+            with patch('src.ingest.storage.Path',return_value=root):
                 self.assertGreater(export(db),0)
             for name in ['posts','creators']:
                 self.assertEqual(pq.read_table(root/(name+'.parquet')).num_rows,1)
             db.close()
-            from acceptance import check_exports
+            from src.ingest.acceptance import check_exports
             self.assertFalse(check_exports(root,root/'report.json'))
             self.assertEqual(json.loads((root/'report.json').read_text())['metrics']['posts_dates'][0],1)

@@ -1,6 +1,6 @@
 import unittest
 from datetime import timedelta
-from stage4.planner import allocate,verify,snapshot,dates,eligible,briefs
+from src.planner.planner import allocate,verify,snapshot,dates,eligible,briefs
 
 class PlanTests(unittest.TestCase):
     def setUp(self):

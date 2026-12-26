@@ -1,0 +1,10 @@
+{
+  "provider": "Google Gemini Developer API",
+  "model": "gemini-3.1-flash-lite",
+  "verified": "2026-12-26",
+  "source": "https://ai.google.dev/gemini-api/docs/pricing#gemini-3.1-flash-lite",
+  "usd_per_text_input_token": 0.00000025,
+  "usd_per_output_token_including_thoughts": 0.0000015,
+  "timeout_seconds": 2,
+  "temperature": 0
+}

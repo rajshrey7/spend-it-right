@@ -5,3 +5,5 @@ work/
 artifacts/
 outputs/
 *.sqlite*
+.env
+.env.*

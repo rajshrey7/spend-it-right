@@ -1,0 +1,66 @@
+"""Replay reviewed fixtures by default. No network or key lookup on a cache miss."""
+import os,json,time,hashlib,urllib.request
+from pathlib import Path
+from decimal import Decimal
+from threading import Lock
+
+config=json.loads(Path('config/llm.yaml').read_text())
+cache_path=Path('stage7/cache.json')
+lock=Lock()
+
+def request_key(task,payload,instruction):
+    request=dict(task=task,model=config['model'],version=1,instruction=instruction,input=payload,temperature=config['temperature'])
+    raw=json.dumps(request,sort_keys=True,ensure_ascii=False)
+    return hashlib.sha256(raw.encode()).hexdigest(),raw
+
+def gemini(prompt,timeout):
+    url='https://generativelanguage.googleapis.com/v1beta/models/'+config['model']+':generateContent'
+    body=dict(contents=[dict(parts=[dict(text=prompt)])],generationConfig=dict(temperature=config['temperature'],responseMimeType='application/json'))
+    req=urllib.request.Request(url,json.dumps(body).encode(),{'Content-Type':'application/json','x-goog-api-key':os.environ['GEMINI_API_KEY']})
+    with urllib.request.urlopen(req,timeout=timeout) as response:
+        obj=json.load(response)
+    return ''.join(p.get('text','') for p in obj.get('candidates',[{}])[0].get('content',{}).get('parts',[]) if not p.get('thought')),obj.get('usageMetadata',{})
+
+def charge(usage):
+    if 'promptTokenCount' not in usage or 'candidatesTokenCount' not in usage:return None
+    return str(Decimal(str(config['usd_per_text_input_token']))*usage['promptTokenCount']+
+               Decimal(str(config['usd_per_output_token_including_thoughts']))*(usage['candidatesTokenCount']+usage.get('thoughtsTokenCount',0)))
+
+class Adapter:
+    def __init__(self,offline=False,provider=gemini,cache=None):
+        self.live=not offline and os.getenv('LIVE_LLM')=='1'
+        self.cache={} if offline else (json.loads(cache_path.read_text()) if cache is None else cache)
+        self.provider=provider
+        self.events=[]
+        self.deadline=time.monotonic()+4
+    def ask(self,task,payload,instruction,validate,fallback,retries=0):
+        for attempt in range(retries+1):
+            key,prompt=request_key(task,payload,instruction)
+            start=time.monotonic()
+            source='offline'; usage={}; error=None
+            try:
+                if self.live and start<self.deadline and os.environ.get('GEMINI_API_KEY'):
+                    source='live'
+                    raw,usage=self.provider(prompt,min(config['timeout_seconds'],self.deadline-start))
+                elif not self.live and key in self.cache:
+                    source='cache'
+                    entry=self.cache[key]
+                    raw=entry['response'];usage=entry.get('usage',{})
+                else:break
+                value=validate(json.loads(raw))
+                return value
+            except Exception as exc:
+                error=type(exc).__name__
+                payload=dict(payload,repair='Correct invalid response according to schema')
+            finally:
+                self.log(task,key,source,usage,start,error,attempt)
+        if source!='offline':self.log(task,key,'offline',{},time.monotonic(),None,attempt)
+        return fallback()
+    def log(self,task,key,source,usage,start,error,attempt):
+        event=dict(task=task,key=key,model=config['model'],mode=source,attempt=attempt,error=error,
+                   input_tokens=usage.get('promptTokenCount'),output_tokens=usage.get('candidatesTokenCount'),
+                   thoughts=usage.get('thoughtsTokenCount'),cached=usage.get('cachedContentTokenCount'),
+                   usage=usage,elapsed_ms=round((time.monotonic()-start)*1000,4),
+                   original_usd=charge(usage),incremental_usd=charge(usage) if source=='live' else '0')
+        self.events.append(event)
+        with lock,Path('work/stage7_calls.jsonl').open('a') as f:f.write(json.dumps(event)+'\n')

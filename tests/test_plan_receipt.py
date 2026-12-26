@@ -11,6 +11,8 @@ class Receipt(unittest.TestCase):
         receipt=handle(dict(op='approve',version=plan['version']),offline=True)
         self.assertEqual(receipt['llm_cost_usd'],'0')
         self.assertIn('92/115',receipt['range']['label'])
+        self.assertIn('5/10',receipt['range']['label'])
+        self.assertIn('69/104',receipt['range']['label'])
         for j,(ch,n,c,v,f,l,u) in enumerate(receipt['items']):
             self.assertGreaterEqual(u,l)
             self.assertEqual(receipt['facts']['f'+str(7*(j+1))],u)

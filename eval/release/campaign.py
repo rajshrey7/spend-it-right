@@ -27,14 +27,14 @@ def visible_inputs(histories,origin):
     return before
 
 
-def candidates(rows,origin):
+def candidates(rows,origin,rich=False):
     d=day(str(origin))
     prior=sorted(rows,key=lambda r:(-r[0],r[1]))
     texts=[r[3]+' '+(r[4] or '') for r in prior[:30]]
     if not texts or sum(r[0]>=d-28 for r in prior[:30])<3 or not eligible(dict(texts=texts)):
         return None
     history=[(t,key,v,clean(title)) for t,key,v,title,_,_ in reversed(prior)]
-    x=state(history,d)
+    x=state(history,d,rich=rich)
     need(x is not None,'Eligible creator lacks ten visible results')
     return x,texts,prior
 
@@ -42,7 +42,7 @@ def candidates(rows,origin):
 def pool_for(rows,origin,people,models,trend,ref,lo):
     states={};info={}
     for ch,history in rows.items():
-        result=candidates(history,origin)
+        result=candidates(history,origin,rich=models.get("rich",False))
         if result is None:continue
         states[ch],texts,prior=result
         visible=[(EPOCH+timedelta(days=t),key,v,title,raw,cat) for t,key,v,title,raw,cat

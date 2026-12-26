@@ -13,10 +13,10 @@ def refresh():
     assert min(sample['date'])==start and max(sample['date'])==end
     y=sample['target']
     scores=ci_scores(sample['creator'],y,dict(zero=baseline(sample['interval'],len(y)),caption=sample['caption'],plan=sample['plan']))
-    original=json.loads(Path('reports/stage5/evaluation.json').read_text())['results']
+    original=json.loads(Path('reports/stage9/intel.json').read_text())
     for k in ('caption','plan'):
         for name in ('mae','coverage','width'):
-            np.testing.assert_allclose(scores[k][name],original[k+'10']['tuning']['model'][name],rtol=1e-9)
+            np.testing.assert_allclose(scores[k][name],original[k]['tuning']['new'][name],rtol=1e-9)
     obj=json.loads((folder/'ablation.json').read_text())
     (folder/'bootstrap.json').write_text(json.dumps(dict(note=obj['note'],scores=scores),indent=2))
     fig,axes=plt.subplots(2,2,figsize=(11,6),sharex=True)

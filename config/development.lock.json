@@ -4,7 +4,7 @@
     "splits/v2/PROVISIONAL.json": "47cdd08ceee81a431ccd3e364de1d63e509409220d4f06235392b709f05b536e",
     "splits/topics.json": "d36ea23ab76c3426b4fec303c58142e85151825c4e9dfb58dae325c2238e3dd0",
     "reports/stage5/verification.json": "2e119c9565bf33a1de0a5953f67f4581e067f25f35c0d1c7681d056684678c44",
-    "src/llm/cache.json": "bec6d34988d0057d7c00b02706970c1673f86bc36a5794bf6c21648389ae0e08",
+    "src/llm/cache.json": "b61c0434d218184ad3b54ebbea0e46059e4d9c2df22110e037354b1c6f9b1a8c",
     "reports/stage6/brief_titles.csv": "55e6e7df37b7144e788f8fac159d6aebc84832702efafef7b67ba51d7ca1ac55",
     "reports/stage5/plans.csv": "8133475644cefc68434fec1e7c220152f7bfca85f63ef874ac725affa26b006c",
     "reports/stage3/scores.json": "00c7685457acec759c70e6fd0859037cb3cad9067d4936ab54773321e639c97f",
@@ -29,12 +29,16 @@
     "reports/stage6/scout.json": "851b6906cdcd201b457c97b3e61b6a1bfe2739405c66f83f9d5d816f2ad8b43c",
     "reports/stage6/topics.json": "73c703d5657b32f6bca9b8b0da6c7e93dc73c93b426a6b21ef9d8a69767a8aaa",
     "reports/stage6/sampling.json": "07e70e6428c06925fe37573667eb8b4a796346f891931d8efc585cfcc53a76a2",
-    "reports/stage6/auditor_misses.json": "6aeede0d723975ce58e9ae52d65970e9f84f60738bfa8db54def25a7f0f4a700"
+    "reports/stage6/auditor_misses.json": "6aeede0d723975ce58e9ae52d65970e9f84f60738bfa8db54def25a7f0f4a700",
+    "reports/stage9/intel.json": "14e8e4eb56d7a7fac7ffb24efcc78f02f4908429560899eea2b356eaff3af500",
+    "reports/stage9/replay.json": "df22a9d12995e35c9cfc2f8bd2106aaa288ad1d2e67969982f6ad166e17b3f24",
+    "reports/stage9/campaign.json": "0904ace6eadd738b4bfa6996cd3f9d181cf00f978b35e6395faa5b4b7c72d397"
   },
   "fast": {
-    "reports/stage8/tuning.npz": "79c64f33a3e26fa5541a5f67bdd7766e890bc0ffe38124a8baadeea3e35b10fa",
-    "reports/stage8/ablation.json": "786fe95602d010a6fcf9d4d6707e7de0f4e89818b2724230b31f550e181b67fc",
-    "reports/stage5/evaluation.json": "c1bbe548cbb3a5c82d3e5ab0f995fa030c518488187267b5b1942319c73097a1"
+    "reports/stage8/tuning.npz": "b79eb2653bf5cdc36c90c87472f079c8523c15379b9ba375babfde9b420e18dc",
+    "reports/stage8/ablation.json": "7cf6f5e613f94d77fb079484538f84011e008a949ad88d1af9000c8918031b4d",
+    "reports/stage5/evaluation.json": "c1bbe548cbb3a5c82d3e5ab0f995fa030c518488187267b5b1942319c73097a1",
+    "reports/stage9/intel.json": "14e8e4eb56d7a7fac7ffb24efcc78f02f4908429560899eea2b356eaff3af500"
   },
   "private": {
     "work/stage5/verified/caption_15_0.1.txt": "7dff4ffe81a89c107b624b11d06b8b6ecb1b15ac9161f04887d66fc5923f9912",
@@ -63,6 +67,18 @@
     "work/stage5/verified/labels.json": "07186fd928065b89f6ed9da4511db85d09f4706b77394a5b1445f486ce906f25",
     "work/development/posts.parquet": "bf585ab83c908d8fdd5d90f6e6f3c4e9179a719adcfa674853469d34907adb7e",
     "work/development/creators.parquet": "b77a2aeeb33c3795a486a481bcc117f4a27e9dbc49526ab9104fec3c8896b441",
-    "work/stage6/ridge.json": "5917ff7444f0920a6c4a0f4c02eae9eac4eae6bceadd303d087cd0589081ac26"
+    "work/stage6/ridge.json": "5917ff7444f0920a6c4a0f4c02eae9eac4eae6bceadd303d087cd0589081ac26",
+    "work/stage9/text.npz": "d340be4eff775cbf8135c63bcc77d3ce9376f8cbbbdd98cc05aaf284e424784d",
+    "work/stage9/vocabulary.json": "9717321c31031ed87945abf207034e46ff0e8adcac1cc9eafc722ecb953885d3",
+    "work/stage9/calibration.json": "528b8e1f70ca8b1d7349cd0d0b5ffaac0226587a523d7f7d90d16f07e6cadcdf",
+    "work/stage9/oof.npy": "07c110d4462027ae768a175288b1d1e1d0c3386e57dfdc54afc87be88ddce26e",
+    "work/stage9/plan.npy": "088ca5eaae3e561b93c1b942288cf53167db6150d80580ddb2e4746725ac84d7",
+    "work/stage9/caption.npy": "52660386a7eb13be767feef2bc619e1883985fe1d66059e0de49dc0502216a08",
+    "work/stage9/caption_0.1.txt": "5786b4e158eeeea0eda8bd700c468f7dfd6072efbe48212d2db9c8b1b1f9a87c",
+    "work/stage9/caption_0.5.txt": "f4a45bff5efc7d8c1345fd170dc6333ad7bafbba3ace8c8d8644979e52058553",
+    "work/stage9/caption_0.9.txt": "e4238df602a789bd13ce0bf3a1c05b3eaee9acd07047e8790bd72f30b23e82fd",
+    "work/stage9/plan_0.1.txt": "2d5763444bb96d366d71dea36294b13ca3e44ea7551c749861c982726500a5d7",
+    "work/stage9/plan_0.5.txt": "165bea2c69a20d182acca697def53ff6178b5350905dd44484e0b7bd045c5b83",
+    "work/stage9/plan_0.9.txt": "b189f4643d24d859ec2f72a361cbc06a000f9ed42e6b0e786f2f29f0056d2641"
   }
 }

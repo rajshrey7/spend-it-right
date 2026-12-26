@@ -58,7 +58,7 @@ def altered():
         if len(old)>=10:ref.append(signals(old,lo,early))
         if ids[key] in live:history[ids[key]]=rows
     reference=np.sort(ref,axis=0)
-    models=[lgb.Booster(model_file=str(tmp/f'plan_15_{q}.txt')) for q in settings['alphas']]
+    models=[lgb.Booster(model_file=str(boost.folder/f'plan_{q}.txt')) for q in settings['alphas']]
     scout=lgb.Booster(model_file='reports/stage6/models/topic-lightgbm.txt')
     topic=json.loads(Path('splits/topics.json').read_text())['topics']
     meta=json.loads((work/'vintage.json').read_text())
@@ -147,7 +147,7 @@ def run():
     # Every allocation is now fixed. Development replay labels only.
     ids,_=development()
     labels={ds:{ids[k]:v for k,v in g.items()} for ds,g in json.loads((tmp/'labels.json').read_text()).items()}
-    original=json.loads(Path('reports/stage7/replay.json').read_text())['results']
+    original=json.loads(Path('reports/stage9/replay.json').read_text())['results']
     for row in rows:
         ds=row['date'];bad=plants[ds]['planted'] if row['stress'] else {}
         actual=labels[ds]

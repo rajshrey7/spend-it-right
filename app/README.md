@@ -4,7 +4,7 @@ The web process binds to all interfaces. Use a trusted network and limit inbound
 
 PROVISIONAL. Source prefix 16.715%. The single 2019-09-29 anchor and seven-day visibility delay are assumptions. Mentor Q&A is unavailable. The 29 October to 23 November 2019 crawl provides cumulative views. Check median log ratios and matched-creator changes in reports/stage5/monthly.csv. July covers its first week only.
 
-Run from the repository root in Windows PowerShell using the existing Python 3.11 environment. The local development snapshot created in this workspace is ignored by Git. To rebuild it you need the verified Stage 5 work directory, Stage 6 vintage and activity files, the frozen split and processed development exports. Run py -3.11 -m src.planner.prepare once after restoring those prerequisites.
+Run from the repository root in Windows PowerShell using the existing Python 3.11 environment. The local development snapshot created in this workspace is ignored by Git. To rebuild it you need the verified Stage 5 and Stage 9A work directories, Stage 6 vintage and activity files, the frozen split and processed development exports. Run py -3.11 -m src.planner.prepare followed by py -3.11 -m src.planner.snapshot after restoring those prerequisites.
 
     py -3.11 -m app.app
 
@@ -19,7 +19,7 @@ Default mode reads src/llm/cache.json, with authored development examples and no
     py -3.11 -m eval.replay
     py -3.11 -m app.benchmark
 
-The historical simulator fixes every allocation before loading the development labels. Disabled plans must match Stage 5 at 99% and lambda 0.10. Historical eligibility uses 30 titles and tags and at least three recent posts. Plan-mode features require ten visible outcomes. The top ten lists use affordable eligible creator pools. The dated LightGBM forecast averages available tag forecasts on the ten most recent prior uploads, neutral zero if unmatched. The clean dev Auditor reference ends one year before July 8. The max percentile is a review signal, not a fraud probability. Intel remains frozen. The separate brief annotation task is still pending.
+The historical simulator fixes every allocation before loading the development labels. The planner with conflict review disabled is checked against an independent unpruned solver using the promoted forecasts at 99% and lambda 0.10. Historical eligibility uses 30 titles and tags and at least three recent posts. Plan-mode features require ten visible outcomes. The top ten lists use affordable eligible creator pools. The dated LightGBM forecast averages available tag forecasts on the ten most recent prior uploads, neutral zero if unmatched. The clean dev Auditor reference ends one year before July 8. The max percentile is a review signal, not a fraud probability. Intel remains frozen. The separate brief annotation task is still pending.
 
 Ledger facts f1 through f6 are creator, distrust, relevance, avoidance, first-slot risk-adjusted views per rupee, and trend. Spend differences are signed. Moved rupees count positive reallocations once per campaign; the unspent change is reported separately. Cache examples cap creators for high distrust or borderline avoidance and keep relevance-only cases. These are authored fixtures for reproducible replay, with no provider provenance. Do not interpret their performance as a live Gemini evaluation. The --fixtures switch deliberately regenerates the cache. Review any change before committing it.
 

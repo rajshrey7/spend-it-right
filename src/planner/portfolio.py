@@ -28,7 +28,7 @@ def simulate(order,history,seed=42,draws=2000):
     p10,p90=np.quantile(totals,[.10,.90])
     return dict(p10=round(p10),p90=round(p90),seed=seed,draws=draws,
                 latest_label=history['last'],source=history['source'],group_sizes=list(map(len,history['groups'])),
-                assumption='Nested slots per creator, independent creators and conditional residual draws. Empirical simulation. Only three of ten full tuning plans were inside the range. No coverage guarantee.')
+                assumption='Nested slots per creator, independent creators and conditional residual draws. Empirical simulation. Five of ten full Stage 9A tuning plans were inside the range. No coverage guarantee.')
 
 def alternatives(pool,budget,limits,forced,target,large):
     # Retain the exact optimal portfolio for every feasible forced slot count.

@@ -29,12 +29,17 @@ def stream(ids,columns):
     for batch in table.to_batches(columns=columns,filter=where,use_threads=False,batch_size=4096):
         yield from zip(*(c.to_pylist() for c in batch.columns))
 
-def state(history,d):
+from src.intel import boost
+
+def state(history,d,rich=True):
     days=np.array([r[0] for r in history])
     visible,prior=histories((days,history),d,10,True)
     if len(visible)<10 or sum(r[0]>=d-28 for r in prior[-30:])<3:return None
     x=features(visible,prior[-56:],d)
     x[9:12]=[sum(r[0]>=d-w for r in prior) for w in (7,28,56)]
+    if rich:
+        recent,_=histories((days,history),d,20,True)
+        x.extend(boost.history(recent,d))
     return dict(x=x,u=median(r[2] for r in visible),counts=publication_counts(days,d))
 
 def build():
@@ -48,14 +53,14 @@ def build():
         history.sort(key=lambda r:r[0])
         for ds,h in states.items():
             key=aliases[ch]
-            if key not in table[ds] or key in h:continue
+            if key not in table[ds]:continue
             h[key]=state(history,day(ds))
-    models=[lgb.Booster(model_file=str(tmp/f'plan_15_{q}.txt')) for q in settings['alphas']]
+    models=[lgb.Booster(model_file=str(boost.folder/f'plan_{q}.txt')) for q in settings['alphas']]
     rows=matrix()
     _,d,n,y=rows[:,:4].T
-    val=np.flatnonzero((d>=start)&(d<=stop)&np.isin(n,[3,10]))
-    errors=np.load(tmp/'oof-15.npy')
-    raw=np.sort(np.load(tmp/'plan-15.npy'),axis=1)
+    val=np.flatnonzero((d>=start)&(d<=stop)&(n==10))
+    errors=np.load(boost.folder/'oof.npy')
+    raw=np.sort(np.load(boost.folder/'plan.npy'),axis=1)
     archive={}; baseline=np.quantile(y[(d<start)&(n==10)&mature(d,start,True)],[.1,.9])
     for ds,h in states.items():
         origin=day(ds)

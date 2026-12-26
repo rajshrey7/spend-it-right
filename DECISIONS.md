@@ -115,3 +115,16 @@ Shreyansh supplied the verified live Gemini smoke result below. It supersedes th
 Keep the frozen allocation and grounding logic. The private UI package contains the verified development pools and portfolio scenarios only, plus code, configuration and the reviewed cache. Default to replay when live use is disabled or the credential is absent. Display the PROVISIONAL assumptions, per-plan charge and exploratory coverage alongside decisions.
 
 The Day 12 receipt helper requires human approval. The separate post-freeze preflight stops before the one-time claim and provider requests. Neither change authorizes a tag or evaluation.
+
+## 2026-12-27 | Stage 9 promotion, approved by Shreyansh
+
+Promote **9A only** on main from adac5e0. Preserve the Stage 5 reference under work/stage5/verified and reports/stage5. Keep the earlier plan inputs in the private work/archived-adac5e0 archive. PROVISIONAL throughout, with 16.715% prefix coverage and the existing snapshot and seven-day visibility assumptions.
+
+* Fit six 28-leaf LightGBM regressors at quantiles 0.1, 0.5 and 0.9 with seed 42. Both modes add richer visible history. Only Caption uses the training-only TF-IDF vocabulary, 24 SVD components and cosine similarity to earlier titles. All 535,809 training labels end by June 2, 2019. The Plan multiplier uses 66,604 chronological out-of-fold residuals and the existing 99th percentile cap.
+* Fit separate non-shrinking conformal adjustments on 10,938 July 8-28 rows. Neither full-history model needed extra widening. The separate three-post adjustment adds 0.191674 per side. Evaluate interval quality on July 1-7 with June 20-24 rehearsal corrections. The final calibration rows never score their own corrections.
+* Caption tuning MAE fell from 0.76469 to 0.74937. Plan fell from 0.76671 to 0.76270, with a paired creator-bootstrap gain interval spanning zero. The forward rehearsal covered 81.03% and 81.06% with widths 2.5157 and 2.5404, respectively. See reports/stage9/intel.json.
+* The five overlapping dates across both budgets produced 40,836,932 replay views, up 6,976,932. Both budget-specific paired intervals include zero. July 8 drives the larger-budget gain. The exploratory 2,000-draw portfolio range covered 5/10 plans versus 3/10 previously. Of 104 published purchases, 69 fell below the conditional median. Keep all portfolio warnings.
+* **Reject 9B.** The rank variant scored 5.52/10 and logistic scoring 4.33/10. Retain the approved Auditor at 5.80/10 versus corrected jump 2.12/10.
+* **Reject 9C.** The bin-boundary experiment alone gave 33,642,361 views versus 33,860,000 previously. Combining the bin change and shrinkage gave 34,659,769, a gain of 799,769 with paired 95% interval [-278,412, 1,877,950] and unchanged 3/10 portfolio coverage. Keep the original publication bins, risk penalty 0.10 and allocation objective. Only the Plan inputs and their derived estimates change.
+
+No release tag or final evaluation is authorized by this promotion.

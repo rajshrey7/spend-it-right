@@ -6,6 +6,10 @@ from eval.release import gate
 from eval.release.gate import need,checksum
 
 def caption_model():
+    """Archived Stage 5 single-caption reference for the legacy parity test.
+
+    The one-shot runner calls intel.frozen() for all 9A predictions.
+    """
     from src.intel.features import features,clean,day,caption_names
     from src.intel.fit import lgb,predict
     from src.intel import tmp,settings,np

@@ -60,6 +60,8 @@ def claim(vault,receipt):
 def verify_assets():
     # Check the same package search order as the project runtime on Windows.
     from src.intel import settings
+    if Path('work/stage9deps').is_dir():
+        sys.path.insert(0,str(Path('work/stage9deps').resolve()))
     from importlib.metadata import version
     need(settings['bootstrap']==1000 and settings['seed']==42,'Bootstrap drift')
     for pin in Path('requirements.txt').read_text().splitlines():
@@ -73,7 +75,7 @@ def verify_assets():
             if name.endswith('.txt'):raw=raw.replace(b'\r\n',b'\n')
             need(checksum(raw)==expected,'Frozen public input changed '+name)
     for name,expected in lock['private'].items():
-        if name.endswith('.txt') and not name.endswith('n.txt'):
+        if name.startswith('work/stage9/') or (name.endswith('.txt') and not name.endswith('n.txt')):
             need(checksum(Path(name).read_bytes())==expected,'Frozen weights changed '+name)
     return lock
 

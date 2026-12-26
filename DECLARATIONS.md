@@ -39,3 +39,9 @@ The team lead supplied this successful brief validation after the earlier HTTP 2
 ```
 
 The private web package uses Python 3.11 (standard library including http.server, secrets, gzip, shutil, threading, hashlib and pathlib), NumPy 1.26.4, HTML, CSS, JavaScript and the existing development snapshots and response cache. Node.js and Chrome were used for UI checks. The Docker recipe uses python:3.11-slim. No new dataset, learned weights or inference provider.
+
+## Stage 9A development promotion
+
+Codex assisted with the feature implementation, model fitting, evaluation, reproducibility checks and documentation. The input remains the authorized YouNiverse development projection (16.715% prefix coverage). No new data source, external embedding model or live API request was used for promotion.
+
+Python 3.11, LightGBM 4.6.0 (six 28-leaf quantile models), NumPy 1.26.4, SciPy 1.13.1, PyArrow 18.1.0 and scikit-learn 1.5.2 (TF-IDF, truncated SVD and normalized text vectors) support the promoted build. The pinned environment also includes joblib 1.6.0, threadpoolctl 3.8.0 and cloudpickle 3.1.3. The discarded development experiments included rank scoring, logistic regression, a publication-bin change and empirical Bayes shrinkage. The planner uses cached deterministic fixtures for replay.

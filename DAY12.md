@@ -4,7 +4,7 @@ Pre-freeze review only. No release permission is supplied here. Submit the revie
 
 ## Windows 11 and Python 3.11
 
-Use a normal PowerShell session without custom Git environment overrides and a clean checkout at the submitted commit, with the pinned dependencies installed and frozen models at work/stage5/verified. Use the original processed v2 Parquet files and original verified metadata gzip. Keep all private material off Git. Never run development commands with FINAL enabled.
+Use a normal PowerShell session without custom Git environment overrides and a clean checkout at the submitted commit, with the pinned dependencies installed and the private files listed in config/development.lock.json under work/stage5/verified and work/stage9. Use the original processed v2 Parquet files and original verified metadata gzip. Keep all private material off Git. Never run development commands with FINAL enabled.
 
 Verify HEAD and the peeled annotated tag match the submitted commit. The command blocks below use the lead's local checkout.
 
@@ -57,7 +57,7 @@ This local control cannot defend against a privileged operator changing the mach
 
 ## Private preflight and scoring
 
-Keep the full original gzip at the absolute path in approval.json. The runner verifies the published MD5, byte length and your SHA-256, the frozen v2 inputs against the manifest, the pinned Python packages, and all frozen Stage 5 and 6 weights it uses. It streams the archive once for the approved date range and roster, retaining the first valid occurrence by ID and recording unusable counts. Allow time for the large archive scan, 200 manual reviews and 200 paid calls when setting expiry.
+Keep the full original gzip at the absolute path in approval.json. The runner verifies the published MD5, byte length and your SHA-256, the frozen v2 inputs against the manifest, the pinned Python packages, and the archived Stage 5 weights, Stage 6 Scout and Stage 9A models, vocabulary, SVD, calibration and predictions. It streams the archive once for the approved date range and roster, retaining the first valid occurrence by ID and recording unusable counts. Allow time for the large archive scan, 200 manual reviews and 200 paid calls when setting expiry.
 
 The preflight draws exactly 100 eligible posts per stratum with one Random(42) stream over sorted SHA-256 post keys. Check every proposed redacted title for names, handles and sensitive text. Press Enter only if safe or replace identifying details with neutral redactions. Cancel before RUN ONCE if the title cannot safely be shared. The request contains the redacted title, date and latest ten visible counts only. The live provider is pinned to the declared Gemini Flash-Lite model. An invalid count scores the zero log ratio. A transport failure, changed model or missing billing information stops the run without a retry. The release timeout is 60 seconds per call.
 

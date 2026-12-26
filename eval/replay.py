@@ -39,14 +39,19 @@ def examples():
 def replay():
     dev,_=development()
     ids={f'C{i:04d}':ch for i,ch in enumerate(sorted(dev),1)}
-    with Path('reports/stage5/plans.csv').open() as f:
-        base={(r['date'],int(r['budget'])):int(r['views']) for r in csv.DictReader(f) if float(r['cap'])==.99 and float(r['risk'])==.1}
+    from src.planner.planner import risk_plan
+    from eval.ablate import eligible
+    independent={}
     rows=[]; ledgers=[]
     for ds in pools:
         for b in (600000,1000000):
             a=Adapter()
             brief=parse('Acme gaming headset '+('6 lakh' if b==600000 else '10 lakh'),a)
             off=plan(ds,brief,a,enabled=False)
+            # Cross-check against the unpruned planner with the same frozen scores.
+            group={k:r for k,r in pools[ds].items() if eligible(r) and 100*r['person'][1]<=35*b}
+            independent[ds,b]=risk_plan({k:r['person'] for k,r in group.items()},
+                                        {k:r['scores'] for k,r in group.items()},b)
             on=plan(ds,brief,a)
             assert all(e['mode']=='cache' for e in a.events)
             ledgers.append(dict(date=ds,budget=b,ledger=on['ledger'],changes=on['changes'],unspent_change=on['unspent_change']))
@@ -58,7 +63,8 @@ def replay():
             r[k]=sum(sum(labels[r['date']][ids[row[0]]][:row[1]]) for row in r[k])
         r['delta']=r['on']-r['off']
         print(r,flush=True)
-        assert r['off']==base[r['date'],r['budget']]
+        order=independent[r['date'],r['budget']]
+        assert r['off']==sum(sum(labels[r['date']][ids[ch]][:n]) for ch,n in order.items())
     dump('ledger.json',ledgers)
     dump('replay.json',rows)
 

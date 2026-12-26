@@ -2,6 +2,12 @@
 
 Local campaign planner and reproducible development replay. **PROVISIONAL**. A 16.715% file prefix, different exposure times, lagged snapshot assumptions and overlapping campaign windows limit interpretation. See [DATA_NOTE](DATA_NOTE.md), [decisions](DECISIONS.md), [architecture](ARCHITECTURE.md) and [declarations](DECLARATIONS.md).
 
+## Stage 9A development results
+
+See the [paired Intel metrics](reports/stage9/intel.json), [campaign comparison](reports/stage9/campaign.json) and [ablation tables](reports/stage8/summary.md). Stage 5 remains the archived reference at adac5e0. The current app uses the refreshed private Plan snapshot. The exploratory portfolio range covered 5 of 10 tuning plans. Budget gains are uncertain across the five overlapping windows.
+
+For an authorized refit only, use a separate checkout with the verified development projection and Stage 5 files from the private lock, leaving work/stage9 absent. After installing the pinned environment run `python -m src.intel.promote` then `python -m src.intel.rehearse`. These commands fit the weights and text transform and complete the three-post correction. Keep those outputs private and separate from the reviewed build. Routine replay uses the already fitted bundle. To reconstruct the historical comparison with `python -m eval.promotion`, also supply the original ablation.json and scenarios.json under work/archived-adac5e0.
+
 ## First run
 
 Use a fresh Git checkout honoring .gitattributes with original bytes, CPython 3.11 x64, and a virtual environment. Run at the repository root. On Windows use the Python launcher through PowerShell. On Linux use python3.11 in place of py -3.11. GNU Make defaults to python on PATH. Install OpenMP (libgomp1 on Debian).
@@ -22,13 +28,13 @@ With the checked-in predictions this last command equals **make reproduce-fast**
 
 ## Full frozen build
 
-Use a separate, authorized **development-only** directory. Copy exactly the private section of config/development.lock.json preserving relative paths into work/. The private dependency is large. Ask the team lead for the reviewed projection and the matched work files. The development projection contains the 1,350 allowlisted channels and pre-cutoff posts. It is generated on the authorized preparation host only. The signed-off model, residual and prediction directory work/stage5/verified and the historical Ridge coefficients must come from the original build. Do not mount the source archive, final runner, unseen CSV, credentials or outcome vault. Keep at least 8 GB free RAM and 4 GB disk available. A missing bundle fails closed. Git alone supports fast reproduction. Neither target replaces a fit or downloads raw history.
+Use a separate, authorized **development-only** directory. Copy exactly the private section of config/development.lock.json preserving relative paths into work/. The private dependency is large. Ask the team lead for the reviewed projection and the matched work files. The development projection contains the 1,350 allowlisted channels and pre-cutoff posts. It is generated on the authorized preparation host only. The signed-off model, residual and prediction directory work/stage5/verified, the promoted work/stage9 directory and the historical Ridge coefficients must come from the original build. Do not mount the source archive, final runner, unseen CSV, credentials or outcome vault. Keep at least 8 GB free RAM and 4 GB disk available. A missing bundle fails closed. Git alone supports fast reproduction. Neither target replaces a fit or downloads raw history.
 
 Full replay starts at the authorized filtered prefix and saved fits. It verifies checksums, scores historical Intel, reconstructs weekly posts and activity, scores both locked trend models, rebuilds as-of UI pools and residual groups, checks all ten campaigns against the stored reference, runs the development Auditor and 60 allocations, then rebuilds fast outputs. Original pre-split extraction and training remain archived and outside this command. Only Stage 7 snapshot replay may use the committed cache. The matched ablation fixes the reviewed policy across every arm. Reproduction forces offline operation regardless of ambient secrets. Run tests after full reproduction. An isolated replay fixture uses the 1,350 development histories and opaque empty stand-ins to exercise all split and allocation checks with the production holdout inaccessible. The original split verifier and config hashes remain in force; fixture hashes live only in a temporary directory.
 
 ## Campaign review
 
-Start make app, open http://127.0.0.1:8077 and try "Acme gaming headset 6 lakh" then "budget 10 lakh". Confirm each change, compare versions and approve the local JSON. See [operating notes](app/README.md). Plan displays 2,000 campaign draws. Publication slots share a creator draw and volatility-group residuals use only labels mature before the date. The lower/upper empirical deciles captured just 3/10 tuning portfolios. Why shows three rejected candidates with conditional changes in the lower view estimate and spend displacements. Removing a resolver cap is a separate feasibility experiment.
+Start make app, open http://127.0.0.1:8077 and try "Acme gaming headset 6 lakh" then "budget 10 lakh". Confirm each change, compare versions and approve the local JSON. See [operating notes](app/README.md). Plan displays 2,000 campaign draws. Publication slots share a creator draw and volatility-group residuals use only labels mature before the date. The empirical deciles covered 5/10 Stage 9A tuning portfolios. The simulation is exploratory. Why shows three rejected candidates with conditional changes in the lower view estimate and spend displacements. Removing a resolver cap is a separate feasibility experiment.
 
 For blind review return two independent copies of reports/stage6/brief_titles.csv, preserving the row order, original fields and Unicode. Append gaming_headset and violence_adult, each 0 or 1. Supply a third aligned file resolving disagreements if necessary. Run python -m eval.validation.brief_review work/a.csv work/b.csv work/adjudicated.csv. Until human review the brief is rule-based. Never commit reviewer returns or personal credentials.
 
@@ -56,7 +62,7 @@ No build target releases the final window. See [Day 12 controls](DAY12.md). Do n
 - [Development SHA-256 lock](config/development.lock.json), [Topic re-score](reports/stage8/forecasts.json), [bootstrap evidence](reports/stage8/bootstrap.json), and [pending label status](reports/stage8/brief_status.json).
 - [Human gate](DAY12.md) and [synthetic tests](tests/test_release.py). The human-only comparative release is locked. Do not mount private labels or issue paid sample requests in development.
 
-## Verification record before external review
+## Archived Stage 8 verification record
 
 The Python 3.11 development run finished in 716.485 seconds with the private 27-file bundle. Rebuilding the UI and scoring used previously fitted artifacts. All 26 Stage 5 hashes matched. The initial full report rerun differed only in caveat text; all numeric fields and allocations matched after parsing. The fast verification ran again against an isolated projection of 144 Git-index files with dependencies provided by the host and verified 14,684 paired rows in 4.297 seconds. This exercised the offline code outside the private work tree. Docker and GNU Make were unavailable on this Windows host, so the Docker image and Make dispatch remain external checks.
 

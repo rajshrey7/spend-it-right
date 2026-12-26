@@ -117,7 +117,7 @@ def plan(ds,brief,adapter,limits=None,forced=(),enabled=True,source=None,diagnos
     if diagnostics:
         history=snapshots()[ds]
         result['range']=simulate(after,history)
-        result['range']['label']='Exploratory simulation (3/10 tuning plans covered; 92/115 selected posts fell below conditional median)'
+        result['range']['label']='Exploratory simulation. Stage 9A covered 5/10 tuning plans, with 69/104 selected posts below the conditional median. Stage 5 reference: 3/10 covered and 92/115 below.'
         result['creator_estimates']={ch:dict(expected_views=v,lower_views=l,upper_views=u)
                                      for ch,n,c,v,f,l,u in items}
         result['estimate_method']='Publication-weighted q10 and q90 scenarios. The mean can exceed q90. No coverage guarantee.'

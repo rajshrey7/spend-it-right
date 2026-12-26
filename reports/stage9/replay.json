@@ -1,0 +1,115 @@
+{
+  "note": "PROVISIONAL \u00b7 YouNiverse snapshot assumption: 2019-09-29 anchor, seven-day lag. Mentor Q&A unavailable. Crawl 29 Oct\u201323 Nov 2019. Prefix coverage 16.715%. Monthly drift check: median log ratio \u22120.0562 in June vs \u22120.0350 in July 1\u20137 (partial month). Historical associations only. Brief fit is rule-based; human labels pending.",
+  "results": [
+    {
+      "date": "2019-06-10",
+      "budget": 600000,
+      "eligible": 349,
+      "rulings": 5,
+      "moved": 120000,
+      "off": 1860123,
+      "on": 1978987,
+      "spent": 600000,
+      "delta": 118864
+    },
+    {
+      "date": "2019-06-10",
+      "budget": 1000000,
+      "eligible": 378,
+      "rulings": 5,
+      "moved": 120000,
+      "off": 3454545,
+      "on": 3018022,
+      "spent": 992000,
+      "delta": -436523
+    },
+    {
+      "date": "2019-06-17",
+      "budget": 600000,
+      "eligible": 357,
+      "rulings": 5,
+      "moved": 76000,
+      "off": 1888127,
+      "on": 2954018,
+      "spent": 596000,
+      "delta": 1065891
+    },
+    {
+      "date": "2019-06-17",
+      "budget": 1000000,
+      "eligible": 386,
+      "rulings": 5,
+      "moved": 80000,
+      "off": 3107361,
+      "on": 2998287,
+      "spent": 1000000,
+      "delta": -109074
+    },
+    {
+      "date": "2019-06-24",
+      "budget": 600000,
+      "eligible": 351,
+      "rulings": 5,
+      "moved": 40000,
+      "off": 2754895,
+      "on": 2564746,
+      "spent": 596000,
+      "delta": -190149
+    },
+    {
+      "date": "2019-06-24",
+      "budget": 1000000,
+      "eligible": 382,
+      "rulings": 5,
+      "moved": 0,
+      "off": 4193596,
+      "on": 4193596,
+      "spent": 1000000,
+      "delta": 0
+    },
+    {
+      "date": "2019-07-01",
+      "budget": 600000,
+      "eligible": 346,
+      "rulings": 8,
+      "moved": 76000,
+      "off": 1605241,
+      "on": 1747333,
+      "spent": 596000,
+      "delta": 142092
+    },
+    {
+      "date": "2019-07-01",
+      "budget": 1000000,
+      "eligible": 379,
+      "rulings": 7,
+      "moved": 40000,
+      "off": 10219605,
+      "on": 10048096,
+      "spent": 1000000,
+      "delta": -171509
+    },
+    {
+      "date": "2019-07-08",
+      "budget": 600000,
+      "eligible": 348,
+      "rulings": 6,
+      "moved": 120000,
+      "off": 1402606,
+      "on": 1651367,
+      "spent": 600000,
+      "delta": 248761
+    },
+    {
+      "date": "2019-07-08",
+      "budget": 1000000,
+      "eligible": 380,
+      "rulings": 5,
+      "moved": 120000,
+      "off": 9859466,
+      "on": 9682480,
+      "spent": 1000000,
+      "delta": -176986
+    }
+  ]
+}

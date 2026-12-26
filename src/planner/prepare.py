@@ -12,25 +12,20 @@ def build():
     dev=set(roster)
     people={r['ch']:(r['followers'],r['price']) for r in info}
     aliases={ch:f'C{i:04d}' for i,ch in enumerate(sorted(dev),1)}
-    states=json.loads((tmp/'dates.json').read_text())
-    assert list(states)==cfg['tuning'] and all(set(h)<=dev for h in states.values())
-    from src.intel.features import features,histories,publication_counts,clean
-    from statistics import median
+    from src.planner.snapshot import state
+    from src.intel import boost
+    from src.intel.features import clean
     from itertools import groupby
+    states={ds:{} for ds in cfg['tuning']}
     for ch,group in groupby(posts(['ch','d','id','views','title']),lambda r:r[0]):
         history=sorted(((day(d),k,v,clean(t)) for _,d,k,v,t in group),key=lambda r:r[1],reverse=True)
         history.sort(key=lambda r:r[0])
-        days=np.array([r[0] for r in history])
         for ds,h in states.items():
-            if ch in h:continue
-            d=day(ds)
-            vis,prior=histories((days,history),d,10,True)
-            if len(vis)<10 or sum(p[0]>=d-28 for p in prior[-30:])<3:continue
-            vector=features(vis,prior[-56:],d)
-            vector[9:12]=[sum(r[0]>=d-w for r in prior) for w in (7,28,56)]
-            h[ch]=dict(x=vector,u=median(r[2] for r in vis),counts=publication_counts(days,d))
-    models=[lgb.Booster(model_file=str(tmp/f'plan_15_{q}.txt')) for q in settings['alphas']]
-    errors=np.load(tmp/'oof-15.npy')
+            candidate=state(history,day(ds))
+            if candidate is not None:
+                h[ch]=candidate
+    models=[lgb.Booster(model_file=str(boost.folder/f'plan_{q}.txt')) for q in settings['alphas']]
+    errors=np.load(boost.folder/'oof.npy')
     scout=lgb.Booster(model_file='reports/stage6/models/topic-lightgbm.txt')
     topic=json.loads(Path('splits/topics.json').read_text())['topics']
     meta=json.loads((work/'vintage.json').read_text())

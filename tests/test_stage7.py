@@ -12,7 +12,18 @@ class Campaign(unittest.TestCase):
     def test_review_flow(self):
         draft=handle(dict(op='brief',text='Acme gaming headset 6 lakh',date='2019-06-10'))
         p=handle(dict(op='solve',ticket=draft['ticket']))
-        self.assertEqual(len(p['ledger']),4)
+        # The Stage 5 reference had four rulings. C0501 enters the top ten
+        # by value with the promoted Plan model and exceeds 90% distrust.
+        from pathlib import Path
+        import json
+        reference=json.loads(Path('reports/stage7/replay.json').read_bytes())['results'][0]
+        self.assertEqual((reference['date'],reference['budget'],reference['rulings']),
+                         ('2019-06-10',600000,4))
+        self.assertEqual([(r['creator_id'],r['action']) for r in p['ledger']],
+                         [('C0074','cap_1'),('C0264','cap_1'),('C0501','cap_1'),
+                          ('C0906','keep'),('C1288','cap_1')])
+        self.assertEqual(p['ledger'][2]['trigger'],['value'])
+        self.assertGreaterEqual(float(p['ledger'][2]['facts']['f2'][:-1]),90)
         self.assertEqual(p['spent'],600000)
         self.assertTrue(all(e['mode']=='cache' for e in p['calls']))
         ch=p['items'][0][0]

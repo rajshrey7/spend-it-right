@@ -11,11 +11,11 @@ def main():
     if not Path('work/agent_signals.json').is_file():
         raise SystemExit('Generate the development evidence with python -m eval.visibility first.')
     preview=handle(dict(op='brief',date='2019-06-10',text='Acme gaming headset 6 lakh'),offline=True)
-    result=handle(dict(op='solve',ticket=preview['ticket']))
+    result=handle(dict(op='solve',ticket=preview['ticket']),recording=True)
     events=[e for e in result['calls'] if e['task']=='resolver']
     accepted=[e for e in events if e['mode']=='live' and not e['error']]
     for event in events:
-        print(json.dumps({k:event[k] for k in ('model','mode','key','input_tokens','output_tokens',
+        print(json.dumps({k:event[k] for k in ('model','mode','attempt','key','input_tokens','output_tokens',
                                                'elapsed_ms','incremental_usd','error')}))
     print('Validated provider decisions',len(accepted),'of',len(result['ledger']))
     if len(accepted)!=len(result['ledger']) or not accepted:

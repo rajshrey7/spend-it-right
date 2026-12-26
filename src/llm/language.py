@@ -126,14 +126,54 @@ def explain(adapter,facts,template):
         return ground(obj['text'],facts)
     return adapter.ask('why',facts,WHY,validate,lambda:ground(template,facts),1)
 
+class ResolverError(ValueError):
+    # Only internal, fixed diagnostic codes may leave the validator.
+    def __init__(self,code):
+        self.code=code
+        super().__init__(code)
+
+
+ACTIONS=('keep','cap_1','exclude')
+
+
+def resolver_schema(facts):
+    fields={
+        'creator_id':dict(type='STRING',enum=[facts['f1']]),
+        'action':dict(type='STRING',enum=list(ACTIONS)),
+        'cited_fact_ids':dict(type='ARRAY',items=dict(type='STRING',enum=sorted(facts))),
+        'reason':dict(type='STRING',description='Use {{fN}} tokens for every cited value. No literal digits or percentages in prose.')
+    }
+    return dict(type='OBJECT',properties=fields,required=list(fields))
+
+
 def ruling(adapter,facts):
     def validate(obj):
-        require(set(obj)=={'creator_id','action','cited_fact_ids','reason'})
-        require(obj['creator_id']==facts['f1'] and obj['action'] in ('keep','cap_1','exclude'))
+        if not isinstance(obj,dict) or set(obj)!={'creator_id','action','cited_fact_ids','reason'}:
+            raise ResolverError('invalid_fields')
+        if obj['creator_id']!=facts['f1']:
+            raise ResolverError('invalid_creator_id')
+        if obj['action'] not in ACTIONS:
+            raise ResolverError('invalid_action')
         cites=obj['cited_fact_ids']
-        require(isinstance(cites,list) and 'f1' in cites and set(cites)<=facts.keys() and set(cites)&{'f2','f3','f4'})
-        require(set(TOKEN.findall(obj['reason']))==set(cites))
-        return dict(**obj,rendered=ground(obj['reason'],facts,cites))
+        if not isinstance(cites,list) or not all(isinstance(i,str) and i in facts for i in cites):
+            raise ResolverError('invalid_fact_id')
+        if 'f1' not in cites or not set(cites).intersection(('f2','f3','f4')):
+            raise ResolverError('missing_required_citations')
+        reason=obj['reason']
+        if not isinstance(reason,str):
+            raise ResolverError('invalid_reason')
+        tokens=set(TOKEN.findall(reason))
+        if not tokens<=facts.keys():
+            raise ResolverError('invalid_fact_id')
+        if any(c.isdigit() for c in TOKEN.sub('',reason)):
+            raise ResolverError('raw_digit_in_text')
+        if tokens!=set(cites):
+            raise ResolverError('citation_mismatch')
+        try:
+            rendered=ground(reason,facts,cites)
+        except ValueError as exc:
+            raise ResolverError('ungrounded_reason') from exc
+        return dict(**obj,rendered=rendered)
     def safe():
         if 'f2' not in facts:
             return dict(validate(dict(creator_id=facts['f1'],action='cap_1',cited_fact_ids=['f1','f3','f4'],reason='Limit {{f1}} given relevance {{f3}} and avoidance {{f4}}.')),fallback=True)

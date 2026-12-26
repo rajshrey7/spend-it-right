@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 from .adapter import request_key,config
-from .language import RULE
+from .language import RULE,ResolverError
 
 FIELDS={
     'creator':'f1','audit_distrust_percentile':'f2','topic_fit':'f3',
@@ -12,6 +12,15 @@ FIELDS={
     'intel_view_interval_width':'f11','audit_strongest_relative_signal':'f12'
 }
 PROMPT=RULE+"""
+The schema keys are creator_id, action, cited_fact_ids and reason.
+Copy facts.f1 verbatim into creator_id. In cited_fact_ids list bare keys
+such as "f1", "f2", "f6", "f8". In reason write exactly the same set
+with double braces. Include the creator, an audit percentile, a trend fact,
+and an Intel fact. Never write literal digits, percentages, currency,
+actions containing digits or creator IDs in reason. Return one JSON object.
+Example reason: "Limit {{f1}} because distrust {{f2}} outweighs forecast
+growth {{f6}} and expected views {{f8}}."
+
 Use agents as a field-to-fact map. Read values only from facts. Higher log growth,
 lower rank and higher expected views favor buying. Weigh downside and interval
 width against distrust and avoidance. A strongest signal describes relative rank,
@@ -47,7 +56,7 @@ def resolve(adapter,facts,validate,safe):
         result=validate(obj)
         cites=set(result['cited_fact_ids'])
         if not cites.intersection(('f8','f9','f10','f11')) or not cites.intersection(('f6','f7')) or not cites.intersection(('f2','f12')):
-            raise ValueError('Missing agent citations')
+            raise ResolverError('missing_agent_citations')
         return result
     decision=adapter.ask('resolver',payload,PROMPT,checked,safe)
     if decision.get('fallback'):

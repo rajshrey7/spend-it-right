@@ -37,9 +37,10 @@ def same_origin(host,origin):
     return parsed.scheme in ('http','https') and parsed.netloc.lower()==host.lower()
 
 
-def handle(data,offline=False):
-    a=Adapter(offline=offline)
+def handle(data,offline=False,*,recording=False):
     op=data['op']
+    # Reserve time for the exact solver. Only the CLI opts into collection.
+    a=Adapter(offline=offline,recording=recording,budget_seconds=.6 if op=='edit' else 4)
     if op=='start':return dict(note=NOTE,dates=list(pools))
     if op=='brief':
         state=dict(ds=data['date'],brief=parse(data['text'],a),limits=LIMITS.copy(),forced=[])
@@ -55,6 +56,9 @@ def handle(data,offline=False):
             a=Replay(replay)
         trail=state.pop('trail',[])
         description=state.pop('description','Original brief')
+        if trail and replay is None:
+            # Edit preview and confirmation share the five-second service target.
+            a=Adapter(offline=offline,budget_seconds=1.25)
         p=plan(**state,adapter=a)
         p['metrics']=metrics(p)
         p['calls']=[]

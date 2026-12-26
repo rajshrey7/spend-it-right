@@ -4,7 +4,7 @@ Pre-freeze review only. No release permission is supplied here. Submit the revie
 
 ## Windows 11 and Python 3.11
 
-Use a clean checkout at the submitted commit, with the pinned dependencies installed and frozen models at work/stage5/verified. Use the original processed v2 Parquet files and original verified metadata gzip. Keep all private material off Git. Never run development commands with FINAL enabled.
+Use a normal PowerShell session without custom Git environment overrides and a clean checkout at the submitted commit, with the pinned dependencies installed and frozen models at work/stage5/verified. Use the original processed v2 Parquet files and original verified metadata gzip. Keep all private material off Git. Never run development commands with FINAL enabled.
 
 Only after approval, the lead creates the standard annotated tag using `git -c tag.gpgSign=false tag -a day12-freeze -m "Day 12 reviewed submission"`. Verify HEAD and the peeled tag match the submitted commit. Do not replace an existing tag.
 

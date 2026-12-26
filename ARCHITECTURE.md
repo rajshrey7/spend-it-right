@@ -9,3 +9,7 @@
 7. eval.validation validates the frozen artifacts and human handoff. All development entrypoints exclude the sealed period and final stress seeds. The separate release process is documented in DAY12.md. No final inputs belong in the image, feature cache, tests or UI.
 
 Historical report paths keep their original names and bytes. Use the new module paths above. Stage 1 tools run as modules with the repository root as working directory. Only the unified app owns a web entrypoint.
+
+## Windows release boundary
+
+eval.release.gate verifies the working tree and human receipt. The authorized projection reads immutable v2 history and streams the checked archive. Prediction inputs use dated windows. eval.release.intel computes both history modes. eval.release.agents freezes topic forecasts and scores anomaly draws. eval.release.campaign separates allocations from their outcome join. eval.release.paired limits disclosure to reviewed titles, dates and ten earlier outcomes. eval.release.metrics keeps bootstrap observations paired by creator. Private outputs stay under the operator home. See DAY12.md for the one-use protocol. Neither development entrypoints nor the app import the release command.

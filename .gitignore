@@ -13,3 +13,5 @@ outputs/
 /private/
 *.sig
 *.pem
+
+.venv/

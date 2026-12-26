@@ -250,6 +250,16 @@ body[data-page="5"] footer{padding:18px 22px;background:#fff7e8;border:1px solid
 }
 @media(max-width:360px){.metrics{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.scenario{margin-bottom:18px}
+.scenario .line{margin:12px 0}
+.scenario button{padding:8px 11px}
+.scenario .metric{box-shadow:none;background:#f9fbfa}
+.room{padding:12px;background:#f4f8f7;border-radius:9px;margin-top:12px;font-size:13px}
+.room div{padding:4px 0}
+.room strong{display:inline-block;min-width:76px}
+.room .num{white-space:normal;overflow-wrap:anywhere}
+#body .scenario .metrics{margin:10px 0 0}
 </style>
 </head>
 <body>
@@ -337,6 +347,72 @@ function button(label,handler,parent=root,cls='primary'){
   return control
 }
 let current,previous,draft,busy=false
+let timeline=[],cursor=-1,historyLog=[]
+function rememberPlan(next){
+  if(!draft.preview.intent){
+    timeline=[]
+    cursor=-1
+    historyLog=[]
+  }
+  previous=cursor<0?null:current
+  timeline=timeline.slice(0,cursor+1)
+  timeline.push(next)
+  cursor=timeline.length-1
+  current=next
+  historyLog.push({event:'solve',plan:next.plan_hash,change:draft.preview,allocation:next.items})
+}
+function restore(index,action){
+  if(busy||!timeline[index])return
+  run('Replaying confirmed decisions...',async()=>{
+    const preview=await api({op:'restore',version:current.version,index})
+    const restored=await api({op:'solve',ticket:preview.ticket})
+    previous=current
+    cursor=index
+    current=timeline[index]=restored
+    draft=null
+    historyLog.push({event:action,plan:current.plan_hash})
+    show(4)
+  })
+}
+function scenarioPanel(p){
+  const box=add('section','',root,'panel scenario')
+  add('h2','Scenario controls',box)
+  const controls=add('div','',box,'line')
+  const budget=p.brief.budget_inr
+  const amount=budget>600000?600000:Math.floor(budget*.8)
+  const cap=p.limits.max_posts
+  const options=[['Reduce to '+money(amount),'budget '+amount],['Exclude highest distrust','exclude the riskiest creator'],
+    ['Cap at '+Math.max(1,cap-1)+' posts','max posts '+Math.max(1,cap-1)],
+    ['Compare risk · '+(p.risk===.1?'25%':'10%'),'risk penalty '+(p.risk===.1?'25%':'10%')]]
+  for(const [label,text] of options)button(label,()=>ask(text,true),controls,'').disabled=text==='max posts 1'&&cap===1
+  button('Undo last change',()=>restore(cursor-1,'undo'),controls,'').disabled=cursor<1
+  button('Restore original',()=>restore(0,'restore'),controls,'').disabled=cursor<1
+  add('p','Review each change before solving. Risk penalty weights the gap between expected and lower views. Current penalty '+Math.round(p.risk*100)+'%.',box,'caption')
+  const compound='reduce budget to 6 lakh, exclude the riskiest creator, and limit everyone to 2 posts'
+  button('Preview budget + exclusion + post cap',()=>ask(compound,true),controls,'')
+  add('p','Highest distrust selects the riskiest booked creator. Undo replays the previous solver inputs and rulings.',box,'caption')
+  const history=add('details','',box)
+  add('summary','Scenario history · '+historyLog.length+' events',history)
+  for(const entry of historyLog)add('p',entry.event+' · '+entry.plan+' · '+JSON.stringify(entry.change||''),history)
+}
+function riskPanel(p){
+  const box=add('section','',root,'panel scenario')
+  add('h2','Portfolio downside',box)
+  const row=add('div','',box,'metrics diff')
+  const q=p.range
+  for(const [name,value] of [['Below forecast',percent(q.downside)],['Worst tenth · mean views',fmt(Math.round(q.es))],
+    ['Worst tenth · mean gap',fmt(Math.round(q.shortfall))],['Largest spend share',percent(p.concentration)]]){
+    makeMetric(row,name,null,value)
+  }
+  add('p','Exploratory only · '+q.label+' Downside uses the expected view total as the target. Shortfall averages missed views in the lowest tenth of draws.',box,'caption')
+  const note=add('details','',box)
+  add('summary','Tuning sensitivity · omit one date',note)
+  add('p','Reference gaming headset plans across four overlapping dates per omission. Values show views gained over the usual-result planner. These are historical replays.',note)
+  table(['Date omitted','6 lakh','10 lakh'],sensitivity.map(([ds,a,b])=>[dateLabel(ds),delta(a),delta(b)]),'',note)
+}
+const percent=v=>(100*v).toFixed(2)+'%'
+// Frozen seven-day development replay, total view deltas after omitting each date.
+const sensitivity=[["2019-06-10", 1491134, 11008508], ["2019-06-17", 27355, 9404767], ["2019-06-24", 1317211, 9719418], ["2019-07-01", 1496340, 3066399], ["2019-07-08", 1112332, 3936216]]
 async function api(data){
   const response=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
   if(!response.headers.get('content-type')?.includes('application/json'))throw Error('Service unavailable. Try again shortly.')
@@ -519,7 +595,7 @@ function show(i){
   if(i===1)return check()
   el('log').textContent=JSON.stringify({facts:p.facts,calls:p.calls},null,2)
   el('examples').textContent='Try “Why '+p.items[0][0]+'?” or “Max posts 2”. Confirm changes before recalculating.'
-  if(i===2)plan(p)
+  if(i===2){plan(p);riskPanel(p);scenarioPanel(p)}
   if(i===3)why(p)
   if(i===4)compare(p)
   if(i===5)approve(p)
@@ -543,18 +619,24 @@ function check(){
   fields(b.brand||'Campaign',[['Goal',b.goal],['Topics',b.topics],['Avoid',b.avoid],['Excluded creators',b.excluded_creators.join(', ')],['Required creators',forced.join(', ')]])
   fields('Campaign limits',[['Budget',money(b.budget_inr)],['Minimum creators',String(l.min_creators)],['Million-plus creators','Up to '+l.max_large],['Posts per creator','Up to '+l.max_posts],['Spend per creator','Up to '+l.share+'%']])
   if(b.unsupported.length)add('p','Unsupported or incomplete requirements: '+b.unsupported.join(', '),root,'notice')
-  if(draft.preview.intent)add('p','Requested change: '+draft.preview.intent.replaceAll('_',' ')+' · '+JSON.stringify(draft.preview.value),root,'notice')
+  if(draft.preview.intent==='compound'){
+    for(const c of draft.preview.value){
+      const value=c.intent==='set_budget'?money(c.value):c.intent==='change_limit'?'Max posts '+c.value.max_posts:c.intent==='risk'?percent(c.value):c.value
+      add('p',c.intent.replaceAll('_',' ')+' · '+value,root,'notice')
+    }
+  }
+  else if(draft.preview.intent)add('p','Requested change: '+draft.preview.intent.replaceAll('_',' ')+' · '+JSON.stringify(draft.preview.value),root,'notice')
   const controls=add('div','',root,'line')
   controls.style.marginTop='18px'
   button('Confirm and solve',()=>run('Calculating allocations and flip points…',async()=>{
     let next
     try{next=await api({op:'solve',ticket:draft.ticket})}
     catch(error){const edit=!!draft.preview.intent;draft=null;show(edit?2:0);throw error}
-    previous=current
-    current=next
+    rememberPlan(next)
+    const compareEdit=!!draft.scenario
     draft=null
     el('change').value=''
-    show(2)
+    show(compareEdit?4:2)
     window.scrollTo(0,0)
   }),controls)
   button('Go back',()=>show(draft.preview.intent?2:0),controls,'')
@@ -627,6 +709,7 @@ function plan(p){
   add('p','Each bar spans the 10th to 90th percentiles. The dot marks expected views. Creator rows share one scale.',more)
 }
 function why(p){
+  riskPanel(p)
   const grid=add('div','',root,'split')
   function column(title,sub){
     const col=add('div','',grid)
@@ -635,14 +718,32 @@ function why(p){
     add('p',sub,head,'caption')
     return col
   }
-  const left=column('Disagreement ledger',money(p.moved_inr)+' reassigned across the plan · '+fmt(p.ledger.length)+' rulings')
+  const left=column('Agent Decision Room',money(p.moved_inr)+' reassigned across the plan · '+fmt(p.ledger.length)+' rulings')
   const right=column('Top flip points','What would bring a rejected creator into the plan?')
-  const names={f1:'Creator',f2:'Distrust',f3:'Relevance',f4:'Avoidance',f5:'Risk-adjusted views per ₹',f6:'Forecast log growth'}
+  const names={f1:'Creator',f2:'Distrust',f3:'Relevance',f4:'Avoidance',f5:'Risk-adjusted views per ₹',f6:'Forecast log growth',f7:'Trend rank',f8:'Expected',f9:'Low',f10:'High',f11:'Width',f12:'Signal'}
   // Start with decisions that moved spend, preserving the server's ledger in the receipt.
   for(const r of [...p.ledger].sort((a,b)=>Math.abs(b.delta_inr)-Math.abs(a.delta_inr))){
     const card=add('article','',left,'ledger')
     const top=add('div','',card,'row')
     identity(top,r.creator_id)
+    const factsRoom=add('div','',card,'room')
+    add('p','Trend rank is among eligible creators. Removing this ruling keeps the others fixed.',factsRoom,'caption')
+    const f=r.facts
+    add('p','Intel values show lower / expected / upper views for the first slot.',factsRoom,'caption')
+    for(const [label,value] of [
+      ['Trend','Growth score '+fmt(f.f6)+' · rank '+f.f7],
+      ['Intel','First slot '+fmt(f.f9)+' / '+fmt(f.f8)+' / '+fmt(f.f10)+' · width '+fmt(f.f11)],
+      ['Auditor',f.f12+' · '+f.f2],
+      ['Resolver',r.rendered+' ('+(r.evidence_source||r.calls.at(-1)?.mode||'Recorded replay')+')'],
+      ['Planner',r.before+' → '+r.after+' slots · '+delta(r.delta_inr,money)],
+      ['Without ruling',Object.entries(r.without).map(([id,n])=>id+' × '+fmt(n)).join(' · ')],
+      ['Reassigned',money(r.reallocated)],
+      ['Spend change',Object.entries(r.counter_delta).map(([id,v])=>id+' '+delta(v,money)).join(' · ')||'No allocation change']
+    ]){
+      const row=add('div','',factsRoom)
+      add('strong',label,row)
+      add('span',value,row,'num')
+    }
     add('span',ruling[r.action],top,'pill uppercase '+tone[r.action])
     const info=add('div','',card,'row subrow')
     textNum(info,'Distrust percentile',r.facts.f2)
@@ -701,6 +802,7 @@ function why(p){
   for(const [id] of p.items)button(id,()=>ask('why '+id),links,'')
 }
 function compare(p){
+  scenarioPanel(p)
   if(!previous){
     const panel=add('div','',root,'panel')
     add('h2','Your first plan is ready',panel)
@@ -721,6 +823,17 @@ function compare(p){
   rulesBadge(status,p)
   add('small','Previous · '+previous.rules,status)
   if([previous,p].some(outside))add('p','At least one version is outside default rules. Check the limits before approving.',root,'notice')
+  const origin=timeline[0]
+  const detail=section(root,'Risk and efficiency','Concentration uses the largest creator share of spend. Exposure is the spend-weighted distrust percentile.')
+  const metrics=[
+    ['Budget',q=>q.brief.budget_inr,money],['Spend',q=>q.spent,money],
+    ['Expected views',q=>Math.round(q.expected),fmt],['Downside · p10',q=>q.range.p10,fmt],
+    ['Concentration',q=>q.metrics.largest_share,percent],['CPM',q=>q.metrics.cpm,v=>'INR '+v.toFixed(2)],
+    ['Risk exposure',q=>q.metrics.risk_share,percent]]
+  table(['Metric','Original','Revised','Delta'],metrics.map(([label,get,format])=>{
+    const a=get(origin),b=get(p)
+    return [label,a==null?'—':format(a),b==null?'—':format(b),a==null||b==null?'—':delta(b-a,format)]
+  }),'',detail.box)
   const a=new Map(previous.items.map(r=>[r[0],r])),b=new Map(p.items.map(r=>[r[0],r]))
   const ids=[...new Set([...a.keys(),...b.keys()])]
   const difference=id=>(b.has(id)?costOf(b.get(id)):0)-(a.has(id)?costOf(a.get(id)):0)
@@ -764,7 +877,7 @@ function approve(p){
   const download=button('Approve and download JSON',()=>run('Preparing receipt…',async()=>{
     const receipt=await api({op:'approve',version:p.version})
     if(receiptUrl)URL.revokeObjectURL(receiptUrl)
-    receiptUrl=URL.createObjectURL(new Blob([JSON.stringify(receipt,null,2)],{type:'application/json'}))
+    receiptUrl=URL.createObjectURL(new Blob([JSON.stringify({...receipt,historyLog},null,2)],{type:'application/json'}))
     const a=add('a','Download approved JSON again',actions,'btn primary')
     a.href=receiptUrl
     a.download='campaign-'+p.date+'-'+p.plan_hash+'.json'
@@ -781,7 +894,7 @@ function approve(p){
     e.elapsed_ms==null?'—':e.elapsed_ms+' ms',usd(e.incremental_usd)
   ]),'usageTable',box)
 }
-function ask(text){
+function ask(text,scenario=false){
   run('Reviewing request…',async()=>{
     const r=await api({op:'edit',text,version:current.version})
     if(r.answer){
@@ -793,7 +906,7 @@ function ask(text){
       answer.setAttribute('role','status')
       root.prepend(answer)
     }else{
-      draft=r
+      draft={...r,scenario:scenario||r.preview.intent==='compound'}
       show(1)
     }
     window.scrollTo(0,0)

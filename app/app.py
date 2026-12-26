@@ -8,6 +8,7 @@ from threading import Lock
 from copy import deepcopy
 
 from decimal import Decimal
+from app.scenarios import changes,apply_change,metrics
 
 def update_cost(p,events):
     p['calls'].extend(events)
@@ -47,40 +48,59 @@ def handle(data,offline=False):
     elif op=='solve':
         with mutex:state,check_calls=pending.pop(data['ticket'])
         state.pop('rules')
+        # Undo reruns the exact solver with the recorded decisions for that version.
+        replay=state.pop('replay',None)
+        if replay is not None:
+            from app.scenarios import Replay
+            a=Replay(replay)
+        trail=state.pop('trail',[])
+        description=state.pop('description','Original brief')
         p=plan(**state,adapter=a)
+        p['metrics']=metrics(p)
         p['calls']=[]
         update_cost(p,check_calls+a.events)
         # A receipt handle must be unguessable even for identical briefs.
         p['plan_hash']=p['version']
         p['version']=token_urlsafe(24)
+        p['trail']=trail+[dict(label=description,inputs=state,order={r[0]:r[1] for r in p['items']},
+                              spend=p['spent'],expected=p['expected'],hash=p['plan_hash'],cost=p['llm_cost_usd'],decisions=[{k:r[k] for k in
+                              ('creator_id','action','cited_fact_ids','reason')} for r in p['ledger']])]
         remember(versions,p['version'],p)
         return p
     else:
         p=versions[data['version']]
         if op=='approve':return dict(**p,approved=True)
+        if op=='restore':
+            index=data['index']
+            require(type(index)==int and 0<=index<len(p['trail'])-1)
+            ref=p['trail'][index]
+            state=deepcopy(ref['inputs'])
+            state['replay']=ref['decisions']
+            state['trail']=deepcopy(p['trail'][:index])
+            state['description']=ref['label']
+            state['rules']=p['rules']
+            ticket=token_urlsafe(16)
+            remember(pending,ticket,(state,[]))
+            return dict(ticket=ticket)
         require(op=='edit')
-        change=edit(data['text'],a)
+        batch=changes(data['text'],p,pools[p['date']])
+        change=dict(intent='compound',value=batch) if batch else edit(data['text'],a)
         key,val=change['intent'],change['value']
         if key.startswith('why'):
             answer=why(p,val or p['items'][0][0],a)
             with mutex:update_cost(p,a.events)
             return dict(answer=answer,calls=a.events,llm_cost_usd=p['llm_cost_usd'])
         state=dict(ds=p['date'],brief=deepcopy(p['brief']),limits=p['limits'].copy(),forced=p['forced'][:])
-        b=state['brief']
-        if key=='set_budget':b['budget_inr']=val
-        elif key=='change_topics':b['topics']=val
-        elif key=='change_limit':state['limits'].update(val)
-        else:
-            require(val in pools[p['date']])
-            exclusions=set(b['excluded_creators']);forced=set(state['forced'])
-            if key=='include':exclusions.discard(val);forced.add(val)
-            else:forced.discard(val);exclusions.add(val)
-            state['forced']=sorted(forced);b['excluded_creators']=sorted(exclusions)
+        state['risk']=p['risk']
+        state['trail']=deepcopy(p['trail'])
+        state['description']=data['text']
+        for entry in batch or [change]:
+            apply_change(state,entry,pools[p['date']])
     ticket=token_urlsafe(16)
     remember(pending,ticket,(state,a.events))
     l=state['limits']
     state['rules']='outside default rules' if l['share']>35 or l['max_large']>2 or l['min_creators']<4 or l['max_posts']>3 else 'default rules'
-    return dict(ticket=ticket,preview=change,inputs=state,calls=a.events)
+    return dict(ticket=ticket,preview=change,inputs={k:v for k,v in state.items() if k!='trail'},calls=a.events)
 
 class Handler(BaseHTTPRequestHandler):
     def send(self,body,mime,status=200):

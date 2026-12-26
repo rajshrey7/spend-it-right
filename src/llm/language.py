@@ -138,5 +138,9 @@ def ruling(adapter,facts):
         if 'f2' not in facts:
             return dict(validate(dict(creator_id=facts['f1'],action='cap_1',cited_fact_ids=['f1','f3','f4'],reason='Limit {{f1}} given relevance {{f3}} and avoidance {{f4}}.')),fallback=True)
         return dict(validate(dict(creator_id=facts['f1'],action='cap_1',cited_fact_ids=['f1','f2','f3','f4'],reason='Limit {{f1}} given distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.')),fallback=True)
+    from src.llm.adapter import Adapter
+    if 'f12' in facts and isinstance(adapter,Adapter) and type(adapter).ask is Adapter.ask:
+        from src.llm.semantic import resolve
+        return resolve(adapter,facts,validate,safe)
     return adapter.ask('resolver',facts,RULE,validate,safe)
 

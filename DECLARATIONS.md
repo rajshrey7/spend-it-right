@@ -45,3 +45,7 @@ The private web package uses Python 3.11 (standard library including http.server
 Codex assisted with the feature implementation, model fitting, evaluation, reproducibility checks and documentation. The input remains the authorized YouNiverse development projection (16.715% prefix coverage). No new data source, external embedding model or live API request was used for promotion.
 
 Python 3.11, LightGBM 4.6.0 (six 28-leaf quantile models), NumPy 1.26.4, SciPy 1.13.1, PyArrow 18.1.0 and scikit-learn 1.5.2 (TF-IDF, truncated SVD and normalized text vectors) support the promoted build. The pinned environment also includes joblib 1.6.0, threadpoolctl 3.8.0 and cloudpickle 3.1.3. The discarded development experiments included rank scoring, logistic regression, a publication-bin change and empirical Bayes shrinkage. The planner uses cached deterministic fixtures for replay.
+
+## Stage 10 development experiment
+
+Codex supported development replays, scenario controls, attribution, reports and Chrome smoke checks. The experiment reuses the existing development projection, frozen LightGBM and TF-IDF/SVD transformations, SciPy, NumPy, PyArrow, Python standard library, Node and local Chrome. The existing Gemini model and prices are read from config/llm.yaml. Offline benchmark receipts describe local execution. Test-provider receipts exist only inside temporary test directories. The private Gemini resolver archive is excluded from source control and from the web package.

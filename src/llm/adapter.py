@@ -49,6 +49,8 @@ class Adapter:
         self.cache={} if offline else (json.loads(cache_path.read_text()) if cache is None else cache)
         self.provider=provider
         self.events=[]
+        self.semantic={}
+        self.offline=offline
         self.deadline=time.monotonic()+4
     def ask(self,task,payload,instruction,validate,fallback,retries=0):
         for attempt in range(retries+1):
@@ -73,6 +75,8 @@ class Adapter:
                     raw=entry['response'];usage=entry.get('usage',{})
                 else:break
                 value=validate(decode(raw))
+                if task=='resolver' and source=='live' and 'agents' in payload and self.provider is gemini:
+                    self.semantic[key]=dict(prompt=prompt,response=raw,usage=usage,model=config['model'])
                 return value
             except Exception as exc:
                 error=type(exc).__name__
@@ -88,4 +92,8 @@ class Adapter:
                    usage=usage,elapsed_ms=round((time.monotonic()-start)*1000,4),
                    original_usd=charge(usage),incremental_usd=charge(usage) if source=='live' else '0')
         self.events.append(event)
+        if key in self.semantic and source=='live' and not error:
+            record=dict(self.semantic[key],receipt=event)
+            with lock,Path('work/gemini_resolver.jsonl').open('a',encoding='utf8') as dst:
+                dst.write(json.dumps(record)+'\n')
         with lock,Path('work/stage7_calls.jsonl').open('a') as f:f.write(json.dumps(event)+'\n')

@@ -41,3 +41,15 @@ The default path replays authored cached fixtures, falling back to deterministic
 Build with docker build -t campaign-dev . then docker run --rm --network none campaign-dev. The build runs the offline fast path. For a complete replay, populate a new writable work mount from the private lock only and run docker run --rm --network none -v "$PWD/work:/campaign/work" campaign-dev make reproduce from that isolated copy. Follow with make test using the same mount. Check 14,684 paired tuning examples, five origins, 60 scored rows, ten frozen baseline matches, and no hash drift. Compare numerical intervals to 1e-9 relative tolerance. Plot pixels may vary by font. For Windows use the native Python commands above. The UI binds only to loopback and is intended to run directly on the host.
 
 No build target releases the final window. See [Day 12 controls](DAY12.md). Do not tag or submit until team review.
+
+## Release evidence for review
+
+- [Ablation and scoring table](reports/stage8/summary.md) and [predicted vs observed intervals](reports/stage8/ablation.json). Intervals describe model assumptions and can miss entire campaigns. Retain the publication lag when comparing historical simulations.
+- [Development SHA-256 lock](config/development.lock.json), [Topic re-score](reports/stage8/forecasts.json), [bootstrap evidence](reports/stage8/bootstrap.json), and [pending label status](reports/stage8/brief_status.json).
+- [Human gate](DAY12.md) and [synthetic tests](tests/test_release.py). The human-only comparative release is locked. Do not mount private labels or issue paid sample requests in development.
+
+## Verification record before external review
+
+The Python 3.11 development run finished in 716.485 seconds with the private 27-file bundle. Rebuilding the UI and scoring used previously fitted artifacts. All 26 Stage 5 hashes matched. The initial full report rerun differed only in caveat text; all numeric fields and allocations matched after parsing. The fast verification ran again against an isolated projection of 144 Git-index files with dependencies provided by the host and verified 14,684 paired rows in 4.297 seconds. This exercised the offline code outside the private work tree. Docker and GNU Make were unavailable on this Windows host, so the Docker image and Make dispatch remain external checks.
+
+The historical suite passed 66 tests, including the three development allocation and roster integration cases with sentinels. The human-only release suite separately uses ten synthetic cases including a fake 200-prompt transport and no retries. The local smoke tests use a mock response. OpenSSH organizer signatures, an isolated release account, once-only production storage and provider authorization require external provisioning. Do not infer release approval from tests passing.

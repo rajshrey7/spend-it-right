@@ -1,6 +1,6 @@
 import sys
 from pathlib import Path
-sys.path.insert(0,str(Path('work')/'deps'))
+if not sys.flags.isolated:sys.path.insert(0,str(Path('work')/'deps'))
 import pyarrow as pa
 import pyarrow.parquet as pq
 import psutil

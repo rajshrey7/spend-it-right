@@ -13,9 +13,10 @@ def request_key(task,payload,instruction):
     raw=json.dumps(request,sort_keys=True,ensure_ascii=False)
     return hashlib.sha256(raw.encode()).hexdigest(),raw
 
-def gemini(prompt,timeout):
+def generate_raw(prompt,timeout,extra=None):
     url='https://generativelanguage.googleapis.com/v1beta/models/'+config['model']+':generateContent'
     body=dict(contents=[dict(parts=[dict(text=prompt)])],generationConfig=dict(temperature=config['temperature'],responseMimeType='application/json'))
+    if extra:body["generationConfig"].update(extra)
     req=urllib.request.Request(url,json.dumps(body).encode(),{'Content-Type':'application/json','x-goog-api-key':os.environ['GEMINI_API_KEY']})
     # Do not forward a credential through an HTTP redirect.
     class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -23,6 +24,10 @@ def gemini(prompt,timeout):
     opener=urllib.request.build_opener(NoRedirect)
     with opener.open(req,timeout=timeout) as response:
         obj=json.load(response)
+    return obj
+
+def gemini(prompt,timeout):
+    obj=generate_raw(prompt,timeout)
     return ''.join(p.get('text','') for p in obj.get('candidates',[{}])[0].get('content',{}).get('parts',[]) if not p.get('thought')),obj.get('usageMetadata',{})
 
 def charge(usage):

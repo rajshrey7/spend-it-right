@@ -7,3 +7,9 @@ outputs/
 *.sqlite*
 .env
 .env.*
+
+/reports/stage8/cache_replay/
+/reports/stage8/recomputed_intel.json
+/private/
+*.sig
+*.pem

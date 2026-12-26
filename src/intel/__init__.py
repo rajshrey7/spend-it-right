@@ -1,6 +1,6 @@
 from pathlib import Path
 import json,sys,os
-sys.path.insert(0,str(Path('work/stage5/deps').resolve()))
+if not sys.flags.isolated:sys.path.insert(0,str(Path('work/stage5/deps').resolve()))
 os.environ['OPENBLAS_NUM_THREADS']='1'
 os.environ['MKL_NUM_THREADS']='1'
 from src.ingest.rules import cfg

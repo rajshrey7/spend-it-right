@@ -61,10 +61,19 @@ function show(i){
  }
  let p=current;add('p',stats(p))
  if(i===2){
+  add('h2','Simulated 80% range · '+fmt(p.range.p10)+' to '+fmt(p.range.p90)+' views')
+  add('p',p.range.draws+' draws · latest residual publication '+p.range.latest_label+' · '+p.range.assumption)
   table(['Creator','Posts','Cost','Expected views','Lower estimate','Reason'],p.items.map(([id,n,c,v,f,l])=>[id,n,c,fmt(v),fmt(l),f+' relevant · '+(p.ledger.find(r=>r.creator_id===id)?.action||'eligible')]))
   add('p',p.eligible+' eligible · '+money(p.brief.budget_inr-p.spent)+' unspent')
  }
  if(i===3){
+  add('h2','What would change this allocation?')
+  for(const f of p.flips){
+   add('b',f.creator+' · '+(f.posts?f.posts+' posts if required':'infeasible'))
+   add('p',f.reason||('Lower estimate must rise by '+fmt(Math.ceil(f.lower_change))+' views per post to cross break-even.'))
+   if(f.posts)add('p','Objective loss '+fmt(Math.round(f.loss))+' · displaced slots '+JSON.stringify(f.displaced))
+   if('remove_cap_selects' in f)add('p','Removing the review cap selects this creator: '+(f.remove_cap_selects?'yes':'no'))
+  }
   add('p','Trigger: top ten by first-post value per rupee or trend, plus distrust at least 90%, relevance 40–45%, or avoidance 7–10%.')
   add('p','Evidence keys: creator, distrust, relevance, avoidance, risk-adjusted views per rupee, forecast log growth. Each ruling has its own fact scope.')
   for(let row of p.items){

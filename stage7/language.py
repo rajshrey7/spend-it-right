@@ -113,6 +113,8 @@ def ruling(adapter,facts):
         require(set(TOKEN.findall(obj['reason']))==set(cites))
         return dict(**obj,rendered=ground(obj['reason'],facts,cites))
     def safe():
+        if 'f2' not in facts:
+            return dict(validate(dict(creator_id=facts['f1'],action='cap_1',cited_fact_ids=['f1','f3','f4'],reason='Limit {{f1}} given relevance {{f3}} and avoidance {{f4}}.')),fallback=True)
         return dict(validate(dict(creator_id=facts['f1'],action='cap_1',cited_fact_ids=['f1','f2','f3','f4'],reason='Limit {{f1}} given distrust {{f2}}, relevance {{f3}} and avoidance {{f4}}.')),fallback=True)
     return adapter.ask('resolver',facts,RULE,validate,safe)
 

@@ -101,4 +101,3 @@ class Pipeline(unittest.TestCase):
         stats=ingest(rows,source,dict(start='2018-01-01',end='2018-02-25'),set())
         self.assertEqual(stats,dict(kept=1,duplicate=1))
         self.assertEqual(rows['example'][0][2],1057)
-

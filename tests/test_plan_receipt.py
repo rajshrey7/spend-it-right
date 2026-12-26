@@ -24,4 +24,3 @@ class Receipt(unittest.TestCase):
     def test_hash_mismatch(self):
         with patch('src.planner.integrity.fingerprint',return_value='changed'):
             with self.assertRaises(ValueError):load_snapshot('stage7_pool.json')
-

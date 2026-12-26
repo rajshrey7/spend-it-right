@@ -50,4 +50,3 @@ class NativeGate(unittest.TestCase):
                     with self.assertRaises(ValueError):gate.execute(lambda _:1,fail)
                     self.assertTrue((vault/'day12.once').exists())
                     with self.assertRaises(PermissionError):gate.execute(lambda _:1,fail)
-

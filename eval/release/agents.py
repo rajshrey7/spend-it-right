@@ -108,4 +108,3 @@ def trend_results(histories,topics,frozen):
     return dict(dates=report,means={k:dict(score=float(v[0]),ci95=interval(v[1:]),
                 advantage=float(avg['lightgbm'][0]-v[0]),advantage_ci95=interval((avg['lightgbm']-v)[1:]))
                 for k,v in avg.items()})
-

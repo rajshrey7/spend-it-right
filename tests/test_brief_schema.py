@@ -33,4 +33,3 @@ class BriefSchemaTests(unittest.TestCase):
         with patch('src.llm.adapter.generate_raw',return_value={}) as raw:
             gemini('{"task":"brief"}',2)
             self.assertEqual(raw.call_args.args[2]['responseSchema']['properties']['budget_inr']['type'],'INTEGER')
-

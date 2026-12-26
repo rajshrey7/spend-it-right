@@ -35,4 +35,3 @@ def paired_totals(keys,methods,reference='full',factor=1):
     return {name:dict(score=float(totals[j]),ci95=interval(scores[:,j]),
                      advantage=float(totals[i]-totals[j]),advantage_ci95=interval(scores[:,i]-scores[:,j]))
             for j,name in enumerate(methods)}
-

@@ -103,4 +103,3 @@ def score(pools,histories,models):
         for (meta,_),quantiles in zip(items,q):
             cases[meta['post']]=(quantiles.tolist(),histories[meta['creator']][meta['index']][2])
     return report,cases
-

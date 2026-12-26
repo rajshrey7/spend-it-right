@@ -117,4 +117,3 @@ def score(plans,histories):
             results[key]['stress' if stressed else 'clean']=paired_totals(sorted(groups[key]),subset,
                     'stress_full' if stressed else 'full')
     return dict(plans=plans,totals=results)
-

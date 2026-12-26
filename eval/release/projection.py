@@ -73,4 +73,3 @@ def load(approval,policy):
     need(stats.get('kept',0)>0,'Empty projection')
     for rows in histories.values():rows.sort(key=lambda r:r[:2])
     return people,roster,histories,stats
-

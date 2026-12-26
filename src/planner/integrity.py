@@ -34,4 +34,3 @@ def load_snapshot(name):
     if list(table)!=json.loads(Path('config/base.yaml').read_bytes())['tuning']:
         raise ValueError('Unexpected snapshot date')
     return table
-

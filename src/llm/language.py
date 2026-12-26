@@ -6,7 +6,19 @@ catalog=json.loads(Path('config/briefs.json').read_text())['briefs']
 TOKEN=re.compile(r'{{(f[0-9]+)}}')
 PROFILE={'headset':['gaming','headset','gaming headset'],'snack':['snack','protein'],'sunscreen':['sunscreen','spf']}
 LIMITS=dict(max_posts=3,min_creators=4,max_large=2,share=35)
-BRIEF='Return JSON {brand:string,goal:string,topics:string[],avoid:string[],budget_inr:integer,excluded_creators:string[],unsupported:string[]}. Extract only explicit requirements. Age, gender, location and conversions are unsupported.'
+OLD_BRIEF='Return JSON {brand:string,goal:string,topics:string[],avoid:string[],budget_inr:integer,excluded_creators:string[],unsupported:string[]}. Extract only explicit requirements. Age, gender, location and conversions are unsupported.'
+ARRAYS=('topics','avoid','excluded_creators','unsupported')
+BRIEF_SCHEMA={'type':'OBJECT','required':['budget_inr','topics'],
+    'properties':{'brand':{'type':'STRING'},'goal':{'type':'STRING'},
+                  'budget_inr':{'type':'INTEGER'},
+                  **{k:{'type':'ARRAY','items':{'type':'STRING'}} for k in ARRAYS}}}
+BRIEF=OLD_BRIEF+' Default goal to "views" when absent or for reach/awareness. Return unmentioned arrays as [], brand as an empty string. Extract nonempty topics. Convert lakh to 100000 INR. Return only JSON.'
+
+class BriefError(ValueError):
+    def __init__(self,field):
+        self.field=field
+        super().__init__('Invalid brief field '+field)
+
 EDIT='Return JSON {intent:string,value:string}. Use set_budget, exclude, include, change_topics, change_limit, why or why_not. Preserve literal values.'
 WHY='Return JSON {text:string}. Explain using only supplied {{fact_id}} placeholders for every quantity and creator. No literal identifiers or numbers.'
 RULE='Return JSON {creator_id:string,action:keep|cap_1|exclude,cited_fact_ids:string[],reason:string}. Use the candidate value, cite the evidence and refer to creators and quantities only via {{fact_id}} in reason. Prefer cap_1 for uncertainty.'
@@ -55,13 +67,23 @@ def parse(text,adapter):
     if avoid:
         base['avoid']=base['avoid']+[term.strip() for term in avoid[1].split(',') if term.strip()]
     def check(obj):
-        require(isinstance(obj,dict) and obj.keys()==base.keys())
-        require(all(isinstance(obj[k],str) for k in ['brand','goal']))
-        for k in ['topics','avoid','excluded_creators','unsupported']:
-            require(isinstance(obj[k],list) and all(isinstance(v,str) and v.strip() for v in obj[k]))
-        require(obj['budget_inr']==base['budget_inr'] and obj['excluded_creators']==excluded)
+        if not isinstance(obj,dict) or obj.keys()-base.keys():raise BriefError('object')
+        obj=dict(obj)
+        obj.setdefault('brand',base['brand'])
+        if not isinstance(obj['brand'],str):raise BriefError('brand')
+        goal=obj.get('goal')
+        if goal is None:goal=''
+        if not isinstance(goal,str) or goal.strip().lower() not in ('','views','reach','awareness','launch awareness'):
+            raise BriefError('goal')
+        obj['goal']='views'
+        for k in ARRAYS:
+            values=obj.setdefault(k,[])
+            if not isinstance(values,list) or not all(isinstance(v,str) and v.strip() for v in values):
+                raise BriefError(k)
+        if not obj['topics']:raise BriefError('topics')
+        if type(obj.get('budget_inr'))!=int or obj['budget_inr']!=base['budget_inr']:raise BriefError('budget_inr')
+        if obj['excluded_creators']!=excluded:raise BriefError('excluded_creators')
         obj['unsupported']=sorted(set(obj['unsupported']+unsupported))
-        require(obj['topics'] and obj['goal'].lower()=='views')
         obj['avoid']=list(dict.fromkeys(base['avoid']+obj['avoid']))
         return obj
     return adapter.ask('brief',dict(text=text),BRIEF,check,lambda:base)

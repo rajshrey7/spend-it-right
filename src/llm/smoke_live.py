@@ -1,6 +1,6 @@
 """Single synthetic brief, no adapter replay, retries or raw error messages."""
-from src.llm.adapter import config,gemini,charge,request_key
-from src.llm.language import BRIEF,parse,require
+from src.llm.adapter import config,gemini,charge,request_key,decode
+from src.llm.language import BRIEF,parse,require,BriefError
 import os,time,json,sys,urllib.error
 
 def smoke(send=gemini):
@@ -16,14 +16,18 @@ def smoke(send=gemini):
             _,prompt=request_key(task,payload,instruction)
             body,meter=send(prompt,config['timeout_seconds'])
             result.update(http_status=200,input_tokens=meter.get('promptTokenCount'),output_tokens=meter.get('candidatesTokenCount'),thoughts=meter.get('thoughtsTokenCount'),cost_usd=charge(meter))
-            return validate(json.loads(body))
+            return validate(decode(body))
     try:
         data=parse('Acme gaming headset 6 lakh',Once())
         result['validated']=data['budget_inr']==600000
     except urllib.error.HTTPError as err:
-        result['http_status']=err.code
+        result.update(http_status=err.code,failure='http')
+    except BriefError as err:
+        result.update(failure='schema',field=err.field)
+    except json.JSONDecodeError:
+        result.update(failure='json',field='body')
     except Exception:
-        result['failure']='Provider connection, JSON or validation failure'
+        result['failure']='transport_or_response'
     result['ms']=round((time.perf_counter()-start)*1000,2)
     print(json.dumps(result))
     return 0 if result['validated'] and result['cost_usd'] is not None else 1

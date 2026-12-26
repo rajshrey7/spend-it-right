@@ -1,5 +1,5 @@
 """Replay reviewed fixtures by default. No network or key lookup on a cache miss."""
-import os,json,time,hashlib,urllib.request
+import re,os,json,time,hashlib,urllib.request
 from pathlib import Path
 from decimal import Decimal
 from threading import Lock
@@ -26,8 +26,16 @@ def generate_raw(prompt,timeout,extra=None):
         obj=json.load(response)
     return obj
 
+def decode(raw):
+    # Accept one complete JSON fence, never extract objects from surrounding prose.
+    if not isinstance(raw,str):raise ValueError('body')
+    match=re.fullmatch(r'\s*```(?:json)?[ \t]*\r?\n(.*?)\r?\n```\s*',raw,re.I|re.S)
+    return json.loads(match[1] if match else raw)
+
 def gemini(prompt,timeout):
-    obj=generate_raw(prompt,timeout)
+    from src.llm.language import BRIEF_SCHEMA
+    extra={'responseSchema':BRIEF_SCHEMA} if json.loads(prompt).get('task')=='brief' else {}
+    obj=generate_raw(prompt,timeout,extra)
     return ''.join(p.get('text','') for p in obj.get('candidates',[{}])[0].get('content',{}).get('parts',[]) if not p.get('thought')),obj.get('usageMetadata',{})
 
 def charge(usage):
@@ -51,12 +59,20 @@ class Adapter:
                 if self.live and start<self.deadline and os.environ.get('GEMINI_API_KEY'):
                     source='live'
                     raw,usage=self.provider(prompt,min(config['timeout_seconds'],self.deadline-start))
+                elif not self.live and task=='brief' and key not in self.cache:
+                    # Reuse only exact historical inputs. Validate again with the current schema.
+                    from src.llm.language import OLD_BRIEF
+                    key,_=request_key(task,payload,OLD_BRIEF)
+                    if key not in self.cache:break
+                    source='cache'
+                    raw=self.cache[key]['response']
+                    usage=self.cache[key].get('usage',{})
                 elif not self.live and key in self.cache:
                     source='cache'
                     entry=self.cache[key]
                     raw=entry['response'];usage=entry.get('usage',{})
                 else:break
-                value=validate(json.loads(raw))
+                value=validate(decode(raw))
                 return value
             except Exception as exc:
                 error=type(exc).__name__

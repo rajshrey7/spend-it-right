@@ -15,21 +15,23 @@ Keep two UTF-8 JSON documents in `$HOME\.spend-it-right-release`. Protect the di
 
 ## Day 12 PowerShell commands
 
-Run each block separately. The existing annotated tag points to the earlier candidate `cb0cdbb`. Only the designated lead may replace **that exact tag**, once, after explicit authorization, review and submission of the final main commit. Do not proceed if a prior receipt, approval or journal exists, another operator can update the tag, or the submitted commit differs from local or remote main. Coordinate an exclusive update window because the force push can overwrite a concurrent tag change. No other ref may be forced.
+Run each block separately. The prior annotated `day12-freeze` tag points to `f548a5b`. Only the designated lead may replace **that exact tag** once, with explicit authorization and only if the organizer permits the change. Review and submit the final `main` commit including the documentation updates. Use the full SHA from the organizer's submission evidence. Do not assume that the Stage 12.1 code commit is the final submission.
+
+Stop if a prior local receipt, approval or journal exists, another operator can update the tag, or the submitted commit differs from local or remote `main`. Coordinate an exclusive update window because the force push can overwrite a concurrent tag change. No other ref may be forced. Complete the replacement and verify both tag targets **before** enabling release mode, creating the local receipt, running private preflight or authorizing the one-time evaluation.
 
 ```powershell
 Set-Location "$HOME\Documents\Codex\2026-12-25\you-are-the-lead-ml-engineer" -ErrorAction Stop
 $dirty = git status --porcelain
 if ($LASTEXITCODE -ne 0 -or $dirty) { throw 'Check the working tree' }
-$prior = 'f162675b2d2486466e8d9c39eb2527d263f464ce'
-$priorCommit = 'cb0cdbb0fdf34477cafa5179f256a0eef5868122'
+$prior = '97926886d6b1bfdc674308752aa8edee143973dd'
+$priorCommit = 'f548a5b952ae367c8981001b6825f15afa132c3c'
 $submitted = Read-Host 'Full reviewed commit SHA from the organizer receipt'
 if ($submitted -cnotmatch '^[0-9a-f]{40}$' -or (git branch --show-current) -ne 'main' -or (git rev-parse HEAD) -ne $submitted) { throw 'Check submitted main commit' }
 if ((git rev-parse refs/tags/day12-freeze) -ne $prior -or (git rev-parse 'refs/tags/day12-freeze^{commit}') -ne $priorCommit) { throw 'Unexpected local tag' }
 foreach ($name in 'receipt.json','approval.json','journal') {
     if (Test-Path -LiteralPath "$HOME\.spend-it-right-release\$name") { throw 'Existing release evidence. Stop for review.' }
 }
-if ((Read-Host 'Only with explicit lead authorization, type REPLACE cb0cdbb') -cne 'REPLACE cb0cdbb') { throw 'Cancelled' }
+if ((Read-Host 'Only with explicit lead authorization, type REPLACE f548a5b') -cne 'REPLACE f548a5b') { throw 'Cancelled' }
 $remote = git ls-remote origin refs/heads/main refs/tags/day12-freeze
 if ($LASTEXITCODE -ne 0 -or $remote -notcontains "$submitted`trefs/heads/main" -or $remote -notcontains "$prior`trefs/tags/day12-freeze") { throw 'Remote references differ' }
 git -c tag.gpgSign=false tag -fa day12-freeze $submitted -m "Day 12 reviewed submission"

@@ -143,4 +143,20 @@ Stage 11A was dropped. Its uncertainty and publish-probability experiments remai
 
 Stage 11.2 confines historical mixed-cohort readers to isolated archival workspaces or scoped synthetic fixtures. Normal development uses the verified projection. The release runner retains its own authorization checks. The independent development audit covers 75 distinct frozen artifacts across three profiles. The release gate checks its 45-artifact subset twice and verifies the private projection separately.
 
-The existing annotated tag still targets `cb0cdbb`. DAY12.md documents a future, explicitly authorized replacement after review and submission. This repair grants no authorization to replace the tag or run the evaluation.
+At the Stage 11.2 review the annotated tag targeted `cb0cdbb`. The current pre-freeze baseline is recorded below.
+
+## Stage 12 | 2026-12-27 | `e6c0541`
+
+Enable `gemini-3.1-flash-lite` for uncached briefs, conversational questions and compound edits when live mode and credentials are present. Ground answers in the current plan's facts and retain the digit-blocked validator. Keep the five reviewed Gemini rulings available for offline replay. Cache immutable development evidence and exact scenario results in memory. Keep previews and approvals separate for each plan version.
+
+Share a default USD 0.01 allowance across a brief, its edits, restores and questions. Apply a USD 0.10 ceiling across the process. Reserve before sending a request and retain the reservation when a timeout leaves cost unknown. Use cached or deterministic responses when credentials, time or budget are unavailable. Process restarts reset these counters.
+
+## Stage 12.1 | 2026-12-27 | `2920d90`
+
+Allow up to 6.5 seconds for live brief interpretation and 4.5 seconds for edits and questions. Internal conflict rulings share the remaining time with the solver. Prepare the default safety filter at startup and reuse a validated campaign ruling only for identical evidence. All 8,226 development filter comparisons matched the original logic.
+
+Request broad gaming or technology terms alongside product keywords. When eligible creators fall below the minimum, show any category expansion and its effect on Check before confirmation. In the June 17 development example, “gaming headset” alone qualified 1 creator. Adding the existing gaming vocabulary increased that to 386 before agent review. Safety, spending and exclusion rules stayed fixed.
+
+The password-protected Render deployment `dbed983` used the reviewer bundle from `2920d90`. Both Nova Drift briefs qualified 338 creators. Gemini handled the briefs, C0275 questions and compound edits live. Full plan times were 10.20 seconds on the first request and 6.00 seconds warm. Questions took 1.90 and 1.60 seconds. Edits including the solve took 4.02 and 3.24 seconds. The first plan missed the 10-second target. Some internal rulings used replay or fallback after timeouts or deadline exhaustion. These are development observations, not final scores.
+
+The development suite passed 116/116 tests. All 75 distinct frozen artifacts matched. The annotated `day12-freeze` tag points to `f548a5b`. [Day 12 controls](DAY12.md) require separate authorization and matching submission evidence before any replacement or evaluation.

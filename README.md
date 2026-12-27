@@ -34,9 +34,22 @@ Use a separate, authorized **development-only** directory. Copy exactly the priv
 
 Full replay starts at the authorized filtered prefix and saved fits. It verifies checksums, scores historical Intel, reconstructs weekly posts and activity, scores both locked trend models, rebuilds as-of UI pools and residual groups, checks all ten campaigns against the stored reference, runs the development Auditor and 60 allocations, then rebuilds fast outputs. Original pre-split extraction and training remain archived and outside this command. Only Stage 7 snapshot replay may use the committed cache. The matched ablation fixes the reviewed policy across every arm. Reproduction forces offline operation regardless of ambient secrets. Run tests after full reproduction. An isolated replay fixture uses the 1,350 development histories and opaque empty stand-ins to exercise all split and allocation checks with the production holdout inaccessible. The original split verifier and config hashes remain in force; fixture hashes live only in a temporary directory.
 
-## Campaign review
+## Campaign Decision Workspace
 
-Start make app, open http://127.0.0.1:8077 and try "Acme gaming headset 6 lakh" then "budget 10 lakh". Confirm each change, compare versions and approve the local JSON. See [operating notes](app/README.md). Plan displays 2,000 campaign draws. Publication slots share a creator draw and volatility-group residuals use only labels mature before the date. The empirical deciles covered 5/10 Stage 9A tuning portfolios. The simulation is exploratory. Why shows three rejected candidates with conditional changes in the lower view estimate and spend displacements. Removing a resolver cap is a separate feasibility experiment.
+Start `python -m app.app` in the prepared development checkout and open [the local workspace](http://127.0.0.1:8077). The [password-protected Render demo](https://spend-it-right-rajshrey7.onrender.com/) uses the same development snapshots.
+
+1. **Brief and Check.** Choose June 10, 2019 and enter “Acme gaming headset 6 lakh” to replay the reviewed example. Check lists the interpreted requirements. If a narrow gaming or technology brief qualifies too few creators, Check shows any parent keywords added and the before/after counts before you confirm.
+2. **Plan.** Inspect spend and view ranges on the interactive chart. Select a creator to open the intelligence drawer. The exploratory 2,000-draw portfolio range covered **5/10** overlapping Stage 9A tuning plans. Slots share a creator publication draw and residuals use only outcomes visible before the plan date.
+3. **Why.** Open C1288 and simulate ignoring its ruling. The workspace compares the allocation with and without that ruling, holding the others fixed. In the reviewed example the cap reduces three slots to one and reallocates ₹1,20,000 across the plan. This interactive override uses a computed counterfactual. It does not call Gemini again or change the approved plan. The three flip points explain what would bring rejected candidates into the plan.
+4. **Compare and Approve.** Start a ₹10 lakh scenario, then try “Limit everyone to 2 posts and cut budget to 6 lakh.” Preview both changes, solve, compare the allocations and try Undo or Restore. Approve the chosen version to download a JSON receipt or printable HTML report.
+
+### Live Gemini and offline review
+
+With `LIVE_LLM=1` and an environment key, `gemini-3.1-flash-lite` interprets new briefs, answers questions such as “Could you tell me why C0275 missed the cut?”, parses edits and resolves agent disagreements. Generated explanations must use `{{fN}}` placeholders for plan facts. The validator rejects raw digits, currency symbols, percent signs and unknown IDs. Resolver citations must match the explanation exactly. Code renders the values.
+
+**5/5 recorded Gemini conflict rulings** validated and replayed offline for the June 10 example. New campaigns can mix live decisions, validated replay and deterministic fallback. Missing credentials, timeouts or exhausted spend limits trigger cache or offline handling. Invalid rulings fall back to a one-post cap. Check the call log for the actual mode. See [deployment settings](#deploy-to-render--hf-spaces) for the spending limits.
+
+**Development verification at `2920d90`** — `py -3.11 -m pytest` passed **116/116** tests in the prepared Windows environment. Split tests use opaque stand-ins and the release tests use synthetic fixtures. This does not authorize final evaluation.
 
 For blind review return two independent copies of reports/stage6/brief_titles.csv, preserving the row order, original fields and Unicode. Append gaming_headset and violence_adult, each 0 or 1. Supply a third aligned file resolving disagreements if necessary. Run python -m eval.validation.brief_review work/a.csv work/b.csv work/adjudicated.csv. Until human review the brief is rule-based. Never commit reviewer returns or personal credentials.
 
@@ -48,9 +61,9 @@ For a judge link, build with `py -3.11 -m app.package --reviewer`. Serve over HT
 
 Live mode can send brief and edit text, questions and relevant plan facts to Gemini. Use only approved inputs. Reviewed responses replay without a new charge. By default the app reserves up to USD 0.01 per original brief including its edits, restores and questions, and USD 0.10 across the whole server process. Configure `LLM_PLAN_USD` and `LLM_SESSION_USD` to change these limits. The counters reset on restart. Use provider quotas for a persistent limit. A timeout with no usage receipt keeps the reservation and reports unknown cost. See `work/stage7_calls.jsonl` for request hashes, timings and token usage.
 
-- **[Render](https://render.com/docs/docker)** — use the generated folder as a private Docker web service source. Build with `docker build -t spend-studio .` and use the image command `python -m app.app`. For a native Python 3.11 service use build command `python -m pip install -r requirements.txt` and start command `python -m app.app`. Use the service PORT.
+- **[Render](https://render.com/docs/docker)** — publish only the generated reviewer folder to a private repository and connect it to a Docker web service. Keep the generated Dockerfile command `python -m app.reviewer` to enforce judge sign-in. Set `REVIEW_PASSWORD_SHA256` before deployment. For live Gemini, set `LIVE_LLM=1` and store `GEMINI_API_KEY` in Render's environment settings. Deploy the reviewed commit, check `/healthz`, then verify that opening `/` requires sign-in. The plain `app.app` entry point has no password protection.
 - **[Hugging Face Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker)** — upload the folder contents to a private Docker Space. Keep the supplied README metadata and Dockerfile. Use the same image command with `PORT=7860` and `app_port: 7860`. Test the built image locally with `docker run --rm -p 7860:7860 spend-studio`.
-- **Runtime** — bind to `0.0.0.0`, local default `PORT=8077`. Limit access to trusted reviewers, especially on a public service URL. Keep one process and one replica because previews and approvals live in memory. Keep work/ writable. Default cache mode needs no key. For paid use only, set `LIVE_LLM=1` and define `GEMINI_API_KEY` in the host secret store. An absent or blank key chooses cache replay, then local rules on misses. Never set FINAL in this service.
+- **Runtime** — bind to `0.0.0.0:$PORT`. The local app defaults to 8077. Use one process and one replica because previews, approvals and spend counters live in memory. Keep `work/` writable. Leave live mode disabled for offline review. An absent or blank key chooses cache replay, then local rules on misses. Never set FINAL in this service.
 
 ## Optional provider check
 
@@ -74,7 +87,7 @@ The Python 3.11 development run finished in 716.485 seconds with the private 27-
 
 Run python -m eval.dev_tests from the prepared development checkout. The harness tests the split with inert stand-ins and checks the native receipt gate and synthetic comparison without touching the sealed roster. Run python -m eval.jump for the corrected development Auditor comparison. The [rolling jump report](reports/stage8/rolling_jump.json) retains the historical 2.22 benchmark. PROVISIONAL results are 5.80 versus 2.12 over the same 100 development draws, below the target of 6.
 
-## Stage 8.1 review
+## Archived Stage 8.1 review
 
 The UI checks the development lock and canonical hashes in config/snapshots.json. Restore the matching reviewed inputs and rebuild with python -m src.planner.prepare followed by python -m src.planner.snapshot. Do not regenerate hashes to bypass a mismatch. Creator low and high scenarios use publication-weighted conditional q10 and q90. The expected value may exceed q90 in a heavy-tailed distribution. The 2,000-draw portfolio simulation remains exploratory. Three of ten tuning campaigns were covered. Among selected purchase observations, 92 of 115 published posts fell below their conditional median. Dates overlap.
 

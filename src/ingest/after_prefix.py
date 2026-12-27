@@ -3,6 +3,8 @@ import json,subprocess,sys,shutil
 from pathlib import Path
 from src.ingest.storage import psutil
 from src.ingest.rules import cfg
+from src.guard.archive import require_archive
+require_archive()
 out=Path('outputs')
 folder=Path('splits/v2')
 folder.mkdir(parents=True,exist_ok=True)

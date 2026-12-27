@@ -5,8 +5,11 @@ from datetime import date
 from pathlib import Path
 from src.ingest.storage import psutil
 from src.ingest.rules import cfg
+from src.guard.archive import require_archive
 
 def scan(db,path,channels,batch=50000,interval=500000,target=4000):
+    if Path(path).name.lower()=='yt_metadata_en.jsonl.gz':
+        require_archive()
     db.executescript("""pragma cache_size=-65536; pragma temp_store=file; pragma synchronous=FULL;
     create table if not exists checkpoint(k integer primary key,source text,pos integer,stats text);
     create table if not exists totals(ch text primary key,n integer,hits integer) without rowid;""")
@@ -84,6 +87,7 @@ def scan(db,path,channels,batch=50000,interval=500000,target=4000):
             if counts['peak_bytes']>=8*1024**3:raise MemoryError('Memory threshold')
             
 def run():
+    require_archive()
     lock=open('artifacts/ingest.lock','a+b')
     msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
     root=Path(r'C:\spend-it-right\data')

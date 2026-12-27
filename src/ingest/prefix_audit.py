@@ -5,6 +5,8 @@ from datetime import date,timedelta
 from src.ingest.storage import export,psutil
 from src.ingest.acceptance import check_exports,TOPIC,AVOID
 from src.ingest.rules import cfg as c
+from src.guard.archive import require_archive
+require_archive()
 out=Path('outputs')
 out.mkdir(exist_ok=True)
 def save(name,header,rows):

@@ -24,6 +24,9 @@ def audit(db):
     return checks,dict(creators=creators,below_minimum=short,below_year=brief,band_count=bands,preliminary_eligible=counts)
 
 def check_exports(folder,report):
+    if Path(folder).parts[-2:]==("data","processed"):
+        from src.guard.archive import require_archive
+        require_archive()
     import sqlite3
     from src.ingest.storage import pq
     with sqlite3.connect(':memory:') as db:

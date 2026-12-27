@@ -49,6 +49,8 @@ def inspect(stream,limit,store):
     return dict(lines=i,channels=len(spans),contiguous=len(spans)-len(repeated),repeated=len(repeated),runs=sum(v[2] for v in spans.values()),boundary=boundary,boundary_span=spans[boundary],excluded=sorted(excluded),stop_line=limit,stats=dict(stats)),spans
 
 if __name__=='__main__':
+    from src.guard.archive import require_archive
+    require_archive()
     raw=sqlite3.connect('file:artifacts/stage1.sqlite?mode=ro',uri=True)
     scan=json.loads(raw.execute('select stats from checkpoint where k=1').fetchone()[0])
     if scan['candidates']<4000:raise RuntimeError('Writer still below target')

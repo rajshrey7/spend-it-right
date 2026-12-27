@@ -1,6 +1,7 @@
 """Visible histories only. The scorer owns the full-history label and IDs."""
 from src.intel import *
 from src.guard.prepare import partition,guard
+from src.guard.archive import archive_path
 from datetime import date
 from itertools import groupby
 import re,math
@@ -42,7 +43,7 @@ def histories(rows,d,n,planning=False):
     b=np.searchsorted(rows[0],d,side='left')
     return rows[1][max(0,a-n):a],rows[1][:b]
 def stream(dev,held):
-    for b in pq.ParquetFile('data/processed/posts.parquet').iter_batches(columns=['ch','d','id','title','tags','views'],batch_size=settings['batch']):
+    for b in pq.ParquetFile(archive_path('data/processed/posts.parquet')).iter_batches(columns=['ch','d','id','title','tags','views'],batch_size=settings['batch']):
         for ch,d,key,title,tags,v in zip(*(col.to_pylist() for col in b.columns)):
             if ch in held:continue
             if ch not in dev or d>=cfg['cutoff'] or d<cfg['start']:raise ValueError('Cohort/date violation')
@@ -60,7 +61,7 @@ def build():
     dev,held=partition()
     assert len(dev)==1350 and len(held)==150
     rng=np.random.default_rng(settings['seed'])
-    n=pq.ParquetFile('data/processed/posts.parquet').metadata.num_rows
+    n=pq.ParquetFile(archive_path('data/processed/posts.parquet')).metadata.num_rows
     work=np.lib.format.open_memmap(tmp/'rows.npy',mode='w+',dtype='float64',shape=(n*2,len(caption_names)+5))
     seen=set()
     pos=0

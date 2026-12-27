@@ -2,6 +2,7 @@
 from src.planner.snapshot import development,stream
 from src.ingest.storage import pa,pq
 from src.guard.split import freeze
+from src.guard.archive import synthetic_split
 from pathlib import Path
 import os,json,unittest,shutil,tempfile,sys,random
 
@@ -38,7 +39,8 @@ def fixture(base):
     with pq.ParquetWriter(base/'data/processed/posts.parquet',table.schema) as writer:
         for batch in table.to_batches(filter=mask,use_threads=False):writer.write_batch(batch)
     os.chdir(base)
-    freeze()
+    with synthetic_split(base):
+        freeze()
     shutil.copy(root/'splits/v2/PROVISIONAL.json','splits/v2')
     print('Isolated split fixture: development projection and 150 opaque sentinels',flush=True)
 
@@ -64,7 +66,8 @@ def run():
     with tempfile.TemporaryDirectory(dir=Path('work').resolve()) as t:
         try:
             fixture(Path(t))
-            two=runner.run(unittest.TestSuite(integration))
+            with synthetic_split(t):
+                two=runner.run(unittest.TestSuite(integration))
             if not two.wasSuccessful():raise SystemExit(1)
         finally:os.chdir(root)
     print('PASS',one.testsRun+two.testsRun)

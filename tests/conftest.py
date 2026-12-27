@@ -21,4 +21,10 @@ def isolate_split_readers(request,monkeypatch):
     # These three original integration checks expect a complete on-disk split.
     case=request.node.nodeid.replace('\\','/').split('/')[-1]
     if case.startswith('test_split.py::') or case=='test_plan_audit.py::PlanAudit::test_replay':
-        monkeypatch.chdir(request.getfixturevalue('split_projection'))
+        from src.guard.archive import synthetic_split
+        directory=request.getfixturevalue('split_projection')
+        monkeypatch.chdir(directory)
+        with synthetic_split(directory):
+            yield
+    else:
+        yield

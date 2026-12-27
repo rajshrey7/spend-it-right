@@ -3,17 +3,23 @@ from datetime import date,timedelta
 from pathlib import Path
 from collections import defaultdict
 from src.guard.split import draw,digest
+from src.guard.archive import archive_path
 from src.ingest.storage import pq
 from src.ingest.acceptance import TOPIC,AVOID
 from src.ingest.rules import cfg
 
 def partition():
-    manifest=json.loads(Path('splits/v2/manifest.json').read_text())
+    # Gate before even hashing a manifest entry. A hash read also opens data.
+    manifest=json.loads(archive_path('splits/v2/manifest.json').read_text())
+    expected={Path(p) for p in ('splits/v2/unseen_creators.csv','config/base.yaml',
+              'config/visibility.json','data/processed/creators.parquet','data/processed/posts.parquet')}
+    if set(map(Path,manifest['sha256']))!=expected:
+        raise ValueError('Unexpected split inputs')
     for path,checksum in manifest['sha256'].items():
-        if digest(Path(path))!=checksum:
+        if digest(archive_path(path))!=checksum:
             raise ValueError('Frozen input changed: '+path)
     ids,held,bands=draw()
-    with open('splits/v2/unseen_creators.csv') as f:
+    with archive_path('splits/v2/unseen_creators.csv').open() as f:
         frozen=[r['ch'] for r in csv.DictReader(f)]
     if sorted(held)!=frozen:
         raise ValueError('Frozen split mismatch')
@@ -27,7 +33,7 @@ def datasets():
     dev,held=partition()
     last=json.loads(Path('config/stage5.json').read_text())['calibrate'][1]
     groups={k:defaultdict(list) for k in ('training','tuning','calibration')}
-    for batch in pq.ParquetFile('data/processed/posts.parquet').iter_batches(columns=['ch','d','id','title','tags'],batch_size=2000):
+    for batch in pq.ParquetFile(archive_path('data/processed/posts.parquet')).iter_batches(columns=['ch','d','id','title','tags'],batch_size=2000):
         for ch,d,key,title,tags in zip(*(col.to_pylist() for col in batch.columns)):
             if not cfg['start']<=d<cfg['cutoff']:
                 raise ValueError('Date outside development')

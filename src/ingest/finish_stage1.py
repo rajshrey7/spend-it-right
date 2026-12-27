@@ -41,6 +41,8 @@ def category_counts(channels):
     return counts
 
 def finish(pid):
+    from src.guard.archive import require_archive
+    require_archive()
     proc=psutil.Process(pid)
     if 'src.ingest.prepare_youniverse' not in proc.cmdline():
         raise RuntimeError('Unexpected process')

@@ -4,6 +4,7 @@ from statistics import median,quantiles,mean
 import math,json
 from pathlib import Path
 from src.guard.prepare import partition,guard
+from src.guard.archive import archive_path
 from src.ingest.rules import cfg
 from src.ingest.storage import pq
 
@@ -44,7 +45,7 @@ def run():
     groups={}
     from datetime import timedelta
     opts=json.loads(Path('config/visibility.json').read_text())
-    for batch in pq.ParquetFile('data/processed/posts.parquet').iter_batches(columns=['ch','d','id','views'],batch_size=2000):
+    for batch in pq.ParquetFile(archive_path('data/processed/posts.parquet')).iter_batches(columns=['ch','d','id','views'],batch_size=2000):
         for ch,d,key,value in zip(*(col.to_pylist() for col in batch.columns)):
             if ch in held or d>=cfg['tuning'][-1]:continue
             if ch not in dev or d<cfg['start'] or type(value)!=int or value<0:raise ValueError('Invalid row')

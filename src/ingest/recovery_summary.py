@@ -1,6 +1,8 @@
 import json,shutil
 from pathlib import Path
 from src.ingest.recovery import require_recovery
+from src.guard.archive import require_archive
+require_archive()
 folder=Path('splits/v2')
 evidence=json.loads((folder/'structure.json').read_text())
 require_recovery(evidence)

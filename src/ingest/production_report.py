@@ -10,6 +10,8 @@ out=Path('outputs')
 logs=Path('artifacts/reports')
 
 def read(name):
+    from src.guard.archive import require_archive
+    require_archive()
     with (out/name).open(encoding='utf-8-sig',newline='') as f:
         return list(csv.DictReader(f))
 

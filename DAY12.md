@@ -15,16 +15,30 @@ Keep two UTF-8 JSON documents in `$HOME\.spend-it-right-release`. Protect the di
 
 ## Day 12 PowerShell commands
 
-Run each block separately. Wait for lead approval before tagging. Check the reviewed commit on main against the submitted SHA. Never replace an existing tag.
+Run each block separately. The existing annotated tag points to the earlier candidate `cb0cdbb`. Only the designated lead may replace **that exact tag**, once, after explicit authorization, review and submission of the final main commit. Do not proceed if a prior receipt, approval or journal exists, another operator can update the tag, or the submitted commit differs from local or remote main. Coordinate an exclusive update window because the force push can overwrite a concurrent tag change. No other ref may be forced.
 
 ```powershell
 Set-Location "$HOME\Documents\Codex\2026-12-25\you-are-the-lead-ml-engineer" -ErrorAction Stop
 $dirty = git status --porcelain
 if ($LASTEXITCODE -ne 0 -or $dirty) { throw 'Check the working tree' }
-git -c tag.gpgSign=false tag -a day12-freeze -m "Day 12 reviewed submission"
-if ($LASTEXITCODE -ne 0) { throw 'Tag creation failed' }
-git push origin refs/tags/day12-freeze
-if ($LASTEXITCODE -ne 0) { throw 'Tag push failed' }
+$prior = 'f162675b2d2486466e8d9c39eb2527d263f464ce'
+$priorCommit = 'cb0cdbb0fdf34477cafa5179f256a0eef5868122'
+$submitted = Read-Host 'Full reviewed commit SHA from the organizer receipt'
+if ($submitted -cnotmatch '^[0-9a-f]{40}$' -or (git branch --show-current) -ne 'main' -or (git rev-parse HEAD) -ne $submitted) { throw 'Check submitted main commit' }
+if ((git rev-parse refs/tags/day12-freeze) -ne $prior -or (git rev-parse 'refs/tags/day12-freeze^{commit}') -ne $priorCommit) { throw 'Unexpected local tag' }
+foreach ($name in 'receipt.json','approval.json','journal') {
+    if (Test-Path -LiteralPath "$HOME\.spend-it-right-release\$name") { throw 'Existing release evidence. Stop for review.' }
+}
+if ((Read-Host 'Only with explicit lead authorization, type REPLACE cb0cdbb') -cne 'REPLACE cb0cdbb') { throw 'Cancelled' }
+$remote = git ls-remote origin refs/heads/main refs/tags/day12-freeze
+if ($LASTEXITCODE -ne 0 -or $remote -notcontains "$submitted`trefs/heads/main" -or $remote -notcontains "$prior`trefs/tags/day12-freeze") { throw 'Remote references differ' }
+git -c tag.gpgSign=false tag -fa day12-freeze $submitted -m "Day 12 reviewed submission"
+if ($LASTEXITCODE -ne 0 -or (git rev-parse 'refs/tags/day12-freeze^{commit}') -ne $submitted) { throw 'Tag replacement failed' }
+git push origin --force refs/tags/day12-freeze
+if ($LASTEXITCODE -ne 0) { throw 'Stop and reconcile the local and remote tags with the lead' }
+$newTag = git rev-parse refs/tags/day12-freeze
+$remote = git ls-remote origin refs/heads/main refs/tags/day12-freeze 'refs/tags/day12-freeze^{}'
+if ($LASTEXITCODE -ne 0 -or $remote -notcontains "$submitted`trefs/heads/main" -or $remote -notcontains "$newTag`trefs/tags/day12-freeze" -or $remote -notcontains "$submitted`trefs/tags/day12-freeze^{}") { throw 'Stop. Remote verification failed' }
 ```
 
 After the actual organizer freeze, open a dedicated release shell. Use the real receipt details, official UTC times and absolute gzip path. Enter APPROVE only with authority for all listed checks. The helper hashes the archive and refuses to overwrite prior evidence. If both files already exist, review them and skip receipt creation. Leave FINAL enabled only in this dedicated shell.
@@ -56,6 +70,8 @@ The gate confirms the commit interactively before private preflight. It checks G
 This local control cannot defend against a privileged operator changing the machine, evidence or journal. A local receipt documents the lead's approval. It provides no cryptographic proof of organizer identity.
 
 ## Private preflight and scoring
+
+The separate development audit checks **75 distinct artifacts** from the public, fast and private profiles of `config/development.lock.json` (33 + 4 + 39 entries, one shared path). The release gate independently checks **45** of those artifacts in `eval/release/gate.py:71–79` before preparation and again before claiming the attempt. These cover the selected configuration, split manifests, Stage 5 reports, Scout model files, archived text weights and Stage 9A inputs. Private projection and archive checks are separate. A successful release preflight does not certify every development report.
 
 Keep the full original gzip at the absolute path in approval.json. The runner verifies the published MD5, byte length and your SHA-256, the frozen v2 inputs against the manifest, the pinned Python packages, and the archived Stage 5 weights, Stage 6 Scout and Stage 9A models, vocabulary, SVD, calibration and predictions. It streams the archive once for the approved date range and roster, retaining the first valid occurrence by ID and recording unusable counts. Allow time for the large archive scan, 200 manual reviews and 200 paid calls when setting expiry.
 

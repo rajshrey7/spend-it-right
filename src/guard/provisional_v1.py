@@ -3,12 +3,14 @@ import csv,json,random,sys
 from datetime import date
 from pathlib import Path
 from src.guard.split import digest
+from src.guard.archive import require_archive
 from src.guard.prepare import guard
 from src.guard.usual import score
 from src.ingest.rules import cfg
 from src.ingest.storage import pq,psutil
 
 def main():
+    require_archive()
     psutil.Process().nice(psutil.BELOW_NORMAL_PRIORITY_CLASS)
     manifest=json.loads(Path('splits/manifest.json').read_text())
     for name,expected in manifest['sha256'].items():

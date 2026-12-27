@@ -2,6 +2,8 @@ from pathlib import Path
 if Path('artifacts').joinpath('INTENTIONAL_STOP').exists(): raise SystemExit('Intentional prefix stop: ingestion and replay disabled')
 from pathlib import Path
 import subprocess,sys,time
+from src.guard.archive import require_archive
+require_archive()
 p=Path(r'C:\spend-it-right\data\yt_metadata_en.jsonl.gz')
 while p.stat().st_size<13636127630:
     before=p.stat().st_size

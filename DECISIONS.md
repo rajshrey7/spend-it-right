@@ -135,4 +135,12 @@ Shreyansh requested development-only sensitivity, evidence-led review, scenarios
 
 For comparable historical decisions use MatchedReview in each full arm. The interactive semantic resolver uses first-slot publication-weighted scenarios, rank among all eligible creators, current distrust and its strongest reference signal, and relevance/avoidance. Counterfactuals relax one ruling holding all other actions fixed. Before and after compare complete allocations, so redistribution can move a kept creator. Risk preference is a user scenario only. The default 10% penalty remains the official comparison. The UI offers 25% and the parser accepts 50% for stress. Recompute the same objective and break-even sensitivities under the selected penalty. All plans still require human approval.
 
-Stage 10 is pending review. Gemini recording uses the development-only private receipt store. A semantic prompt test uses a synthetic provider. Live receipts require credentials.
+Stage 10 merged into main. Commit `128559b` includes five reviewed development Gemini rulings for offline replay. Original recordings remain private. The synthetic provider tests are separate.
+
+## Stage 11 review and pre-freeze isolation
+
+Stage 11A was dropped. Its uncertainty and publish-probability experiments remain archived on `exp/stage11a-uncertainty` at `1f60234`. Stage 11B merged into main at `b98e424` with the campaign workspace, creator drawer, ruling overrides and executive export.
+
+Stage 11.2 confines historical mixed-cohort readers to isolated archival workspaces or scoped synthetic fixtures. Normal development uses the verified projection. The release runner retains its own authorization checks. The independent development audit covers 75 distinct frozen artifacts across three profiles. The release gate checks its 45-artifact subset twice and verifies the private projection separately.
+
+The existing annotated tag still targets `cb0cdbb`. DAY12.md documents a future, explicitly authorized replacement after review and submission. This repair grants no authorization to replace the tag or run the evaluation.

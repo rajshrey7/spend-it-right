@@ -3,14 +3,14 @@ from collections import Counter
 from pathlib import Path
 from src.ingest.storage import pq
 from src.ingest.rules import cfg
+from src.guard.archive import archive_path
 
 def digest(path):
     with path.open('rb') as f:
         return hashlib.file_digest(f,'sha256').hexdigest()
 
 def draw():
-    folder=Path('data/processed')
-    rows=pq.read_table(folder/'creators.parquet',columns=['ch','band']).to_pylist()
+    rows=pq.read_table(archive_path('data/processed/creators.parquet'),columns=['ch','band']).to_pylist()
     bands={r['ch']:r['band'] for r in rows}
     if len(bands)!=len(rows) or len(rows)<300 or len(rows)>cfg["keep"]:
         raise ValueError('Cohort changed')
@@ -33,6 +33,7 @@ def draw():
 
 def freeze():
     ids,held,bands=draw()
+    archive_path('splits/v2/unseen_creators.csv')
     path=Path('splits/v2/unseen_creators.csv')
     with path.open('x',newline='') as f:
         writer=csv.writer(f,lineterminator='\n')

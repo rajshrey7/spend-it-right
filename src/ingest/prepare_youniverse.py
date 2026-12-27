@@ -4,8 +4,11 @@ from datetime import date,timedelta
 from collections import Counter
 from pathlib import Path
 from src.ingest.rules import cfg as c,allowed
+from src.guard.archive import require_archive
 
 def stream(path,stats=None):
+    if Path(path).name.lower()=='yt_metadata_en.jsonl.gz':
+        require_archive()
     if stats is None:
         stats=Counter()
     with gzip.open(path,'rb') as f:
@@ -83,6 +86,7 @@ def load_rows(db,path,followers,missing,categories,batch=100000):
     return stats
 
 def ingest(root):
+    require_archive()
     if Path('artifacts').joinpath('INTENTIONAL_STOP').exists(): raise SystemExit('Intentional prefix stop: ingestion and replay disabled')
     db=sqlite3.connect('artifacts/stage1.sqlite')
     if db.execute('pragma journal_mode=WAL').fetchone()[0]!='wal': raise RuntimeError('WAL unavailable')

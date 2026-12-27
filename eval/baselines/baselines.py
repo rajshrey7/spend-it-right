@@ -8,6 +8,7 @@ import json,math
 from src.ingest.rules import cfg
 from src.ingest.acceptance import TOPIC,AVOID
 from src.guard.prepare import partition,guard
+from src.guard.archive import archive_path
 from src.guard.usual import score
 from src.ingest.storage import pq
 
@@ -19,11 +20,11 @@ window=timedelta(days=cfg['days'])
 
 def read():
     dev,held=partition()
-    people={r['ch']:(r['followers'],r['price']) for r in pq.read_table('data/processed/creators.parquet').to_pylist() if r['ch'] in dev}
+    people={r['ch']:(r['followers'],r['price']) for r in pq.read_table(archive_path('data/processed/creators.parquet')).to_pylist() if r['ch'] in dev}
     records=defaultdict(list)
     tags_by_day=defaultdict(Counter)
     training=Counter()
-    for batch in pq.ParquetFile('data/processed/posts.parquet').iter_batches(columns=['id','ch','d','views','title','tags','cat'],batch_size=3000):
+    for batch in pq.ParquetFile(archive_path('data/processed/posts.parquet')).iter_batches(columns=['id','ch','d','views','title','tags','cat'],batch_size=3000):
         for key,ch,d,views,title,tags,cat in zip(*(x.to_pylist() for x in batch.columns)):
             if ch in held:continue
             if ch not in dev or not cfg['start']<=d<cfg['cutoff'] or type(views)!=int or views<0:raise ValueError('Development guard')

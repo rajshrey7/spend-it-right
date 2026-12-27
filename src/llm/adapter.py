@@ -22,6 +22,7 @@ class Spend:
     def __init__(self,limit):
         self.limit=Decimal(limit)
         self.used=Decimal(0)
+        self.rulings={}
         if not self.limit.is_finite() or self.limit<0:
             raise ValueError('Invalid USD limit')
 
@@ -120,6 +121,12 @@ class Adapter:
             source='offline'; usage={}; error=None
             try:
                 ceiling=INTERACTIVE_SECONDS.get(task,config['timeout_seconds']) if self.spend is not None else config['timeout_seconds']
+                if task=='resolver' and self.spend is not None:
+                    # Reuse only a validated response to an identical evidence prompt
+                    # in this campaign. The remaining solve deadline covers all rulings.
+                    ceiling=6.5
+                    if not self.offline and key in self.spend.rulings:
+                        self.cache[key]=self.spend.rulings[key]
                 timeout=min(ceiling,self.deadline-start)
                 if task=='brief' and key not in self.cache and (not self.live or self.spend is not None):
                     from src.llm.language import PREVIOUS_BRIEF, OLD_BRIEF
@@ -134,9 +141,10 @@ class Adapter:
                     # plus framing overhead and the bounded generation.
                     size=len(prompt.encode())+len(json.dumps(options(prompt)).encode())+512
                     reserve=Decimal(charge(dict(promptTokenCount=size,candidatesTokenCount=512)))
-                    if timeout<.15 or not self.spend.reserve(reserve):
+                    minimum=1.1 if task=='resolver' else .15
+                    if timeout<minimum or not self.spend.reserve(reserve):
                         self.live=False
-                        error='deadline' if timeout<.15 else 'spend_cap'
+                        error='deadline' if timeout<minimum else 'spend_cap'
                 if self.live and not cached and (collect or start<self.deadline) and os.environ.get('GEMINI_API_KEY'):
                     source='live'
                     timeout=12 if collect else min(ceiling,self.deadline-start)
@@ -156,6 +164,10 @@ class Adapter:
                     raw=entry['response'];usage=entry.get('usage',{})
                 else:break
                 value=validate(decode(raw))
+                if self.spend is not None and task=='resolver' and source=='live':
+                    with lock:
+                        if len(self.spend.rulings)<64:
+                            self.spend.rulings[key]=dict(response=raw,usage=usage)
                 if self.spend is None and task=='resolver' and source=='live' and 'agents' in payload and self.provider is gemini:
                     self.semantic[key]=dict(prompt=prompt,response=raw,usage=usage,model=config['model'])
                 return value

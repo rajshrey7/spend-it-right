@@ -29,8 +29,27 @@ def receipts():
 @lru_cache(maxsize=48)
 def shares(ds, terms):
     rx = pattern(list(terms)) if terms else None
-    return {ch: sum(bool(rx.search(t)) for t in r['texts']) / len(r['texts']) if rx else 0.
+    literals = tuple(term.lower() for term in terms) if all(t.isascii() for t in terms) else ()
+
+    def matches(text):
+        # Skip the slower word-boundary regex only when no literal can occur.
+        # Unicode case folding can match additional letters, so leave it to re.
+        if literals and text.isascii():
+            lower = text.lower()
+            if not any(term in lower for term in literals):
+                return False
+        return bool(rx.search(text))
+
+    return {ch: sum(map(matches, r['texts'])) / len(r['texts']) if rx else 0.
             for ch, r in pools[ds].items()}
+
+
+def warm():
+    signals()
+    receipts()
+    # Compute the default safety filter before accepting the first request.
+    for ds in pools:
+        shares(ds, tuple(catalog['headset']['avoid']))
 
 
 def review_topics(state, text):

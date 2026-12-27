@@ -52,3 +52,31 @@ def test_no_unrelated_or_restricted_broadening():
         review=review_topics(dict(ds='2019-06-17',limits=LIMITS,brief=brief),text)
         assert review==dict(before=0,after=0,added=[])
         assert brief['topics']==['unmatched product']
+
+
+def test_fast_filter_preserves_word_boundaries_and_unicode():
+    from app import runtime
+    terms=('gaming','pc build','kill')
+    texts=['GAMING','pregaming','pc builds','PC BUILD','Kill','no match','killjoy']
+    with patch.object(runtime,'pools',{'fixture':{'example':dict(texts=texts)}}):
+        assert runtime.shares('fixture',terms)['example']==3/7
+
+
+def test_exact_campaign_replay_and_shared_resolver_timeout(monkeypatch):
+    monkeypatch.setenv('LIVE_LLM','1')
+    monkeypatch.setenv('GEMINI_API_KEY','fixture')
+    monkeypatch.setattr(adapter,'service',adapter.Spend('0.10'))
+    budget=adapter.Spend('0.01')
+    calls=[]
+    def send(prompt,timeout):
+        calls.append(timeout)
+        return '{"result":"ok"}',dict(promptTokenCount=10,candidatesTokenCount=10)
+    def ask(payload,seconds):
+        a=adapter.Adapter(provider=send,cache={},budget_seconds=seconds)
+        a.spend=budget
+        a.ask('resolver',payload,'fixture',lambda obj:obj['result'],lambda:None)
+        return a.events[0]
+    assert ask({'f1':'original'},3.5)['mode']=='live'
+    assert ask({'f1':'original'},.5)['mode']=='cache'
+    assert ask({'f1':'changed'},.5)['error']=='deadline'
+    assert len(calls)==1 and 3.2<calls[0]<=3.5

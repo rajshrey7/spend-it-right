@@ -91,4 +91,6 @@ def resolve(adapter,facts,validate,safe):
         return resolve(adapter,facts,validate,safe)
     if decision.get('fallback'):
         return dict(decision,evidence_source='Safe fallback')
+    if not replayed and getattr(adapter,'spend',None) and adapter.events[-1]['mode']=='cache' and key in adapter.spend.rulings:
+        return dict(decision,evidence_source='Campaign replay · '+config['model'])
     return dict(decision,evidence_source='Gemini receipt replay · '+config['model'] if replayed else 'Semantic resolver')

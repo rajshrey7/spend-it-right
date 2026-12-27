@@ -108,7 +108,8 @@ def handle(data,offline=False,*,recording=False):
         if replay is None and not recording:
             # Subtract preview work, never the time the user spends reviewing it.
             remaining=(5 if trail else 10)-preview_seconds
-            a.deadline=started+max(0,min(.8 if trail else 2.5,remaining-(.5 if trail else 2)))
+            # Leave room for the measured cold DP, flip points and HTTP response.
+            a.deadline=started+max(0,min(4.5 if trail else 6.5,remaining-(1.6 if trail else 4.9)))
         if replay is None and not recording:a.spend=spend
         p=plan(**state,adapter=a,runtime=runtime)
         workspace(p)
@@ -208,6 +209,7 @@ if __name__=='__main__':
     # Validate both artifacts before accepting any HTTP requests.
     if list(pools)!=list(snapshots()):
         raise ValueError('Snapshot dates disagree')
+    runtime.warm()
     server=ThreadingHTTPServer(('0.0.0.0',port),Handler)
     print(f'Campaign studio listening on port {server.server_port}',flush=True)
     server.serve_forever()

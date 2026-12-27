@@ -7,7 +7,7 @@ from pathlib import Path
 import os
 
 os.environ.setdefault("LIVE_LLM","0")
-from app.app import Handler, ThreadingHTTPServer, pools, snapshots
+from app.app import Handler, ThreadingHTTPServer, pools, snapshots, runtime
 
 
 class Reviewer(Handler):
@@ -47,6 +47,7 @@ if __name__ == "__main__":
     if len(digest) != 32 or list(pools) != list(snapshots()):
         raise RuntimeError("Review configuration invalid")
     Path("work").mkdir(exist_ok=True)
+    runtime.warm()
     with ThreadingHTTPServer(("0.0.0.0", int(os.getenv("PORT", "10000"))), Reviewer) as server:
         server.verifier = digest
         print("Review workspace ready", flush=True)

@@ -30,3 +30,4 @@ reports/stage6/topics.json text eol=crlf
 reports/stage6/sampling.json text eol=crlf
 reports/stage6/auditor_misses.json text eol=crlf
 reports/stage9/*.json -text
+src/llm/reviewed_gemini.jsonl text eol=lf

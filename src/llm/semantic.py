@@ -47,8 +47,10 @@ def resolve(adapter,facts,validate,safe):
         variants[repair_prompt]=repair_key
     replayed=False
     if not adapter.live and not getattr(adapter,'offline',False):
-        path=Path('work/gemini_resolver.jsonl')
-        if path.exists():
+        # Prefer the reviewed, reproducible set over a local append-only archive.
+        for path in (Path('src/llm/reviewed_gemini.jsonl'),Path('work/gemini_resolver.jsonl')):
+            if not path.exists():
+                continue
             for line in reversed(path.read_bytes().splitlines()):
                 try:
                     row=json.loads(line)
@@ -60,6 +62,8 @@ def resolve(adapter,facts,validate,safe):
                         break
                 except (ValueError,KeyError,TypeError):
                     continue
+            if replayed:
+                break
         if key not in adapter.cache and 'f12' in facts:
             legacy={k:v for k,v in facts.items() if k in ('f1','f2','f3','f4','f5','f6')}
             fixture,_=request_key('resolver',legacy,RULE)
@@ -75,4 +79,4 @@ def resolve(adapter,facts,validate,safe):
     decision=adapter.ask('resolver',payload,PROMPT,checked,safe)
     if decision.get('fallback'):
         return dict(decision,evidence_source='Safe fallback')
-    return dict(decision,evidence_source='Gemini receipt replay' if replayed else 'Semantic resolver')
+    return dict(decision,evidence_source='Gemini receipt replay · '+config['model'] if replayed else 'Semantic resolver')

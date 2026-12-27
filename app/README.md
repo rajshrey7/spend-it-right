@@ -29,6 +29,8 @@ The current UI also requires work/scenarios.json and the hashes in config/snapsh
 
 ## Stage 10 development review
 
+For keyless Gemini replay use the development snapshot with its matching signal sidecar, set `LIVE_LLM=0`, choose 2019-06-10 and run the ₹6 lakh gaming headset sample. Why identifies five Gemini receipt replays and the model. The web package includes only the reviewed five-entry subset in `src/llm/reviewed_gemini.jsonl`. Exact prompt matches take precedence over local recordings. Other requests can still use reviewed fixtures or the safe fallback.
+
 Use the verified Stage 9A private bundle. Run `py -3.11 -B -m eval.visibility` then `py -3.11 -B -m eval.scenario_report` from the repository root for the tuning tables. The first command projects the frozen Auditor's strongest signal labels to work/agent_signals.json for this development snapshot. Generated packages can include this small pseudonymous sidecar. Without it the room displays Signal unavailable. Keep the sidecar with its originating bundle.
 
 Start with `py -3.11 -B -m app.app`. On Compare, choose a scenario or enter “reduce budget to 6 lakh, exclude the riskiest creator, and limit everyone to 2 posts”. The request uses distrust among currently selected creators, resolving ties by pseudonym. Confirm the preview to solve. Undo and Restore replay the saved constraints and resolver decisions through the solver. The version history and JSON receipt cover the current browser workflow. The server retains up to 256 plan handles. Approval and a new brief start separate receipts.

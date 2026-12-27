@@ -8,7 +8,7 @@ from src.planner.integrity import load_snapshot, verify
 
 FILES = (
     'app/__init__.py', 'app/app.py', 'app/index.html',
-    'src/__init__.py', 'src/llm/__init__.py', 'src/llm/adapter.py',
+    'src/__init__.py', 'src/llm/__init__.py', 'src/llm/adapter.py', 'src/llm/reviewed_gemini.jsonl',
     'src/llm/language.py', 'src/llm/semantic.py', 'app/scenarios.py', 'src/llm/cache.json', 'src/planner/__init__.py',
     'src/planner/plan.py', 'src/planner/portfolio.py',
     'src/planner/integrity.py', 'src/planner/constraints.py',

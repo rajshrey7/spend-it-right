@@ -23,16 +23,16 @@ The Windows release runner uses the existing pinned packages, CPython 3.11 stand
 
 ## AI assistance and attribution
 
-- **OpenAI Codex** assisted with design, implementation, debugging, automated tests, deployment packaging, documentation and the audit report.
+- **OpenAI Codex** assisted with design, implementation, debugging, automated tests, audits, deployment packaging and documentation. The resolver repair and the base of the Stage 10.5 diagnostic are recorded at `0bf6487a8694b41ab4cffbe757e2085fd3301ecd` on 2026-12-27.
 - **GPT-6.2 Sol** appears in the earlier implementation record. The lead requested it for planner, test and UI work. The available records do not verify routing for each task.
 - **Astra** performed the pre-freeze review of 0b30c25 according to the team lead. The exact model ID for that review was not reported.
-- **Claude** was not used in this project, as confirmed by team lead Shreyansh.
+- **Claude** assisted with the initial technical blueprint and starter script, per Shreyansh's corrected attribution. The specific model and generation date are unknown. The supplied files have local modification dates of 2026-12-25. Their SHA-256 identifiers are `86853f88285ca977ddc00081d3dc6f045d7f675fdeee30067418150174fd2558` for the blueprint PDF and `c1bf56264a88d925b850d385f02a5d6c94211a27a5479cf19b665251dada5fc9` for the original prepare_youniverse.py.
 - **GPT-6 Luna** was requested for documentation. Routing was not verified.
 - **Google Gemini** uses `gemini-3.1-flash-lite` for optional live brief parsing, edits, explanations and conflict rulings. The separate 200-post comparison remains locked. See config/llm.yaml for model and pricing.
 
 ## Stage 8.2 | Verified live smoke result
 
-The team lead supplied this successful brief validation after the earlier HTTP 200 validation failure. It represents one smoke request. The Stage 8.2 development checks used cached or synthetic responses.
+The team lead supplied this successful Google Gemini API brief validation after the earlier HTTP 200 validation failure. It represents one smoke request, documented on 2026-12-26 in `26137e4839403c5972576ff2fd5ba361157a8dbb`. The request timestamp was not recorded. The Stage 8.2 development checks used cached or synthetic responses.
 
 ```json
 {"model": "gemini-3.1-flash-lite", "http_status": 200, "input_tokens": 152, "output_tokens": 73, "thoughts": null, "cost_usd": "0.00014750", "validated": true, "ms": 1106.68}
@@ -49,3 +49,9 @@ Python 3.11, LightGBM 4.6.0 (six 28-leaf quantile models), NumPy 1.26.4, SciPy 1
 ## Stage 10 development experiment
 
 Codex supported development replays, scenario controls, attribution, reports and Chrome smoke checks. The experiment reuses the existing development projection, frozen LightGBM and TF-IDF/SVD transformations, SciPy, NumPy, PyArrow, Python standard library, Node and local Chrome. The existing Gemini model and prices are read from config/llm.yaml. Offline benchmark receipts describe local execution. Test-provider receipts exist only inside temporary test directories. The private Gemini resolver archive is excluded from source control and from the web package.
+
+## Stage 10.5 | Reviewed Google Gemini API decisions
+
+The team ran `gemini-3.1-flash-lite` on five pseudonymous development candidates for the 2019-06-10 gaming headset brief at ₹6,00,000. The local ledger was last written on 2026-12-27. Individual receipts contain durations only. All five validated on the first attempt. The reviewed batch used 4,161 input and 950 output tokens, 1,063–2,047 ms per call and $0.00246525 total at the configured rates. Earlier attempts are excluded from this batch cost.
+
+The allowlisted [replay file](src/llm/reviewed_gemini.jsonl) has SHA-256 `a7bc53137715385bb379084c90e816ff849891e8c47191b76cb156003efa0d92`. It contains exact prompts, responses, token totals and selected receipt fields. Keyless replay revalidates citations and incurs zero additional provider cost. The [₹6 lakh diagnostic](reports/stage10/six_lakh_diagnostic.md) uses the original deterministic review policy. Codex assisted with attribution, replay validation, diagnostics and tests using Python 3.11, pytest 8.4.2, Node.js and the existing development dependencies.

@@ -8,6 +8,8 @@ The ₹10 lakh full plan wins against both comparators for every lag and every i
 
 ## Verification
 
+Stage 10.5 passed 102 tests under Python 3.11 in 189.19 seconds with 13 dependency warnings. The public, fast and private development profiles verified 33, 4 and 39 entries respectively (75 distinct files). Seven Stage 6 model files use the existing LF normalization on Windows. Their Git blobs also match the lock byte for byte. Both verified UI snapshots covered five dates.
+
 The dev runner passed 93 ordinary checks and three integration checks with opaque sentinel positions. The new cases cover compound preview and confirmation, CPM and zero-denominator handling, restoration through the solver, resolver field mappings, unsupported evidence, ungrounded digits, fallback and synthetic replay. Chrome exercised six screens, an edit, risk comparison, undo, restore, the post cap and approved receipt download. A follow-up JavaScript syntax check passed. HTTP timings cover preview plus solve on a warmed development host.
 
 |Mode|Request|Median seconds|p95 seconds|Slowest seconds|Breaches|
@@ -17,7 +19,9 @@ The dev runner passed 93 ordinary checks and three integration checks with opaqu
 |Offline|Brief|1.916|2.844|2.864|0/10|
 |Offline|Edit|1.815|2.740|2.761|0/10|
 
-Live Gemini collection is pending an environment credential. The provider test used a temporary synthetic receipt. Historical review fixtures carry their own source label. Live latency and billing remain unverified for the new prompt.
+The original benchmark used a synthetic provider. On 2026-12-27 the separate June 10 development batch supplied five accepted Gemini decisions, all on attempt zero. Per-call latency ranged from 1,063 to 2,047 ms, with $0.00246525 for the batch. These are sequential recorder calls. The interactive timings above remain local measurements.
+
+Keyless replay of the reviewed set passed all five citation and counterfactual checks. Why displayed the Gemini receipt replay source with model ID on five cards in a renderer test. C0074, C0264 and C0501 were capped without changing spend. C0906 was kept. C1288's cap reduced its slots from three to one. Removing just that ruling restores ₹80,000 to C1288 and ₹40,000 to C0906 from C0230. No other single ruling changes allocation when removed. See the [slot diagnostic](six_lakh_diagnostic.md) for the separate deterministic replay.
 
 ## Reproduction
 

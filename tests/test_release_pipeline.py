@@ -35,6 +35,93 @@ def fixture():
     return (people,roster,histories,{}),policy,models,start-timedelta(days=141),start-timedelta(days=60),lambda k,t:t
 
 
+class Pacing(unittest.TestCase):
+    def setUp(self):
+        from eval.release import pacing
+        self.now=0.
+        self.events=[]
+        self.clock=self.enterContext(patch.object(pacing,'time'))
+        self.clock.monotonic.side_effect=lambda:self.now
+        self.clock.time.side_effect=lambda:1700000000+self.now
+        self.clock.sleep.side_effect=self.advance
+
+    def advance(self,seconds):
+        self.now+=seconds
+
+    def error(self,status=429,delay=None):
+        from urllib.error import HTTPError
+        headers={} if delay is None else {'Retry-After':delay}
+        return HTTPError('https://example.invalid',status,'fixture',headers,None)
+
+    def sender(self,send,remaining=2000):
+        from eval.release.pacing import paced_sender
+        return paced_sender(send,self.clock.time()+remaining,
+                            lambda kind,event:self.events.append((kind,event)))
+
+    def test_throttled_pipeline_scores_exactly_200(self):
+        calls=[]
+        def send(prompt):
+            calls.append((self.now,prompt))
+            self.advance(.25)
+            if len(calls)==2:
+                raise self.error(delay='17')
+            return dict(modelVersion='synthetic',usageMetadata={},candidates=[dict(
+                finishReason='STOP',content=dict(parts=[dict(text='{"views":22}')]))])
+        with tempfile.TemporaryDirectory() as tmp:
+            result=run.evaluate(run.prepare(*fixture()),Path(tmp),range(20),send,
+                                lambda usage:'0.0001',expires_at=self.clock.time()+2000)
+            events=[json.loads(s) for s in (Path(tmp)/'private.jsonl').read_text().splitlines()]
+        self.assertEqual(len(calls),201)
+        self.assertEqual(calls[1][1],calls[2][1])
+        self.assertEqual(calls[2][0]-calls[1][0],17.25)
+        self.assertTrue(all(b[0]-a[0]>=5 for a,b in zip(calls,calls[1:])))
+        self.assertEqual([p for _,p in calls[:2]+calls[3:]],
+                         [e['data']['prompt'] for e in events if e['kind']=='request'])
+        self.assertEqual(sum(e['kind']=='rate_limit' for e in events),1)
+        self.assertEqual(sum(e['kind']=='response' for e in events),200)
+        self.assertEqual(events[-1]['data']['calls'],200)
+        self.assertEqual(result['paired']['cost_usd'],'0.0200')
+        self.assertEqual(result['paired']['status'],'COMPLETE')
+
+    def test_exhaustion_is_bounded(self):
+        from urllib.error import HTTPError
+        times=[]
+        def reject(prompt):
+            times.append(self.now)
+            raise self.error(delay='invalid')
+        with self.assertRaises(HTTPError):
+            self.sender(reject)('fixture')
+        self.assertEqual(times,[0,10,30,70])
+
+    def test_no_ambiguous_retry_or_wait_past_expiry(self):
+        from unittest.mock import Mock
+        for error in (TimeoutError(),self.error(503),self.error(403),
+                      self.error(delay='121'),self.error(delay='20')):
+            send=Mock(side_effect=error)
+            with self.assertRaises(type(error)):
+                self.sender(send,20)('fixture')
+            send.assert_called_once_with('fixture')
+        self.assertEqual(self.now,0)
+        send=Mock(return_value={})
+        request=self.sender(send,5)
+        request('first')
+        with self.assertRaises(PermissionError):
+            request('second')
+        send.assert_called_once_with('first')
+
+    def test_http_date_and_slow_response(self):
+        from email.utils import formatdate
+        from unittest.mock import Mock
+        date_header=formatdate(self.clock.time()+32,usegmt=True)
+        send=Mock(side_effect=[self.error(delay=date_header),{},{}])
+        request=self.sender(send)
+        request('first')
+        self.assertEqual(self.now,32)
+        self.advance(8)
+        request('next')
+        self.assertEqual(self.now,40)
+
+
 class Pipeline(unittest.TestCase):
     def test_all_components(self):
         calls=[]

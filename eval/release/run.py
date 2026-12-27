@@ -1,4 +1,4 @@
-"""Lead-controlled one-shot comparison. No training or automatic retries."""
+"""Lead-controlled one-shot comparison. Only explicit HTTP 429s are retried."""
 import json,os,re
 from pathlib import Path
 from datetime import date,timedelta
@@ -93,7 +93,7 @@ def preflight(approval):
     return result
 
 
-def evaluate(bundle,vault,seeds,send,charge):
+def evaluate(bundle,vault,seeds,send,charge,*,expires_at=None):
     from eval.release import intel,agents,campaign
     from eval.release.paired import benchmark,comparison
     from decimal import Decimal
@@ -128,6 +128,9 @@ def evaluate(bundle,vault,seeds,send,charge):
         def metered(kind,payload):
             record(kind,payload)
             if kind=='response' and payload['charge'] is not None:charges.append(Decimal(payload['charge']))
+        if expires_at is not None:
+            from eval.release.pacing import paced_sender
+            send=paced_sender(send,expires_at,record)
         rows=benchmark(bundle['selected'],roster,policy,lambda row,h:cases[row['post']][0],send,charge,metered)
         record('paired_predictions',store('predictions.json',rows))
         result['paired']=comparison(rows,{k:v for k,(_,v) in cases.items()})
@@ -143,10 +146,11 @@ def release(bundle,vault):
     def send(prompt):
         need(datetime.now(timezone.utc)<datetime.fromisoformat(bundle['approval']['expires_utc']),'Approval expired')
         options={k:bundle['policy'][k] for k in ('temperature','maxOutputTokens','topP')}
-        # A one-shot benchmark cannot retry. The interactive UI deadline does not apply.
+        # Keep this approval check inside the transport, including after every wait.
         options['responseSchema']={'type':'OBJECT','properties':{'views':{'type':'INTEGER'}},'required':['views']}
         return generate_raw(prompt,60,options)
-    return evaluate(bundle,vault,range(1000,1020),send,charge)
+    return evaluate(bundle,vault,range(1000,1020),send,charge,
+                    expires_at=datetime.fromisoformat(bundle['approval']['expires_utc']).timestamp())
 
 
 def main():

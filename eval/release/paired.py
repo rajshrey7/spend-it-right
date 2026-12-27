@@ -110,7 +110,7 @@ def comparison(cases,outcomes):
                 status='INCOMPLETE' if missing or len(cases)!=200 else 'COMPLETE')
 
 def benchmark(selected,roster,policy,caption,send,charge,record):
-    """No retry or substitution. The only outbound data is the three-field prompt."""
+    """One scored response per locked post. Only the transport handles throttling."""
     records=[]
     prepared=[]
     for row,h in selected:
@@ -128,7 +128,7 @@ def benchmark(selected,roster,policy,caption,send,charge,record):
             reply=send(prompt)
         except Exception as error:
             record('abort',dict(post=row['post'],time=time.time(),latency_ms=(time.monotonic()-t)*1000,kind=type(error).__name__,http_status=getattr(error,'code',None)))
-            raise RuntimeError('No retry. Request evidence retained for private review.') from None
+            raise RuntimeError('Baseline stopped. Do not restart. Request evidence retained for private review.') from None
         meter=reply.get('usageMetadata',{})
         record('response',dict(post=row['post'],time=time.time(),latency_ms=(time.monotonic()-t)*1000,raw=reply,charge=charge(meter)))
         need(reply.get('modelVersion')==policy['model'],'Model version changed')

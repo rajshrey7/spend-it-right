@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
-<title>Spend It Right | Campaign review</title>
+<title>Spend It Right | Campaign workspace</title>
 <style>
 :root{
   --ink:#152830;--muted:#5b6b77;--line:#dee5e7;--thin:#eaf0f1;--base:#f5f7f8;
@@ -251,15 +251,231 @@ body[data-page="5"] footer{padding:18px 22px;background:#fff7e8;border:1px solid
 @media(max-width:360px){.metrics{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-.scenario{margin-bottom:18px}
-.scenario .line{margin:12px 0}
-.scenario button{padding:8px 11px}
-.scenario .metric{box-shadow:none;background:#f9fbfa}
-.room{padding:12px;background:#f4f8f7;border-radius:9px;margin-top:12px;font-size:13px}
-.room div{padding:4px 0}
-.room strong{display:inline-block;min-width:76px}
-.room .num{white-space:normal;overflow-wrap:anywhere}
-#body .scenario .metrics{margin:10px 0 0}
+/* Campaign workspace */
+:root{--ink:#142734;--muted:#576878;--base:#f4f6f9;--green:#006d59;--mint:#e3f6ef;--line:#dde4ea;--thin:#e9eef2;--shadow:0 2px 5px #112c4205,0 1px 2px #112c4205}
+.head,.wrap{max-width:1296px}
+.head{gap:20px;width:94%}
+header{box-shadow:0 2px 5px #22364a04}
+nav button{padding:9px 13px;border-radius:9px}
+nav button[aria-current=page]{background:#e1f4ee;color:#006249}
+.primary{box-shadow:0 2px 3px #073c3321}
+.brand svg{box-shadow:0 3px 5px #00735a14;border-radius:10px}
+#headingRow{margin:0 0 20px}
+#subtitle{font-size:14px}
+h1{font-size:32px;font-weight:640;letter-spacing:-1.3px}
+h2{font-size:18px}
+.panel,.tablebox,article,details.evidence{border-radius:15px}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase}
+.ribbon{display:grid;grid-template-columns:1.07fr 1fr 1.2fr 1fr 1fr;background:white;border-radius:16px;border:1px solid var(--line);padding:20px 0;box-shadow:var(--shadow)}
+.ribbon .metric{border:0;border-radius:0;box-shadow:none;padding:0 clamp(14px,1.65vw,25px);gap:9px}
+.ribbon .metric+.metric{border-left:1px solid var(--thin)}
+.ribbon .value{font-size:clamp(21px,1.85vw,28px);font-weight:600;letter-spacing:-1px}
+.ribbon .bar{height:4px}
+.ribbon .bottom{gap:4px}
+.ribbon .key{font-weight:600}
+.ribbon .metric:nth-child(3) svg{color:#626cc6}
+.ribbon .metric:nth-child(5) svg{color:#95671d}
+.overview{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(318px,1fr);gap:18px;margin:18px 0}
+.side{display:flex;flex-direction:column;gap:16px;min-width:0}
+.spotlight{background-color:#0e3738;background-image:radial-gradient(#78e3cd20 1px,transparent 1px);background-size:14px 14px;border-radius:15px;box-shadow:var(--shadow);padding:22px;color:#fff;flex:1}
+.spotlight .eyebrow{color:#9cebd6}
+.spotlight h2{font-size:25px;display:flex;gap:16px;align-items:center;margin:16px 0 1px}
+.spotlight h2 span{font-size:16px;color:#c2e5df;font-weight:500}
+.spotlight p{color:#cadfdc;font-size:13px;text-transform:capitalize}
+.spotlight strong{font-size:15px;border-top:1px solid #ffffff29;padding-top:13px;display:block;margin-top:15px}
+.spotlight .pill{background:#f9e9bf;color:#715015}
+.spotlight button{background:none;color:#b5f6e5;box-shadow:none;padding:0;border:0;margin-top:18px}
+.spotlight button:hover:not(:disabled){background:none;color:white}
+.flow{display:flex;flex-wrap:wrap;gap:4px 12px;color:#d6ede8;font-size:12px;margin-top:5px}
+.portfolio{padding:18px 22px}
+.portfolio strong{display:block;font-size:18px;letter-spacing:-.65px;margin:8px 0}
+.uncertain{padding:10px 13px;background:#fff5e1;color:#795010;border:1px solid #f2e3c3;font-size:12px;line-height:1.5;border-radius:9px;display:flex;align-items:center;gap:10px}
+.portfolio .uncertain{margin-top:12px;padding:9px 11px;align-items:flex-start}
+.chartCard{display:flex;flex-direction:column}
+.chartCard select{padding:7px 12px;color:#42505e;font:550 12px 'Segoe UI',sans-serif}
+.chartCard .section{padding-bottom:13px}
+.chartCard .legend{padding:0 23px 16px;gap:18px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.legend>span{display:flex;align-items:center;gap:6px}
+.legend i{width:13px;height:7px;border-radius:2px}
+.cash i{background:#05997d}.pred i{background:#8b9bf0}
+.limits i{background:linear-gradient(#384779,#384779) center/100% 1px no-repeat;border-inline:1px solid #384779;border-radius:0}
+.cap i{border-left:2px dashed #747f91;border-radius:0;width:2px;height:12px}
+.bars{display:flex;flex:1;flex-direction:column}
+.plotRow{border-radius:0;padding:10px 20px;border:0;border-top:1px solid var(--thin);box-shadow:none;display:grid;grid-template-columns:128px minmax(0,1fr) 16px;gap:14px;text-align:left;flex:1;min-height:58px}
+.plotRow:focus-visible{outline-offset:-3px}
+.plotName small{display:block;margin-left:40px;font-size:11px;margin-top:-6px}
+.plotName .creator{align-items:flex-start}
+.plotName .creator span{margin-top:1px}
+.plotGroup{display:grid;gap:2px}
+.lane{display:grid;grid-template-columns:1fr 94px;gap:12px;align-items:center}
+.laneSvg{width:100%;height:16px}
+.lane .num{text-align:right;font-weight:550}
+.lane:last-child .num{color:#4056ac;font-size:12px}
+.plotRow>svg{color:#8696a6}
+.plotRow:hover>svg{color:var(--green)}
+.chartCard .tablefoot{font-size:12px;padding-block:12px}
+.plan tbody tr{cursor:pointer}
+#drawer{margin:0 0 0 auto;width:min(475px,100%);max-width:100%;height:100dvh;max-height:none;border:none;box-shadow:-8px 0 60px #12293b28;color:var(--ink);padding:26px 28px;overflow-y:auto}
+#drawer::backdrop{background:#0f202e59;backdrop-filter:blur(3px)}
+body:has(#drawer[open]){overflow:hidden}
+.drawerHead{margin-bottom:24px}
+#drawer .creator{font-size:24px}
+#drawer h3{margin:22px 0 9px}
+#drawer .bar{margin-block:8px}
+#drawer .line{margin:8px 0;gap:5px}
+.well{margin-top:18px;border:1px solid var(--line);padding:18px;background:#f7fafc;border-radius:12px}
+.quantiles{display:grid;grid-template-columns:repeat(3,1fr);margin:12px 0 6px;font-size:12px;color:var(--muted)}
+.quantiles .num{font-weight:600;font-size:16px;color:var(--ink);display:block}
+.probability{display:grid;grid-template-columns:108px 1fr 74px;align-items:center;font-size:13px;gap:8px}
+.probability b{text-align:right}
+.wide{margin-top:20px;width:100%}
+.ledgerHeader,.versions{margin:22px 0 14px}
+.decision{margin-bottom:14px;padding:20px 22px}
+.decision .creator{font-size:17px}
+.collapse{border:0;box-shadow:none;padding:5px 8px;color:var(--green)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:20px;gap:18px}
+.step{background:#f4f7fa;border:1px solid #e6ebf0;border-radius:12px;position:relative;padding:15px 14px;min-width:0}
+.step:not(:last-child):after{content:'→';position:absolute;right:-18px;width:17px;text-align:center;top:42%;color:#6a788b;font:16px Arial}
+.step .line{font-weight:600;font-size:13px;gap:6px;color:#48608b}
+.step strong{display:block;font-size:16px;margin:12px 0 3px;letter-spacing:-.3px}
+.step small{display:block;line-height:1.4}
+.step:nth-child(3){background:#fffaef;border-color:#f3e6c6}
+.step:nth-child(3) .line{color:#926313}
+.step:last-child{background:#e9f7f1;border-color:#d3eee2}
+.step:last-child .line{color:#14745d}
+.step:nth-child(4) .line{color:#6458a6}
+.explain{margin:18px 0}
+.reason{font-size:14px;color:#384b5b;line-height:1.7;margin:9px 0;overflow-wrap:anywhere}
+.citationRow{display:flex;flex-wrap:wrap;gap:5px}
+.cite{font-size:11px;padding:5px 8px;background:#f5f7fa;color:#465974;border:1px solid #e4eaf1;box-shadow:none;border-radius:6px}
+.cite[aria-pressed=true]{color:var(--green);background:var(--mint);border-color:#94cfbc}
+.citationValue{margin-top:10px;display:block;color:#304f67;font:13px var(--mono);overflow-wrap:anywhere}
+.citationValue[hidden]{display:none}
+.impact{border-top:1px solid var(--line);padding-top:16px}
+.impact .line{margin-top:6px}
+.preview{background:#f5f9fb;padding:16px 18px;border:1px solid var(--line);border-radius:12px;margin:14px 0}
+.overrideMetrics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
+.overrideMetrics strong{display:block;font:600 19px var(--mono);margin-top:3px}
+.counter{background:#fff}
+.flipGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.flipGrid+.panel{margin-top:16px}
+.editor{padding:18px 21px}
+.editor #actions{box-shadow:none;border:none;padding:0;margin:0}
+.quick{gap:7px}
+.quick button{padding:8px 11px;font-size:12px}
+.quick button:last-child{color:var(--green);background:var(--mint);border-color:#bee3d5}
+.compareGrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.compareGrid .section{min-height:88px}
+.diffTable td,.diffTable th{padding:12px 14px;text-align:right}
+.diffTable tr>*:first-child{text-align:left;padding-left:20px;font:550 13px 'Segoe UI',sans-serif}
+.diffTable .creator svg{height:24px;width:24px}
+.diffTable td:nth-child(3){font-weight:600}
+.historyRow{padding:12px 0;border-top:1px solid var(--thin);font-size:13px;overflow-wrap:anywhere}
+.versions button{padding:8px 12px}
+.helper{margin-bottom:12px}
+.receipt button,.receipt .btn{margin:12px 8px 0 0}
+.receipt .stamp{margin:14px 0 0}
+body[data-page="5"] .receipt>.panel:first-child{background:#0e3738;color:white}
+.receipt dt,.receipt .panel:first-child .caption{color:#c9dfdc}
+.receipt dl .row{border-color:#ffffff27}
+.receipt dd{font-size:17px}
+@media(min-width:1171px) and (max-width:1320px){.head{gap:9px;width:97%}nav button{padding:9px 8px}.headerStats .pill{padding-inline:7px}}
+@media(max-width:1130px){
+  .compareGrid{grid-template-columns:1fr}
+  .step{padding:10px}
+  .ribbon .metric{padding-inline:12px}
+  .ribbon .key{font-size:12px}
+  .steps{gap:14px}.step:not(:last-child):after{right:-15px;width:14px}
+}
+@media(max-width:990px){
+  .overview{grid-template-columns:1fr}
+  .side{display:grid;grid-template-columns:1fr 1fr}
+  .ribbon{grid-template-columns:repeat(3,1fr);padding:14px 0;row-gap:16px}
+  .steps,.flipGrid{grid-template-columns:1fr}
+  .step{padding:13px;display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
+  .step small{grid-column:2}
+  .step strong{margin:0}
+  .step:not(:last-child):after{content:'↓';right:auto;top:auto;left:18px;bottom:-16px}
+  .flipGrid{gap:0}
+}
+@media(max-width:700px){
+  .head,.wrap{width:92%}.head{gap:7px}
+  h1{font-size:26px}
+  #subtitle{font-size:13px}
+  #headingRow{margin-bottom:14px;gap:12px}
+  #tools button{font-size:12px;padding:9px 11px}
+  .ribbon{grid-template-columns:1fr 1fr;gap:16px 0}
+  .ribbon .metric:nth-child(odd){border-left:none}
+  .ribbon .metric:nth-child(5){grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;border-top:1px solid var(--thin);padding-top:12px}
+  .ribbon .metric:last-child .value{font-size:16px}
+  .ribbon .metric:last-child .bottom{margin:0}
+  .ribbon .metric .key{font-size:11px}
+  .ribbon .value{font-size:19px}
+  .ribbon .bottom{font-size:11px}
+  .metric .bottom .num{white-space:normal}
+  .chartCard .legend{gap:6px 12px;font-size:11px;padding:0 13px 12px}
+  .chartCard h2{font-size:15px}
+  .chartCard .section{gap:6px;padding:14px 12px}
+  .chartCard select{max-width:88px;font-size:11px;padding:6px}
+  .plotRow{grid-template-columns:78px minmax(0,1fr);padding:11px;gap:8px}
+  .plotName .creator{gap:5px}
+  .plotName svg{width:24px;height:24px}
+  .plotName small{font-size:10px;margin-left:29px;margin-top:-5px}
+  .plotRow>svg{display:none}
+  .lane{grid-template-columns:1fr 72px;font-size:12px;gap:4px}
+  .lane .num{font-size:11px}
+  .side{display:flex}
+  .decision,#drawer{padding:15px}
+  .decision .creator{font-size:14px}
+  .decision .creator svg{width:26px;height:26px}
+  .collapse{font-size:12px;padding:5px 0}
+  .step .line{font-size:12px}
+  .step strong{font-size:14px}
+  .overrideMetrics{grid-template-columns:1fr;gap:9px}
+  .overrideMetrics>div{display:flex;justify-content:space-between;flex-wrap:wrap}
+  .overrideMetrics strong{font-size:15px}
+  .preview{padding:12px}
+  .counter th,.counter td{font-size:11px;padding:8px 3px}
+  .counter .tag{padding:3px;font-size:11px}
+  .editor{padding:14px}
+  .quick button{font-size:11px;padding:7px}
+  .compareGrid .section{min-height:auto}
+  .diffTable th,.diffTable td,.diffTable tr>*:first-child{font-size:11px;padding:11px 5px}
+  .diffTable .tag{font-size:10px;padding:4px}
+  .diffTable .creator svg{display:none}
+  .diffTable td:first-child{white-space:normal}
+  .receipt dd.num{white-space:normal}
+  .receipt .btn,.receipt button{width:100%;margin-right:0}
+  .quantiles .num{font-size:14px}
+}
+@media(max-width:370px){
+  .ribbon .metric{padding-inline:8px}
+  .ribbon .value{font-size:17px}
+  .headerStats .pill{font-size:10px}
+  .steps .line{font-size:11px}
+  .step{padding:9px}
+}
+.recorded{margin-left:10px}.archive{white-space:normal}
+#body .tablebox+.tablebox{margin-top:18px}
+.spotlight .flow{display:grid;grid-template-columns:repeat(3,1fr);margin-top:11px;gap:6px}
+.spotlight .flow span{background:#ffffff0d;padding:7px;border-radius:6px;white-space:normal;line-height:1.6;overflow-wrap:anywhere;color:#c8deda}
+.spotlight .flow b{display:block;color:#fff;font-weight:550}
+.spotlight .flow b.inflow{color:#96f4d6}
+.laneSvg line,.laneSvg path{vector-effect:non-scaling-stroke}
+.ribbon .metric:nth-child(5) .bottom small{color:#5a6877;font-size:11px}
+.spotlight button{margin-top:20px}
+.plotName{position:relative}
+.plotName small{position:absolute;margin:0;top:18px;left:40px}
+@media(max-width:700px){
+  .recorded{display:block;margin:7px 0}
+  .plotName small{left:29px;top:16px}
+  #change{flex-basis:100%;min-width:0}
+  .editor #actions button{width:100%}
+  .impact .override{width:100%}
+  .spotlight .flow span{font-size:11px}
+  .headerStats .usage{overflow-wrap:anywhere}
+  .headerStats .usage .num{white-space:normal}
+}
 </style>
 </head>
 <body>
@@ -324,11 +540,12 @@ body[data-page="5"] footer{padding:18px 22px;background:#fff7e8;border:1px solid
 </div>
 <footer><strong>Data assumptions and limitations</strong><div id="note"></div></footer>
 </main>
+<dialog id="drawer" aria-label="Creator intelligence"></dialog>
 <script>
 const el=id=>document.getElementById(id)
 const root=el('body')
 const tabs=['Brief','Check','Plan','Why','Compare','Approve / Export']
-const headings=['Campaign brief','Review the brief','Media plan','Why this plan?','Compare plans','Approve and export']
+const headings=['Campaign brief','Review the brief','Campaign overview','Decision timeline','Compare scenarios','Approve & export']
 const fmt=n=>n.toLocaleString('en-IN')
 const money=n=>(n<0?'−':'')+'₹'+fmt(Math.abs(n))
 const delta=(n,format=fmt)=>(n>0?'+':'')+format(n)
@@ -359,7 +576,8 @@ function rememberPlan(next){
   timeline.push(next)
   cursor=timeline.length-1
   current=next
-  historyLog.push({event:'solve',plan:next.plan_hash,change:draft.preview,allocation:next.items})
+  historyLog.push({event:'solve',label:next.trail.at(-1).label,plan:next.plan_hash,change:draft.preview,allocation:next.items,
+    spend:next.spent,expected:next.expected,cost:next.llm_cost_usd,latency:ms(next.calls)})
 }
 function restore(index,action){
   if(busy||!timeline[index])return
@@ -374,31 +592,10 @@ function restore(index,action){
     show(4)
   })
 }
-function scenarioPanel(p){
-  const box=add('section','',root,'panel scenario')
-  add('h2','Scenario controls',box)
-  const controls=add('div','',box,'line')
-  const budget=p.brief.budget_inr
-  const amount=budget>600000?600000:Math.floor(budget*.8)
-  const cap=p.limits.max_posts
-  const options=[['Reduce to '+money(amount),'budget '+amount],['Exclude highest distrust','exclude the riskiest creator'],
-    ['Cap at '+Math.max(1,cap-1)+' posts','max posts '+Math.max(1,cap-1)],
-    ['Compare risk · '+(p.risk===.1?'25%':'10%'),'risk penalty '+(p.risk===.1?'25%':'10%')]]
-  for(const [label,text] of options)button(label,()=>ask(text,true),controls,'').disabled=text==='max posts 1'&&cap===1
-  button('Undo last change',()=>restore(cursor-1,'undo'),controls,'').disabled=cursor<1
-  button('Restore original',()=>restore(0,'restore'),controls,'').disabled=cursor<1
-  add('p','Review each change before solving. Risk penalty weights the gap between expected and lower views. Current penalty '+Math.round(p.risk*100)+'%.',box,'caption')
-  const compound='reduce budget to 6 lakh, exclude the riskiest creator, and limit everyone to 2 posts'
-  button('Preview budget + exclusion + post cap',()=>ask(compound,true),controls,'')
-  add('p','Highest distrust selects the riskiest booked creator. Undo replays the previous solver inputs and rulings.',box,'caption')
-  const history=add('details','',box)
-  add('summary','Scenario history · '+historyLog.length+' events',history)
-  for(const entry of historyLog)add('p',entry.event+' · '+entry.plan+' · '+JSON.stringify(entry.change||''),history)
-}
 function riskPanel(p){
-  const box=add('section','',root,'panel scenario')
-  add('h2','Portfolio downside',box)
-  const row=add('div','',box,'metrics diff')
+  const box=add('details','',root,'panel scenario')
+  add('summary','Portfolio downside & date sensitivity',box)
+  const row=add('div','',box,'metrics diff footlinks')
   const q=p.range
   for(const [name,value] of [['Below forecast',percent(q.downside)],['Worst tenth · mean views',fmt(Math.round(q.es))],
     ['Worst tenth · mean gap',fmt(Math.round(q.shortfall))],['Largest spend share',percent(p.concentration)]]){
@@ -460,6 +657,7 @@ function table(names,rows,cls='',parent=root){
 
 // Only static icon geometry and numeric coordinates enter the SVG helpers.
 const paths={
+  bolt:'M13 2 4 14h7l-1 8 10-13h-8z',chevron:'M9 6l6 6-6 6',trend:'M3 17l7-7 4 4 7-9M15 5h6v6',
   calendar:'M4 5h16v16H4z M8 3v4m8-4v4M4 10h16',
   wallet:'M20 7H5a2 2 0 0 1 0-4h13v4M3 5v14q0 2 2 2h15V7m0 5h-5v4h5',
   shield:'M12 2 3.5 6v5q0 7 8.5 11Q20.5 18 20.5 11V6zM8 12l3 3 5-6',
@@ -494,14 +692,6 @@ function whisker(parent,low,mean,high,max){
   line(x(low),8,x(high),8,'#68bba4',3)
   for(const v of [low,high])line(x(v),3.5,x(v),12.5,'#399b80',2)
   shape(svg,'circle',{cx:x(mean),cy:8,r:4.9,fill:'#007354',stroke:'white','stroke-width':1.6})
-}
-function bars(parent,items){
-  const svg=graphic(parent,'spark','Expected views by creator, in table order')
-  const w=200/items.length,max=Math.max(1,...items.map(r=>r[3]))
-  items.forEach((r,i)=>{
-    const h=16*r[3]/max
-    shape(svg,'rect',{x:i*w,y:16-h,width:w*.83,height:h,rx:1.2,fill:r[3]===max?'#008564':'#89cbb9'})
-  })
 }
 function progress(parent,fraction,label,cls=''){
   const bar=add('div','',parent,'bar '+cls)
@@ -539,17 +729,13 @@ function makeMetric(grid,label,symbol,value,cls=''){
   return add('div','',card,'bottom')
 }
 function rulesBadge(parent,p){
-  const chip=add('span',outside(p)?p.rules:'Constraints passed',parent,'pill '+(outside(p)?'warn':'good'))
+  const chip=add('span',outside(p)?p.rules:'4/4 limits passed',parent,'pill '+(outside(p)?'warn':'good'))
   if(!outside(p))chip.prepend(icon(chip,'check',14))
 }
 function tools(label,handler,primary,symbol){
   const b=button(label,handler,el('tools'),primary?'primary':'')
   if(symbol)b.prepend(icon(b,symbol,15))
   else icon(b,'arrow')
-}
-function editPlan(){
-  el('change').focus({preventScroll:true})
-  el('actions').scrollIntoView({block:'center'})
 }
 function headline(i,p,inputs){
   document.body.dataset.page=i
@@ -560,21 +746,22 @@ function headline(i,p,inputs){
     'Describe your audience, product and budget. Review the details before allocating spend.',
     'Check the interpreted brief and campaign limits before solving.',
     label+' · '+fmt(p?.eligible||0)+' eligible creators',
-    'Review the rulings and see what would change the allocation.',
-    'Changes from the previous confirmed plan to the current one.',
+    'Follow each decision from forecast to allocation, then test an override.',
+    'Preview buying rules, then compare the allocation against your original plan.',
     'Review the spending decision, assumptions and usage before exporting.'
   ][i]
-  if(i>=2&&i<5)tools('Edit plan',editPlan,false,'pen')
+  if(i===2||i===3)tools('Edit plan',()=>show(4),false,'pen')
   if(i===2)tools('Review decisions',()=>show(3),true)
   if(i===3)tools('Compare plans',()=>show(4),true)
   if(i===4)tools('Approve / Export',()=>show(5),true)
   window.scrollTo(0,0)
 }
 function show(i){
+  root.after(el('actions'))
   root.replaceChildren()
   el('heading').textContent=headings[i]
   el('entry').hidden=i!==0
-  el('actions').hidden=i<2
+  el('actions').hidden=i<2||i===5
   el('evidence').hidden=i<2
   el('evidence').open=false
   document.querySelectorAll('nav button').forEach((b,k)=>{
@@ -594,8 +781,9 @@ function show(i){
   if(i===0)return
   if(i===1)return check()
   el('log').textContent=JSON.stringify({facts:p.facts,calls:p.calls},null,2)
+  el('examples').hidden=i===4
   el('examples').textContent='Try “Why '+p.items[0][0]+'?” or “Max posts 2”. Confirm changes before recalculating.'
-  if(i===2){plan(p);riskPanel(p);scenarioPanel(p)}
+  if(i===2){plan(p);riskPanel(p)}
   if(i===3)why(p)
   if(i===4)compare(p)
   if(i===5)approve(p)
@@ -651,40 +839,212 @@ function section(parent,title,caption){
   if(caption)add('p',caption,text)
   return {box,head}
 }
+const number=v=>v==null?'—':fmt(Math.round(v))
+const ms=events=>fmt(+events.reduce((s,e)=>s+(e.elapsed_ms||0),0).toFixed(2))+' ms'
+const source=r=>r.calls.some(c=>c.mode==='live'&&!c.error)&&!r.fallback?
+  'Live · '+r.calls.find(c=>c.mode==='live'&&!c.error).model:r.evidence_source||r.calls.at(-1)?.mode||'Restored decision'
+function recordings(p){
+  return p.ledger.filter(r=>r.recorded)
+}
+function providerNote(p){
+  const calls=recordings(p)
+  const total=calls.reduce((s,r)=>s+Math.round(Number(r.recorded.original_usd)*1e8),0)
+  return 'Recorded Gemini calls · '+calls.length+' · '+usd((total/1e8).toFixed(8))+' · '+ms(calls.map(r=>r.recorded))+' total provider time'
+}
+// Only format validated placeholders. The evidence controls retain the exact values.
+function prose(r){
+  return r.reason.replace(/\{\{(f\d+)\}\}/g,(_,id)=>{
+    const v=r.facts[id]
+    if(typeof v!=='number')return String(v)
+    if(id==='f6')return v.toFixed(5)
+    if(id==='f5')return v.toFixed(2)
+    return number(v)
+  })
+}
+const postCount=n=>fmt(n)+(n===1?' post':' posts')
+const ledgerByImpact=p=>[...p.ledger].sort((a,b)=>b.reallocated-a.reallocated||Math.abs(b.delta_inr)-Math.abs(a.delta_inr))
+const evidenceNames={f1:'Creator',f2:'Distrust',f3:'Relevance',f4:'Avoidance',f5:'Value per ₹',f6:'Log growth',f7:'Trend rank',f8:'Expected',f9:'Low',f10:'High',f11:'Width',f12:'Signal'}
+function citations(parent,facts,ids,labels=evidenceNames){
+  const wrap=add('div','',parent,'citationRow')
+  const readout=add('output','',parent,'citationValue')
+  readout.hidden=true
+  for(const id of ids){
+    const b=button('{{'+id+'}} '+labels[id],()=>{
+      for(const peer of wrap.children)peer.setAttribute('aria-pressed','false')
+      b.setAttribute('aria-pressed','true')
+      readout.hidden=false
+      readout.textContent=labels[id]+' · '+String(facts[id])
+    },wrap,'cite')
+    b.title=String(facts[id])
+  }
+}
+function notice(p,parent=root){
+  const n=add('div','',parent,'uncertain')
+  icon(n,'range',19)
+  const coverage=p.range.label.match(/covered (\d+\/\d+) tuning plans/)
+  add('span','Exploratory · '+fmt(p.range.draws)+' draws · '+(coverage?coverage[1]+' tuning plans covered.':p.range.label)+' The 80% range is not a guarantee.',n)
+}
+function creatorDrawer(p,row){
+  const [id,n,,views,fit]=row
+  const info=p.intelligence[id]
+  const dlg=el('drawer')
+  dlg.replaceChildren()
+  const top=add('div','',dlg,'row drawerHead')
+  add('span','Creator intelligence',top,'eyebrow')
+  button('Close ×',()=>dlg.close(),top,'')
+  const head=add('div','',dlg,'row')
+  identity(head,id)
+  add('span',money(costOf(row))+' · '+n+(n===1?' post':' posts'),head,'pill num')
+  add('p','PROVISIONAL · '+dateLabel(p.date),dlg,'caption')
+  const intelligence=add('section','',dlg,'well')
+  add('h2','Influencer Intel',intelligence)
+  add('p','Conditional views per published post',intelligence,'caption')
+  const quantiles=add('div','',intelligence,'quantiles')
+  for(const q of ['q10','q50','q90'])textNum(add('div','',quantiles),q.toUpperCase(),number(info[q]))
+  if(info.q10!=null)whisker(intelligence,info.q10,info.q50,info.q90,Math.max(info.q50,info.q90))
+  add('p',number(views)+' expected views across the booking, including the probability of publication.',intelligence,'caption')
+  add('h3','Publication probability',dlg)
+  info.probability.forEach((pr,i)=>{
+    const item=add('div','',dlg,'probability')
+    add('span','Slot '+(i+1)+(i<n?' · booked':''),item)
+    progress(item,pr,percent(pr))
+    add('b',percent(pr),item,'num')
+  })
+  add('h3','Trend Scout',dlg)
+  textNum(add('div','',dlg,'row'),'Topic log growth',info.trend.toFixed(5))
+  textNum(add('div','',dlg,'row'),'Brief relevance',fit)
+  const topics=add('div','',dlg,'line')
+  for(const word of info.matches)add('span',word,topics,'tag good')
+  add('small','Brief keywords matched in recent posts. Growth pools historical topic signals.',dlg)
+  add('h3','Campaign Auditor',dlg)
+  textNum(add('div','',dlg,'row'),'Distrust percentile',percent(info.distrust))
+  progress(dlg,info.distrust,percent(info.distrust),'gold')
+  add('p','Strongest relative signal · '+info.signal,dlg,'caption')
+  const rec=p.ledger.find(r=>r.creator_id===id)
+  if(rec){
+    add('h3','Resolver · '+ruling[rec.action],dlg)
+    add('p',prose(rec),dlg,'reason')
+    add('small',source(rec),dlg)
+    citations(dlg,rec.facts,rec.cited_fact_ids)
+  }
+  add('h3','Plan facts',dlg)
+  const keys=Object.keys(p.facts).slice(p.items.indexOf(row)*7,p.items.indexOf(row)*7+7)
+  const labels=['Creator','Posts','Spend','Expected','Relevance','Low','High']
+  citations(dlg,p.facts,keys,Object.fromEntries(keys.map((k,i)=>[k,labels[i]])))
+  button('Ask why '+id,()=>{dlg.close();ask('why '+id)},dlg,'wide')
+  dlg.showModal()
+  dlg.scrollTop=0
+}
+function ribbon(p){
+  const grid=add('div','',root,'ribbon')
+  const b=p.brief.budget_inr, q=p.range
+  const spend=makeMetric(grid,'Budget used','wallet',money(p.spent))
+  progress(spend,p.spent/b,'Budget used')
+  add('span',percent(p.spent/b)+' of '+money(b),spend,'num')
+  const views=makeMetric(grid,'Expected views','chart',number(p.expected))
+  add('span',p.metrics.cpm==null?'CPM unavailable':'₹'+p.metrics.cpm.toFixed(2)+' expected CPM',views,'num')
+  const risk=makeMetric(grid,'Downside · P10','range',number(q.p10))
+  add('span',number(q.shortfall)+' worst-decile shortfall',risk)
+  const team=makeMetric(grid,'Creators selected','users',p.items.length+' / '+p.eligible)
+  rulesBadge(team,p)
+  const live=p.calls.some(e=>e.mode==='live')
+  const usage=makeMetric(grid,live?'Live LLM cost':'LLM cost · '+(p.calls.some(e=>e.mode==='cache')?'replay':'local'),'bolt',usd(p.llm_cost_usd))
+  const records=recordings(p)
+  add('span',ms(p.calls)+' · '+p.calls.length+' calls',usage,'num')
+  if(records.length)add('small',ms(records.map(r=>r.recorded))+' recorded Gemini',usage,'num')
+  usage.title='Sum of call durations this run. Cached replies have zero incremental cost.'
+}
+function allocationChart(parent,p){
+  const card=add('section','',parent,'tablebox chartCard')
+  const top=add('div','',card,'section row')
+  add('h2','Allocation & uncertainty',top)
+  const sort=add('select','',top)
+  sort.setAttribute('aria-label','Sort allocation chart')
+  for(const v of ['Spend','Expected views','Distrust'])add('option',v+' ↓',sort).value=v
+  const cap=p.limits.share, budget=p.brief.budget_inr
+  const legend=add('div','',card,'legend')
+  for(const [text,cls] of [['Spend','cash'],['Expected views','pred'],['Q10 – Q90','limits'],[cap+'% cap','cap']]){
+    const s=add('span','',legend,cls)
+    add('i','',s)
+    add('span',text,s)
+  }
+  const chart=add('div','',card,'bars')
+  const peak=Math.max(1,...p.items.flatMap(r=>[r[3],r[6]]))
+  function draw(){
+    chart.replaceChildren()
+    const metric=r=>sort.value==='Spend'?costOf(r):sort.value==='Distrust'?p.intelligence[r[0]].distrust:r[3]
+    for(const row of [...p.items].sort((a,b)=>metric(b)-metric(a)||b[3]-a[3])){
+      const [id,n,,value,,low,high]=row
+      const item=button('',()=>creatorDrawer(p,row),chart,'plotRow')
+      item.dataset.creator=id
+      item.setAttribute('aria-label','Inspect '+id+' · '+money(costOf(row))+' · '+fmt(value)+' expected views')
+      const profile=add('div','',item,'plotName')
+      identity(profile,id)
+      add('small',n+(n===1?' post':' posts'),profile)
+      const group=add('div','',item,'plotGroup')
+      for(const spend of [true,false]){
+        const lane=add('div','',group,'lane')
+        const label=spend?money(costOf(row))+' · '+percent(costOf(row)/budget)+' of budget':'Q10 '+fmt(low)+' · Expected '+fmt(value)+' · Q90 '+fmt(high)
+        lane.title=label
+        const svg=graphic(lane,'laneSvg',label)
+        const width=spend?192*costOf(row)/budget*100/cap:192*value/peak
+        const rect=(w,color)=>shape(svg,'rect',{x:2,y:4,width:w,height:8,rx:2,fill:color})
+        rect(192,'#edf1f3')
+        rect(width,spend?'#05997d':'#8b9bf0')
+        if(spend)shape(svg,'line',{x1:194,x2:194,y1:0,y2:16,stroke:'#747f91','stroke-dasharray':'3 2','stroke-width':1.2})
+        else{
+          const a=2+192*low/peak,b=2+192*high/peak
+          shape(svg,'path',{d:'M'+a+' 8H'+b+' M'+a+' 3v10 M'+b+' 3v10',stroke:'#384779','stroke-width':1.1})
+          shape(svg,'circle',{cx:2+width,cy:8,r:3.3,fill:'#394eaf',stroke:'#fff','stroke-width':1})
+        }
+        add('span',spend?money(costOf(row)):fmt(value),lane,'num')
+      }
+      icon(item,'chevron',15)
+    }
+  }
+  sort.onchange=draw
+  draw()
+  add('div','Select a creator to inspect forecasts, publication odds and cited facts.',card,'tablefoot')
+}
+function spotlight(parent,p){
+  const r=ledgerByImpact(p)[0]
+  if(!r)return
+  const box=add('section','',parent,'spotlight')
+  const top=add('div','',box,'row')
+  add('span','Decision spotlight',top,'eyebrow')
+  add('span',ruling[r.action],top,'pill uppercase')
+  const title=add('h2',r.creator_id,box)
+  add('span',r.before+' → '+postCount(r.after),title,'num')
+  add('p',r.facts.f12+' · '+percent(parseFloat(r.facts.f2)/100)+' distrust',box)
+  add('strong',money(r.reallocated)+' reassigned',box)
+  const desc=add('div','',box,'flow')
+  for(const [k,v] of Object.entries(r.counter_delta).sort((a,b)=>b[1]-a[1])){
+    add('b',delta(-v,money),add('span',k,desc,'num'),v<0?'inflow':'')
+  }
+  if(!r.reallocated)add('span','Allocation holds without this ruling.',desc)
+  const go=button('Inspect decision',()=>show(3),box,'')
+  icon(go,'arrow')
+}
 function plan(p){
-  const grid=add('div','',root,'metrics')
-  const budget=p.brief.budget_inr
-  const spend=makeMetric(grid,'Allocated spend','wallet',money(p.spent))
-  const pct=(p.spent*100/budget).toFixed(1)+'%'
-  progress(spend,p.spent/budget,pct+' of budget')
-  const use=add('div','',spend,'row')
-  add('span',pct+' used',use,'num')
-  add('span',money(budget-p.spent)+' left',use,'num')
-  const views=makeMetric(grid,'Expected views','chart',fmt(Math.round(p.expected)))
-  bars(views,p.items)
-  add('span','Expected views by creator',views)
-  const {p10,p90,draws}=p.range
-  const range=makeMetric(grid,'Exploratory 80% portfolio range','range',fmt(p10)+' – ','range')
-  add('span',fmt(p90),range.previousSibling)
-  whisker(range,p10,p.expected,p90,Math.max(p90,p.expected))
-  const coverage=p.range.label.match(/covered (\d+\/\d+) tuning.*Stage 5 reference: (\d+\/\d+)/)
-  add('span',coverage?coverage[1]+' tuning covered · Stage 5 was '+coverage[2]:p.range.label,range,'num')
-  const selected=makeMetric(grid,'Creators selected','users',fmt(p.items.length))
-  rulesBadge(selected,p)
-  add('span',fmt(posts(p))+' posts across '+fmt(p.items.length)+' creators',selected,'num')
-  const {box,head}=section(root,'Creator allocation','Select a creator to see the reasoning behind the purchase.')
-  const key=add('div','',head,'legend')
-  const legend=shape(key,'svg',{width:52,height:16,'aria-hidden':true})
-  shape(legend,'path',{d:'M3 8h46M3 3v10M49 3v10',stroke:'#399b80','stroke-width':1.8})
-  shape(legend,'circle',{cx:26,cy:8,r:4,fill:'#007354',stroke:'white'})
-  add('small','Lower · Expected · Upper',key)
+  ribbon(p)
+  const overview=add('div','',root,'overview')
+  allocationChart(overview,p)
+  const side=add('div','',overview,'side')
+  spotlight(side,p)
+  const range=add('section','',side,'panel portfolio')
+  add('h3','Exploratory 80% range',range)
+  add('strong',number(p.range.p10)+' – '+number(p.range.p90),range,'num')
+  whisker(range,p.range.p10,p.expected,p.range.p90,Math.max(p.expected,p.range.p90))
+  notice(p,range)
+  const {box,head}=section(root,'Creator allocation',fmt(posts(p))+' booked posts · '+p.items.length+' creators')
+  rulesBadge(head,p)
   const scale=Math.max(...p.items.flatMap(r=>[r[3],r[6]]))
   // The fixed price ladder in config/base.yaml uniquely identifies the follower band.
   const bands={5000:'<10K',12000:'10K–50K',40000:'50K–250K',120000:'250K–1M',300000:'1M+'}
   const rows=p.items.map(r=>{
     const [id,n,,mean,fit,low,high]=r
     const price=costOf(r)
-    const who=identity(frag(),id,true)
+    const who=identity(frag(),id)
     const tier=add('span',bands[price/n]||'Unknown',frag(),'pill num')
     tier.title=money(price/n)+' per post · follower band includes its lower bound'
     const slots=add('div','',frag(),'slots')
@@ -702,68 +1062,103 @@ function plan(p){
     return [who,tier,slots,cost,fmt(mean),fmt(low),plot,fmt(high),reasons]
   })
   table(['Creator','Followers','Posts','Spend','Expected','Lower','View range','Upper','Reason'],rows,'plan',box)
+  box.querySelectorAll('tbody tr').forEach((tr,i)=>{
+    tr.tabIndex=0
+    tr.setAttribute('aria-label','Inspect creator '+p.items[i][0])
+    tr.onclick=()=>creatorDrawer(p,p.items[i])
+    tr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tr.click()}}
+  })
   add('div',p.estimate_method,box,'tablefoot')
   const more=add('details','',root)
-  add('summary','Portfolio assumptions · '+fmt(draws)+' draws',more)
+  add('summary','Portfolio assumptions · '+fmt(p.range.draws)+' draws',more)
   add('p',p.range.label+' '+p.range.assumption,more)
   add('p','Each bar spans the 10th to 90th percentiles. The dot marks expected views. Creator rows share one scale.',more)
 }
+function counterfactual(p,r,box){
+  const o=r.alternative
+  const metrics=add('div','',box,'overrideMetrics')
+  for(const [label,value] of [
+    ['Expected views',delta(Math.round(o.expected-p.expected))],
+    ['Distrust exposure',delta((o.exposure-p.exposure)*100,v=>v.toFixed(3))+' pp'],
+    ['Budget reassigned',money(r.reallocated)]
+  ]){
+    const cell=add('div','',metrics)
+    add('small',label,cell)
+    add('strong',value,cell,'num')
+  }
+  const ids=Object.keys(r.counter_delta)
+  if(ids.length){
+    const currentOrder=new Map(p.items.map(i=>[i[0],i[1]]))
+    table(['Creator','With ruling','If ignored','Spend Δ'],ids.map(id=>{
+      const amount=r.counter_delta[id]
+      return [id,postCount(currentOrder.get(id)||0),postCount(r.without[id]||0),
+        add('span',delta(amount,money),frag(),'tag '+(amount>0?'good':'bad'))]
+    }),'counter',box)
+  }else add('p','Removing this ruling leaves the allocation unchanged.',box)
+  add('p','Simulation only. The exact solver holds other decisions fixed. Exposure is the spend-weighted distrust percentile.',box,'caption')
+}
 function why(p){
-  riskPanel(p)
-  const grid=add('div','',root,'split')
-  function column(title,sub){
-    const col=add('div','',grid)
-    const head=add('div','',col,'sectionTitle')
-    add('h2',title,head)
-    add('p',sub,head,'caption')
-    return col
-  }
-  const left=column('Agent Decision Room',money(p.moved_inr)+' reassigned across the plan · '+fmt(p.ledger.length)+' rulings')
-  const right=column('Top flip points','What would bring a rejected creator into the plan?')
-  const names={f1:'Creator',f2:'Distrust',f3:'Relevance',f4:'Avoidance',f5:'Risk-adjusted views per ₹',f6:'Forecast log growth',f7:'Trend rank',f8:'Expected',f9:'Low',f10:'High',f11:'Width',f12:'Signal'}
-  // Start with decisions that moved spend, preserving the server's ledger in the receipt.
-  for(const r of [...p.ledger].sort((a,b)=>Math.abs(b.delta_inr)-Math.abs(a.delta_inr))){
-    const card=add('article','',left,'ledger')
-    const top=add('div','',card,'row')
-    identity(top,r.creator_id)
-    const factsRoom=add('div','',card,'room')
-    add('p','Trend rank is among eligible creators. Removing this ruling keeps the others fixed.',factsRoom,'caption')
+  notice(p)
+  const bar=add('div','',root,'row ledgerHeader')
+  add('h2','Agent decision room',bar)
+  add('span',p.ledger.length+' rulings · '+money(p.moved_inr)+' reassigned',bar,'pill num')
+  for(const [index,r] of ledgerByImpact(p).entries()){
+    const card=add('article','',root,'decision')
+    card.dataset.id=r.creator_id
     const f=r.facts
-    add('p','Intel values show lower / expected / upper views for the first slot.',factsRoom,'caption')
-    for(const [label,value] of [
-      ['Trend','Growth score '+fmt(f.f6)+' · rank '+f.f7],
-      ['Intel','First slot '+fmt(f.f9)+' / '+fmt(f.f8)+' / '+fmt(f.f10)+' · width '+fmt(f.f11)],
-      ['Auditor',f.f12+' · '+f.f2],
-      ['Resolver',r.rendered+' ('+(r.evidence_source||r.calls.at(-1)?.mode||'Recorded replay')+')'],
-      ['Planner',r.before+' → '+r.after+' slots · '+delta(r.delta_inr,money)],
-      ['Without ruling',Object.entries(r.without).map(([id,n])=>id+' × '+fmt(n)).join(' · ')],
-      ['Reassigned',money(r.reallocated)],
-      ['Spend change',Object.entries(r.counter_delta).map(([id,v])=>id+' '+delta(v,money)).join(' · ')||'No allocation change']
-    ]){
-      const row=add('div','',factsRoom)
-      add('strong',label,row)
-      add('span',value,row,'num')
+    const top=add('div','',card,'row')
+    const id=identity(top,r.creator_id)
+    add('span',ruling[r.action],id,'pill uppercase '+tone[r.action])
+    const open=button('',()=>{detail.hidden=!detail.hidden;update()},top,'collapse')
+    const detail=add('div','',card)
+    detail.hidden=index!==0
+    function update(){
+      open.textContent=(r.reallocated?money(r.reallocated)+' reassigned':'No individual shift')+(detail.hidden?'  +':'  −')
+      open.setAttribute('aria-expanded',String(!detail.hidden))
     }
-    add('span',ruling[r.action],top,'pill uppercase '+tone[r.action])
-    const info=add('div','',card,'row subrow')
-    textNum(info,'Distrust percentile',r.facts.f2)
-    const d=parseFloat(r.facts.f2)/100
-    progress(card,d,r.facts.f2,d>=.9?'gold':'')
-    const flow=add('div','',card,'row')
-    add('strong',r.before+' → '+r.after+' posts',flow,'num')
-    add('span',money(Math.abs(r.delta_inr))+(r.delta_inr<0?' moved out':r.delta_inr>0?' moved in':' moved'),flow,'num')
-    const chips=add('div','',card,'tags subrow')
-    for(const id of r.cited_fact_ids){
-      const chip=add('span','',chips,'tag')
-      textNum(chip,names[id],r.facts[id])
-      chip.title='Cited fact '+id
+    update()
+    const steps=add('div','',detail,'steps')
+    function step(label,symbol,stat,sub){
+      const item=add('div','',steps,'step')
+      const h=add('div','',item,'line')
+      icon(h,symbol,17)
+      add('span',label,h)
+      add('strong',stat,item)
+      add('small',sub,item)
     }
-    const facts=add('details','',card)
-    add('summary','Ruling evidence · '+r.trigger.join(' and '),facts)
-    add('p',r.rendered,facts)
-    add('pre',JSON.stringify(r,null,2),facts)
+    step('Influencer Intel','chart',number(f.f8)+' views','Q10 '+number(f.f9)+' · Q90 '+number(f.f10))
+    step('Trend Scout','trend','Rank '+f.f7+' / '+p.eligible,delta(f.f6,v=>v.toFixed(5))+' log growth')
+    step('Campaign Auditor','shield',percent(parseFloat(f.f2)/100)+' distrust',f.f12)
+    step('Resolver','bolt',ruling[r.action],source(r).includes('gemini-3.1-flash-lite')?'Gemini 3.1 Flash Lite':source(r))
+    step('Exact DP planner','wallet',r.before+' → '+r.after+(r.after===1?' slot':' slots'),delta(r.delta_inr,money)+' net spend')
+    const reason=add('div','',detail,'explain')
+    add('span',source(r),reason,'pill good')
+    if(r.recorded)add('small','Recorded · '+ms([r.recorded])+' · '+usd(r.recorded.original_usd),reason,'recorded')
+    add('p',prose(r),reason,'reason')
+    citations(reason,f,r.cited_fact_ids)
+    const lower=add('div','',detail,'row impact')
+    const shifts=add('div','',lower)
+    add('h3',r.reallocated?'Impact of this ruling':'Allocation unchanged by this ruling',shifts)
+    const cash=add('div','',shifts,'line')
+    for(const [k,v] of Object.entries(r.counter_delta).sort((a,b)=>b[1]-a[1])){
+      add('span',k+' '+delta(-v,money),cash,'tag num '+(v>0?'bad':'good'))
+    }
+    const b=button('Simulate override · Ignore this ruling',()=>{
+      preview.hidden=!preview.hidden
+      b.setAttribute('aria-pressed',String(!preview.hidden))
+      b.textContent=preview.hidden?'Simulate override · Ignore this ruling':'Close override simulation'
+    },lower,'primary override')
+    b.setAttribute('aria-pressed','false')
+    const preview=add('div','',detail,'preview')
+    preview.hidden=true
+    counterfactual(p,r,preview)
+    const details=add('details','',detail)
+    add('summary','Full allocation without this ruling',details)
+    add('p',Object.entries(r.without).map(([k,n])=>k+' × '+n).join(' · '),details,'num precise')
   }
-  if(!p.ledger.length)add('p','No conflicts triggered.',left,'panel')
+  if(!p.ledger.length)add('p','No conflicts triggered.',root,'panel')
+  add('h2','Top flip points',root,'ledgerHeader')
+  const right=add('div','',root,'flipGrid')
   for(const f of p.flips){
     const card=add('article','',right)
     const top=add('div','',card,'row')
@@ -794,7 +1189,8 @@ function why(p){
     if('remove_cap_selects' in f)add('p','Selected if cap is removed · '+(f.remove_cap_selects?'Yes':'No'),card)
   }
   if(!p.flips.length)add('p','No other eligible candidates.',right,'panel')
-  const info=add('details','',right,'panel')
+  riskPanel(p)
+  const info=add('details','',root,'panel')
   add('summary','How review is triggered',info)
   add('p','Top ten by first-post value per rupee or trend, plus distrust at least 90%, relevance 40–45% or avoidance 7–10%.',info)
   const links=add('div','',root,'links')
@@ -802,60 +1198,137 @@ function why(p){
   for(const [id] of p.items)button(id,()=>ask('why '+id),links,'')
 }
 function compare(p){
-  scenarioPanel(p)
-  if(!previous){
-    const panel=add('div','',root,'panel')
-    add('h2','Your first plan is ready',panel)
-    add('p','Confirm an edit to compare its impact on spend and expected views.',panel,'caption')
-    const amount=p.brief.budget_inr===600000?10:6
-    button('Review a ₹'+amount+' lakh budget',()=>ask('budget '+amount+' lakh'),add('div','',panel,'footlinks'))
-    return
-  }
-  const grid=add('div','',root,'metrics diff')
-  for(const [name,get,format] of [['Budget',q=>q.brief.budget_inr,money],['Spend',q=>q.spent,money],['Expected views',q=>Math.round(q.expected),fmt]]){
-    const a=get(previous),b=get(p)
-    const bottom=makeMetric(grid,name+' Δ',null,delta(b-a,format))
-    bottom.previousSibling.classList.add(b>a?'pos':b<a?'neg':'flat')
-    add('span',format(a)+' → '+format(b),bottom,'num')
-  }
-  const status=add('div','',grid,'metric')
-  add('span','Rules status',status,'key')
-  rulesBadge(status,p)
-  add('small','Previous · '+previous.rules,status)
-  if([previous,p].some(outside))add('p','At least one version is outside default rules. Check the limits before approving.',root,'notice')
-  const origin=timeline[0]
-  const detail=section(root,'Risk and efficiency','Concentration uses the largest creator share of spend. Exposure is the spend-weighted distrust percentile.')
+  // Keep a single editor and preview flow for typed and preset changes.
+  const tools=add('div','',root,'panel editor')
+  const form=el('actions')
+  tools.append(form)
+  const controls=add('div','',tools,'line quick')
+  for(const [label,text] of [
+    ['Budget '+money(600000),'budget 6 lakh'],['Budget '+money(1000000),'budget 10 lakh'],
+    ['Max 2 posts','max posts 2'],['Exclude riskiest creator','exclude the riskiest creator'],
+    [p.risk===.1?'Risk penalty 25%':'Risk penalty 10%','risk penalty '+(p.risk===.1?'25%':'10%')],
+    ['₹6L + exclusion + cap','reduce budget to 6 lakh, exclude the riskiest creator, and limit everyone to 2 posts']
+  ])button(label,()=>{el('change').value=text;ask(text,true)},controls,'')
+  controls.lastChild.title='₹6 lakh budget, exclude riskiest creator and limit everyone to two posts'
+  const history=add('div','',root,'row versions')
+  add('h2',cursor?'Baseline vs revised':'Baseline plan',history)
+  const buttons=add('div','',history,'line')
+  button('Undo last change',()=>restore(cursor-1,'Undo last change'),buttons,'').disabled=cursor<1
+  button('Restore original',()=>restore(0,'Restore original'),buttons,'').disabled=cursor<1
+  const a=timeline[0]
+  if([a,p].some(outside))add('p','A version is outside default rules. Check the campaign limits.',root,'notice')
+  if(!cursor)add('p','Choose a scenario above to preview its changes. The baseline stays available throughout.',root,'caption helper')
+  const grid=add('div','',root,'compareGrid')
+  const before=section(grid,'Performance', 'Downside uses the exploratory portfolio distribution.')
+  const after=section(grid,'Allocation changes','Spend per creator across all booked slots.')
   const metrics=[
     ['Budget',q=>q.brief.budget_inr,money],['Spend',q=>q.spent,money],
-    ['Expected views',q=>Math.round(q.expected),fmt],['Downside · p10',q=>q.range.p10,fmt],
-    ['Concentration',q=>q.metrics.largest_share,percent],['CPM',q=>q.metrics.cpm,v=>'INR '+v.toFixed(2)],
+    ['Expected views',q=>Math.round(q.expected),fmt],
+    ['CPM',q=>q.metrics.cpm,v=>(v<0?'−':'')+'₹'+Math.abs(v).toFixed(2)],
+    ['Largest share',q=>q.metrics.largest_share,percent],
+    ['Downside P10',q=>q.range.p10,fmt],
+    ['Below forecast',q=>q.range.downside,percent],
     ['Risk exposure',q=>q.metrics.risk_share,percent]]
-  table(['Metric','Original','Revised','Delta'],metrics.map(([label,get,format])=>{
-    const a=get(origin),b=get(p)
-    return [label,a==null?'—':format(a),b==null?'—':format(b),a==null||b==null?'—':delta(b-a,format)]
-  }),'',detail.box)
-  const a=new Map(previous.items.map(r=>[r[0],r])),b=new Map(p.items.map(r=>[r[0],r]))
-  const ids=[...new Set([...a.keys(),...b.keys()])]
-  const difference=id=>(b.has(id)?costOf(b.get(id)):0)-(a.has(id)?costOf(a.get(id)):0)
-  ids.sort((x,y)=>Math.abs(difference(y))-Math.abs(difference(x)))
-  const {box,head}=section(root,'Allocation changes',fmt(previous.items.length)+' → '+fmt(p.items.length)+' creators')
-  add('span',fmt(ids.filter(id=>difference(id)).length)+' changed',head,'pill')
-  const scale=Math.max(...[...a.values(),...b.values()].map(costOf))
-  function allocation(row,old){
-    if(!row)return '—'
-    const line=add('div','',frag(),'allocation'+(old?' old':''))
-    const amount=costOf(row)
-    progress(line,amount/scale,money(amount))
-    add('span',money(amount),line)
-    return line
-  }
-  const rows=ids.map(id=>{
-    const first=a.get(id),second=b.get(id),d=difference(id)
-    const change=add('span',d?delta(d,money):'Unchanged',frag(),'pill '+(d>0?'good num':d<0?'bad num':'plain'))
-    return [identity(frag(),id),first?.[1]||'—',allocation(first,true),second?.[1]||'—',allocation(second,false),change]
-  })
-  table(['Creator','Old posts','Previous · '+dateLabel(previous.date),'New posts','Current · '+dateLabel(p.date),'Spend Δ'],rows,'comparison',box)
+  const headers=['Metric','Baseline','Revised','Delta']
+  const badge=(x,format,direction=1)=>add('span',x===0?'—':delta(x,format),frag(),'tag num '+(x*direction>0?'good':x*direction<0?'bad':'plain'))
+  table(headers,metrics.map(([label,get,format])=>{
+    const x=get(a),y=get(p)
+    return [label,x==null?'—':format(x),!cursor||y==null?'—':format(y),
+      !cursor||x==null||y==null?'—':badge(y-x,format===percent?v=>(v*100).toFixed(2)+' pp':format,['CPM','Risk exposure','Below forecast','Largest share'].includes(label)?-1:1)]
+  }),'diffTable',before.box)
+  const costs=v=>new Map(v.items.map(r=>[r[0],costOf(r)]))
+  const old=costs(a),now=costs(p)
+  const ids=[...new Set([...old.keys(),...now.keys()])]
+  const diff=k=>(now.get(k)||0)-(old.get(k)||0)
+  const changes=ids.filter(k=>diff(k))
+  add('span',changes.length+' changed',after.head,'pill')
+  table(['Creator',...headers.slice(1)],ids.sort((x,y)=>Math.abs(diff(y))-Math.abs(diff(x))).map(k=>[
+    identity(frag(),k),money(old.get(k)||0),cursor?money(now.get(k)||0):'—',badge(diff(k),money)
+  ]),'diffTable',after.box)
+  const versions=add('details','',root,'panel')
+  add('summary','Scenario history · '+historyLog.length+' events',versions)
+  historyRows(versions)
+  notice(p)
 }
+function historyRows(parent){
+  for(const [i,entry] of historyLog.entries()){
+    const row=add('div','',parent,'row historyRow')
+    const title=add('div','',row)
+    add('strong',fmt(i+1)+' · '+(entry.label||entry.event),title)
+    if(entry.event==='solve')add('div',money(entry.spend)+' · '+number(entry.expected)+' views · '+usd(entry.cost)+' · '+entry.latency,title,'caption')
+    add('span',entry.plan,row,'num')
+  }
+}
+function downloadReport(p){
+  // Construct a script-free document. All user and model strings enter text nodes.
+  const doc=document.implementation.createHTMLDocument('Campaign report · '+p.plan_hash)
+  doc.documentElement.lang='en'
+  add('meta','',doc.head).setAttribute('charset','utf-8')
+  const meta=add('meta','',doc.head)
+  meta.name='viewport';meta.content='width=device-width, initial-scale=1'
+  add('style',`
+    @page{size:A4 landscape;margin:14mm}
+    *{box-sizing:border-box}
+    body{max-width:1100px;margin:36px auto;padding:0 20px;font:14px/1.55 system-ui,sans-serif;color:#172e35;overflow-wrap:anywhere}
+    h1{font-size:30px;letter-spacing:-1px;margin:10px 0}h2{margin:24px 0 8px;font-size:18px;break-after:avoid}
+    .lead{background:#0a4b42;color:white;padding:18px 22px;border-radius:12px}
+    .note{background:#fff5de;padding:12px;border-left:3px solid #d7a046}
+    section,.historyRow{border-top:1px solid #ced8df;padding:10px 0;break-inside:avoid}
+    .historyRow span{font-family:monospace;color:#586a77}
+    .scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+    th,td{font-size:12px;padding:8px 10px;text-align:right;border-bottom:1px solid #dde5e8}
+    th{background:#eff5f6}td:first-child,th:first-child{text-align:left}tr{break-inside:avoid}
+    @media print{body{margin:0;padding:0;font-size:10pt}.scroll{overflow:visible}.lead{background:white;color:#172e35;padding:0}td,th{font-size:9pt}}
+  `,doc.head)
+  const body=doc.body,b=p.brief,q=p.range
+  const h=add('div','',body,'lead')
+  add('b','SPEND IT RIGHT   /   PROVISIONAL   /   '+dateLabel(p.date),h)
+  add('h1',(b.brand||'Campaign')+' · Media plan',h)
+  add('div',money(p.spent)+' of '+money(b.budget_inr)+' allocated · '+number(p.expected)+' expected views · '+p.items.length+' creators · '+posts(p)+' posts',h)
+  add('p','Reference '+p.plan_hash+' · '+p.rules+' · '+(approved.has(p.version)?'Approved locally':'Review copy'),body)
+  add('h2','Campaign brief',body)
+  for(const [name,value] of [['Goal',b.goal],['Topics',b.topics],['Avoid',b.avoid],['Exclude',b.excluded_creators],['Required',p.forced],['Unsupported',b.unsupported]]){
+    if(value?.length)add('div',name+' · '+(Array.isArray(value)?value.join(', '):value),body)
+  }
+  add('h2','Creator allocation',body)
+  table(['Creator','Posts','Spend','Lower','Expected','Upper','Brief fit','Distrust'],p.items.map(([id,n,c,v,f,l,u])=>[id,n,money(costOf([id,n,c])),fmt(l),fmt(v),fmt(u),f,percent(p.intelligence[id].distrust)]),'',body)
+  add('p',p.estimate_method,body)
+  add('p','Exploratory 80% range · '+fmt(q.p10)+' – '+fmt(q.p90)+' views · '+percent(q.downside)+' below forecast · '+number(q.shortfall)+' worst-decile shortfall. '+q.label,body,'note')
+  add('h2','Disagreement ledger',body)
+  if(!p.ledger.length)add('p','No conflicts triggered.',body)
+  for(const r of ledgerByImpact(p)){
+    const part=add('section','',body)
+    add('b',r.creator_id+' · '+ruling[r.action]+' · '+r.before+' → '+r.after+' posts · '+source(r),part)
+    if(r.recorded)add('div','Recorded · '+ms([r.recorded])+' · '+usd(r.recorded.original_usd),part)
+    add('p',prose(r),part)
+    add('div',r.cited_fact_ids.map(k=>'{{'+k+'}} '+evidenceNames[k]+' '+r.facts[k]).join('  ·  '),part)
+    add('p','Reassigned by ruling · '+money(r.reallocated)+'  '+Object.entries(r.counter_delta).map(([k,v])=>k+' '+delta(-v,money)).join('  ·  '),part)
+    add('div','Without ruling · '+number(r.alternative.expected)+' expected views · '+percent(r.alternative.exposure)+' risk exposure',part)
+  }
+  if(cursor>0){
+    const prior=ledgerByImpact(timeline[0]).filter(r=>r.reallocated&&!p.ledger.some(x=>x.creator_id===r.creator_id))
+    if(prior.length)add('h2','Baseline decisions absent from this revision',body)
+    for(const r of prior){
+      const part=add('section','',body)
+      add('b',r.creator_id+' · '+ruling[r.action]+' · '+source(r),part)
+      add('p',prose(r),part)
+      add('p','Baseline reassignment · '+money(r.reallocated),part)
+    }
+  }
+  add('h2','Scenario history',body)
+  historyRows(body)
+  add('h2','LLM usage · '+usd(p.llm_cost_usd)+' incremental · '+ms(p.calls),body)
+  if(recordings(p).length)add('p',providerNote(p),body)
+  if(p.calls.length)table(['Task','Model','Mode','Input','Output','Latency','Cost'],p.calls.map(c=>[c.task,c.model,c.mode,c.input_tokens??'—',c.output_tokens??'—',ms([c]),usd(c.incremental_usd)]),'',body)
+  add('p',p.note+' '+q.assumption,body,'note')
+  const url=URL.createObjectURL(new Blob(['<!doctype html>',doc.documentElement.outerHTML],{type:'text/html;charset=utf-8'}))
+  const a=document.createElement('a')
+  a.href=url
+  a.download='executive-'+p.date+'-'+p.plan_hash+'.html'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(url),30000)
+}
+const approved=new Set()
 let receiptUrl
 function approve(p){
   const grid=add('div','',root,'grid receipt')
@@ -876,6 +1349,7 @@ function approve(p){
   add('p',p.range.label,actions,'notice')
   const download=button('Approve and download JSON',()=>run('Preparing receipt…',async()=>{
     const receipt=await api({op:'approve',version:p.version})
+    approved.add(p.version)
     if(receiptUrl)URL.revokeObjectURL(receiptUrl)
     receiptUrl=URL.createObjectURL(new Blob([JSON.stringify({...receipt,historyLog},null,2)],{type:'application/json'}))
     const a=add('a','Download approved JSON again',actions,'btn primary')
@@ -886,7 +1360,24 @@ function approve(p){
     a.click()
   }),actions)
   icon(download,'download')
-  const {box,head:usage}=section(root,'LLM usage',p.calls.length+' calls · Dashes indicate unreported tokens.')
+  const printable=button('Download printable executive report (.html)',()=>downloadReport(p),actions,'')
+  printable.id='printable'
+  icon(printable,'download')
+  add('small','Open the standalone report offline or print to PDF. Approval applies to this version only.',add('div','',actions,'stamp'))
+  const recorded=recordings(p)
+  if(recorded.length){
+    const panel=section(root,'Gemini decision receipts','Historical provider charges. Replaying these decisions costs nothing extra.')
+    add('span',providerNote(p),panel.head,'pill good archive')
+    table(['Creator','Model','Ruling','Source','Provider latency','Original USD'],recorded.map(r=>[
+      r.creator_id,r.calls.find(e=>e.mode==='cache')?.model||source(r).split(' · ').at(-1),
+      add('span',ruling[r.action],frag(),'pill '+tone[r.action]),'Receipt replay',ms([r.recorded]),usd(r.recorded.original_usd)
+    ]),'usageTable',panel.box)
+  }
+  if(!p.calls.length){
+    add('p','No new calls for this restored version. Incremental cost '+usd(p.llm_cost_usd)+'.',root,'caption helper')
+    return
+  }
+  const {box,head:usage}=section(root,'LLM usage',p.calls.length+' calls · '+ms(p.calls)+' total call time · Dashes indicate unreported tokens.')
   add('span',usd(p.llm_cost_usd)+' total',usage,'pill good num')
   const token=v=>v==null?'—':fmt(v)
   table(['Task','Model','Mode','Input tokens','Output tokens','Latency','Cost (USD)'],p.calls.map(e=>[
@@ -927,7 +1418,7 @@ el('briefForm').onsubmit=e=>{
     show(1)
   })
 }
-el('actions').onsubmit=e=>{e.preventDefault();ask(el('change').value)}
+el('actions').onsubmit=e=>{e.preventDefault();ask(el('change').value,document.body.dataset.page==='4')}
 run('Loading reviewed dates…',async()=>{
   const init=await api({op:'start'})
   el('note').textContent=init.note

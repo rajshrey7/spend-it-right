@@ -20,6 +20,47 @@ pending={}
 mutex=Lock()
 
 
+def workspace(p):
+    """Project only selected development evidence and existing solver alternatives."""
+    ds = p['date']
+    pool, details = pools[ds], snapshots()[ds]['details']
+    evidence = Path('snapshot/agent_signals.json')
+    if not evidence.exists():
+        evidence = Path('work/agent_signals.json')
+    signals = json.loads(evidence.read_bytes()).get(ds, {}) if evidence.exists() else {}
+    keywords = [(word, pattern([word])) for word in p['brief']['topics']]
+    p['intelligence'] = {}
+    for ch, *_ in p['items']:
+        row, history = pool[ch], details[ch]
+        # Slot totals include publication probability. The conditional median
+        # comes directly from the frozen log-scale location, never the mean.
+        first = history['prob'][0]
+        p['intelligence'][ch] = dict(
+            probability=history['prob'], usual=history['usual'],
+            q10=row['low'][0]/first if first else None,
+            q50=max(0., history['location']-1),
+            q90=row['upper'][0]/first if first else None,
+            trend=row['trend'], distrust=row['distrust'],
+            signal=signals.get(ch, 'Signal unavailable'),
+            matches=[word for word, rx in keywords if any(rx.search(t) for t in row['texts'])])
+    archive = Path('src/llm/reviewed_gemini.jsonl')
+    receipts = {row['receipt']['key']: row['receipt'] for row in
+                map(json.loads, archive.read_bytes().splitlines())} if archive.exists() else {}
+    for decision in p['ledger']:
+        # Keep the original provider latency distinct from this replay's cost.
+        for call in decision['calls']:
+            if call['mode'] == 'cache' and not call['error'] and call['key'] in receipts:
+                decision['recorded'] = receipts[call['key']]
+        # 'without' already holds the exact one-ruling relaxation. Keep every
+        # other ruling fixed and use cumulative forecasts for its slot counts.
+        order = decision['without']
+        spend = {k: pool[k]['person'][1]*n for k, n in order.items()}
+        decision['alternative'] = dict(
+            spent=sum(spend.values()),
+            expected=sum(pool[k]['expected'][n-1] for k, n in order.items()),
+            exposure=sum(v*pool[k]['distrust'] for k, v in spend.items())/sum(spend.values()))
+
+
 def remember(store,key,value):
     # Limit the lifetime of abandoned previews and old receipts on a shared host.
     with mutex:
@@ -51,6 +92,7 @@ def handle(data,offline=False,*,recording=False):
         state.pop('rules')
         # Undo reruns the exact solver with the recorded decisions for that version.
         replay=state.pop('replay',None)
+        provenance=state.pop('provenance',None)
         if replay is not None:
             from app.scenarios import Replay
             a=Replay(replay)
@@ -60,13 +102,22 @@ def handle(data,offline=False,*,recording=False):
             # Edit preview and confirmation share the five-second service target.
             a=Adapter(offline=offline,budget_seconds=1.25)
         p=plan(**state,adapter=a)
+        workspace(p)
+        if provenance:
+            for row, prior in zip(p['ledger'], provenance):
+                if row['creator_id']==prior['creator_id'] and row['facts']==prior['facts']:
+                    row['evidence_source']='Restored · '+prior.get('evidence_source','Reviewed decision').removeprefix('Restored · ')
+                    if 'recorded' in prior:
+                        row['recorded']=prior['recorded']
         p['metrics']=metrics(p)
         p['calls']=[]
         update_cost(p,check_calls+a.events)
         # A receipt handle must be unguessable even for identical briefs.
         p['plan_hash']=p['version']
         p['version']=token_urlsafe(24)
-        p['trail']=trail+[dict(label=description,inputs=state,order={r[0]:r[1] for r in p['items']},
+        evidence=[{k:r[k] for k in ('creator_id','facts','evidence_source','recorded') if k in r}
+                  for r in p['ledger']]
+        p['trail']=trail+[dict(label=description,inputs=state,order={r[0]:r[1] for r in p['items']},evidence=evidence,
                               spend=p['spent'],expected=p['expected'],hash=p['plan_hash'],cost=p['llm_cost_usd'],decisions=[{k:r[k] for k in
                               ('creator_id','action','cited_fact_ids','reason')} for r in p['ledger']])]
         remember(versions,p['version'],p)
@@ -80,6 +131,7 @@ def handle(data,offline=False,*,recording=False):
             ref=p['trail'][index]
             state=deepcopy(ref['inputs'])
             state['replay']=ref['decisions']
+            state['provenance']=ref['evidence']
             state['trail']=deepcopy(p['trail'][:index])
             state['description']=ref['label']
             state['rules']=p['rules']

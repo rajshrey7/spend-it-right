@@ -7,6 +7,7 @@ from pathlib import Path
 from src.planner.integrity import load_snapshot, verify
 
 FILES = (
+    'app/runtime.py', 'src/llm/conversation.py',
     'app/__init__.py', 'app/app.py', 'app/index.html',
     'src/__init__.py', 'src/llm/__init__.py', 'src/llm/adapter.py', 'src/llm/reviewed_gemini.jsonl',
     'src/llm/language.py', 'src/llm/semantic.py', 'app/scenarios.py', 'src/llm/cache.json', 'src/planner/__init__.py',
@@ -17,7 +18,7 @@ FILES = (
 )
 
 
-def build():
+def build(reviewer=False):
     lock = json.loads(Path('config/development.lock.json').read_bytes())['public']
     destination = Path(tempfile.mkdtemp(prefix='studio-', dir='work'))
     for name in FILES:
@@ -31,6 +32,10 @@ def build():
         (destination/"snapshot").mkdir(exist_ok=True)
         shutil.copyfile(evidence,destination/"snapshot"/evidence.name)
     shutil.copyfile('app/Dockerfile', destination / 'Dockerfile')
+    if reviewer:
+        shutil.copyfile('app/reviewer.py',destination/'app/reviewer.py')
+        docker=destination/'Dockerfile'
+        docker.write_bytes(docker.read_bytes().replace(b'"app.app"', b'"app.reviewer"'))
     pin = next(line for line in Path('requirements.txt').read_text().splitlines()
                if line.startswith('numpy=='))
     (destination / 'requirements.txt').write_text(pin+'\n')
@@ -45,6 +50,9 @@ def build():
 
 
 if __name__=='__main__':
-    folder = build()
+    import argparse
+    cli=argparse.ArgumentParser()
+    cli.add_argument('--reviewer',action='store_true')
+    folder = build(cli.parse_args().reviewer)
     print(folder.resolve())
     print(shutil.make_archive(str(folder), 'zip', folder))

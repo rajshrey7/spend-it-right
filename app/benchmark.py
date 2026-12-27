@@ -14,6 +14,8 @@ def run():
     def post(**obj):
         req=Request('http://127.0.0.1:'+str(server.server_port)+'/api',json.dumps(obj).encode(),{'Content-Type':'application/json','Host':'127.0.0.1:8077'})
         with urlopen(req) as resp:return json.load(resp)
+    import app.app as app
+    original=app.handle
     results={}
     for mode in ('cache','offline'):
         runs=[]
@@ -37,9 +39,8 @@ def run():
             result[op]=dict(median=np.median(times),p95=np.quantile(times,.95),maximum=max(times),breaches=sum(t>=limit for t in times))
         print(mode,result,flush=True)
         results[mode]=dict(summary=result,samples=runs)
-        from app.app import handle as original
-        import app.app as app
         app.handle=lambda data:original(data,offline=True)
+    app.handle=original
     server.shutdown();server.server_close()
     dump('latency.json',results)
 if __name__=='__main__':run()

@@ -52,7 +52,12 @@ def solve(pool,budget,limits,forced):
 def concern(r):
     return r['distrust']>=.9 or .40<=r['fit']<=.45 or .07<=r['avoid']<=.10
 
-def plan(ds,brief,adapter,limits=None,forced=(),enabled=True,source=None,diagnostics=True,trend_enabled=True,audit_enabled=True,risk=.10):
+def plan(ds,brief,adapter,limits=None,forced=(),enabled=True,source=None,diagnostics=True,trend_enabled=True,audit_enabled=True,risk=.10,runtime=None):
+    solver=solve if runtime is None else runtime.solve_cached
+    if runtime:
+        require(source is None)
+        fits=runtime.shares(ds,tuple(brief['topics']))
+        avoids=runtime.shares(ds,tuple(brief['avoid']))
     context=pools[ds] if source is None else source
     require(risk in (.10,.25,.50))
     if risk!=.10:
@@ -67,8 +72,8 @@ def plan(ds,brief,adapter,limits=None,forced=(),enabled=True,source=None,diagnos
     pool={}; reasons={}
     for ch,r in context.items():
         texts=r['texts']
-        fit=sum(bool(match.search(t)) for t in texts)/len(texts)
-        avoid=sum(bool(block and block.search(t)) for t in texts)/len(texts)
+        fit=fits[ch] if runtime else sum(bool(match.search(t)) for t in texts)/len(texts)
+        avoid=avoids[ch] if runtime else sum(bool(block and block.search(t)) for t in texts)/len(texts)
         if ch in brief['excluded_creators']:reasons[ch]='Excluded by brief'
         elif fit<.4:reasons[ch]='Below relevance floor'
         elif avoid>.1:reasons[ch]='Above avoidance ceiling'
@@ -77,7 +82,7 @@ def plan(ds,brief,adapter,limits=None,forced=(),enabled=True,source=None,diagnos
     if len(pool)<limits['min_creators']:raise ValueError('Too few eligible creators for the minimum creator count')
     if not set(forced)<=pool.keys():raise ValueError('Required creator fails eligibility or price limits')
     def allocate():
-        try:return solve(pool,budget,limits,forced)
+        try:return solver(pool,budget,limits,forced)
         except ValueError:raise ValueError('Infeasible budget, required creators or campaign limits')
     before=allocate()
     ledger=[]
@@ -89,7 +94,7 @@ def plan(ds,brief,adapter,limits=None,forced=(),enabled=True,source=None,diagnos
         evidence=Path('snapshot/agent_signals.json') if Path('snapshot/agent_signals.json').exists() else Path('work/agent_signals.json')
         signals={}
         if diagnostics and source is None and evidence.exists():
-            signals=json.loads(evidence.read_bytes()).get(ds,{})
+            signals=(runtime.signals() if runtime else json.loads(evidence.read_bytes())).get(ds,{})
         reviewed=dict(pool)
         for ch,r in list(pool.items()):
             if not audit_enabled:r['distrust']=0.
@@ -136,7 +141,7 @@ def plan(ds,brief,adapter,limits=None,forced=(),enabled=True,source=None,diagnos
             key=rec['creator_id']
             relaxed=dict(pool)
             relaxed[key]=dict(reviewed[key],scores=reviewed[key]['uncapped'])
-            alt=solve(relaxed,budget,limits,forced) if rec['action']!='keep' else after
+            alt=solver(relaxed,budget,limits,forced) if rec['action']!='keep' else after
             rec['without']={k:v for k,v in alt.items() if v}
             rec['reallocated']=sum(max(0,cost(k)*(alt[k]-after[k])) for k in alt)
             rec['counter_delta']={k:cost(k)*(alt[k]-after[k]) for k in sorted(set(alt)|set(after)) if alt[k]!=after[k]}
@@ -144,7 +149,8 @@ def plan(ds,brief,adapter,limits=None,forced=(),enabled=True,source=None,diagnos
         result['creator_estimates']={ch:dict(expected_views=v,lower_views=l,upper_views=u)
                                      for ch,n,c,v,f,l,u in items}
         result['estimate_method']='Publication-weighted q10 and q90 scenarios. The mean can exceed q90. No coverage guarantee.'
-        result['flips']=flips(pool,after,budget,limits,forced,history,params['large'],ledger,solve,risk)
+        compute_flips=runtime.flips_cached if runtime else flips
+        result['flips']=compute_flips(pool,after,budget,limits,forced,history,params['large'],ledger,solve,risk)
     result['version']=hashlib.sha256(json.dumps(result,sort_keys=True).encode()).hexdigest()[:16]
     return result
 

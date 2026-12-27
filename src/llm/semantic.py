@@ -36,6 +36,12 @@ not proof of misconduct. Explain the tradeoff. Cite Intel, Trend and Audit facts
 when available. Check exact equality of both sets before returning.
 """
 
+from functools import lru_cache
+
+@lru_cache(maxsize=2)
+def reviewed(path):
+    return tuple(path.read_bytes().splitlines())
+
 def resolve(adapter,facts,validate,safe):
     payload=dict(agents={k:v for k,v in FIELDS.items() if v in facts},facts=facts)
     key,prompt=request_key('resolver',payload,PROMPT)
@@ -46,12 +52,15 @@ def resolve(adapter,facts,validate,safe):
         repair_key,repair_prompt=request_key('resolver',dict(payload,repair=hint),PROMPT)
         variants[repair_prompt]=repair_key
     replayed=False
-    if not adapter.live and not getattr(adapter,'offline',False):
+    if (not adapter.live or getattr(adapter,'spend',None)) and not getattr(adapter,'offline',False):
         # Prefer the reviewed, reproducible set over a local append-only archive.
         for path in (Path('src/llm/reviewed_gemini.jsonl'),Path('work/gemini_resolver.jsonl')):
             if not path.exists():
                 continue
-            for line in reversed(path.read_bytes().splitlines()):
+            if getattr(adapter,'spend',None) and path.name!='reviewed_gemini.jsonl':
+                continue
+            lines=reviewed(path) if path.name=='reviewed_gemini.jsonl' else path.read_bytes().splitlines()
+            for line in reversed(lines):
                 try:
                     row=json.loads(line)
                     if row['prompt'] in variants and row['model']==config['model'] and row['receipt']['mode']=='live':
@@ -64,7 +73,7 @@ def resolve(adapter,facts,validate,safe):
                     continue
             if replayed:
                 break
-        if key not in adapter.cache and 'f12' in facts:
+        if not adapter.live and key not in adapter.cache and 'f12' in facts:
             legacy={k:v for k,v in facts.items() if k in ('f1','f2','f3','f4','f5','f6')}
             fixture,_=request_key('resolver',legacy,RULE)
             if fixture in adapter.cache:
@@ -76,7 +85,10 @@ def resolve(adapter,facts,validate,safe):
         if not cites.intersection(('f8','f9','f10','f11')) or not cites.intersection(('f6','f7')) or not cites.intersection(('f2','f12')):
             raise ResolverError('missing_agent_citations')
         return result
+    live=adapter.live
     decision=adapter.ask('resolver',payload,PROMPT,checked,safe)
+    if live and not adapter.live and decision.get('fallback'):
+        return resolve(adapter,facts,validate,safe)
     if decision.get('fallback'):
         return dict(decision,evidence_source='Safe fallback')
     return dict(decision,evidence_source='Gemini receipt replay · '+config['model'] if replayed else 'Semantic resolver')

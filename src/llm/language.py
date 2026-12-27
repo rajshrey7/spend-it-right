@@ -92,7 +92,9 @@ def edit(text,adapter):
     s=text.strip().lower()
     def offline():
         found=re.search(r'\bc\d{4}\b',s)
-        if s.startswith('why'):return dict(intent='why_not' if s.startswith(('why not','why_not')) else 'why',value=found[0].upper() if found else '')
+        if re.search(r"\bwhy\b|missed the cut|wasn.t selected|^why_not",s):
+            rejected=re.search(r"\bnot\b|wasn.t|didn.t|missed|rejected|why_not",s)
+            return dict(intent='why_not' if rejected else 'why',value=found[0].upper() if found else '')
         if s.startswith(('exclude','include','remove','add')):
             require(found and len(re.findall(r'\bc\d{4}\b',s))==1)
             return dict(intent='exclude' if s.startswith(('exclude','remove')) else 'include',value=found[0].upper())

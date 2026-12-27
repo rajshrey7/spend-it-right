@@ -8,6 +8,10 @@ from threading import Lock
 from copy import deepcopy
 
 from decimal import Decimal
+from src.llm.adapter import Spend
+from src.llm.conversation import answer as respond, confirm_changes
+from app import runtime
+budgets={}
 from app.scenarios import changes,apply_change,metrics
 
 def update_cost(p,events):
@@ -24,10 +28,7 @@ def workspace(p):
     """Project only selected development evidence and existing solver alternatives."""
     ds = p['date']
     pool, details = pools[ds], snapshots()[ds]['details']
-    evidence = Path('snapshot/agent_signals.json')
-    if not evidence.exists():
-        evidence = Path('work/agent_signals.json')
-    signals = json.loads(evidence.read_bytes()).get(ds, {}) if evidence.exists() else {}
+    signals = runtime.signals().get(ds,{})
     keywords = [(word, pattern([word])) for word in p['brief']['topics']]
     p['intelligence'] = {}
     for ch, *_ in p['items']:
@@ -43,9 +44,7 @@ def workspace(p):
             trend=row['trend'], distrust=row['distrust'],
             signal=signals.get(ch, 'Signal unavailable'),
             matches=[word for word, rx in keywords if any(rx.search(t) for t in row['texts'])])
-    archive = Path('src/llm/reviewed_gemini.jsonl')
-    receipts = {row['receipt']['key']: row['receipt'] for row in
-                map(json.loads, archive.read_bytes().splitlines())} if archive.exists() else {}
+    receipts = runtime.receipts()
     for decision in p['ledger']:
         # Keep the original provider latency distinct from this replay's cost.
         for call in decision['calls']:
@@ -61,11 +60,14 @@ def workspace(p):
             exposure=sum(v*pool[k]['distrust'] for k, v in spend.items())/sum(spend.values()))
 
 
-def remember(store,key,value):
+def remember(store,key,value,spend=None):
     # Limit the lifetime of abandoned previews and old receipts on a shared host.
     with mutex:
         if len(store)>=256:
-            store.pop(next(iter(store)))
+            old=next(iter(store))
+            store.pop(old)
+            if store is versions:budgets.pop(old,None)
+        if store is versions:budgets[key]=spend
         store[key]=value
 
 
@@ -81,14 +83,16 @@ def same_origin(host,origin):
 def handle(data,offline=False,*,recording=False):
     op=data['op']
     # Reserve time for the exact solver. Only the CLI opts into collection.
-    a=Adapter(offline=offline,recording=recording,budget_seconds=.6 if op=='edit' else 4)
+    a=Adapter(offline=offline,recording=recording,budget_seconds=1.9 if op=='edit' else 2.5)
     if op=='start':return dict(note=NOTE,dates=list(pools))
     if op=='brief':
+        spend=None if recording else Spend(os.getenv('LLM_PLAN_USD','0.01'))
+        a.spend=spend
         state=dict(ds=data['date'],brief=parse(data['text'],a),limits=LIMITS.copy(),forced=[])
         require(state['ds'] in pools)
         change=state['brief']
     elif op=='solve':
-        with mutex:state,check_calls=pending.pop(data['ticket'])
+        with mutex:state,check_calls,spend=pending.pop(data['ticket'])
         state.pop('rules')
         # Undo reruns the exact solver with the recorded decisions for that version.
         replay=state.pop('replay',None)
@@ -100,8 +104,9 @@ def handle(data,offline=False,*,recording=False):
         description=state.pop('description','Original brief')
         if trail and replay is None:
             # Edit preview and confirmation share the five-second service target.
-            a=Adapter(offline=offline,budget_seconds=1.25)
-        p=plan(**state,adapter=a)
+            a=Adapter(offline=offline,budget_seconds=.8)
+        if replay is None and not recording:a.spend=spend
+        p=plan(**state,adapter=a,runtime=runtime)
         workspace(p)
         if provenance:
             for row, prior in zip(p['ledger'], provenance):
@@ -120,10 +125,12 @@ def handle(data,offline=False,*,recording=False):
         p['trail']=trail+[dict(label=description,inputs=state,order={r[0]:r[1] for r in p['items']},evidence=evidence,
                               spend=p['spent'],expected=p['expected'],hash=p['plan_hash'],cost=p['llm_cost_usd'],decisions=[{k:r[k] for k in
                               ('creator_id','action','cited_fact_ids','reason')} for r in p['ledger']])]
-        remember(versions,p['version'],p)
+        remember(versions,p['version'],p,spend)
         return p
     else:
-        p=versions[data['version']]
+        with mutex:
+            p=versions[data['version']]
+            spend=a.spend=budgets[data['version']]
         if op=='approve':return dict(**p,approved=True)
         if op=='restore':
             index=data['index']
@@ -136,10 +143,19 @@ def handle(data,offline=False,*,recording=False):
             state['description']=ref['label']
             state['rules']=p['rules']
             ticket=token_urlsafe(16)
-            remember(pending,ticket,(state,[]))
+            remember(pending,ticket,(state,[],spend))
             return dict(ticket=ticket)
         require(op=='edit')
         batch=changes(data['text'],p,pools[p['date']])
+        if batch:
+            batch=confirm_changes(data['text'],batch,a)
+        else:
+            reply=respond(data['text'],p,a)
+            if reply:
+                with mutex:
+                    update_cost(p,a.events)
+                    p.setdefault('questions',[]).append(reply)
+                    return dict(**reply,calls=a.events,llm_cost_usd=p['llm_cost_usd'])
         change=dict(intent='compound',value=batch) if batch else edit(data['text'],a)
         key,val=change['intent'],change['value']
         if key.startswith('why'):
@@ -153,7 +169,7 @@ def handle(data,offline=False,*,recording=False):
         for entry in batch or [change]:
             apply_change(state,entry,pools[p['date']])
     ticket=token_urlsafe(16)
-    remember(pending,ticket,(state,a.events))
+    remember(pending,ticket,(state,a.events,spend))
     l=state['limits']
     state['rules']='outside default rules' if l['share']>35 or l['max_large']>2 or l['min_creators']<4 or l['max_posts']>3 else 'default rules'
     return dict(ticket=ticket,preview=change,inputs={k:v for k,v in state.items() if k!='trail'},calls=a.events)

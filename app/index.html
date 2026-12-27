@@ -790,6 +790,13 @@ function show(i){
 }
 function check(){
   const {brief:b,limits:l,forced}=draft.inputs
+  const review=draft.topic_review
+  if(review?.added.length){
+    add('p',`Expanded topics because only ${review.before} creators qualified. Added ${review.added.join(', ')}. Now ${review.after} qualify before agent review. Check these terms before solving.`,root,'notice')
+  }
+  if(review && review.after<l.min_creators){
+    add('p',`Only ${review.after} creators qualify. The plan requires at least ${l.min_creators}. Revise the brief before solving.`,root,'notice')
+  }
   const grid=add('div','',root,'grid')
   const fields=(heading,items)=>{
     const panel=add('div','',grid,'panel')

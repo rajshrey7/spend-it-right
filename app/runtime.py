@@ -5,8 +5,10 @@ from functools import lru_cache
 from pathlib import Path
 from threading import Lock
 import json
+import re
 
 from src.planner.plan import pools, pattern, solve, flips
+from src.llm.language import catalog
 from src.llm.semantic import reviewed
 
 
@@ -29,6 +31,43 @@ def shares(ds, terms):
     rx = pattern(list(terms)) if terms else None
     return {ch: sum(bool(rx.search(t)) for t in r['texts']) / len(r['texts']) if rx else 0.
             for ch, r in pools[ds].items()}
+
+
+def review_topics(state, text):
+    """Count eligibility before resolver rulings, using the same gates as plan()."""
+    ds, brief, limits = state['ds'], state['brief'], state['limits']
+    topics = brief['topics']
+    if not topics:
+        return None
+    avoid = shares(ds, tuple(brief['avoid']))
+    allowed = [ch for ch, r in pools[ds].items()
+               if ch not in brief['excluded_creators'] and avoid[ch] <= .1
+               and r['person'][1]*100 <= limits['share']*brief['budget_inr']]
+
+    def count(words):
+        fit = shares(ds, tuple(words))
+        return sum(fit[ch] >= .4 for ch in allowed)
+
+    before = count(topics)
+    review = dict(before=before, after=before, added=[])
+    if before >= limits['min_creators'] or re.search(r'\b(only|strictly|exclusively|exactly)\b', text, re.I):
+        return review
+    # Base the category on the user's positive request, never on invented model terms.
+    request = re.split(r'\b(avoid|without|exclude)\b', text, flags=re.I)[0]
+    if re.search(r'\b(gaming|gameplay|esports|headsets?)\b', request, re.I):
+        parents = catalog['headset']['topic']
+    elif re.search(r'\b(tech|technology|laptops?|smartphones?|pc build|electronics)\b', request, re.I):
+        parents = ['tech','technology','review','unboxing','pc build']
+    else:
+        return review
+    existing = {term.casefold() for term in topics + brief['avoid']}
+    added = [term for term in parents if term.casefold() not in existing]
+    if added:
+        after = count(topics + added)
+        if after > before:
+            brief['topics'] = topics + added
+            review.update(after=after, added=added)
+    return review
 
 
 def signature(pool, budget, limits, forced):

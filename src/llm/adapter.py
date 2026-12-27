@@ -7,6 +7,8 @@ from functools import lru_cache
 from concurrent.futures import ThreadPoolExecutor
 
 config=json.loads(Path('config/llm.yaml').read_text())
+# Interactive deadlines only. Keep the recorder, smoke and evaluation budgets separate.
+INTERACTIVE_SECONDS={'brief':6.5,'edit':4.5,'compound':4.5,'question':4.5,'why':4.5}
 cache_path=Path('src/llm/cache.json')
 lock=Lock()
 workers=ThreadPoolExecutor(max_workers=4)
@@ -117,7 +119,15 @@ class Adapter:
             start=time.monotonic()
             source='offline'; usage={}; error=None
             try:
-                timeout=min(config['timeout_seconds'],self.deadline-start)
+                ceiling=INTERACTIVE_SECONDS.get(task,config['timeout_seconds']) if self.spend is not None else config['timeout_seconds']
+                timeout=min(ceiling,self.deadline-start)
+                if task=='brief' and key not in self.cache and (not self.live or self.spend is not None):
+                    from src.llm.language import PREVIOUS_BRIEF, OLD_BRIEF
+                    for previous in (PREVIOUS_BRIEF, OLD_BRIEF):
+                        prior,_=request_key(task,payload,previous)
+                        if prior in self.cache:
+                            key=prior
+                            break
                 cached=self.spend is not None and key in self.cache
                 if self.live and not cached and self.spend is not None:
                     # Reserve conservatively at one token per UTF-8 byte including schema,
@@ -129,7 +139,7 @@ class Adapter:
                         error='deadline' if timeout<.15 else 'spend_cap'
                 if self.live and not cached and (collect or start<self.deadline) and os.environ.get('GEMINI_API_KEY'):
                     source='live'
-                    timeout=12 if collect else min(config['timeout_seconds'],self.deadline-start)
+                    timeout=12 if collect else min(ceiling,self.deadline-start)
                     if self.spend is None:
                         raw,usage=self.provider(prompt,timeout)
                     else:
@@ -140,14 +150,6 @@ class Adapter:
                         finally:
                             future.cancel()
                             self.spend.settle(reserve,charge(usage))
-                elif not self.live and task=='brief' and key not in self.cache:
-                    # Reuse only exact historical inputs. Validate again with the current schema.
-                    from src.llm.language import OLD_BRIEF
-                    key,_=request_key(task,payload,OLD_BRIEF)
-                    if key not in self.cache:break
-                    source='cache'
-                    raw=self.cache[key]['response']
-                    usage=self.cache[key].get('usage',{})
                 elif cached or (not self.live and key in self.cache):
                     source='cache'
                     entry=self.cache[key]

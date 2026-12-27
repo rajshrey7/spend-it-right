@@ -13,6 +13,10 @@ BRIEF_SCHEMA={'type':'OBJECT','required':['budget_inr','topics'],
                   'budget_inr':{'type':'INTEGER'},
                   **{k:{'type':'ARRAY','items':{'type':'STRING'}} for k in ARRAYS}}}
 BRIEF=OLD_BRIEF+' Default goal to "views" when absent or for reach/awareness. Return unmentioned arrays as [], brand as an empty string. Extract nonempty topics. Convert lakh to 100000 INR. Return only JSON.'
+PREVIOUS_BRIEF=BRIEF
+BRIEF+=(' Keep specific product terms. Unless explicitly restricted, also include relevant parent keywords'
+        ' for gaming (gaming, gameplay, esports, review, unboxing) or consumer tech (tech, technology,'
+        ' review, unboxing, pc build). Never broaden unrelated categories or turn exclusions into topics.')
 
 class BriefError(ValueError):
     def __init__(self,field):

@@ -8,7 +8,7 @@ from threading import Lock
 from copy import deepcopy
 
 from decimal import Decimal
-from src.llm.adapter import Spend
+from src.llm.adapter import Spend, INTERACTIVE_SECONDS
 from src.llm.conversation import answer as respond, confirm_changes
 from app import runtime
 budgets={}
@@ -83,16 +83,19 @@ def same_origin(host,origin):
 def handle(data,offline=False,*,recording=False):
     op=data['op']
     # Reserve time for the exact solver. Only the CLI opts into collection.
-    a=Adapter(offline=offline,recording=recording,budget_seconds=1.9 if op=='edit' else 2.5)
+    started=time.monotonic()
+    a=Adapter(offline=offline,recording=recording,budget_seconds=INTERACTIVE_SECONDS.get(op,2.5))
+    topic_review=None
     if op=='start':return dict(note=NOTE,dates=list(pools))
     if op=='brief':
         spend=None if recording else Spend(os.getenv('LLM_PLAN_USD','0.01'))
         a.spend=spend
         state=dict(ds=data['date'],brief=parse(data['text'],a),limits=LIMITS.copy(),forced=[])
         require(state['ds'] in pools)
+        topic_review=runtime.review_topics(state,data['text'])
         change=state['brief']
     elif op=='solve':
-        with mutex:state,check_calls,spend=pending.pop(data['ticket'])
+        with mutex:state,check_calls,spend,preview_seconds=pending.pop(data['ticket'])
         state.pop('rules')
         # Undo reruns the exact solver with the recorded decisions for that version.
         replay=state.pop('replay',None)
@@ -102,9 +105,10 @@ def handle(data,offline=False,*,recording=False):
             a=Replay(replay)
         trail=state.pop('trail',[])
         description=state.pop('description','Original brief')
-        if trail and replay is None:
-            # Edit preview and confirmation share the five-second service target.
-            a=Adapter(offline=offline,budget_seconds=.8)
+        if replay is None and not recording:
+            # Subtract preview work, never the time the user spends reviewing it.
+            remaining=(5 if trail else 10)-preview_seconds
+            a.deadline=started+max(0,min(.8 if trail else 2.5,remaining-(.5 if trail else 2)))
         if replay is None and not recording:a.spend=spend
         p=plan(**state,adapter=a,runtime=runtime)
         workspace(p)
@@ -143,7 +147,7 @@ def handle(data,offline=False,*,recording=False):
             state['description']=ref['label']
             state['rules']=p['rules']
             ticket=token_urlsafe(16)
-            remember(pending,ticket,(state,[],spend))
+            remember(pending,ticket,(state,[],spend,0))
             return dict(ticket=ticket)
         require(op=='edit')
         batch=changes(data['text'],p,pools[p['date']])
@@ -169,10 +173,10 @@ def handle(data,offline=False,*,recording=False):
         for entry in batch or [change]:
             apply_change(state,entry,pools[p['date']])
     ticket=token_urlsafe(16)
-    remember(pending,ticket,(state,a.events,spend))
+    remember(pending,ticket,(state,a.events,spend,time.monotonic()-started))
     l=state['limits']
     state['rules']='outside default rules' if l['share']>35 or l['max_large']>2 or l['min_creators']<4 or l['max_posts']>3 else 'default rules'
-    return dict(ticket=ticket,preview=change,inputs={k:v for k,v in state.items() if k!='trail'},calls=a.events)
+    return dict(ticket=ticket,preview=change,topic_review=topic_review,inputs={k:v for k,v in state.items() if k!='trail'},calls=a.events)
 
 class Handler(BaseHTTPRequestHandler):
     def send(self,body,mime,status=200):

@@ -185,23 +185,73 @@ def transient(exc):
         (socket.EAI_AGAIN, errno.ENETDOWN, errno.ENETUNREACH, errno.EHOSTUNREACH, errno.ETIMEDOUT))
 
 
-def checkpoint(db, prior, build):
+def confirm_run():
+    while True:
+        answer = input('Type RUN ONCE to confirm Gemini recovery: ')
+        if answer.strip():
+            need(answer == 'RUN ONCE', 'Cancelled')
+            return
+
+
+def validate_sample(rows, locked, *, reviewed):
+    need(len(locked) == len(set(locked)) == 200 and [r['post'] for r in rows] == locked,
+         'Cached posts differ from the ordered release lock')
+    need(all(len(r['history']) == 10 and all(map(paired.integer, r['history'])) and
+             (not reviewed or paired.scrub(r['caption']) == r['caption']) for r in rows),
+         'Review mismatch')
+    need({r['creator'] for r in rows[:100]}.isdisjoint(r['creator'] for r in rows[100:]),
+         'Creator stratum overlap')
+
+
+def checkpoint(db, prior, build, locked, approve):
     db.execute('PRAGMA synchronous=FULL')
     db.execute('CREATE TABLE IF NOT EXISTS review (id INTEGER PRIMARY KEY, payload BLOB)')
     db.execute('''CREATE TABLE IF NOT EXISTS attempts (
         post TEXT, n INTEGER, prompt TEXT, started REAL, ms REAL, retry_at REAL,
         error TEXT, reply BLOB, PRIMARY KEY(post,n))''')
+    # Only pending title reviews need a second payload. Drop it atomically
+    # when saving the approved version in the original Stage 13.2 table.
+    db.execute('''CREATE TABLE IF NOT EXISTS sample_cache (
+        id INTEGER PRIMARY KEY, lock_sha256 TEXT, payload_sha256 TEXT, pending BLOB)''')
+    locked = list(locked)
+    lock_hash = checksum(encoded(locked))
+    cache = db.execute('SELECT lock_sha256,payload_sha256,pending FROM sample_cache WHERE id=1').fetchone()
     record = db.execute('SELECT payload FROM review WHERE id=1').fetchone()
-    if not record:
-        need(not prior, 'Recovery checkpoint missing')
-        payload = encoded(build())
-        with db:
-            db.execute('INSERT INTO review VALUES (1,?)', (payload,))
+    if record:
+        digest = checksum(record[0])
+        need(cache is None or cache == (lock_hash, digest, None), 'Reviewed cache mismatch')
+        need(all(e['review'] == digest for e in prior), 'Recovery sample changed')
+        rows = json.loads(record[0])
+        validate_sample(rows, locked, reviewed=True)
+        if cache is None:
+            # Older runs already persisted the reviewed rows before RUN ONCE.
+            with db:
+                db.execute('INSERT INTO sample_cache VALUES (1,?,?,NULL)', (lock_hash, digest))
+        print('Verified 200 reviewed posts. Skipping archive scan and title review.')
+        return rows, digest
+
+    need(not prior and not db.execute('SELECT 1 FROM attempts LIMIT 1').fetchone(), 'Recovery checkpoint missing')
+    if cache:
+        lock, digest, pending = cache
+        need(lock == lock_hash and pending is not None and checksum(pending) == digest, 'Pending cache mismatch')
+        rows = json.loads(pending)
+        validate_sample(rows, locked, reviewed=False)
+        print('Verified 200 reconstructed posts. Skipping archive scan. Title review required.')
     else:
-        payload = record[0]
+        rows = list(build())
+        validate_sample(rows, locked, reviewed=False)
+        pending = encoded(rows)
+        with db:
+            db.execute('INSERT INTO sample_cache VALUES (1,?,?,?)', (lock_hash, checksum(pending), pending))
+
+    rows = approve(rows)
+    validate_sample(rows, locked, reviewed=True)
+    payload = encoded(rows)
     digest = checksum(payload)
-    need(all(e['review'] == digest for e in prior), 'Recovery sample changed')
-    return json.loads(payload), digest
+    with db:
+        db.execute('INSERT INTO review VALUES (1,?)', (payload,))
+        db.execute('UPDATE sample_cache SET payload_sha256=?,pending=NULL WHERE id=1', (digest,))
+    return rows, digest
 
 
 def collect(db, rows, policy, send, expires, clock=time):
@@ -367,20 +417,15 @@ def main():
         hashes = {Path(k.replace(chr(92), '/')): v for k, v in manifest['sha256'].items()}
         verified(posts, hashes[posts])
         verified(path, approval['archive_sha256'])
-        return review(recover_inputs(path, posts, policy, cases, eligible), first, policy)
+        return recover_inputs(path, posts, policy, cases, eligible)
 
     options = {k: policy[k] for k in ('temperature', 'maxOutputTokens', 'topP')}
     options['responseSchema'] = SCHEMA
     with closing(sqlite3.connect(vault/'gemini-recovery.sqlite')) as db:
-        rows, digest = checkpoint(db, prior, build)
-        need([r['post'] for r in rows] == list(cases) and all(len(r['history']) == 10 and
-             all(map(paired.integer, r['history'])) and
-             paired.scrub(r['caption']) == r['caption'] for r in rows), 'Review mismatch')
-        need({r['creator'] for r in rows[:100]}.isdisjoint(r['creator'] for r in rows[100:]),
-             'Creator stratum overlap')
+        rows, digest = checkpoint(db, prior, build, cases, lambda rows: review(rows, first, policy))
         remaining = 200 - db.execute('SELECT count(*) FROM attempts WHERE reply IS NOT NULL').fetchone()[0]
         print(f'{remaining} replies outstanding. Up to three paid retries per post. CTRL+C cancels.')
-        need(input('Type RUN ONCE to confirm Gemini recovery: ') == 'RUN ONCE', 'Cancelled')
+        confirm_run()
         need(time.time() < expires and saved(vault)[-1] == prior, 'Approval expired or evidence changed')
         audit(vault, event='resume' if prior else 'start', review=digest, commit=gate.git('rev-parse', 'HEAD'),
               approval_sha256=checksum(ref.encode()), expires=until, outstanding=remaining, model=MODEL,

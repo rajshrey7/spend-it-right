@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from contextlib import chdir, closing
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 from urllib.error import HTTPError, URLError
 
 from eval.release import recover_gemini as r
@@ -51,6 +51,7 @@ class Recovery(unittest.TestCase):
                           date='2018-02-10', history=list(range(1, 11))) for i in range(200)]
         self.rows[0]['caption'] = 'Check HandleHere'
         self.rows[0]['history'] = list(range(2, 11)) + [22]
+        self.locked = [row['post'] for row in self.rows]
         intel = {row['post']: [[-1., .2, 1.], 100] for row in self.rows}
         intel[r.checksum(b'prior')] = [[-1., .2, 1.], 22]
         local = dict(note='Synthetic', intel=dict(seen=dict(rows=100, caption=dict(mae=[.1]), zero=dict(mae=[.2]))),
@@ -125,7 +126,7 @@ class Recovery(unittest.TestCase):
             return reply()
         self.enterContext(patch.object(adapter, 'generate_raw', side_effect=provider))
         consent = ['test', '2018-01-03T01:00:00Z', 'RECOVER GEMINI']
-        with patch('builtins.input', side_effect=consent+['Check redacted']+['']*199+['RUN ONCE']):
+        with patch('builtins.input', side_effect=consent+['Check redacted']+['']*199+['', ' \t ', 'RUN ONCE']):
             with self.assertRaisesRegex(PermissionError, 'expired'):
                 # Stop after a committed answer, before sending the next request.
                 self.clock.now += 3527
@@ -162,7 +163,7 @@ class Recovery(unittest.TestCase):
 
     def test_retry_ceiling_survives_restart(self):
         with closing(sqlite3.connect(self.dbfile)) as db:
-            r.checkpoint(db, [], lambda: self.rows)
+            r.checkpoint(db, [], lambda: self.rows, self.locked, lambda rows: rows)
             with patch.object(adapter, 'generate_raw', side_effect=TimeoutError) as send:
                 for _ in range(2):
                     with self.assertRaises((RuntimeError, PermissionError)):
@@ -175,7 +176,7 @@ class Recovery(unittest.TestCase):
 
     def test_unknown_inflight_request_blocks_replay(self):
         with closing(sqlite3.connect(self.dbfile)) as db:
-            r.checkpoint(db, [], lambda: self.rows)
+            r.checkpoint(db, [], lambda: self.rows, self.locked, lambda rows: rows)
             with patch.object(adapter, 'generate_raw', side_effect=KeyboardInterrupt) as send:
                 with self.assertRaises(KeyboardInterrupt):
                     r.collect(db, self.rows, self.policy, send, self.clock.time()+500, self.clock)
@@ -187,3 +188,62 @@ class Recovery(unittest.TestCase):
         with patch('builtins.input', return_value=''):
             with self.assertRaisesRegex(PermissionError, 'Explicit review'):
                 r.review(self.rows, dict(prompt=r.prompt(self.rows[0], self.policy)), self.policy)
+
+    def test_confirmation_only_skips_blank_lines(self):
+        with patch('builtins.input', side_effect=['', '   ', '\t', 'RUN ONCE']) as ask:
+            r.confirm_run()
+            self.assertEqual(ask.call_count, 4)
+        for wrong in ['no', 'run once', ' RUN ONCE', 'RUN ONCE ']:
+            with patch('builtins.input', side_effect=['', wrong, 'RUN ONCE']) as ask:
+                with self.assertRaisesRegex(PermissionError, 'Cancelled'):
+                    r.confirm_run()
+                self.assertEqual(ask.call_count, 2)
+        with patch('builtins.input', side_effect=[' ', KeyboardInterrupt]):
+            with self.assertRaises(KeyboardInterrupt):
+                r.confirm_run()
+
+    def test_interrupted_review_then_cancelled_confirmation_never_rescans(self):
+        build = Mock(return_value=iter(self.rows))
+        approve = Mock(side_effect=[KeyboardInterrupt, self.rows])
+        with closing(sqlite3.connect(self.dbfile)) as db:
+            with self.assertRaises(KeyboardInterrupt):
+                r.checkpoint(db, [], build, self.locked, approve)
+            self.assertEqual(db.execute('SELECT count(*) FROM review').fetchone()[0], 0)
+        with closing(sqlite3.connect(self.dbfile)) as db:
+            rows, digest = r.checkpoint(db, [], build, self.locked, approve)
+            self.assertIsNone(db.execute('SELECT pending FROM sample_cache').fetchone()[0])
+            with patch('builtins.input', return_value='cancel'), self.assertRaises(PermissionError):
+                r.confirm_run()
+        with closing(sqlite3.connect(self.dbfile)) as db:
+            self.assertEqual(r.checkpoint(db, [], build, self.locked, approve), (rows, digest))
+            self.assertEqual(db.execute('SELECT count(*) FROM attempts').fetchone()[0], 0)
+        build.assert_called_once()
+        self.assertEqual(approve.call_count, 2)
+
+    def test_legacy_review_cache_checked_before_migration(self):
+        forbidden = Mock(side_effect=AssertionError)
+        with closing(sqlite3.connect(self.dbfile)) as db:
+            db.execute('CREATE TABLE review (id INTEGER PRIMARY KEY, payload BLOB)')
+            payload = r.encoded(self.rows)
+            with db:
+                db.execute('INSERT INTO review VALUES (1,?)', (payload,))
+            with self.assertRaisesRegex(PermissionError, 'ordered release lock'):
+                r.checkpoint(db, [], forbidden, self.locked[::-1], forbidden)
+            self.assertEqual(r.checkpoint(db, [], forbidden, self.locked, forbidden),
+                             (self.rows, r.checksum(payload)))
+            with db:
+                db.execute('UPDATE review SET payload=?', (payload+b' ',))
+            with self.assertRaisesRegex(PermissionError, 'Reviewed cache mismatch'):
+                r.checkpoint(db, [], forbidden, self.locked, forbidden)
+
+    def test_pending_cache_tamper_never_reaches_review(self):
+        forbidden = Mock(side_effect=AssertionError)
+        with closing(sqlite3.connect(self.dbfile)) as db:
+            with self.assertRaises(KeyboardInterrupt):
+                r.checkpoint(db, [], lambda: self.rows, self.locked, Mock(side_effect=KeyboardInterrupt))
+            with self.assertRaisesRegex(PermissionError, 'Pending cache mismatch'):
+                r.checkpoint(db, [], forbidden, self.locked[::-1], forbidden)
+            with db:
+                db.execute('UPDATE sample_cache SET pending=?', (b'[]',))
+            with self.assertRaisesRegex(PermissionError, 'Pending cache mismatch'):
+                r.checkpoint(db, [], forbidden, self.locked, forbidden)

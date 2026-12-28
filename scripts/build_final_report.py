@@ -73,6 +73,14 @@ require(override_views == 904066 and round(exposure_pp, 4) == .3433, "Scenario m
 require(demo["limits"] == dict(max_posts=3, min_creators=4, max_large=2, share=35), "Limits changed")
 
 
+# Only the approved development receipt supplies the buyer example.
+flip = next(z for z in demo["flips"] if z["creator"] == "C0275")
+require(flip["displaced"] == {"C0906":1} and round(flip["loss"]) == 88481, "Review the forced allocation")
+require(demo["spent"] == 600000 and float(demo["llm_cost_usd"]) == 0 and len(demo["items"]) == 6, "Review the receipt")
+require(len(demo["ledger"]) == 5 and round(sum(float(z["recorded"]["original_usd"]) for z in demo["ledger"]),8) == .00246525,
+        "Check original resolver charges")
+
+
 def markdown_rows(prefix):
     return [[cell.strip() for cell in ln.strip("|").split("|")]
             for ln in summary.splitlines() if ln.startswith("| "+prefix)]
@@ -345,9 +353,9 @@ def overview():
     link(R-97,108,"Open live prototype",APP,9.4)
     tx(L,138,"Team Nirvana",10.8,"Bold",GREEN,fit=84)
     tx(L+90,138,"Shreyansh Raj (Team Leader)   ·   Ashish Kumar   ·   Sourav Poddar",10.5,"Body",INK,fit=430)
-    para(L,161,"A media buyer can turn a brief into a creator shortlist, inspect downside risk, challenge an agent’s ruling and approve a budget-constrained plan.",size=12.2,lead=17.2,limit=2)
-    note(201,78,"What held up in the final test",
-         "Caption estimates beat the usual-result baseline for both cohorts. The full plan earned more views than buying by follower count, but fewer than a simple agent-free optimizer at both budgets. Better post forecasts did not guarantee a better portfolio.")
+    para(L,161,"You have ₹10 lakh to launch a gaming headset. Which creators would you pay, and what would make you move their budget?",size=13.1,lead=17.5,limit=2)
+    note(201,78,"The simpler planner earned more views. The workspace shows what the buyer gave up.",
+         "At ₹10 lakh the full plan earned 3.08× as many views as buying by follower count. It trailed the agent-free planner by 4.06%. At ₹6 lakh the figures were 8.16× and an 8.03% deficit. Both paired gaps against the simpler planner include zero in their 95% intervals.")
     section(312,"Final scorecard","5 AUG – 29 SEP 2019   /   32,108 POSTS")
     rows=[]
     for name,k,z in [("Intel · seen","seen",seen),("Intel · unseen","unseen",unseen)]:
@@ -364,7 +372,7 @@ def overview():
     para(L,540,"Lower error is better. Planner totals sum five overlapping windows. They do not measure unique reach.",size=9.15,col=MUTED,limit=1)
     section(580,"From a brief to a decision","INTERACTIVE WORKFLOW")
     architecture(590)
-    para(L,730,"The live workspace offers Gemini review, validated replay and offline fallback. The historical comparison held the review policy fixed across methods. The optimizer chose allocations in both settings.",size=10.4,lead=14.8,limit=3)
+    para(L,730,"In the workspace, a buyer can question an exclusion, compare a one-post cap against an override and approve the spend. The final replay used a fixed review rule across variants. Live Gemini decisions belong to the separate development demonstration.",size=10.4,lead=14.8,limit=3)
     c.showPage()
 
 
@@ -381,25 +389,31 @@ def design():
         tx(x+9,206,b,11,"Bold",WHITE if i==3 else INK)
         tx(x+9,223,d,8.9,"Body",WHITE if i==3 else MUTED)
     creators=sum(intel[k]["creators"] for k in ("seen","unseen"))
-    para(L,254,f"Of 1,350 development creators, 1,108 had eligible final posts. With the unseen cohort, that gives {creators:,} scored creators. Training labels matured before model choice. No fitted correction used 29 July–4 August.",limit=3)
-    para(L,299,"We assumed a 29 September snapshot and a seven-day visibility lag. The actual crawl ran 29 October–23 November. Later follower counts informed only the rate card and most-followed comparison. Plan mode saw no future captions.",limit=3)
-    section(355,"How the agents contribute")
-    for i,(name,text) in enumerate([
-        ("Influencer Intel","Stage 9A fits 28-leaf LightGBM models at the 10th, 50th and 90th percentiles. Caption adds training-only TF-IDF, 24 SVD features and title similarity. Plan uses history only. Each mode has separate conformal calibration."),
-        ("Trend Scout","LightGBM ranks 80 topics fixed during training by expected growth. Each needs ten posts in the prior eight weeks. The resolver reviews trend evidence, but the planner never multiplies expected views by topic growth."),
-        ("Campaign Auditor","The highest percentile against clean histories sets distrust. Signals test sustained view spikes, gaps in posting history and shifts in title text. A high percentile prompts review. It is not a fraud probability."),
-        ("Exact dynamic programming","The solver weighs publication odds and expected views with a 10% downside penalty. It needs at least four creators, at most two with 1M+ followers, up to three posts each and at most 35% of budget per creator.")]):
+    para(L,254,f"Of 1,350 development creators, 1,108 had eligible posts, giving {creators:,} scored creators overall. No correction used 29 July–4 August. We assumed a 29 September snapshot and a seven-day delay for views.",limit=2)
+    para(L,295,"YouNiverse collected counts from 29 October to 23 November. Exposure times differed. The file prefix covers 16.715% of channels. Median log ratio shifted from −0.0562 in June to −0.0350 on 1–7 July.",size=10,lead=14,limit=3,col=MUTED)
+    section(347,"How the system screens creators and prices risk")
+    blocks=[
+        ("Influencer Intel","LightGBM estimates the 10th, 50th and 90th percentiles. Caption adds 24 train-only TF-IDF/SVD features and title similarity. Plan uses history only. We calibrated each mode separately."),
+        ("Trend Scout","LightGBM ranks 80 fixed topics by predicted growth. A topic needs ten posts in eight weeks. A high rank can trigger review. It never multiplies the view forecast."),
+        ("Campaign Auditor","The largest clean-reference percentile across sustained spikes, missing history and title shifts sets distrust. It measures how unusual activity looks, not the probability of fraud."),
+        ("Who can enter the plan?","At least three recent posts in 28 days. Among up to 30 prior posts, at least 40% must match the brief and at most 10% may flag unsafe topics. Follower counts inform prices and the popularity benchmark.")]
+    for i,(name,body) in enumerate(blocks):
         x=L+(i%2)*271
-        y=382+109*(i//2)
-        tx(x,y,name,11.4,"Bold",GREEN)
-        para(x,y+17,text,249,9.65,12.9,limit=6)
-    box(L,587,520,122,DEEP,6)
-    tx(L+14,607,"DEVELOPMENT REPLAY     /     10 JUN     /     ₹6 LAKH",8.5,"Bold",PALE)
-    tx(L+14,631,f"C1288   /   {distrust:.2%} distrust   →   CAP 1",15.2,"Bold",WHITE)
-    para(L+14,650,"A title shift led to a one-post cap. C1288 lost two slots (₹80,000) and C0906 lost one (₹40,000). The planner reassigned ₹1,20,000 to C0230.",491,10,13.3,WHITE,2)
-    para(L+14,683,f"Ignoring only this ruling adds {override_views:,} expected views and {exposure_pp:.4f} percentage points of spend-weighted distrust. These are simulated changes, not realized views.",490,9.7,13.2,PALE,2)
-    para(L,730,"All 5/5 recorded gemini-3.1-flash-lite rulings passed schema and citation checks. Numerical claims must reference validated facts. Invalid rulings default to a one-post cap.",size=9.9,lead=13.5,limit=2)
-    para(L,766,"Data limits   /   File prefix covers 16.715% of channels. Median log ratio shifted from −0.0562 in June to −0.0350 on 1–7 July. Unequal exposure may affect comparisons.",size=9.4,lead=12.6,col=MUTED,limit=2)
+        y=375+96*(i//2)
+        tx(x,y,name,11.3,"Bold",GREEN)
+        para(x,y+17,body,249,9.7,12.9,limit=6)
+    box(L,565,520,137,DEEP,5)
+    tx(L+14,584,"EXACT DYNAMIC PROGRAMMING     /     BOUGHT SLOTS",9,"Bold",PALE)
+    tx(L+14,610,"Maximize",13.5,"Bold",WHITE)
+    for dx,idx in [(98,"i"),(130,"k = 1")]:
+        tx(L+dx,611,"Σ",19,"Bold",WHITE,"center")
+        tx(L+dx,622,idx,8.2,"Body",PALE,"center")
+    tx(L+130,595,"n(i)",8.2,"Body",PALE,"center")
+    tx(L+154,610,"p(i,k) × [ E(i) − 0.10 × ( E(i) − L(i) ) ]",14,"Bold",WHITE)
+    para(L+14,639,"Choose n(i) slots per creator i. E is expected views per published post and L is the lower estimate. The score subtracts 10% of the gap between them before weighting each slot.",491,10,13.3,WHITE,2)
+    para(L+14,671,"p(i,k) is the fraction of four historical activity windows with at least k posts. A missing post still costs its full price and earns zero views.",491,9.8,13.2,PALE,2)
+    section(731,"Four limits apply within the buyer’s budget")
+    para(L,753,"Book at least four creators, at most two with a million or more followers, and at most three posts per creator. No creator may receive more than 35% of the budget. Review can further restrict those slots.",size=10.25,lead=14,limit=3)
     c.showPage()
 
 
@@ -415,7 +429,7 @@ def predictions():
           [59,53,135,135,76,62],20.5,8.85,header=8.25)
     tx(L,242,f"Paired MAE gain over zero     Seen  {ci(seen['baseline_minus_mae'])}     Unseen  {ci(unseen['baseline_minus_mae'])}",
        9.25,"Bold",GREEN,fit=520)
-    para(L,256,"Both cohorts met the 75–85% coverage target with narrower ranges than the 3.0237 baseline. Unseen MAE rose to 0.9938 with three earlier posts (unscored diagnostic).",size=9.5,lead=12.3,limit=2)
+    para(L,256,"These are post-level ranges. Both met the 75–85% target and beat the baseline width of 3.0237. With only three earlier posts, unseen MAE rose to 0.9938 (diagnostic). See page 5 for portfolio uncertainty.",size=9.5,lead=12.3,limit=2)
     for x,color,name in [(L,GREEN,"Caption"),(L+73,"#8499AB","Always-zero or baseline range for cohorts · Gemini for matched posts")]:
         box(x,282,10,7,color,1)
         tx(x+15,289,name,8.4,"Body",MUTED)
@@ -441,8 +455,11 @@ def spending():
           "The full system beat buying by follower count at both budgets. The agent-free planner, using usual views and the baseline range under identical limits, earned more.")
     section(153,"Realized views by plan date","₹10 LAKH    /    MILLIONS OF VIEWS")
     chart_spend(166)
-    note(344,61,"The 5 August loss outweighed later gains",
-         "The full plan lost 2,362,137 views on 5 August. Across 12 August–2 September it led by 1,306,391 in total, leaving a 1,055,746-view deficit. The 28-day windows overlap.",True)
+    rest = arm(1000000,"planner")-int(daily[5][2].replace(",",""))
+    gap = sum(int(r[1].replace(",",""))-int(r[2].replace(",","")) for r in daily[6:])
+    require(gap == 1306391 and round(100*gap/rest,1)==6.3, "Review date sensitivity")
+    note(344,61,"The 5 August loss outweighed the next four dates combined",
+         f"The full plan lost 2,362,137 views on 5 August. It led by {gap:,} ({gap/rest:+.1%}) across 12 August–2 September, leaving a 1,055,746-view deficit overall. The 28-day windows overlap. All five dates count.",True)
     section(437,"Five-date totals and ablations","M = MILLION VIEWS")
     methods=[("Full system","full"),("Most-followed","followers"),("Agent-free planner","planner"),
              ("Minus Trend","minus_trend"),("Minus Intel","minus_intel"),("Minus Auditor","minus_auditor")]
@@ -457,19 +474,18 @@ def spending():
         rows.append(values)
     table(450,["Method","₹10 lakh","Full − method","₹6 lakh","Full − method"],rows,
           [148,82,104,82,104],18.4,9.3,highlight=(1,))
-    ratios=[arm(b,"full")/arm(b,"followers") for b in budgets]
-    para(L,596,f"The system earned {ratios[0]:.2f}× the most-followed total at ₹10 lakh and {ratios[1]:.2f}× at ₹6 lakh. Removing Intel or Auditor raised observed totals. Both gap intervals against the agent-free planner include zero.",size=9.7,lead=13.3,limit=2)
-    section(644,"Stress test · 20% of eligible creators altered")
+    para(L,596,"Trend only prioritized reviews. Removing it left both totals unchanged. Usual views may reduce the winner’s curse of picking optimistic forecasts. Dropping conservative Auditor caps may retain productive creators. Both explanations are hypotheses. The paired 95% intervals for all four gains include zero.",size=9.75,lead=12.9,limit=4)
+    section(657,"Stress test · 20% of eligible creators altered")
     rows=[]
     for b in budgets:
         z=spend[str(b)]["stress"]["stress_minus_auditor"]
         lo,hi=z["advantage_ci95"]
         rows.append([f"₹{b//100000} lakh",mil(arm(b,"stress_full",True)),mil(z["score"]),
                      f"{z['advantage']/1e6:+.2f}M",f"[{lo/1e6:.3f}, {hi/1e6:.3f}]"])
-    table(655,["Budget","With Auditor","Without Auditor","Gain","95% CI (M)"],rows,
+    table(667,["Budget","With Auditor","Without Auditor","Gain","95% CI (M)"],rows,
           [76,99,116,81,148],18.5,9.25)
     z=spend["1000000"]["stress"]["stress_minus_auditor"]
-    para(L,728,f"Spike, deletion and title-swap changes affected earlier posts only. Altered creators earned zero. The ₹10 lakh gain was {z['advantage']/z['score']:.2%}, but both intervals include zero. Unpublished slots also earned zero and still cost money.",size=9.55,lead=12.4,limit=3)
+    para(L,739,f"We altered earlier views, posting history or titles. Altered creators scored zero. The Auditor gained {z['advantage']/z['score']:.2%} at ₹10 lakh but lost 1.18M views at ₹6 lakh. Both intervals include zero.",size=9.6,lead=12.4,limit=2)
     link(L,781,"Open every date, ablation and paired interval",URL+"/blob/main/reports/final/final_results_summary.md",9.1)
     tx(R,781,"80 / 80 allocations passed all limits",9.2,"Bold",GREEN,"right")
     c.showPage()
@@ -490,16 +506,16 @@ def failures():
     table(386,["Post","Usual views","Actual views","Predicted log ratio","Observed","Abs. error"],
           [[r[0],r[3],r[4],r[5],r[6],r[7]] for r in errors],[57,89,89,115,83,87],17.8,9.15)
     para(L,475,"G167 and G172 surged while G194 collapsed. All three medians suggested modest declines. The remaining 31,908 posts lack saved usual counts, so we cannot rank errors across the full test.",size=9.45,lead=12.8,limit=2)
-    para(L,508,"Selecting the highest forecasts can favor optimistic errors (winner’s curse). We dropped both Stage 11A changes. Correlated draws left coverage unchanged at a seven-day lag. Revised publication odds reduced tuning views at both budgets.",size=9.45,lead=12.6,limit=3)
-    section(561,"Measured running cost and latency","USD   /   SUCCESSFUL CALLS")
-    table(571,["Observation","Usage","Estimated cost","Elapsed time"],[
-        ["Gemini baseline","31,548 tokens","$"+format(float(gem["cost_usd"]),".6f"),"1,180 ms median · 6,562 ms p95"],
-        ["Five resolver rulings","5,111 tokens","$0.002465","1,063–2,047 ms per call"],
-        ["Render · first / warm","Plan","—","10.20 s / 6.00 s"],
-        ["Render · two trials","Q&A / edit","—","1.90, 1.60 s / 4.02, 3.24 s"]],[122,91,102,205],17.8,9.0,left=(0,1,2,3))
-    para(L,677,"The first Render plan missed the 10 s target. The Gemini baseline timed out at 60.344 s. Its 222 recovery attempts yielded 200 valid replies, 20 timeouts and two HTTP 503s. Failed-call charges are unknown.",size=9.3,lead=12.5,limit=2)
+    section(529,"What one plan costs","RECORDED USD   /   ELAPSED TIME")
+    table(540,["Task","Scope","Model cost","Time"],[
+        ["₹6 lakh replay","Saved decisions","$0 incremental","0 ms of new API time"],
+        ["Resolver for this plan","5 live calls · 5,111 tokens","$0.002465","1,063–2,047 ms per call"],
+        ["Render · new plan","First / warm","Unavailable","10.20 s / 6.00 s"],
+        ["Render · two trials","Question / edit","Unavailable","1.90, 1.60 s / 4.02, 3.24 s"],
+        ["Gemini benchmark","200 replies · 31,548 tokens","$0.010247","1,180 ms median · 6,562 ms p95"]],[113,136,96,175],17.7,9.05,left=(0,1,2,3))
+    para(L,661,"The first plan missed the 10 s target. Live plan cost varies with calls and appears on the receipt. The benchmark ran separately. After a 60.344 s timeout, 222 recovery attempts produced 200 replies, 20 timeouts and two HTTP 503s. Failed-call charges are unknown.",size=9.55,lead=12.6,limit=3)
     note(706,79,"Past posts suggest but do not prove future results.",
-         "The multi-date crawl limits the snapshot assumption. Brief fit is rule-based, with 200 human title labels pending. Plan-mode post MAE and final portfolio coverage are unavailable. The exploratory 2,000-draw range covered 5/10 tuning plans only.",True)
+         "The 2,000-draw portfolio range covered only 5/10 tuning plans. It is exploratory, unlike the calibrated post intervals on page 3. Final portfolio coverage and Plan-mode post MAE are unavailable. Brief fit remains rule-based pending human review of 200 titles.",True)
     c.showPage()
 
 
@@ -512,19 +528,18 @@ def shot(name,crop,top):
 
 def workspace():
     start(6,"05   /   Prototype and reproducibility","A buyer’s decision workspace",
-          "The password-protected Render Singapore app uses development snapshots. LIVE_LLM=1 enables live Gemini. The screenshots below show recorded replay of the 10 June example.")
+          "The public Render Singapore app needs no login. After 15 minutes idle, the free tier may take about 25 seconds or longer to wake. Screenshots show the 10 June development replay.")
     section(153,"01   Review the proposed spend")
     link(R-96,153,"Launch workspace",APP,9.7)
     shot("plan",(87,181,1339,342),164)
-    para(L,248,"Start with the ₹6 lakh gaming headset brief. Inspect a creator’s publication odds, view range and distrust score. The portfolio downside is exploratory.",size=9.9,lead=13.2,limit=2)
+    para(L,248,"For a ₹6 lakh headset campaign the planner chose six creators. The 26,67,727-view downside is the simulated 10th percentile. The buyer can inspect each creator before approving.",size=9.9,lead=13.2,limit=2)
     section(293,"02   Challenge the C1288 ruling")
     shot("why",(106,675,1316,833),302)
-    tx(L,389,"C1288   /   Override preview",9.5,"Bold",GREEN)
-    tx(R,389,"Hold every other ruling fixed",9.2,"Body",MUTED,"right")
-    para(L,414,"In Why, select “Simulate override” to remove only this ruling. Compare the expected views and the money that moves. The simulation neither changes the approved plan nor calls Gemini again.",size=9.85,lead=13.25,limit=2)
-    section(459,"03   Ask a question or change two limits")
+    tx(L,387,f"C1288   /   {distrust:.2%} distrust   /   title shift   /   three posts to one",10.1,"Bold",GREEN)
+    para(L,405,"The cap moved ₹80,000 from C1288 and ₹40,000 from C0906 to C0230 (₹1,20,000). Ignoring this ruling adds 904,066 expected views and 0.3433 percentage points of spend-weighted distrust. Recorded gemini-3.1-flash-lite rulings passed 5/5 schema and citation checks.",size=9.8,lead=13,limit=3)
+    section(461,"03   Why did C0275 miss the cut?")
     shot("compare",(87,180,1339,350),470)
-    para(L,559,"Ask “Could you tell me why C0275 missed the cut?” From a ₹10 lakh plan, try “Limit everyone to 2 posts and cut budget to 6 lakh.” Preview both changes, solve, undo or approve, then export HTML or JSON.",size=9.75,lead=13,limit=3)
+    para(L,557,"Forcing one C0275 post displaced one C0906 slot and cost 88,481 risk-adjusted points. From a ₹10 lakh plan, ask to cut the budget to ₹6 lakh and cap everyone at two posts. Check both changes, solve and compare. Undo or approve, then export HTML or JSON.",size=9.85,lead=13.25,limit=3)
     section(618,"Reproduce development results")
     link(R-96,618,"GitHub repository",URL,9.55)
     table(628,["Python 3.11 setup","What the command reproduces"],[

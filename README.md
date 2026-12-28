@@ -1,6 +1,18 @@
 # Spend It Right
 
+**Team Nirvana** · Shreyansh Raj (Team Leader), Ashish Kumar and Sourav Poddar
+
+[Open the public Render Singapore prototype](https://spend-it-right-rajshrey7.onrender.com/) · [Six-page report](reports/final/Spend_It_Right_Final_Report.pdf) · [Presentation](reports/final/Spend_It_Right_Presentation.pdf) · [Submission guide](reports/final/LINKS_AND_ACCESS.txt)
+
+No login is required. After [15 minutes without traffic](https://render.com/docs/free), the free service may take about 25 seconds or longer to wake. Allow a minute before refreshing. The app uses development snapshots. Past posts suggest but do not prove future results.
+
 Local campaign planner and reproducible development replay. **PROVISIONAL**. A 16.715% file prefix, different exposure times, lagged snapshot assumptions and overlapping campaign windows limit interpretation. See [DATA_NOTE](DATA_NOTE.md), [decisions](DECISIONS.md), [architecture](ARCHITECTURE.md) and [declarations](DECLARATIONS.md).
+
+## Frozen final results
+
+The one-time `FINAL=1` evaluation used [commit b4a17b9](https://github.com/rajshrey7/spend-it-right/commit/b4a17b966a307f4e419dd80eddab8db2b45d5f0e). Review the [final scorecard](reports/final/final_results_summary.md) for post errors, paired intervals, date-level spending totals, comparisons and limitations. The [200 sanitized Gemini responses](reports/final/gemini_200_responses.jsonl) provide the published sample evidence. These exports support inspection of the reported results. Private evaluation inputs and journals stay off GitHub. Do not repeat the final test.
+
+The first Gemini call timed out after 60.344 seconds. A separate recovery kept the locked sample and made 222 attempts for 200 valid replies. Recorded replies cost $0.010247. Failed-call usage is unknown. Organizer acceptance of the recovery is unconfirmed.
 
 ## Stage 9A development results
 
@@ -17,7 +29,9 @@ Use a fresh Git checkout honoring .gitattributes with original bytes, CPython 3.
     python -m pip install -r requirements.txt
     python -m eval.reproduce --fast
 
-With the checked-in predictions this last command equals **make reproduce-fast**. No private export, provider, key, ingest, fitting or evaluation-period data is needed. It checks the public and prediction SHA-256 manifests, recomputes paired creator and date bootstrap results and recreates reports/stage8/{summary.md,bootstrap.json,replay.png}. Windows PowerShell alternatives to the other targets are below.
+**Public development reproduction.** The last command equals `make reproduce-fast` or `py -3.11 -m eval.reproduce --fast` with the dependencies installed for that interpreter. It checks 33 public files and four prediction inputs, then rebuilds the [tuning tables](reports/stage8/summary.md), [bootstrap intervals](reports/stage8/bootstrap.json) and [plot](reports/stage8/replay.png). It needs no private files, provider key, model fitting or final-period data.
+
+Check for 14,684 paired tuning predictions from 1,036 creators. Caption MAE is 0.74937, Plan MAE is 0.76270 and always-zero MAE is 0.78020. Across five overlapping tuning dates, the clean full planner totals 10,896,451 views at ₹6 lakh and 29,940,481 at ₹10 lakh. The exploratory portfolio range covered 2/5 and 3/5 plans respectively. The human brief review remains pending. Both reproduction commands cover development only.
 
 | GNU Make | Activated Python 3.11 equivalent | Requirements |
 |---|---|---|
@@ -36,7 +50,7 @@ Full replay starts at the authorized filtered prefix and saved fits. It verifies
 
 ## Campaign Decision Workspace
 
-Start `python -m app.app` in the prepared development checkout and open [the local workspace](http://127.0.0.1:8077). The [password-protected Render demo](https://spend-it-right-rajshrey7.onrender.com/) uses the same development snapshots.
+Open the [public workspace](https://spend-it-right-rajshrey7.onrender.com/) or start `python -m app.app` in the prepared development checkout and open [the local workspace](http://127.0.0.1:8077). Both use the same development snapshots.
 
 1. **Brief and Check.** Choose June 10, 2019 and enter “Acme gaming headset 6 lakh” to replay the reviewed example. Check lists the interpreted requirements. If a narrow gaming or technology brief qualifies too few creators, Check shows any parent keywords added and the before/after counts before you confirm.
 2. **Plan.** Inspect spend and view ranges on the interactive chart. Select a creator to open the intelligence drawer. The exploratory 2,000-draw portfolio range covered **5/10** overlapping Stage 9A tuning plans. Slots share a creator publication draw and residuals use only outcomes visible before the plan date.
@@ -49,7 +63,7 @@ With `LIVE_LLM=1` and an environment key, `gemini-3.1-flash-lite` interprets new
 
 **5/5 recorded Gemini conflict rulings** validated and replayed offline for the June 10 example. New campaigns can mix live decisions, validated replay and deterministic fallback. Missing credentials, timeouts or exhausted spend limits trigger cache or offline handling. Invalid rulings fall back to a one-post cap. Check the call log for the actual mode. See [deployment settings](#deploy-to-render--hf-spaces) for the spending limits.
 
-**Development verification at `2920d90`** — `py -3.11 -m pytest` passed **116/116** tests in the prepared Windows environment. Split tests use opaque stand-ins and the release tests use synthetic fixtures. This does not authorize final evaluation.
+**Submission verification.** In an isolated Windows development copy, `py -3.11 -m pytest` passed **132/132** tests with 13 dependency warnings. Split tests use opaque stand-ins and release tests use synthetic fixtures. In a separate public checkout, the fast command reproduced the saved tuning summary and bootstrap results exactly.
 
 For blind review return two independent copies of reports/stage6/brief_titles.csv, preserving the row order, original fields and Unicode. Append gaming_headset and violence_adult, each 0 or 1. Supply a third aligned file resolving disagreements if necessary. Run python -m eval.validation.brief_review work/a.csv work/b.csv work/adjudicated.csv. Until human review the brief is rule-based. Never commit reviewer returns or personal credentials.
 
@@ -57,11 +71,11 @@ For blind review return two independent copies of reports/stage6/brief_titles.cs
 
 From the prepared Windows checkout, run `py -3.11 -m app.package`. It verifies the two precomputed development snapshots and prints a private build folder and ZIP under work/. Use **only the generated folder contents** as the deployment root. Keep it private because the development snapshot contains historical text. The repository Dockerfile is for reproduction. The generated Dockerfile uses only the web app, its configuration, cache, NumPy and gzip snapshots. No archive, Parquet, model weights, release code or keys are needed.
 
-For a judge link, build with `py -3.11 -m app.package --reviewer`. Serve over HTTPS and configure `REVIEW_PASSWORD_SHA256` with the hexadecimal SHA-256 digest of the judge password in the host secret store. The username is `judge`. Only `/healthz` is public.
+For a public deployment, use the default package and serve it over HTTPS. The separate `--reviewer` option builds a restricted version for private review. Judges can use the existing public link directly.
 
 Live mode can send brief and edit text, questions and relevant plan facts to Gemini. Use only approved inputs. Reviewed responses replay without a new charge. By default the app reserves up to USD 0.01 per original brief including its edits, restores and questions, and USD 0.10 across the whole server process. Configure `LLM_PLAN_USD` and `LLM_SESSION_USD` to change these limits. The counters reset on restart. Use provider quotas for a persistent limit. A timeout with no usage receipt keeps the reservation and reports unknown cost. See `work/stage7_calls.jsonl` for request hashes, timings and token usage.
 
-- **[Render](https://render.com/docs/docker)** — publish only the generated reviewer folder to a private repository and connect it to a Docker web service. Keep the generated Dockerfile command `python -m app.reviewer` to enforce judge sign-in. Set `REVIEW_PASSWORD_SHA256` before deployment. For live Gemini, set `LIVE_LLM=1` and store `GEMINI_API_KEY` in Render's environment settings. Deploy the reviewed commit, check `/healthz`, then verify that opening `/` requires sign-in. The plain `app.app` entry point has no password protection.
+- **[Render](https://render.com/docs/docker)** — connect the generated default folder in a private repository to a Docker web service. Use the generated Dockerfile with `python -m app.app`. For live Gemini, set `LIVE_LLM=1` and store `GEMINI_API_KEY` in Render's environment settings. Check that `/` opens the brief screen in a fresh browser session. The hosted Singapore demo also provides `/healthz` through its deployment wrapper.
 - **[Hugging Face Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker)** — upload the folder contents to a private Docker Space. Keep the supplied README metadata and Dockerfile. Use the same image command with `PORT=7860` and `app_port: 7860`. Test the built image locally with `docker run --rm -p 7860:7860 spend-studio`.
 - **Runtime** — bind to `0.0.0.0:$PORT`. The local app defaults to 8077. Use one process and one replica because previews, approvals and spend counters live in memory. Keep `work/` writable. Leave live mode disabled for offline review. An absent or blank key chooses cache replay, then local rules on misses. Never set FINAL in this service.
 
@@ -73,7 +87,7 @@ The default path replays authored cached fixtures, falling back to deterministic
 
 Build with docker build -t campaign-dev . then docker run --rm --network none campaign-dev. The build runs the offline fast path. For a complete replay, populate a new writable work mount from the private lock only and run docker run --rm --network none -v "$PWD/work:/campaign/work" campaign-dev make reproduce from that isolated copy. Follow with make test using the same mount. Check 14,684 paired tuning examples, five origins, 60 scored rows, ten frozen baseline matches, and no hash drift. Compare numerical intervals to 1e-9 relative tolerance. Plot pixels may vary by font. For Windows use the native Python commands above. The UI listens on `0.0.0.0:$PORT`, defaulting to port 8077 locally. Open `http://127.0.0.1:8077` on the host and limit network access to trusted reviewers. Use the private deployment bundle for cloud hosting.
 
-No build target releases the final window. See [Day 12 controls](DAY12.md). Do not tag or submit until team review.
+No build target releases the final window. The [Day 12 controls](DAY12.md) document the completed run. Preserve the existing freeze tag.
 
 ## Release evidence for review
 

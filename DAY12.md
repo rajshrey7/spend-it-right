@@ -1,6 +1,12 @@
-# Day 12 operator checklist
+# Day 12 operator checklist (archived)
 
-Pre-freeze review only. No release permission is supplied here. Submit the reviewed Git commit before any real evaluation. Keep the official receipt, check the organizer freeze time and obtain explicit authorization from the team lead. No Make, Docker, GPG, SSH signatures or separate operating system required.
+**The one-time local evaluation is complete.** Keep `day12-freeze` at `b4a17b966a307f4e419dd80eddab8db2b45d5f0e`. The original procedure below is preserved for audit only. Do not use the historical replacement commands, repeat the evaluation or send the sample again. See the [saved results](reports/final/final_results_summary.md) and [sanitized Gemini sample](reports/final/gemini_200_responses.jsonl). After the first 60.344-second timeout, separate recovery took 222 attempts for 200 valid replies costing $0.010247. Failed-call charges are unknown. Organizer acceptance is unconfirmed.
+
+The [public Render Singapore demo](https://spend-it-right-rajshrey7.onrender.com/) needs no login or release credentials. After 15 minutes idle, the free service may take about 25 seconds or longer to wake. It uses development snapshots. Past posts suggest but do not prove future results.
+
+## Historical pre-freeze requirements
+
+Submit the reviewed Git commit before any real evaluation. Keep the official receipt, check the organizer freeze time and obtain explicit authorization from the team lead. No Make, Docker, GPG, SSH signatures or separate operating system required.
 
 ## Windows 11 and Python 3.11
 

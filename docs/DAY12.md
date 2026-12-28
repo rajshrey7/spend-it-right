@@ -1,6 +1,6 @@
 # Day 12 operator checklist (archived)
 
-**The one-time local evaluation is complete.** Keep `day12-freeze` at `b4a17b966a307f4e419dd80eddab8db2b45d5f0e`. The original procedure below is preserved for audit only. Do not use the historical replacement commands, repeat the evaluation or send the sample again. See the [saved results](reports/final/final_results_summary.md) and [sanitized Gemini sample](reports/final/gemini_200_responses.jsonl). After the first 60.344-second timeout, separate recovery took 222 attempts for 200 valid replies costing $0.010247. Failed-call charges are unknown. Organizer acceptance is unconfirmed.
+**The one-time local evaluation is complete.** Keep `day12-freeze` at `b4a17b966a307f4e419dd80eddab8db2b45d5f0e`. The original procedure below is preserved for audit only. Do not use the historical replacement commands, repeat the evaluation or send the sample again. See the [saved results](../reports/final/final_results_summary.md) and [sanitized Gemini sample](../reports/final/gemini_200_responses.jsonl). After the first 60.344-second timeout, separate recovery took 222 attempts for 200 valid replies costing $0.010247. Failed-call charges are unknown. Organizer acceptance is unconfirmed.
 
 The [public Render Singapore demo](https://spend-it-right-rajshrey7.onrender.com/) needs no login or release credentials. After 15 minutes idle, the free service may take about 25 seconds or longer to wake. It uses development snapshots. Past posts suggest but do not prove future results.
 

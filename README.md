@@ -119,7 +119,7 @@ The original request timed out after 60.344 seconds. A separate recovery on the 
 
 The five Gemini decisions in the June demo cost **$0.00246525** to record. Replaying those decisions costs $0. New live requests have their own usage receipts. The final spending comparison used a fixed review policy, so it cannot establish the effect of live Gemini.
 
-[Sanitized baseline responses](reports/final/gemini_200_responses.jsonl) · [Recorded demo rulings](src/llm/reviewed_gemini.jsonl) · [Tool and model declarations](DECLARATIONS.md)
+[Sanitized baseline responses](reports/final/gemini_200_responses.jsonl) · [Recorded demo rulings](src/llm/reviewed_gemini.jsonl) · [Tool and model declarations](docs/DECLARATIONS.md)
 
 </details>
 
@@ -149,7 +149,7 @@ The solver maximizes total slot value within budget. It must book at least **fou
 
 </details>
 
-[Architecture](ARCHITECTURE.md) · [Decision log](DECISIONS.md) · [Scoring code](eval/) · [Tests](tests/)
+[Architecture](docs/ARCHITECTURE.md) · [Decision log](docs/DECISIONS.md) · [Scoring code](eval/) · [Tests](tests/)
 
 ## Quickstart
 
@@ -186,7 +186,7 @@ The fast command verifies 33 public files and four prediction inputs. Look for *
 **Submission check.** The public run reproduced the summary and bootstrap results exactly. In a separate prepared Windows copy, `py -3.11 -m pytest` passed **132/132** tests with 13 dependency warnings. These checks cover development and synthetic release fixtures.
 
 > [!IMPORTANT]
-> The one-time `FINAL=1` run is complete. Preserve [day12-freeze at b4a17b9](https://github.com/rajshrey7/spend-it-right/commit/b4a17b966a307f4e419dd80eddab8db2b45d5f0e). Neither reproduction command repeats the final test. Keep private inputs and journals off GitHub. [Archived release procedure](DAY12.md)
+> The one-time `FINAL=1` run is complete. Preserve [day12-freeze at b4a17b9](https://github.com/rajshrey7/spend-it-right/commit/b4a17b966a307f4e419dd80eddab8db2b45d5f0e). Neither reproduction command repeats the final test. Keep private inputs and journals off GitHub. [Archived release procedure](docs/DAY12.md)
 
 ## Data and limitations
 
@@ -196,9 +196,25 @@ We used a YouNiverse file prefix covering **16.715% of channels**. Gaming and te
 
 The actual crawl ran **29 October–23 November 2019**. The replay assumes a single 29 September anchor and seven days before views become visible. Exposure times vary, and the [monthly drift check](reports/stage5/drift.png) cannot remove that uncertainty. Brief matching remains rule-based pending independent human labels.
 
-[Data note](DATA_NOTE.md) · [Download utility](src/ingest/download.py) · [Human review status](reports/stage8/brief_status.json) · [Development metrics](reports/stage9/intel.json) · [Campaign comparison](reports/stage9/campaign.json)
+[Data note](docs/DATA_NOTE.md) · [Download utility](src/ingest/download.py) · [Human review status](reports/stage8/brief_status.json) · [Development metrics](reports/stage9/intel.json) · [Campaign comparison](reports/stage9/campaign.json)
 
 ## Engineering notes
+
+<details>
+<summary><strong>Find your way around the repository</strong></summary>
+
+| Looking for | Start here |
+|:--|:--|
+| Submission materials and supporting evidence | [Final deliverables](reports/final/) · [Report index](reports/) |
+| Design, data sources and disclosures | [Documentation](docs/) |
+| Web workspace and deployment bundle | [Application](app/) |
+| Data preparation, agents and allocation | [Source packages](src/) |
+| Scoring, comparisons and reproduction | [Evaluation](eval/) |
+| Experiment settings and cohort definitions | [Configuration](config/) · [Splits](splits/) |
+| Tests for a specific feature | [Test suites](tests/) |
+| Report and slide generators | [Build scripts](scripts/) |
+
+</details>
 
 <details>
 <summary><strong>Run the app and inspect grounded answers</strong></summary>
@@ -248,7 +264,7 @@ Two independent reviewers should label copies of the [blind sample](reports/stag
 
 The archived Stage 8 build took 716.485 seconds with 27 private files. All 26 Stage 5 hashes matched. The first full comparison differed in caveat wording only. The earlier portfolio simulation covered 3/10 plans, with 92 of 115 published selections below the conditional median. The promoted model covered 5/10 tuning plans. Neither figure measures final portfolio coverage.
 
-The [corrected development jump comparison](reports/stage8/rolling_jump.json) records the original 2.22 benchmark and the corrected 2.12 against 5.80 for the Auditor. See also the [forecast evidence](reports/stage8/forecasts.json), [allocation records](reports/stage8/ablation.json) and [synthetic release checks](tests/test_release.py).
+The [corrected development jump comparison](reports/stage8/rolling_jump.json) records the original 2.22 benchmark and the corrected 2.12 against 5.80 for the Auditor. See also the [forecast evidence](reports/stage8/forecasts.json), [allocation records](reports/stage8/ablation.json) and [synthetic release checks](tests/release/test_release.py).
 
 </details>
 
@@ -263,5 +279,5 @@ The [corrected development jump comparison](reports/stage8/rolling_jump.json) re
   <a href="reports/final/LINKS_AND_ACCESS.txt">Submission guide</a> &nbsp; · &nbsp;
   <a href="reports/final/Spend_It_Right_Presentation.pptx">PowerPoint</a> &nbsp; · &nbsp;
   <a href="reports/final/TEAM_PITCH_AND_QA.md">Pitch and Q&amp;A</a> &nbsp; · &nbsp;
-  <a href="DECLARATIONS.md">AI and data disclosures</a>
+  <a href="docs/DECLARATIONS.md">AI and data disclosures</a>
 </p>

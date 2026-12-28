@@ -46,7 +46,7 @@ The writer rejected whole-valued decimal snapshots. The post-stop audit matched 
         rows=list(csv.DictReader(f))
     if sorted(held)!=[x['ch'] for x in rows]:raise RuntimeError('Roster mismatch')
     roster='\n'.join('- '+ch for ch in sorted(held))
-    note=Path('DATA_NOTE.md').read_text(encoding='utf-8-sig').split('The previous split')[0]
+    note=Path('docs/DATA_NOTE.md').read_text(encoding='utf-8-sig').split('The previous split')[0]
     note+=f"""
 
 ## Expanded development cohort

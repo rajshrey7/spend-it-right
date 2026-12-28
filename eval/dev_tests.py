@@ -57,7 +57,9 @@ def run():
             if isinstance(x,unittest.TestSuite):yield from cases(x)
             else:yield x
     all_cases=list(cases(suite))
-    integration=[x for x in all_cases if x.id().startswith(('test_split.','test_plan_audit.PlanAudit.test_replay'))]
+    # unittest discovery prefixes each test ID with its directory under tests/.
+    isolated = ('guards.test_split.', 'planner.test_plan_audit.PlanAudit.test_replay')
+    integration=[x for x in all_cases if x.id().startswith(isolated)]
     normal=[x for x in all_cases if x not in integration]
     runner=unittest.TextTestRunner(verbosity=2)
     one=runner.run(unittest.TestSuite(normal))

@@ -46,8 +46,10 @@ def read(name):
 
 
 summary = read("reports/final/final_results_summary.md")
-decisions, readme, day12 = (read(n) for n in ("DECISIONS.md", "README.md", "DAY12.md"))
-declarations = read("DECLARATIONS.md")
+readme = read("README.md")
+decisions = read("docs/DECISIONS.md")
+day12 = read("docs/DAY12.md")
+declarations = read("docs/DECLARATIONS.md")
 release = json.loads((Path.home()/".spend-it-right-release/journal/combined.json").read_bytes())
 intel, gem, scout, audit, spend = (release[k] for k in ("intel", "paired", "trend", "auditor", "spending"))
 seen, unseen = (intel[k]["caption"] for k in ("seen", "unseen"))

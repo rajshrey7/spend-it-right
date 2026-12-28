@@ -7,6 +7,57 @@ from eval.release import gate
 
 
 class NativeGate(unittest.TestCase):
+    def test_buffered_confirmation_requires_exact_consent(self):
+        from unittest.mock import Mock
+        with tempfile.TemporaryDirectory() as folder:
+            vault=Path(folder)
+            approval={'commit':'a'*40}
+            receipt={'receipt_id':'fixture','commit':approval['commit']}
+            self.enterContext(patch.object(gate,'unlock',return_value=(approval,receipt,vault)))
+            self.enterContext(patch.object(gate,'repo',return_value=(approval['commit'],'b'*40)))
+            self.enterContext(patch.object(gate,'evidence',return_value=(approval,receipt)))
+            self.enterContext(patch.object(gate,'authorize'))
+            self.enterContext(patch.object(gate,'verify_assets'))
+            score=Mock(return_value='synthetic result')
+            for wrong in ('no','run once',' RUN ONCE','RUN ONCE ',KeyboardInterrupt,EOFError):
+                with self.subTest(wrong=wrong), patch('builtins.input',side_effect=['',wrong,'RUN ONCE']) as ask:
+                    with self.assertRaises(PermissionError if isinstance(wrong,str) else wrong):
+                        gate.execute(lambda _:7,score)
+                    self.assertEqual(ask.call_count,2)
+                    score.assert_not_called()
+                    self.assertEqual(list(vault.iterdir()),[])
+
+            with patch('builtins.input',side_effect=['','  ','\t','','RUN ONCE']) as ask:
+                self.assertEqual(gate.execute(lambda _:7,score),'synthetic result')
+                self.assertEqual(ask.call_count,5)
+            score.assert_called_once_with(7,vault)
+            self.assertTrue((vault/'day12.once').is_file())
+
+    def test_title_review_counter(self):
+        from eval.release import intel,projection,run
+        def synthetic_prepare(data,policy,models,lo,early,review):
+            for i in range(200):
+                title=review(f'{i:064x}','Sample title')
+                self.assertEqual(title,'Edited title' if i==0 else 'Sample title')
+            return {}
+
+        self.enterContext(patch.object(run,'validate_policy'))
+        self.enterContext(patch.object(intel,'frozen',return_value={}))
+        self.enterContext(patch.object(projection,'load',return_value={}))
+        self.enterContext(patch.object(run,'prepare',side_effect=synthetic_prepare))
+        with tempfile.TemporaryDirectory() as folder:
+            self.enterContext(patch.object(gate,'unlock',return_value=({}, {}, Path(folder))))
+            self.enterContext(patch.object(gate,'repo',return_value=('a'*40,'b'*40)))
+            self.enterContext(patch.object(gate,'evidence',return_value=({},{})))
+            self.enterContext(patch.object(gate,'authorize'))
+            self.enterContext(patch.object(gate,'verify_assets'))
+            with patch('builtins.input',side_effect=['Edited title']+['']*199), \
+                 patch('builtins.print') as display:
+                gate.execute(run.preflight,None,check_only=True)
+            self.assertEqual(list(Path(folder).iterdir()),[])
+        self.assertEqual([call.args[0] for call in display.call_args_list],
+                         [f'[{n}/200]' for n in range(1,201)])
+
     def test_operator_evidence_requires_approval(self):
         from eval.release import receipt
         with tempfile.TemporaryDirectory() as folder:

@@ -105,7 +105,13 @@ def execute(prepare,run,*,check_only=False):
     finally:
         phase.reset(token)
     if not check_only:
-        need(input('Type RUN ONCE to confirm 200 paid requests and final scoring: ')=='RUN ONCE','Cancelled')
+        while True:
+            answer=input('Type RUN ONCE to confirm 200 paid requests and final scoring: ')
+            # A buffered Enter from title review is neither consent nor cancellation.
+            if not answer.strip():
+                continue
+            need(answer=='RUN ONCE','Cancelled')
+            break
     head,tag=repo()
     need(evidence(ROOT)==(approval,receipt),'Release evidence changed')
     authorize(approval,head,tag,receipt,datetime.now(timezone.utc))

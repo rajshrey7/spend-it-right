@@ -79,12 +79,15 @@ def preflight(approval):
     validate_policy(policy,approval)
     models=intel.frozen()
     data=projection.load(approval,policy)
+    reviewed=0
     def review(post,title):
+        nonlocal reviewed
         # Operator checks free-text channel names which URL filtering cannot identify.
         cleaned=re.sub(r'\d{7,}',' ',title)
         try:default=scrub(cleaned)
         except PermissionError:default=''
-        print(post[:12],ascii(default),flush=True)
+        reviewed+=1
+        print(f'[{reviewed}/200]',post[:12],ascii(default),flush=True)
         replacement=input('Enter to approve, or type a redacted title. CTRL+C cancels. ')
         return scrub(replacement or default)
     result=prepare(data,policy,models,date.fromisoformat(cfg['start']),

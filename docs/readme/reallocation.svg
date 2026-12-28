@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 316" width="960" height="316" role="img" aria-labelledby="title desc">
+  <title id="title">How a one-post cap moved ₹1,20,000</title>
+  <desc id="desc">10 June 2019 development replay, ₹6 lakh campaign. With the cap, C1288 falls from three posts to one and C0906 from three to two. Their ₹80,000 and ₹40,000 fund one post from C0230.</desc>
+  <rect width="960" height="316" rx="16" fill="#073c3d"/>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <g fill="#a3eacf" font-size="15" font-weight="600" letter-spacing="1.6">
+      <text x="38" y="41">CAMPAIGN REPLAY</text>
+      <text x="920" y="41" text-anchor="end">10 JUN 2019   /   ₹6 LAKH</text>
+    </g>
+    <path d="M38 63H922" stroke="#437171"/>
+    <!-- Each ₹1,000 of reassigned budget corresponds to one unit of ribbon height. -->
+    <path d="M246 93H273C439 93 457 128 644 128H680V208H644C457 208 439 173 273 173H246Z" fill="#76e2ba"/>
+    <path d="M246 235H273C439 235 457 208 644 208H680V248H644C457 248 439 275 273 275H246Z" fill="#67acbf"/>
+    <path d="M246 93V173M246 235V275M680 128V248" stroke="#eafff7" stroke-width="5"/>
+    <g fill="#f7fffb" font-size="25" font-weight="600">
+      <text x="38" y="128">C1288</text>
+      <text x="38" y="248">C0906</text>
+      <text x="718" y="145">C0230</text>
+    </g>
+    <g fill="#c2e2dc" font-size="19">
+      <text x="38" y="157">3 → 1 post</text>
+      <text x="38" y="277">3 → 2 posts</text>
+      <text x="718" y="174">0 → 1 post</text>
+    </g>
+    <g text-anchor="middle" font-size="21" font-weight="700" fill="#072f32">
+      <text x="462" y="158">₹80,000</text>
+      <text x="462" y="248">₹40,000</text>
+    </g>
+    <text x="716" y="228" font-size="37" font-weight="700" fill="#9ef2d4">₹1,20,000</text>
+  </g>
+</svg>

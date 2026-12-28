@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="416" viewBox="0 0 1120 416" role="img" aria-labelledby="title desc">
+  <title id="title">Spend It Right — Team Nirvana</title>
+  <desc id="desc">A replay of the 10 June 2019 campaign. The ₹6 lakh budget pays for 13 posts across six creators. Four get ₹1,20,000 each, one gets ₹80,000 and one gets ₹40,000. The forecast is 64,31,102 views.</desc>
+  <defs>
+    <linearGradient id="ink" x2="1" y2=".35">
+      <stop stop-color="#071f23"/><stop offset="1" stop-color="#073d35"/>
+    </linearGradient>
+    <pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r=".85" fill="#b7fede" opacity=".22"/>
+    </pattern>
+    <pattern id="tear" width="18" height="10" patternUnits="userSpaceOnUse">
+      <path fill="#fffdf1" d="M0 0h18L9 9Z"/>
+    </pattern>
+    <path id="wave" d="M-50 344 C180 290 288 590 550 360 S740 2 974 130 Q1090 193 1190 15"/>
+    <g id="lines">
+      <use href="#wave"/><use href="#wave" transform="translate(0 7)"/>
+      <use href="#wave" transform="translate(0 14)"/><use href="#wave" transform="translate(0 21)"/>
+      <use href="#wave" transform="translate(0 28)"/>
+    </g>
+    <style>
+      .ui {font-family:Arial,Helvetica,sans-serif}
+      .mono {font-family:Consolas,'Courier New',monospace}
+      .label {font-weight:700;font-size:16px;letter-spacing:1.6px}
+      @media (prefers-reduced-motion:no-preference) {
+        .ripple {animation:drift 8s ease-in-out alternate infinite}
+        @keyframes drift {from {transform:translateY(0)} to {transform:translateY(15px)}}
+      }
+    </style>
+    <clipPath id="bounds"><rect width="1120" height="416" rx="24"/></clipPath>
+  </defs>
+  <g clip-path="url(#bounds)">
+    <rect width="1120" height="416" fill="#07322f"/>
+    <rect width="1120" height="416" fill="url(#ink)"/>
+    <rect width="1120" height="416" fill="url(#grid)"/>
+    <g class="ripple" fill="none" stroke="#53e8a8" stroke-width="1.25" opacity=".34">
+      <use href="#lines"/><use href="#lines" transform="translate(0 35)"/>
+      <use href="#lines" transform="translate(0 70)"/><use href="#lines" transform="translate(0 105)"/>
+      <use href="#lines" transform="translate(0 140)"/>
+    </g>
+    <g transform="translate(56 52)">
+      <rect width="45" height="45" rx="13" fill="#c6fa80"/>
+      <path d="M8 31l8-17h5l-8 17zm9 0 8-17h5l-8 17zm9 0 8-17h5l-8 17z" fill="#082f2b"/>
+    </g>
+    <text class="mono label" x="118" y="81" fill="#b4e2cf">TEAM NIRVANA   /   UDGAM 27</text>
+    <text class="ui" x="50" y="206" font-size="94" letter-spacing="-5" font-weight="700" fill="#fafbf2">Spend It <tspan fill="#c6fa80" font-family="Georgia,'Times New Roman',serif" font-weight="400" font-style="italic" font-size="103" letter-spacing="-4">Right</tspan></text>
+    <text class="ui" x="57" y="265" font-size="28" letter-spacing="-.6" fill="#eef7ef">Which creator gets the next ₹40,000?</text>
+    <text class="mono" x="57" y="313" font-size="18" fill="#9ecdc0">EnCode × Live2.ai</text>
+    <g transform="translate(722 30) rotate(4 165 180)">
+      <path d="M7 9H337V370H7Z" fill="#001519" opacity=".34"/>
+      <path d="M0 0H330V225a10 10 0 0 0 0 20V360H0V245a10 10 0 0 0 0-20Z" fill="#fffdf1"/>
+      <rect x="0" y="359.8" width="330" height="9.3" fill="url(#tear)"/>
+      <g class="mono" fill="#103732" font-size="17">
+        <text x="28" y="39" font-weight="700">PLAN RECEIPT</text>
+        <text x="302" y="39" text-anchor="end" font-size="16">10 JUN 2019</text>
+        <path d="M28 55H302" stroke="#97aca4"/>
+        <text class="ui" x="26" y="111" font-size="50" letter-spacing="-2" font-weight="700">₹6,00,000</text>
+        <text x="28" y="142" fill="#35665b">6 creators · 13 posts</text>
+        <!-- Six consecutive widths encode rupees at a scale of ₹2,222.22 per unit. -->
+        <g>
+          <path d="M30 168h54v20H30Z" fill="#093e38"/>
+          <path d="M84 168h54v20H84Z" fill="#076855"/>
+          <path d="M138 168h54v20h-54Z" fill="#0b9874"/>
+          <path d="M192 168h54v20h-54Z" fill="#49c492"/>
+          <path d="M246 168h36v20h-36Z" fill="#8cdc96"/>
+          <path d="M282 168h18v20h-18Z" fill="#b5e963"/>
+          <path d="M84 168v20m54-20v20m54-20v20m54-20v20m36-20v20" stroke="#fffdf1" stroke-width="2"/>
+        </g>
+        <text x="28" y="213" font-size="15" letter-spacing="1.3" fill="#35665b">SPEND BY CREATOR</text>
+        <path d="M18 235H312" stroke="#85a29a" stroke-dasharray="5 5"/>
+        <text x="28" y="270">Expected views</text>
+        <text x="302" y="270" text-anchor="end" font-weight="700">64,31,102</text>
+        <g transform="translate(28 292)">
+          <rect width="274" height="43" rx="4" fill="#e1f3de"/>
+          <path d="M19 21l6 6 11-13" fill="none" stroke="#146848" stroke-width="3"/>
+          <text x="52" y="28" font-weight="700" fill="#146848">4/4 LIMITS PASSED</text>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

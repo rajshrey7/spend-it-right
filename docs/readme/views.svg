@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="374" viewBox="0 0 1000 374" role="img" aria-labelledby="title desc">
+  <title id="title">Five campaigns, three buying strategies</title>
+  <desc id="desc">The agent-free planner earned the most replay views at both budgets. At ₹6 lakh the totals were 21.97 million for agent-free, 20.20 million for Spend It Right and 2.48 million for most-followed. At ₹10 lakh the totals were 26.01, 24.96 and 8.10 million.</desc>
+  <style>
+    text{font-family:Arial,Helvetica,sans-serif;fill:#113b34;font-size:22px}
+    .small{font:700 16px Consolas,'Courier New',monospace;letter-spacing:1.6px}
+    .amount{font-size:23px;font-weight:bold;text-anchor:end}
+    .method{font-size:20px}
+    .budget{font-weight:bold;font-size:29px;letter-spacing:-1px}
+  </style>
+  <rect width="1000" height="374" rx="18" fill="#f1f6ef"/>
+  <text class="small" x="35" y="40">OBSERVED VIEWS   /   FINAL REPLAY</text>
+  <text class="small" x="964" y="40" text-anchor="end">AUG – SEP 2019</text>
+  <path stroke="#bad0c4" d="M35 60H965M500 88V345"/>
+  <!-- All six bars start at zero and use 13.5 units per million observed views. -->
+  <g transform="translate(36)">
+    <text class="budget" y="112">₹6 lakh</text>
+    <text class="method" y="157">Agent-free</text>
+    <text class="amount" x="422" y="157">21.97M</text>
+    <rect y="170" width="296.552" height="14" fill="#173f3a"/>
+    <text class="method" y="231" font-weight="bold">Spend It Right</text>
+    <text class="amount" x="422" y="231">20.20M</text>
+    <rect y="244" width="272.740" height="14" fill="#00986d"/>
+    <text class="method" y="305">Most-followed</text>
+    <text class="amount" x="422" y="305">2.48M</text>
+    <rect y="318" width="33.428" height="14" fill="#98aaa3"/>
+  </g>
+  <g transform="translate(540)">
+    <text class="budget" y="112">₹10 lakh</text>
+    <text class="method" y="157">Agent-free</text>
+    <text class="amount" x="422" y="157">26.01M</text>
+    <rect y="170" width="351.185" height="14" fill="#173f3a"/>
+    <text class="method" y="231" font-weight="bold">Spend It Right</text>
+    <text class="amount" x="422" y="231">24.96M</text>
+    <rect y="244" width="336.932" height="14" fill="#00986d"/>
+    <text class="method" y="305">Most-followed</text>
+    <text class="amount" x="422" y="305">8.10M</text>
+    <rect y="318" width="109.405" height="14" fill="#98aaa3"/>
+  </g>
+</svg>

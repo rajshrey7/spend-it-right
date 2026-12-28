@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" height="330" viewBox="0 0 650 330" role="img" aria-labelledby="title desc">
+  <title id="title">Spend It Right · Team Nirvana</title>
+  <desc id="desc">A ₹6 lakh campaign for six creators and thirteen posts. All four campaign limits passed.</desc>
+  <defs>
+    <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#b7fede" opacity=".2"/></pattern>
+    <pattern id="tear" width="18" height="10" patternUnits="userSpaceOnUse"><path fill="#fffdf1" d="M0 0h18L9 9Z"/></pattern>
+  </defs>
+  <rect width="650" height="330" rx="22" fill="#07322f"/>
+  <rect width="650" height="330" rx="22" fill="url(#grid)"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="34" y="53" fill="#b4e2cf" font-family="Consolas,monospace" font-weight="bold" letter-spacing="2" font-size="22">TEAM NIRVANA</text>
+    <text x="28" y="144" font-size="80" font-weight="bold" letter-spacing="-5" fill="#fffdf1">Spend It</text>
+    <text x="28" y="231" font-size="102" font-style="italic" letter-spacing="-4" font-family="Georgia,serif" fill="#c6fa80">Right</text>
+    <text x="34" y="292" font-size="23" fill="#b4e2cf">EnCode × Live2.ai</text>
+    <g transform="translate(358 29) rotate(4 126 130)">
+      <path d="M0 0H252V171a9 9 0 0 0 0 18V260H0V189a9 9 0 0 0 0-18Z" fill="#fffdf1"/>
+      <rect width="252" height="10" y="259.8" fill="url(#tear)"/>
+      <g text-anchor="middle" fill="#0c372f">
+        <text x="126" y="40" font-size="21" font-family="Consolas,monospace">10 JUN 2019</text>
+        <text x="126" y="95" font-size="44" font-weight="bold" letter-spacing="-2">₹6,00,000</text>
+        <text x="126" y="139" font-size="21">6 creators · 13 posts</text>
+        <path d="M15 180H237" stroke="#658f84" stroke-width="2" stroke-dasharray="6 5"/>
+        <text x="126" y="228" font-size="20" font-weight="bold" fill="#116844">4/4 limits passed</text>
+      </g>
+    </g>
+  </g>
+</svg>

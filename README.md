@@ -9,8 +9,8 @@
 
 <p align="center">
   <a href="https://spend-it-right-rajshrey7.onrender.com/"><strong>Demo ↗</strong></a> ·
-  <a href="reports/final/Spend_It_Right_Final_Report.pdf">Report</a> ·
-  <a href="reports/final/Spend_It_Right_Presentation.pdf">Slides</a> ·
+  <a href="reports/README.md">Research</a> ·
+  <a href="reports/stage17/supervised_audit.md">Auditor</a> ·
   <a href="reports/stage17/ensemble.md">Development results</a> ·
   <a href="#quickstart">Quickstart</a>
 </p>
@@ -19,7 +19,7 @@
 
 **Stage 17 · In development**
 
-This branch tests [publication probabilities](reports/stage17/weekly_delivery.md), [recurring titles and weekly channel statistics](reports/stage17/channel_history.md) and [forecast ensembles](reports/stage17/ensemble.md). The public demo, slides and historical results describe the earlier build. The new candidates have only been evaluated on development data.
+This branch tests [publication probabilities](reports/stage17/weekly_delivery.md), [recurring titles and weekly channel statistics](reports/stage17/channel_history.md) and [forecast ensembles](reports/stage17/ensemble.md). The [supervised Auditor](reports/stage17/supervised_audit.md) is also under evaluation.
 
 ## Your call. One post or three?
 
@@ -81,53 +81,16 @@ Here the buyer kept both budgets at ₹6 lakh. The revised allocation has fewer 
 
 </details>
 
-<a id="final-replay"></a>
+## Stage 17 research
 
-## Earlier build · historical replay
+The public demo uses the earlier models. Stage 17 began after the previous evaluation results were known. These comparisons use development data only and do not establish a new competition score.
 
-**Following the biggest creators came last. The simpler planner earned the most views.** It used the same campaign limits with each creator’s usual performance and a baseline range. Spend It Right trailed it by **8.03% at ₹6 lakh** and **4.06% at ₹10 lakh**. Both paired 95% intervals include zero.
-
-[![Final replay totals. At ₹6 lakh, agent-free earned 21.97M views, Spend It Right 20.20M and most-followed 2.48M. At ₹10 lakh, the totals were 26.01M, 24.96M and 8.10M.](docs/readme/views.svg)](reports/final/final_results_summary.md)
-
-*Five 28-day campaigns started weekly from 5 August to 2 September 2019. Overlapping windows can count a post more than once. Unpublished slots earn zero.*
-
-**One date reversed the ₹10 lakh result.** The full system led the simpler planner by 1,306,391 views across the last four dates combined. On 5 August it fell behind by 2,362,137. All five dates count.
-
-**Did the Auditor help?** We altered 20% of eligible creators’ histories in a separate stress test. Posts bought from those creators earned zero. Compared with removing the Auditor, keeping it gained **4,759,015 views at ₹10 lakh** and lost **1,178,519 at ₹6 lakh**. Both intervals include zero.
-
-[Read the date-by-date scorecard](reports/final/final_results_summary.md) · [See the error analysis](reports/final/Spend_It_Right_Final_Report.pdf)
-
-<details>
-<summary><strong>Agent scorecard</strong> &nbsp; · &nbsp; 32,108 posts, 1,228 creators, 20 Auditor draws</summary>
-
-| Earlier evaluation | System | Reference |
-|:--|--:|--:|
-| Caption error · 29,546 posts from seen creators ↓ | **0.75353** | 0.77608 usual result |
-| Caption error · 2,562 posts from unseen creators ↓ | **0.78449** | 0.82065 usual result |
-| Unseen creators with only three history posts ↓ | 0.99381 | **0.82065** usual result |
-| Trend Scout · top-ten hits ↑ | **5.60 / 10** | 0.40 last month · 1.60 random |
-| Auditor · planted changes detected ↑ | **5.90 / 10** | 2.05 rolling jump |
-
-Caption error is mean absolute error on `ln((views + 1) / (usual + 1))`. The median of the ten latest visible posts defines “usual”. Predicting zero on this scale means matching that median. Short histories hurt accuracy, and the Auditor fell just short of our 6/10 target.
-
-</details>
-
-> **Two different kinds of uncertainty**
->
-> The model’s 80% post intervals covered **80.56%** of seen and **79.00%** of unseen outcomes. The separate 2,000-draw portfolio simulation covered only **5 of 10 tuning plans**. Treat the campaign range as exploratory.
-
-<details>
-<summary><strong>Gemini benchmark, costs and timeout recovery</strong></summary>
-
-On the same 100 seen and 100 unseen posts, Caption scored **0.77960 MAE** and `gemini-3.1-flash-lite` scored **0.82596**. The paired 95% interval for Gemini minus Caption was **[−0.03411, +0.11016]**. This comparison is inconclusive.
-
-The original request timed out after 60.344 seconds. A separate recovery on the locked sample took **222 attempts** to obtain 200 valid replies, with 20 timeouts and two HTTP 503 responses. Recorded replies cost **$0.010247**. Failed-call usage is unknown. Organizer acceptance of the recovery is unconfirmed.
-
-The five Gemini decisions in the June demo cost **$0.00246525** to record. Replaying those decisions costs $0. New live requests have their own usage receipts. The final spending comparison used a fixed review policy, so it cannot establish the effect of live Gemini.
-
-[Sanitized baseline responses](reports/final/gemini_200_responses.jsonl) · [Recorded demo rulings](src/llm/reviewed_gemini.jsonl) · [Tool and model declarations](docs/DECLARATIONS.md)
-
-</details>
+| Research question | Development finding |
+|---|---|
+| [Will the creator deliver each booking?](reports/stage17/weekly_delivery.md) | Weekly posting patterns reduced Brier score from 0.07136 to 0.05843. |
+| [What helps estimate views?](reports/stage17/channel_history.md) | Similar past titles drove most of the improvement. Weekly channel statistics alone were inconclusive. |
+| [How reliable are the intervals?](reports/stage17/ensemble.md) | Caption 56 reached 0.66327 tuning MAE and 81.03% coverage in the July rehearsal. |
+| [Can the Auditor detect altered histories?](reports/stage17/supervised_audit.md) | The supervised candidate scored 7.50/10 versus 5.88 on matched draws. Spike detection remains weak. |
 
 ## How the planner spends a rupee
 
@@ -185,7 +148,6 @@ On Linux, install OpenMP (`libgomp1` on Debian), use `python3.11 -m venv .venv` 
 | Replay development from saved fits | `make reproduce` or `python -m eval.reproduce` | Approved private bundle |
 | Run the local app | `make app` or `python -m app.app` | Prepared development snapshots |
 | Test the development build | `make test` or `python -m eval.dev_tests` | Prepared development checkout |
-| Inspect the earlier evaluation | [Scorecard](reports/final/final_results_summary.md) and [200 sanitized replies](reports/final/gemini_200_responses.jsonl) | Public, saved evidence only |
 | Compare Stage 17C candidates | `python -B -m eval.ensemble17` | [Prepared research checkout](reports/stage17/ensemble.md) |
 
 The fast command verifies 33 public files and four prediction inputs. Look for **14,684 paired tuning predictions** across 1,036 creators. The [bootstrap results](reports/stage8/bootstrap.json) should show Caption MAE **0.74937**, Plan MAE **0.76270** and always-zero MAE **0.78020**. The [tuning tables](reports/stage8/summary.md) should show 10,896,451 and 29,940,481 views at ₹6 lakh and ₹10 lakh. [View the replay plot](reports/stage8/replay.png).
@@ -196,7 +158,7 @@ The fast command verifies 33 public files and four prediction inputs. Look for *
 
 **PROVISIONAL · Past posts suggest but do not prove future results.**
 
-We used a YouNiverse file prefix covering **16.715% of channels**. Gaming and technology dominate this cohort. Of 1,500 selected creators, 1,350 were available for development and 150 were held out. Only 120 held-out creators had eligible final posts.
+We used a YouNiverse file prefix covering **16.715% of channels**. Gaming and technology dominate this cohort. Of 1,500 selected creators, 1,350 were available for development and 150 were held out.
 
 The actual crawl ran **29 October–23 November 2019**. The replay assumes a single 29 September anchor and seven days before views become visible. Exposure times vary, and the [monthly drift check](reports/stage5/drift.png) cannot remove that uncertainty. Brief matching remains rule-based pending independent human labels.
 
@@ -209,14 +171,12 @@ The actual crawl ran **29 October–23 November 2019**. The replay assumes a sin
 
 | Looking for | Start here |
 |:--|:--|
-| Submission materials and supporting evidence | [Final deliverables](reports/final/) · [Report index](reports/) |
 | Design, data sources and disclosures | [Documentation](docs/) |
 | Web workspace and deployment bundle | [Application](app/) |
 | Data preparation, agents and allocation | [Source packages](src/) |
 | Scoring, comparisons and reproduction | [Evaluation](eval/) |
 | Experiment settings and cohort definitions | [Configuration](config/) · [Splits](splits/) |
 | Tests for a specific feature | [Test suites](tests/) |
-| Report and slide generators | [Build scripts](scripts/) |
 
 </details>
 
@@ -280,8 +240,5 @@ The [corrected development jump comparison](reports/stage8/rolling_jump.json) re
 </p>
 
 <p align="center">
-  <a href="reports/final/LINKS_AND_ACCESS.txt">Submission guide</a> &nbsp; · &nbsp;
-  <a href="reports/final/Spend_It_Right_Presentation.pptx">PowerPoint</a> &nbsp; · &nbsp;
-  <a href="reports/final/TEAM_PITCH_AND_QA.md">Pitch and Q&amp;A</a> &nbsp; · &nbsp;
   <a href="docs/DECLARATIONS.md">AI and data disclosures</a>
 </p>

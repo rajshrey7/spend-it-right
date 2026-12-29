@@ -11,11 +11,15 @@
   <a href="https://spend-it-right-rajshrey7.onrender.com/"><strong>Demo ↗</strong></a> ·
   <a href="reports/final/Spend_It_Right_Final_Report.pdf">Report</a> ·
   <a href="reports/final/Spend_It_Right_Presentation.pdf">Slides</a> ·
-  <a href="#final-replay">Results</a> ·
+  <a href="reports/stage17/ensemble.md">Development results</a> ·
   <a href="#quickstart">Quickstart</a>
 </p>
 
 **Spend It Right** helps a brand decide which creators to hire and how many posts to buy. Change one decision and see where the money goes, how many views you stand to gain and which risks you take on.
+
+**Stage 17 · In development**
+
+This branch tests [publication probabilities](reports/stage17/weekly_delivery.md), [recurring titles and weekly channel statistics](reports/stage17/channel_history.md) and [forecast ensembles](reports/stage17/ensemble.md). The public demo, slides and historical results describe the earlier build. The new candidates have only been evaluated on development data.
 
 ## Your call. One post or three?
 
@@ -77,7 +81,9 @@ Here the buyer kept both budgets at ₹6 lakh. The revised allocation has fewer 
 
 </details>
 
-## Final replay
+<a id="final-replay"></a>
+
+## Earlier build · historical replay
 
 **Following the biggest creators came last. The simpler planner earned the most views.** It used the same campaign limits with each creator’s usual performance and a baseline range. Spend It Right trailed it by **8.03% at ₹6 lakh** and **4.06% at ₹10 lakh**. Both paired 95% intervals include zero.
 
@@ -94,7 +100,7 @@ Here the buyer kept both budgets at ₹6 lakh. The revised allocation has fewer 
 <details>
 <summary><strong>Agent scorecard</strong> &nbsp; · &nbsp; 32,108 posts, 1,228 creators, 20 Auditor draws</summary>
 
-| Final evaluation | System | Reference |
+| Earlier evaluation | System | Reference |
 |:--|--:|--:|
 | Caption error · 29,546 posts from seen creators ↓ | **0.75353** | 0.77608 usual result |
 | Caption error · 2,562 posts from unseen creators ↓ | **0.78449** | 0.82065 usual result |
@@ -179,14 +185,12 @@ On Linux, install OpenMP (`libgomp1` on Debian), use `python3.11 -m venv .venv` 
 | Replay development from saved fits | `make reproduce` or `python -m eval.reproduce` | Approved private bundle |
 | Run the local app | `make app` or `python -m app.app` | Prepared development snapshots |
 | Test the development build | `make test` or `python -m eval.dev_tests` | Prepared development checkout |
-| Inspect the frozen final evaluation | [Scorecard](reports/final/final_results_summary.md) and [200 sanitized replies](reports/final/gemini_200_responses.jsonl) | Public, saved evidence only |
+| Inspect the earlier evaluation | [Scorecard](reports/final/final_results_summary.md) and [200 sanitized replies](reports/final/gemini_200_responses.jsonl) | Public, saved evidence only |
+| Compare Stage 17C candidates | `python -B -m eval.ensemble17` | [Prepared research checkout](reports/stage17/ensemble.md) |
 
 The fast command verifies 33 public files and four prediction inputs. Look for **14,684 paired tuning predictions** across 1,036 creators. The [bootstrap results](reports/stage8/bootstrap.json) should show Caption MAE **0.74937**, Plan MAE **0.76270** and always-zero MAE **0.78020**. The [tuning tables](reports/stage8/summary.md) should show 10,896,451 and 29,940,481 views at ₹6 lakh and ₹10 lakh. [View the replay plot](reports/stage8/replay.png).
 
-**Submission check.** The public run reproduced the summary and bootstrap results exactly. In a separate prepared Windows copy, `py -3.11 -m pytest` passed **132/132** tests with 13 dependency warnings. These checks cover development and synthetic release fixtures.
-
-> [!IMPORTANT]
-> The one-time `FINAL=1` run is complete. Preserve [day12-freeze at b4a17b9](https://github.com/rajshrey7/spend-it-right/commit/b4a17b966a307f4e419dd80eddab8db2b45d5f0e). Neither reproduction command repeats the final test. Keep private inputs and journals off GitHub. [Archived release procedure](docs/DAY12.md)
+**Development checks.** Run `python -B -m pytest tests app/app.py` in the prepared Windows checkout. The public reproduction command checks the earlier development snapshot. Keep private inputs, local caches and journals off GitHub.
 
 ## Data and limitations
 

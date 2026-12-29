@@ -1,6 +1,10 @@
 # Reports and evaluation evidence
 
-## Final submission
+## Stage 17 · in development
+
+[Delivery](stage17/weekly_delivery.md) · [Channel history](stage17/channel_history.md) · [Ensembles and intervals](stage17/ensemble.md)
+
+## Historical submission materials
 
 [Six-page report](final/Spend_It_Right_Final_Report.pdf) · [Slides](final/Spend_It_Right_Presentation.pdf) · [PowerPoint](final/Spend_It_Right_Presentation.pptx) · [Access guide](final/LINKS_AND_ACCESS.txt)
 
@@ -10,7 +14,7 @@ The [team pitch and judge Q&A](final/TEAM_PITCH_AND_QA.md) includes the speaking
 
 ## Development evidence
 
-The numbered folders preserve the paths used by the reproducibility checks. Their results describe development experiments. Use the final scorecard above for submission figures.
+The numbered folders preserve the paths used by the reproducibility checks. Results for the earlier release are kept separate from Stage 17. See the [archived procedure](../docs/DAY12.md) for the earlier evaluation.
 
 | Question | Evidence |
 |:--|:--|

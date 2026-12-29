@@ -94,7 +94,7 @@ def series_signal(rows,d,y):
             (residual[b[i]:c[i]]).mean()]
 
 
-def features(rows, lo, hi):
+def features(rows, lo, hi, *, with_series=True):
     if not rows or rows[0][0]<lo or rows[-1][0]>=hi or hi>dates[-1]:
         raise ValueError("Outside development history")
     d = np.array([r[0].toordinal() for r in rows])
@@ -117,7 +117,7 @@ def features(rows, lo, hi):
                        gap/(second+1),second/span,d[0]-lo.toordinal(),hi.toordinal()-d[-1],
                        *similarity,cosine(profile,latest),novelty,fit,
                        abs(np.median(y[-5:])-level),np.std(y[-5:]),*burst(d,y),
-                       *series_signal(rows,d,y)],float)
+                       *(series_signal(rows,d,y) if with_series else [])],float)
 
 
 def augment(rows, kind, donor, rng):
@@ -143,23 +143,29 @@ def augment(rows, kind, donor, rng):
     return [(r[0],r[1],r[2]*5,*r[3:]) if m else r for r,m in zip(rows,mask)]
 
 
-def fit(train, lo, hi):
+def fit(train, lo, hi, *, extract=features, samples=False):
     rng = Random(42)
     labels = {k:Counter(r[5] for r in rows).most_common(1)[0][0] for k,rows in train.items()}
     x,y = [],[]
     for k,rows in train.items():
-        x.append(features(rows,lo,hi))
+        x.append(extract(rows,lo,hi))
         y.append(0)
         donors = [p for p in train if labels[p]!=labels[k] and len(train[p])>=5]
         for code,repeats in enumerate((0,4,2,2)):
             for _ in range(repeats):
                 edited = augment(rows,KINDS[code],train[rng.choice(donors)],rng)
                 if edited:
-                    x.append(features(edited,lo,hi))
+                    x.append(extract(edited,lo,hi))
                     y.append(code)
     # Match the 40:3:3:4 prior despite oversampling different burst locations.
-    weights = np.array([40,3,3,4])/np.bincount(y)
     x = np.asarray(x)
+    if samples:
+        return x,np.asarray(y)
+    return train_models(x,y,(("supervised",-6),("series",None)))
+
+
+def train_models(x,y,widths):
+    weights = np.array([40,3,3,4])/np.bincount(y)
     print("Training examples",np.bincount(y),flush=True)
     opts = dict(objective="multiclass",num_class=4,num_leaves=12,
                           min_data_in_leaf=35,learning_rate=.045,lambda_l2=2.,
@@ -167,7 +173,7 @@ def fit(train, lo, hi):
                 verbosity=-1)
     return {name:lgb.train(opts,lgb.Dataset(x[:,:width],label=y,weight=weights[y]*len(y)/50),
                            num_boost_round=120)
-            for name,width in (("supervised",-6),("series",None))}
+            for name,width in widths}
 
 
 def counts(keys,scores,truth):

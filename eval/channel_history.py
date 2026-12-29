@@ -121,9 +121,9 @@ def recurring(x, views, bounds, which, usual):
                             (weights*np.abs(log_ratio)).sum(1)/(mass+.1)])
 
 
-def prepare_text(rows):
+def prepare_text(rows, fitted=None):
     ids, _ = development()
-    model, basis = load_text()
+    model, basis = load_text() if fitted is None else fitted
     offset = 0
     rows = rows[rows[:, 1] <= end]
     n = len(rows)
@@ -152,6 +152,8 @@ def prepare_text(rows):
         offset += len(which)
     if offset != n:
         raise ValueError("Missing text history")
+    if fitted is not None:
+        return extra
     WORK.mkdir(exist_ok=True)
     np.save(WORK/"text.npy", extra)
 

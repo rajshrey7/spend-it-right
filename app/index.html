@@ -476,6 +476,46 @@ body[data-page="5"] .receipt>.panel:first-child{background:#0e3738;color:white}
   .headerStats .usage{overflow-wrap:anywhere}
   .headerStats .usage .num{white-space:normal}
 }
+.lab{margin:18px 0;container-type:inline-size}
+.lab summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--ink)}
+.lab summary::-webkit-details-marker{display:none}
+.lab summary strong{display:block;font-size:18px;letter-spacing:-.4px}
+.lab summary small{display:block;font-weight:400;margin-top:3px}
+.lab summary .tag{background:var(--mint);color:var(--green);flex:none;padding:8px 12px}
+.lab summary .tag:after{content:'+';font-size:16px}
+.lab[open] summary .tag:after{content:'−'}
+.lab .riskbar{border-top:1px solid var(--thin);margin:18px 0 0;padding:18px 0 12px}
+.riskset{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:4px;background:var(--base);border-radius:11px}
+.riskset button{padding:8px 14px;border:none;box-shadow:none;background:transparent}
+.riskset button[aria-pressed=true],.steps button[aria-pressed=true]{background:var(--green);color:white}
+.lab .labgrid{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:24px;margin:12px 0}
+.curve{min-width:0;align-self:center}
+.curve svg{width:100%;height:235px;overflow:visible}
+.curve svg g{cursor:pointer}
+.curve svg g:hover .focusband{fill:#edf6f3}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.steps button{padding:8px 0;color:var(--muted);border-color:transparent;box-shadow:none;font:600 13px var(--mono)}
+.probe{border:1px solid #d7e8e3;background:#f4faf8;border-radius:12px;padding:18px}
+.probe .eyebrow{color:var(--green)}
+.probe strong{display:block;font:600 24px/1.4 var(--mono);letter-spacing:-1px;margin:4px 0 0}
+.probe .row{margin-top:12px;border-top:1px solid #deece8;padding-top:10px;font-size:13px}
+.probe .row b{font:600 14px var(--mono)}
+.lab .picks{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.lab .picks .tag{font:12px var(--mono);padding:6px 9px}
+.lab .footnote{margin-top:12px;color:var(--muted);font-size:12px;line-height:1.6}
+.lab [role=status]:not(:empty){margin:12px 0;color:var(--muted)}
+@container (max-width:860px){
+  .lab .labgrid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .probe{padding:14px}
+  .riskset{width:100%;margin-top:4px}
+  .riskset button{flex-direction:column;gap:3px;font-size:12px;padding:8px 1px}
+}
+@container (max-width:430px){
+  .lab summary .tag{font-size:0;gap:0;padding:6px 11px}
+  .lab summary strong{font-size:16px}
+  .riskset button{font-size:11px;letter-spacing:-.3px}
+  .steps button{font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -1032,6 +1072,148 @@ function spotlight(parent,p){
   const go=button('Inspect decision',()=>show(3),box,'')
   icon(go,'arrow')
 }
+// The two scales share budget columns. Keep infeasible points as gaps, and
+// give negative marginal returns a signed axis instead of clipping them.
+function drawCurve(svg,points,selected,inspect){
+  svg.replaceChildren()
+  const high=Math.max(1,...points.map(r=>r.expected??0))
+  const gains=points.map(r=>r.marginal??0)
+  const lo=Math.min(0,...gains),hi=Math.max(0,...gains)
+  const gainY=n=>211-46*(n-lo)/(hi-lo||1)
+  const y=n=>116-74*n/high
+  const x=i=>(i+.5)*100/points.length+'%'
+  const compact=n=>n==null?'—':Math.abs(n)>=1e5?(n/1e5).toFixed(1)+'L':
+    Math.abs(n)>=1000?Math.round(n/1000)+'k':number(n)
+  function label(parent,text,left,top,anchor='middle',color='#475967'){
+    shape(parent,'text',{x:left,y:top,'text-anchor':anchor,fill:color,
+      'font-size':11,'font-weight':600,'font-family':anchor==='start'?'inherit':'var(--mono)'}).textContent=text
+  }
+  const line=(x1,y1,x2,y2,stroke,width=1)=>shape(svg,'line',{x1,y1,x2,y2,stroke,'stroke-width':width})
+  points.forEach((r,i)=>{
+    const g=shape(svg,'g',{})
+    shape(g,'rect',{x:i*100/6+'%',width:100/6+'%',y:20,height:214,rx:7,
+      class:'focusband',fill:r.budget===selected?'#e6f6ef':'transparent'})
+    shape(g,'title',{}).textContent=money(r.budget)+' · '+(r.reason||number(r.expected)+' expected views')
+    g.onclick=()=>inspect(r)
+  })
+  for(const level of [116,79,42,gainY(0)]){
+    line('0%',level,'100%',level,'#dde7e8').setAttribute('pointer-events','none')
+  }
+  const ink=shape(svg,'g',{'pointer-events':'none'})
+  label(ink,'Expected views','0%',13,'start','#007354')
+  label(ink,'Extra views per ₹1L','0%',139,'start')
+  points.forEach((r,i)=>{
+    const last=points[i-1]
+    if(r.expected!=null&&last?.expected!=null){
+      ink.append(line(x(i-1),y(last.expected),x(i),y(r.expected),'#007354',2.5))
+    }
+  })
+  points.forEach((r,i)=>{
+    const top=r.expected==null?95:y(r.expected)
+    if(r.expected!=null)shape(ink,'circle',{cx:x(i),cy:top,r:r.budget===selected?6:4.5,fill:'#007354',stroke:'white','stroke-width':2})
+    label(ink,compact(r.expected),x(i),top-12,'middle','#006349')
+    const n=r.marginal
+    if(n!=null)shape(ink,'rect',{x:(i+.27)*100/6+'%',y:Math.min(gainY(0),gainY(n)),
+      width:46/6+'%',height:Math.abs(gainY(0)-gainY(n)),rx:3,fill:n<0?'#b44f51':'#536d7c'})
+    label(ink,compact(n),x(i),n<0?gainY(n)+14:gainY(n??0)-7,'middle',n<0?'#ad3e46':'#475967')
+  })
+}
+function budgetLab(p){
+  const panel=add('details','',root,'panel lab')
+  const summary=add('summary','',panel)
+  const intro=add('div','',summary)
+  add('strong','Budget sensitivity',intro)
+  add('small','Compare ₹2L to ₹12L and see what each extra lakh buys.',intro)
+  const action=add('span','Explore',summary,'tag')
+  const row=add('div','',panel,'row riskbar')
+  const title=add('div','',row)
+  add('h3','Risk appetite',title)
+  add('small','Balanced 10% is the frozen, evaluated default.',title)
+  const modes=add('div','',row,'riskset')
+  modes.setAttribute('role','group')
+  modes.setAttribute('aria-label','Downside penalty')
+  const active=p.brief.budget_inr
+  let mode=p.risk===.25?'conservative':'balanced',selected=active,serial=0
+  const results=new Map()
+  for(const [key,label,rate] of [['conservative','Conservative','25%'],['balanced','Balanced','10%'],['aggressive','Aggressive','0%']]){
+    const b=button(label,()=>loadCurve(key),modes,'')
+    add('span',rate,b,'num')
+    b.dataset.mode=key
+  }
+  const status=add('div','',panel)
+  status.setAttribute('role','status')
+  const result=add('div','',panel)
+  function render(data){
+    result.replaceChildren()
+    const grid=add('div','',result,'labgrid')
+    const chart=add('div','',grid,'curve')
+    const svg=shape(chart,'svg',{role:'img','aria-label':'Expected views and marginal views by budget. Select a budget below for exact values.'})
+    const steps=add('div','',chart,'steps')
+    const card=add('div','',grid,'probe')
+    card.setAttribute('aria-live','polite')
+    const picks=add('div','',result,'picks')
+    function inspect(r){
+      selected=r.budget
+      for(const b of steps.children)b.setAttribute('aria-pressed',Number(b.dataset.budget)===selected)
+      drawCurve(svg,data.points,selected,inspect)
+      card.replaceChildren()
+      picks.replaceChildren()
+      add('div',money(selected)+(selected===active?' · Plan budget':' · Scenario'),card,'eyebrow')
+      if(r.reason){add('p',r.reason,card);return}
+      add('strong',number(r.expected),card)
+      add('small','Expected views',card)
+      const stat=(name,value)=>{
+        const line=add('div','',card,'row')
+        add('span',name,line)
+        add('b',value,line)
+      }
+      stat('Views per extra ₹1L',r.marginal==null?'—':delta(Math.round(r.marginal),number))
+      stat('Risk-adjusted score',number(r.objective))
+      stat('Spend',money(r.spent))
+      stat('Creators',fmt(r.allocation.length))
+      stat('Views vs saved plan',delta(Math.round(r.expected-p.expected),number))
+      for(const a of r.allocation){
+        add('span',a.creator+' × '+a.posts+' · '+money(a.spend),picks,'tag')
+      }
+    }
+    for(const r of data.points){
+      const b=button('₹'+r.budget/100000+'L',()=>inspect(r),steps,'')
+      b.dataset.budget=r.budget
+      b.setAttribute('aria-label',money(r.budget)+' · '+(r.reason||number(r.expected)+' expected views'))
+    }
+    if(data.point){
+      const b=button('Inspect plan budget '+money(active),()=>inspect(data.point),result,'')
+      b.style.marginTop='8px'
+    }
+    add('div','What-if only. The solver deducts '+Math.round(data.penalty*100)+'% of the gap between expected and lower views. The same allocation can win at different penalties. All '+fmt(data.eligible)+' reviewed creators, rulings and limits stay fixed. Your plan and receipt stay unchanged.',result,'footnote')
+    add('div','Each gain is the change from the previous ₹2L step divided by two. A dash means no comparison is available.',result,'footnote')
+    inspect(data.points.find(r=>r.budget===selected)||data.point||data.points[0])
+  }
+  async function loadCurve(key){
+    mode=key
+    const request=++serial
+    for(const b of modes.children)b.setAttribute('aria-pressed',b.dataset.mode===mode)
+    status.textContent='Solving six budgets…'
+    result.replaceChildren()
+    try{
+      if(!results.has(key)){
+        const input={version:p.version,mode:key}
+        const data=await api({...input,op:'sensitivity'})
+        if(!data.points.some(r=>r.budget===active))data.point=(await api({...input,op:'risk'})).point
+        results.set(key,data)
+      }
+      if(request!==serial||!panel.isConnected)return
+      render(results.get(key))
+      status.textContent=''
+    }catch(err){
+      if(request===serial)status.textContent=err.message+' Select a risk setting to retry.'
+    }
+  }
+  panel.ontoggle=()=>{
+    action.textContent=panel.open?'Close':'Explore'
+    if(panel.open)loadCurve(mode)
+  }
+}
 function plan(p){
   ribbon(p)
   const overview=add('div','',root,'overview')
@@ -1043,6 +1225,7 @@ function plan(p){
   add('strong',number(p.range.p10)+' – '+number(p.range.p90),range,'num')
   whisker(range,p.range.p10,p.expected,p.range.p90,Math.max(p.expected,p.range.p90))
   notice(p,range)
+  budgetLab(p)
   const {box,head}=section(root,'Creator allocation',fmt(posts(p))+' booked posts · '+p.items.length+' creators')
   rulesBadge(head,p)
   const scale=Math.max(...p.items.flatMap(r=>[r[3],r[6]]))

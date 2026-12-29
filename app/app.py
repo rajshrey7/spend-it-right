@@ -6,6 +6,7 @@ from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from secrets import token_urlsafe
 from threading import Lock
 from copy import deepcopy
+from functools import lru_cache
 
 from decimal import Decimal
 from src.llm.adapter import Spend, INTERACTIVE_SECONDS
@@ -22,6 +23,83 @@ def update_cost(p,events):
 versions={}
 pending={}
 mutex=Lock()
+reviewed_pools={}
+CURVE_BUDGETS=tuple(range(200_000,1_200_001,200_000))
+PENALTIES={'conservative':.25,'balanced':.10,'aggressive':0.}
+
+
+class ReviewedRuntime:
+    """Capture the final solver input without repeating screening or agent calls."""
+    shares=staticmethod(runtime.shares)
+    signals=staticmethod(runtime.signals)
+    solve_cached=staticmethod(runtime.solve_cached)
+
+    def flips_cached(self,pool,*args):
+        # This hook receives the post-review pool, including one-post caps.
+        # Keep only IDs and slot counts. Forecasts stay in the immutable snapshot.
+        self.slots=tuple((ch,len(r['scores'])) for ch,r in pool.items())
+        return runtime.flips_cached(pool,*args)
+
+
+@lru_cache(maxsize=96)
+def _allocation(ds,slots,limits,forced,budget,penalty):
+    # The frozen DP takes cumulative slot scores. Both inputs already include
+    # publish probabilities. At zero the score is simply expected views.
+    source=pools[ds]
+    options={}
+    for ch,n in slots:
+        r=source[ch]
+        scores=r['scores'][:n] if penalty==.10 else [
+            e-penalty*(e-low) for e,low in zip(r['expected'][:n],r['low'][:n])]
+        options[ch]=dict(person=r['person'],scores=scores)
+    try:
+        order=solve(options,budget,dict(limits),forced)
+    except ValueError as exc:
+        # No valid DP state is possible at some budgets, e.g. a forced
+        # creator costs more than 35%. Do not hide verification failures.
+        if str(exc)!='Unrecognized or inconsistent request':
+            raise
+        return None
+    return tuple(order.items()),sum(options[ch]['scores'][n-1] for ch,n in order.items())
+
+
+def scenario_point(p,slots,budget,penalty):
+    answer=_allocation(p['date'],slots,tuple(sorted(p['limits'].items())),
+                       tuple(p['forced']),budget,penalty)
+    if answer is None:
+        return dict(budget=budget,expected=None,spent=None,allocation=None,
+                    reason='No feasible plan under the current limits and required creators.')
+    order,objective=answer
+    source=pools[p['date']]
+    allocation=[dict(creator=ch,posts=n,spend=source[ch]['person'][1]*n,
+                     expected=source[ch]['expected'][n-1]) for ch,n in order]
+    return dict(budget=budget,expected=sum(r['expected'] for r in allocation),
+                objective=objective,
+                spent=sum(r['spend'] for r in allocation),allocation=allocation)
+
+
+def explore(data):
+    mode=data.get('mode','balanced')
+    if not isinstance(mode,str) or mode not in PENALTIES:
+        raise ValueError('Choose Conservative, Balanced or Aggressive.')
+    with mutex:
+        version=data['version']
+        p=versions[version]
+        slots=reviewed_pools[version]
+    penalty=PENALTIES[mode]
+    result=dict(mode=mode,penalty=penalty,version=version,eligible=len(slots))
+    if data['op']=='risk':
+        return dict(result,point=scenario_point(p,slots,p['brief']['budget_inr'],penalty))
+    points=[]
+    for budget in CURVE_BUDGETS:
+        point=scenario_point(p,slots,budget,penalty)
+        point['marginal']=None
+        if points and points[-1]['expected'] is not None and point['expected'] is not None:
+            prev=points[-1]
+            # Difference per lakh of budget, not spend. Never bridge an infeasible step.
+            point['marginal']=(point['expected']-prev['expected'])*100_000/(budget-prev['budget'])
+        points.append(point)
+    return dict(result,points=points)
 
 
 def workspace(p):
@@ -60,14 +138,18 @@ def workspace(p):
             exposure=sum(v*pool[k]['distrust'] for k, v in spend.items())/sum(spend.values()))
 
 
-def remember(store,key,value,spend=None):
+def remember(store,key,value,spend=None,slots=None):
     # Limit the lifetime of abandoned previews and old receipts on a shared host.
     with mutex:
         if len(store)>=256:
             old=next(iter(store))
             store.pop(old)
-            if store is versions:budgets.pop(old,None)
-        if store is versions:budgets[key]=spend
+            if store is versions:
+                budgets.pop(old,None)
+                reviewed_pools.pop(old,None)
+        if store is versions:
+            budgets[key]=spend
+            reviewed_pools[key]=slots
         store[key]=value
 
 
@@ -82,6 +164,8 @@ def same_origin(host,origin):
 
 def handle(data,offline=False,*,recording=False):
     op=data['op']
+    if op in ('sensitivity','risk'):
+        return explore(data)
     # Reserve time for the exact solver. Only the CLI opts into collection.
     started=time.monotonic()
     a=Adapter(offline=offline,recording=recording,budget_seconds=INTERACTIVE_SECONDS.get(op,2.5))
@@ -111,7 +195,8 @@ def handle(data,offline=False,*,recording=False):
             # Leave room for the measured cold DP, flip points and HTTP response.
             a.deadline=started+max(0,min(4.5 if trail else 6.5,remaining-(1.6 if trail else 4.9)))
         if replay is None and not recording:a.spend=spend
-        p=plan(**state,adapter=a,runtime=runtime)
+        reviewed=ReviewedRuntime()
+        p=plan(**state,adapter=a,runtime=reviewed)
         workspace(p)
         if provenance:
             for row, prior in zip(p['ledger'], provenance):
@@ -130,7 +215,7 @@ def handle(data,offline=False,*,recording=False):
         p['trail']=trail+[dict(label=description,inputs=state,order={r[0]:r[1] for r in p['items']},evidence=evidence,
                               spend=p['spent'],expected=p['expected'],hash=p['plan_hash'],cost=p['llm_cost_usd'],decisions=[{k:r[k] for k in
                               ('creator_id','action','cited_fact_ids','reason')} for r in p['ledger']])]
-        remember(versions,p['version'],p,spend)
+        remember(versions,p['version'],p,spend,reviewed.slots)
         return p
     else:
         with mutex:
@@ -202,6 +287,58 @@ class Handler(BaseHTTPRequestHandler):
             self.send(json.dumps(result,allow_nan=False).encode(),'application/json')
         except (KeyError,TypeError,ValueError,AttributeError,IndexError,OverflowError) as err:
             self.send(json.dumps(dict(error=str(err) if isinstance(err,ValueError) else 'Check the change or reopen the brief')).encode(),'application/json',400)
+
+# Explicitly collect with pytest tests app/app.py. Keep the two-file demo
+# self-contained without importing a test framework at server startup.
+def test_risk_choices(monkeypatch):
+    import pytest
+    def option(e,low):
+        return dict(person=(1000,200000),expected=[e],low=[low],scores=[e-.1*(e-low)])
+    pool={'A':option(100,0),'B':option(95,75),'C':option(91,91)}
+    monkeypatch.setitem(globals(),'pools',{'fixture':pool})
+    plan_data=dict(date='fixture',brief=dict(budget_inr=200000),forced=[],
+                   limits=dict(LIMITS,min_creators=1,max_posts=1,share=100))
+    monkeypatch.setitem(versions,'demo',plan_data)
+    monkeypatch.setitem(reviewed_pools,'demo',tuple((ch,1) for ch in pool))
+    for mode,ch,weight in [('aggressive','A',0),('balanced','B',.10),('conservative','C',.25)]:
+        res=handle(dict(op='risk',mode=mode,version='demo'))
+        assert res['penalty']==weight and res['point']['allocation'][0]['creator']==ch
+    with pytest.raises(ValueError):
+        handle(dict(op='risk',mode='custom',version='demo'))
+    with pytest.raises(KeyError):
+        handle(dict(op='sensitivity',version='expired'))
+    plan_data['forced']=['C']
+    rows=handle(dict(op='sensitivity',version='demo'))['points']
+    # With C forced, the balanced second choice is B (93 vs A's 90).
+    assert rows[0]['expected']==91 and rows[1]['marginal']==95/2
+    assert rows[1]['objective']==91+93
+    plan_data['limits']['share']=35
+    rows=handle(dict(op='sensitivity',version='demo'))['points']
+    assert rows[0]['expected'] is None and rows[2]['marginal'] is None
+    _allocation.cache_clear()
+
+
+def test_curve_matches_reviewed_plan(monkeypatch):
+    monkeypatch.setenv('LIVE_LLM','0')
+    preview=handle(dict(op='brief',text='Acme gaming headset 6 lakh',date='2019-06-10'))
+    p=handle(dict(op='solve',ticket=preview['ticket']))
+    original=deepcopy(p)
+    req=dict(op='sensitivity',version=p['version'])
+    points=handle(req)['points']
+    assert [r['budget'] for r in points]==[200000,400000,600000,800000,1000000,1200000]
+    assert points[2]['expected']==p['expected'] and points[2]['spent']==p['spent']
+    assert {r['creator']:r['posts'] for r in points[2]['allocation']}=={ch:n for ch,n,*_ in p['items']}
+    for a,b in zip(points,points[1:]):
+        assert b['marginal']==(b['expected']-a['expected'])*100000/200000
+    hits=_allocation.cache_info().hits
+    assert handle(req)['points']==points and _allocation.cache_info().hits>=hits+6
+    for mode in PENALTIES:
+        for point in handle(dict(req,mode=mode))['points']:
+            assert point['spent']<=point['budget']
+            for row in point['allocation']:
+                assert row['posts']<=dict(reviewed_pools[p['version']])[row['creator']]
+    assert p==original
+
 
 if __name__=='__main__':
     port=int(os.environ.get('PORT','8077'))

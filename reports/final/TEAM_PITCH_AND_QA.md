@@ -6,7 +6,7 @@ Shreyansh Raj (Team Leader) · Ashish Kumar · Sourav Poddar
 
 [Presentation](Spend_It_Right_Presentation.pdf) · [Six-page report](Spend_It_Right_Final_Report.pdf) · [Saved scores and intervals](final_results_summary.md) · [Render Singapore workspace](https://spend-it-right-rajshrey7.onrender.com/)
 
-**PROVISIONAL** · Frozen release `b4a17b9`. Past posts suggest but do not prove future results.
+**PROVISIONAL** · [Frozen evaluation · day12-freeze · b4a17b96](https://github.com/rajshrey7/spend-it-right/commit/b4a17b966a307f4e419dd80eddab8db2b45d5f0e). [Post-freeze workspace · f83dca0](https://github.com/rajshrey7/spend-it-right/commit/f83dca0093c9b6f49d7282e80097bb6a80c68796) adds the budget curve and risk previews. Only Balanced 10% was evaluated. Past posts suggest but do not prove future results.
 
 ## Five-minute finals pitch | 300 seconds
 
@@ -30,7 +30,7 @@ Across five overlapping windows, buying by follower count earned just over eight
 
 *Point to the title shift, then the receiving creator. Leave the two override numbers visible.*
 
-Here’s a separate six-lakh development example. The planner wanted three posts from C1288. A change in title content put this creator above almost 99 percent of the reference group for unusual activity. That’s a reason to look closer, not a finding of fraud.
+Here’s a separate six-lakh development example. The planner wanted three posts from C1288. A change in title content put this creator above almost 99 percent of the reference group for unusual activity. That flag calls for review. It cannot establish fraud.
 
 Gemini recommended one post. The solver moved eighty thousand rupees from C1288 and forty thousand from C0906 to C0230. Lifting only that cap adds about nine lakh expected views. It also raises spend-weighted distrust by about a third of a percentage point. Ashish, how would a buyer challenge that decision?
 
@@ -48,7 +48,7 @@ Take the question, “Why did C0275 miss the cut?” In our saved plan, forcing 
 
 Intel predicts views from earlier history. Trend Scout ranks growing topics. The Auditor looks for unusual patterns. Gemini can review disagreements in the product. We used one fixed review policy for the final comparisons.
 
-We subtract ten percent of the downside gap and weight each slot by its chance of publication. The solver checks every campaign limit. Because YouNiverse collected counts across several weeks, our seven-day visibility rule is an assumption.
+We subtract ten percent of the downside gap and weight each slot by its chance of publication. The solver checks every campaign limit. Today’s budget curve lets us preview a higher penalty. The frozen comparison used ten percent. Because YouNiverse collected counts across several weeks, our seven-day visibility rule is an assumption.
 
 #### 02:45–03:20 · Slide 6 · 35 s
 
@@ -64,7 +64,7 @@ Whole campaigns are harder. Only five of ten tuning plans landed inside the simu
 
 *Point to 5 August and then sweep across the remaining four groups.*
 
-On August fifth, both ten-lakh plans missed one publication. Our plan booked fourteen slots against twenty-two. Six slots we passed over were worth at least two million views together. We lost that date by 2.36 million. Across the next four, we led by 1.31 million, or 6.3 percent. All five count. The simpler plan finished ahead, and the paired confidence interval includes zero.
+On August fifth, both ten-lakh plans missed one publication. Our plan booked fourteen slots against twenty-two. Six slots we passed over were worth at least two million views together. We lost that date by 2.36 million. Across the next four, we led by 1.31 million, or 6.3 percent. All five count. We finished 4.06 percent behind overall. The paired confidence interval includes zero.
 
 #### 03:55–04:25 · Slide 8 · 30 s
 
@@ -76,33 +76,54 @@ What if a fifth of the eligible creators had altered histories, and buying from 
 
 *Return to the third-post question. Pause on the receipt. At 04:57, advance to the separate Thank You slide and thank the judges.*
 
-Would I buy the third post? If I’m comfortable with the title shift, I can inspect the upside of lifting the cap. If I want less exposure, I can see exactly who gets the money instead. The buyer can ask for a different budget, review the revised plan and export a receipt. Past posts suggest but do not prove future results. Before you approve the spend, ask what would change your mind.
+Would I buy the third post? If I’m comfortable with the title shift, I can inspect the upside of lifting the cap. If I want less exposure, I can see exactly who gets the money instead. The buyer can ask for a different budget, review the revised plan and export a receipt. Past posts suggest but do not prove future results. Every rupee explained. Every risk visible. Every decision challengeable.
+
+## Five checks before going live
+
+1. Two minutes early, GET [Render Singapore /healthz](https://spend-it-right-rajshrey7.onrender.com/healthz). Expect HTTP 200 and `{"ok":true}`. Use this Gemini-free URL for ten-minute uptime checks.
+2. Open the [public workspace](https://spend-it-right-rajshrey7.onrender.com/) without login. After 15 minutes idle, allow a minute to wake and retry a 502 once.
+3. Start the offline backup below. Check [the local Brief screen](http://127.0.0.1:8077/) and leave the terminal open.
+4. Prepare the two dated examples in separate tabs. Check the budget, date, PROVISIONAL label and response source.
+5. If Render stalls, switch to localhost and announce offline replay. If both fail, use the slides and identify the recorded walkthrough.
+
+**Prepared judging laptop** · Open a fresh cmd.exe in the repository root with Python 3.11 on PATH. Stop with Ctrl+C.
+
+```bat
+set "LIVE_LLM=0"
+set "GEMINI_API_KEY="
+set "FINAL="
+set "PORT=8077"
+set "PYTHONPATH=%CD%\work\stage5\deps"
+python -B -m app.app
+```
 
 ## Two-minute demo video | 120 seconds
 
-**One brief from input to approval.** Open the [public Render Singapore workspace](https://spend-it-right-rajshrey7.onrender.com/) with the 10 June 2019 development snapshot. No login is required. After 15 minutes idle, the free tier may take about 25 seconds or longer to wake. Wait for the brief screen before recording. Frame the app only. Never record credentials, personal details, the downloads folder or other tabs. Keep the PROVISIONAL label and the actual live, cached or fallback indicators visible.
+Keep the date, budget, PROVISIONAL label and actual live, cached or fallback indicators visible. Label each case change. Capture actual answers and edits. Trim only waiting time and disclose cuts. Hide credentials and download paths.
 
-| Time | Seconds | Screen and action | Voice-over |
-|---|---:|---|---|
-| 00:00–00:10 | 10 | **Brief** · Show the date. Select the ₹6L gaming headset sample and use Check brief. | “We need views for a gaming headset. We have six lakh rupees. Who gets the first booking?” |
-| 00:10–00:23 | 13 | **Check** · Show topics, exclusions, budget and unsupported targeting. Choose Confirm and solve. | “We can check titles against the brief. We cannot verify who watches each creator, so we flag unsupported audience requests.” |
-| 00:23–00:37 | 14 | **Plan** · Pan from spend to the downside estimate and the four limits. Open one creator’s details. | “Each booking has a price, a publication estimate and a range. The whole-plan range is exploratory. A missing post still costs us money.” |
-| 00:37–00:56 | 19 | **Why** · Expand C1288 in the recorded example. Toggle Simulate override, hold on the two deltas and close it. | “A title shift raised a warning. The one-post cap moved ₹1,20,000 to C0230. Lifting it adds about nine lakh expected views and increases the risk indicator. The preview leaves our plan intact.” |
-| 00:56–01:09 | 13 | **Compare** · Ask “Could you tell me why C0275 missed the cut?” Select Review request. Show the response. | “We can ask about a creator we didn’t buy. The answer refers to this version of the plan. Asking a question leaves the allocation unchanged.” |
-| 01:09–01:22 | 13 | **Compare** · Choose Budget ₹10,00,000 on this same brief. Confirm and solve. Show the larger scenario. | “What if the brand releases another four lakh? We can check the larger plan without losing the original.” |
-| 01:22–01:39 | 17 | **Compare → Check** · Type “Limit everyone to 2 posts and cut budget to 6 lakh”. Select Review request. Highlight both changes, then Confirm and solve. | “Now the budget is back to six lakh, with a new two-post cap. We verify both instructions before the solver moves any money.” |
-| 01:39–01:49 | 10 | **Compare** · Show the original and revised columns. Point to one changed creator and the Undo control. | “The budget matches our starting brief. The new cap changes who gets paid. We can go back if we prefer the earlier mix.” |
-| 01:49–02:00 | 11 | **Approve / Export** · Confirm the version, approve and download JSON. Show the printable HTML option and end on the caveat. | “A person approves this version and keeps the receipt. Past posts suggest but do not prove future results.” |
-
-**Recording checks.** The ₹6 lakh reference case has six creators, including C1288. Keep the narration tied to the figures visible on screen. If the live brief differs, use the clearly labelled saved replay for that example. The saved quick scenario also excluded C1288. Its totals cannot stand in for the two-change request. Record the actual two-change result. Cut only idle time and disclose cuts. Leave timings visible when discussing speed.
-
-**Finals backup.** Open Render a minute early and check that the brief screen loads. If a 502 persists, switch to the local development workspace with live calls disabled and identify it as replay. For a judge’s new brief, use the judge’s inputs. If only the slides are available, identify the recorded walkthrough and explain that the live test is outstanding. Never present a recorded answer as a new provider response.
+| Time | Shot and action | Voice-over |
+|---|---|---|
+| 0–10 s | **Brief** · Frame ₹10,00,000 beside the product name. | “Would you spend ten lakh on the biggest audiences, or ask what the next booking buys?” |
+| 10–25 s | **Brief → Check** · Enter a fresh request live, for example “Launch our wireless gaming headset for co-op PC players. Spend ten lakh rupees on views.” Check topics, any broadening and budget. Confirm and solve. | “Here’s a new request. I can check how the system understood it before committing any money.” |
+| 25–40 s | **Plan** · Show spend and 4/4 limits. Click a bar to open the Creator Intelligence Drawer. Point to publication probability and uncertainty. | “The optimizer checks all four limits. Here’s what a booking costs, how likely it is to publish and how far views might fall.” |
+| 40–52 s | **Why** · Cut to **10 June 2019 · ₹6L · recorded Gemini case** prepared with “Acme gaming headset 6 lakh”. Expand C1288 and zoom in on the title shift and 98.77% distrust percentile. | “Let’s challenge a saved decision. The titles changed sharply. That makes the creator unusual. It doesn’t establish fraud.” |
+| 52–63 s | **Decision room** · Trace CAP 1 and 3 → 1 slots. Highlight ₹80,000 from C1288 and ₹40,000 from C0906 moving to C0230. | “Gemini recommended one post. The solver moved a total of one lakh twenty thousand rupees to C0230.” |
+| 63–75 s | **Simulate override** · Click live. Hold on +9,04,066 expected views and +0.3433 percentage points of spend-weighted distrust. Close the preview. | “Ignoring that ruling adds about nine lakh projected views and increases exposure. Would you accept that trade?” |
+| 75–81 s | **Compare** · On the same ₹6L case ask “Could you tell me why C0275 missed the cut?” Click Review request and show the reply. | “We can challenge a rejection without changing the plan.” |
+| 81–90 s | **Compare → Check → Compare** · Return to the fresh ₹10L plan. Enter “Cut budget to 6 lakh and limit everyone to 2 posts.” Review both changes, confirm, show the spend difference and click Undo last change. | “Two changes, one solve. Compare the new bookings, then undo.” |
+| 90–105 s | **Plan → Budget sensitivity** · Switch to **17 June 2019 · ₹10L**. Trace ₹2L, ₹4L, ₹6L, ₹8L, ₹10L and ₹12L. Inspect marginal views per extra lakh. Flip Balanced 10% to Conservative 25% live. | “What would another lakh buy? Now I’m increasing the downside penalty. Watch the forecast at the same budget. This is a scenario preview.” |
+| 105–115 s | **Approve / Export** · Return to the restored ₹10L plan. Check version and budget, approve, download executive HTML and JSON. Show the receipt header. | “The buyer signs off on a specific allocation and keeps both the readable report and decision record.” |
+| 115–120 s | **Team Nirvana** · Hold a closing card with “Past posts suggest but do not prove future results.” | “Every rupee explained. Every risk visible. Every decision challengeable.” |
 
 ## Ten questions to rehearse
 
 ### 1. Why use this when the agent-free planner earned more views?
 
-**Shreyansh** · The simpler plan led at both budgets. At ₹10 lakh the full plan lost 2.36M on 5 August and led by 1.31M (+6.3%) across the four later dates. Both overall paired 95% intervals include zero. Under simulated 20% alteration, the Auditor gained 4.76M (+28.94%) at ₹10 lakh and lost 1.18M at ₹6 lakh, with wide intervals. The benchmark returned allocations. The workspace lets the buyer question them, preview two changes together and test lifting the C1288 cap for 9,04,066 more expected views at 0.3433 percentage points more distrust. That control is the reason to use it. *Report pp. 4 and 6.*
+**Shreyansh** · If replay views alone decide, choose the simpler planner. It won at both budgets. At ₹10L we earned 24,957,935 versus 26,013,681 views, **−4.06% overall**. Three facts matter to a buyer.
+
+- **Concentration.** We lost 2,362,137 views on 5 August and led by 1,306,391 (+6.3%) across 12 August–2 September. All five overlapping windows count. The paired 95% interval for the overall gap spans −9.87M to +8.46M. We cannot claim a views advantage.
+- **Risk.** With 20% of eligible histories altered and affected bookings earning zero, keeping the Auditor versus removing it gained 4.76M (+28.94%) at ₹10L and lost 1.18M at ₹6L. Both intervals are wide and include zero.
+- **Control.** In the separate development demo the buyer can challenge C1288’s cap, see +9,04,066 expected views against +0.3433 percentage points of distrust, ask about a rejection and preview compound edits. That control is a reason to choose the workspace even when the simpler allocation wins. *Report pp. 4 and 6.*
 
 ### 2. Why did the planner lose on 5 August?
 

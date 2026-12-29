@@ -2,7 +2,7 @@
 
 ## Stage 17 · in development
 
-[Delivery](stage17/weekly_delivery.md) · [Channel history](stage17/channel_history.md) · [Ensembles and intervals](stage17/ensemble.md)
+[Delivery](stage17/weekly_delivery.md) · [Channel history](stage17/channel_history.md) · [Ensembles and intervals](stage17/ensemble.md) · [Supervised Auditor](stage17/supervised_audit.md)
 
 ## Historical submission materials
 

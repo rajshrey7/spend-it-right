@@ -1,6 +1,7 @@
 # Can posting history predict delivery?
 
-**PROVISIONAL · post-freeze research only**  
+**PROVISIONAL · development research only**
+
 The prior final evaluation was already known when this experiment was designed.
 This analysis cannot replace the competition scores. No new final test was run.
 

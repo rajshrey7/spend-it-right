@@ -1,6 +1,6 @@
 # Stage 17B | Do weekly statistics improve forecasts?
 
-**PROVISIONAL · post-freeze development research**
+**PROVISIONAL · development research**
 
 The original final results were already known. This experiment cannot replace the
 competition evaluation. No new holdout was opened, no deployed models changed,

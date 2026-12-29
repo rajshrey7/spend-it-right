@@ -43,7 +43,7 @@ class ReviewedRuntime:
 
 @lru_cache(maxsize=96)
 def _allocation(ds,slots,limits,forced,budget,penalty):
-    # The frozen DP takes cumulative slot scores. Both inputs already include
+    # The allocation solver takes cumulative slot scores. Both inputs already include
     # publish probabilities. At zero the score is simply expected views.
     source=pools[ds]
     options={}
@@ -112,7 +112,7 @@ def workspace(p):
     for ch, *_ in p['items']:
         row, history = pool[ch], details[ch]
         # Slot totals include publication probability. The conditional median
-        # comes directly from the frozen log-scale location, never the mean.
+        # comes directly from the reference log-scale location, never the mean.
         first = history['prob'][0]
         p['intelligence'][ch] = dict(
             probability=history['prob'], usual=history['usual'],

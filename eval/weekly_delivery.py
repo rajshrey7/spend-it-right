@@ -1,4 +1,4 @@
-"""Post-freeze research only. No model export, live integration or final scoring."""
+"""Development research only. No model export, live integration or final scoring."""
 from collections import defaultdict
 
 from src.intel import cfg, day, np

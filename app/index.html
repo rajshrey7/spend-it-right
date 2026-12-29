@@ -648,7 +648,7 @@ function riskPanel(p){
   table(['Date omitted','6 lakh','10 lakh'],sensitivity.map(([ds,a,b])=>[dateLabel(ds),delta(a),delta(b)]),'',note)
 }
 const percent=v=>(100*v).toFixed(2)+'%'
-// Frozen seven-day development replay, total view deltas after omitting each date.
+// Saved seven-day development replay, total view deltas after omitting each date.
 const sensitivity=[["2019-06-10", 1491134, 11008508], ["2019-06-17", 27355, 9404767], ["2019-06-24", 1317211, 9719418], ["2019-07-01", 1496340, 3066399], ["2019-07-08", 1112332, 3936216]]
 async function api(data){
   const response=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
@@ -1128,7 +1128,7 @@ function budgetLab(p){
   const row=add('div','',panel,'row riskbar')
   const title=add('div','',row)
   add('h3','Risk appetite',title)
-  add('small','Balanced 10% is the frozen, evaluated default.',title)
+  add('small','Balanced 10% is the evaluated default. Other settings are exploratory.',title)
   const modes=add('div','',row,'riskset')
   modes.setAttribute('role','group')
   modes.setAttribute('aria-label','Downside penalty')

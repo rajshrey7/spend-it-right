@@ -191,7 +191,7 @@ def experiment(rows, mode, weekly, recurring_titles):
     # The published comparator separately uses the sorted middle quantile.
     original = lgb.Booster(model_file=str(folder/f"{mode}_0.5.txt"))
     control = original.predict(x[tune, :original.num_feature()].astype("f4"), num_threads=3)
-    print("Frozen median-only MAE", np.abs(control-rows[tune,3]).mean(), flush=True)
+    print("Stage 9A median-only MAE", np.abs(control-rows[tune,3]).mean(), flush=True)
     # Same fixed Stage 9 median configuration. No tuning feedback to fitting.
     params = dict(objective="quantile", alpha=.5, num_leaves=28, min_data_in_leaf=80,
                   learning_rate=.055, num_threads=3, verbosity=-1, seed=42,

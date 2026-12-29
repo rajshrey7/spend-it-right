@@ -1,4 +1,4 @@
-"""Render entry point. Authenticate before dispatching to the frozen app."""
+"""Render entry point. Authenticate before dispatching to the workspace."""
 from base64 import b64decode
 from binascii import Error
 from hashlib import sha256

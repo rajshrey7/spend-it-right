@@ -79,6 +79,39 @@ def scenario_point(p,slots,budget,penalty):
                 spent=sum(r['spend'] for r in allocation),allocation=allocation)
 
 
+def recovery(data):
+    """Reallocate a fully refundable cancellation under the reviewed plan rules."""
+    version = data['version']
+    creator = data['creator']
+    with mutex:
+        plan_snapshot = versions[version]
+        slots = reviewed_pools[version]
+    original = {row[0]: row[1] for row in plan_snapshot['items']}
+    if creator not in original:
+        raise ValueError('Choose a booked creator.')
+    if creator in plan_snapshot['forced']:
+        raise ValueError('Remove the required-creator rule before simulating this cancellation.')
+    remaining = tuple(pair for pair in slots if pair[0] != creator)
+    budget = plan_snapshot['brief']['budget_inr']
+    point = scenario_point(plan_snapshot, remaining, budget, plan_snapshot['risk'])
+    if point['allocation'] is None:
+        return dict(version=version, creator=creator, feasible=False, reason=point['reason'])
+    revised = {row['creator']: row['posts'] for row in point['allocation']}
+    source = pools[plan_snapshot['date']]
+    lost = source[creator]['expected'][original[creator]-1]
+    retained = plan_snapshot['expected'] - lost
+    changes = []
+    for key in sorted(original.keys() | revised.keys()):
+        before, after = original.get(key,0), revised.get(key,0)
+        if before != after:
+            changes.append(dict(creator=key, before=before, after=after,
+                                change=(after-before)*source[key]['person'][1]))
+    distribution = simulate(revised, snapshots()[plan_snapshot['date']], target=point['expected'])
+    return dict(version=version, creator=creator, feasible=True, changes=changes,
+                lost=lost, retained=retained, recovered=point['expected']-retained,
+                p10=distribution['p10'], point=point)
+
+
 def explore(data):
     mode=data.get('mode','balanced')
     if not isinstance(mode,str) or mode not in PENALTIES:
@@ -167,6 +200,8 @@ def same_origin(host,origin):
 
 def handle(data,offline=False,*,recording=False):
     op=data['op']
+    if op=='recovery':
+        return recovery(data)
     if op in ('sensitivity','risk'):
         return explore(data)
     # Reserve time for the exact solver. Only the CLI opts into collection.

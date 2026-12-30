@@ -516,6 +516,17 @@ body[data-page="5"] .receipt>.panel:first-child{background:#0e3738;color:white}
   .riskset button{font-size:11px;letter-spacing:-.3px}
   .steps button{font-size:12px}
 }
+.recovery{padding:22px;margin:18px 0}
+.recovery h2{margin:0 0 6px}
+.recovery p{color:#506576;font-size:13px;line-height:1.55;margin:6px 0 14px}
+.recovery select{width:auto;max-width:100%;padding:10px;border:1px solid #cbd8d7;border-radius:8px;background:white;color:#183b37}
+.recovery .outcome{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px;padding:16px;background:#f1f8f6;border-radius:10px;margin:16px 0}
+.recovery .outcome span{font-size:12px;color:#435c58}
+.recovery .outcome strong{display:block;font-size:19px;margin-top:6px;color:#12483d}
+.recovery .summaryLine{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 16px;color:#435c58;font-size:13px}
+.recovery .swapLine{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;padding:10px 0;border-bottom:1px solid #dfe8e6;font-size:13px}
+.recovery .swapLine:last-of-type{margin-bottom:16px}
+@media(max-width:580px){.recovery{padding:14px}.recovery select{width:100%}}
 </style>
 </head>
 <body>
@@ -1215,6 +1226,51 @@ function budgetLab(p){
     if(panel.open)loadCurve(mode)
   }
 }
+function recoveryPanel(p){
+  const panel=add('section','',root,'panel recovery')
+  add('h2','If a creator cancels',panel)
+  add('p','Reallocate a full refund before posting. Keep the same budget, review decisions and campaign limits.',panel)
+  const controls=add('div','',panel,'row')
+  const select=add('select','',controls)
+  select.setAttribute('aria-label','Creator cancelling all posts')
+  for(const row of [...p.items].sort((a,b)=>b[3]-a[3])){
+    const option=add('option',row[0]+' · '+money(costOf(row))+' · '+number(row[3])+' views',select)
+    option.value=row[0]
+  }
+  const output=add('div','',panel)
+  output.setAttribute('aria-live','polite')
+  select.onchange=()=>output.replaceChildren()
+  button('Simulate cancellation',()=>run('Finding a replacement plan…',async()=>{
+    output.replaceChildren()
+    const creator=select.value
+    const result=await api({op:'recovery',version:p.version,creator})
+    if(!result.feasible){add('p',result.reason,output);return}
+    const point=result.point
+    const stats=add('div','',output,'outcome')
+    for(const [name,value] of [
+      ['Expected views at risk',number(result.lost)],
+      ['After cancellation',number(result.retained)],
+      ['After reallocation',number(point.expected)],
+      ['Net views recovered',delta(Math.round(result.recovered),number)]
+    ])add('strong',value,add('span',name,stats),'num')
+    const summary=add('div','',output,'summaryLine')
+    for(const [label,value] of [
+      ['Spend',money(p.spent)+' → '+money(point.spent)],
+      ['Views vs original',delta(Math.round(point.expected-p.expected),number)],
+      ['Exploratory P10',number(p.range.p10)+' → '+number(result.p10)]
+    ])add('span',value,add('div',label+' ',summary),'num')
+    add('h3','Booking changes',output)
+    for(const change of result.changes.sort((a,b)=>b.change-a.change)){
+      const line=add('div','',output,'swapLine num')
+      add('strong',change.creator,line)
+      add('span',change.before+' → '+change.after+' posts',line)
+      add('span',delta(change.change,money),line,'tag '+(change.change>0?'good':'bad'))
+    }
+    add('p','Provisional estimates. Reviewing the exclusion runs the approval checks again and may change the allocation.',output)
+    button('Review exclusion',()=>ask('exclude '+creator,true),output,'')
+  }),controls).id='simulateCancellation'
+}
+
 function plan(p){
   ribbon(p)
   const overview=add('div','',root,'overview')
@@ -1226,6 +1282,7 @@ function plan(p){
   add('strong',number(p.range.p10)+' – '+number(p.range.p90),range,'num')
   whisker(range,p.range.p10,p.expected,p.range.p90,Math.max(p.expected,p.range.p90))
   notice(p,range)
+  recoveryPanel(p)
   budgetLab(p)
   const {box,head}=section(root,'Creator allocation',fmt(posts(p))+' booked posts · '+p.items.length+' creators')
   rulesBadge(head,p)

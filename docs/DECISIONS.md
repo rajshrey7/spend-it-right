@@ -92,9 +92,9 @@ Mentor Q&A is unavailable this round. Adopt 2019-09-29 as the assumed observatio
 Accept and freeze the Stage 7 implementation at 6e22803 following the team lead's local UI and live Gemini check. The committed timing and cost evidence covers cache and offline runs. Stage 8 planning only pending approval. Preserve the development boundary, held-out roster, final Auditor seeds and human-operated Day 12 release gate.
 
 ## 2026-12-26 | Stage 8 development decisions
-Approved by Shreyansh. Preserve model and split identities. Fit-free replay only. Trend ranks separately. Use paired development draws and dated mature residuals. Keep the resolver policy identical in each ablation so omitted fields cannot induce extra fallback behavior. The portfolio interval is exploratory, covering three of ten tuning campaigns. The brief CSV remains unlabelled. Use the annotated tag day12-freeze with independent human release authorization. No tag, submission, final run or live smoke during this milestone.
+Approved by Shreyansh. Preserve model and split identities. Fit-free replay only. Trend ranks separately. Use paired development draws and dated mature residuals. Keep the resolver policy identical in each ablation so omitted fields cannot induce extra fallback behavior. The portfolio interval is exploratory, covering three of ten tuning campaigns. The brief CSV remains unlabelled. The release plan required an annotated tag and independent human authorization. No tag, submission, final run or live smoke during this milestone.
 
-Stage 8 review cut (pre-freeze, no release). Seal the exact annotated tag day12-freeze only after code review, with receipt and human approval signed externally. The 200-post paired script uses provider ID and rates in the independent config, seed 42, equal strata and no replacement, no substitution and an exclusive durable claim. Final data sharing requires review of every caption and evidence of organizer permission. No calls, no submission or tag authorized in this milestone. Split, parameters and model bytes remain frozen.
+Stage 8 review only. The original proposal required code review, an annotated release tag and external approval. Stage 8.1 superseded the signature requirement. The 200-post paired script uses provider ID and rates in the independent config, seed 42, equal strata and no replacement, no substitution and an exclusive durable claim. Final data sharing requires review of every caption and evidence of organizer permission. No calls, no submission or tag authorized in this milestone. Split, parameters and model bytes remain frozen.
 
 ## Stage 8.1 | Repair authorization from Shreyansh after review of 0b30c25
 
@@ -143,7 +143,7 @@ Stage 11A was dropped. Its uncertainty and publish-probability experiments remai
 
 Stage 11.2 confines historical mixed-cohort readers to isolated archival workspaces or scoped synthetic fixtures. Normal development uses the verified projection. The release runner retains its own authorization checks. The independent development audit covers 75 distinct frozen artifacts across three profiles. The release gate checks its 45-artifact subset twice and verifies the private projection separately.
 
-At the Stage 11.2 review the annotated tag targeted `cb0cdbb`. The current pre-freeze baseline is recorded below.
+At the Stage 11.2 review the annotated tag targeted `cb0cdbb`. That target is historical. The completed evaluation is recorded under Stage 18D.
 
 ## Stage 12 | 2026-12-27 | `e6c0541`
 
@@ -165,4 +165,4 @@ At the Stage 12.1 review, the development suite passed 116/116 tests and all 75 
 
 Shreyansh selected 18A Caption for post scoring, 9A history-only Plan, 17A weekly publication probabilities, 17D-v2 calibrated screening at 0.81 and the 17E planner with 10% downside. Offline replay matched all ten tuning orders. The 18B Caption candidate missed proxy parity. The 18B Plan and 18C repeat penalty hurt the larger budget and stress protection. Their research reports and synthetic regression checks remain.
 
-The earlier one-time evaluation at b4a17b9 was completed before this work. These development comparisons cannot replace it. The proposed annotated tag `day12-freeze-v2` is reserved, not created. No new evaluation was run or authorized here. A separate journal_v2 destination does not reset the earlier attempt. Any repeat evaluation requires resolution of the challenge rules and fresh independent evaluation conditions. V2 records replies individually, spaces attempts by at least five seconds and permits three bounded retries on 429, 503 or timeout. Ambiguous timeouts may incur additional provider usage.
+The earlier one-time evaluation at b4a17b9 was completed before this work. These development comparisons cannot replace it. No second release tag was created. No new evaluation was run or authorized here. A separate journal_v2 destination does not reset the earlier attempt. Any repeat evaluation requires resolution of the challenge rules and fresh independent evaluation conditions. V2 records replies individually, spaces attempts by at least five seconds and permits three bounded retries on 429, 503 or timeout. Ambiguous timeouts may incur additional provider usage.

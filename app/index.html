@@ -1226,6 +1226,51 @@ function budgetLab(p){
     if(panel.open)loadCurve(mode)
   }
 }
+function resiliencePanel(p){
+  if(!p.resilience)return
+  const box=add('section','',root,'panel recovery')
+  add('h2','Campaign resilience',box)
+  const toggle=add('input','',add('label','Concentration Guard · 22% per creator ',box))
+  toggle.type='checkbox'
+  const body=add('div','',box)
+  function render(r){
+    body.replaceChildren()
+    if(!r.feasible){add('p',r.reason,body);return}
+    add('p','Top creator · '+percent(r.top1_before)+' → '+percent(r.top1_after),body)
+    if(r.guard_enabled){
+      add('p','Revised booking preview · '+number(r.plans.Recommended.expected-p.expected)+' change in views',body)
+      for(const [key,n] of Object.entries(r.plans.Recommended.order))add('div',key+' · '+n+' posts',body)
+    }
+    const m=r.marginal
+    add('h3','Another ₹50,000',body)
+    if(m)add('p',money(m.extra_spend)+' incremental spend · '+number(m.views)+' incremental views · '+(m.cpm==null?'CPM unavailable':money(Math.round(m.cpm))+' marginal CPM')+' · '+m.verdict+' · New creators '+(m.unlocked.join(', ')||'none'),body)
+    add('p','Largest budget share reduction '+r.reduction_pp.toFixed(2)+' pp · Scenario preview',body)
+    add('h3','Expected views by strategy',body)
+    for(const [label,v] of Object.entries(r.plans)){
+      add('p',label+' · '+(v?number(v.expected)+' views · '+money(v.spent):'Infeasible')+(r.simpler_wins.includes(label)?' · Beats recommendation on views':''),body)
+    }
+    add('h3','Change in expected views when each input is removed',body)
+    for(const [name,change] of Object.entries(r.ablation))add('div',name+' · '+(change==null?'Infeasible':delta(Math.round(change),number)),body)
+    add('p','One change at a time, holding other reviews fixed. Trend removes trend-only nominations. Forecast differences are estimates.',body)
+    add('h3','Booking stability',body)
+    add('p','Eight draws at ±1 residual-mean standard error. Budget sensitivity uses an extra ₹50,000.',body)
+    for(const [id,badge] of Object.entries(r.badges)){
+      const line=add('div','',body,'row')
+      add('strong',id,line)
+      add('span',badge+' · '+r.retained[id]+'/8 identical bookings',line,'pill')
+    }
+    add('h3','Budget and expected views',body)
+    for(const point of r.curve)add('div',money(point.budget)+' · '+(point.plan?number(point.plan.expected):'Infeasible'),body)
+    add('p','Provisional forecasts using the current reviewed pool. Marginal CPM uses additional spend.',body)
+  }
+  render(p.resilience)
+  toggle.onchange=()=>run('Comparing allocations…',async()=>{
+    toggle.disabled=true
+    try{render(toggle.checked?await api({op:'resilience',version:p.version,guard:true}):p.resilience)}
+    catch(error){toggle.checked=false;render(p.resilience);throw error}
+    finally{toggle.disabled=false}
+  })
+}
 function recoveryPanel(p){
   const panel=add('section','',root,'panel recovery')
   add('h2','If a creator cancels',panel)
@@ -1282,6 +1327,7 @@ function plan(p){
   add('strong',number(p.range.p10)+' – '+number(p.range.p90),range,'num')
   whisker(range,p.range.p10,p.expected,p.range.p90,Math.max(p.expected,p.range.p90))
   notice(p,range)
+  resiliencePanel(p)
   recoveryPanel(p)
   budgetLab(p)
   const {box,head}=section(root,'Creator allocation',fmt(posts(p))+' booked posts · '+p.items.length+' creators')
@@ -1595,9 +1641,15 @@ function approve(p){
   add('h2','Approve this version',actions)
   add('p','The JSON receipt includes the allocation, assumptions, decisions and usage. Approval is recorded locally.',actions,'caption')
   add('p',p.range.label,actions,'notice')
+  add('p','Plan processing '+number(p.latency_ms)+' ms · API cost USD '+(p.api_cost_usd??'unknown'),actions)
   const download=button('Approve and download JSON',()=>run('Preparing receipt…',async()=>{
     const receipt=await api({op:'approve',version:p.version})
     approved.add(p.version)
+    const replayOutput=add('p','',actions,'notice')
+    button('Replay 28 Days',()=>run('Loading historical results…',async()=>{
+      const replay=await api({op:'replay28',version:p.version})
+      replayOutput.textContent=number(replay.views)+' observed views · '+replay.assumption
+    }),actions,'btn')
     if(receiptUrl)URL.revokeObjectURL(receiptUrl)
     receiptUrl=URL.createObjectURL(new Blob([JSON.stringify({...receipt,historyLog},null,2)],{type:'application/json'}))
     const a=add('a','Download approved JSON again',actions,'btn primary')

@@ -23,3 +23,8 @@
 **/*.env
 **/*unseen*
 **/*final*
+!snapshot/
+!snapshot/**
+!scripts/
+!scripts/demo.txt
+!FREEZE.json

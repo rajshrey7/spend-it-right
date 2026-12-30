@@ -94,6 +94,12 @@ def parse(text,adapter):
 
 def edit(text,adapter):
     s=text.strip().lower()
+    if re.fullmatch(r'c\d{4}\s+hatao',s):
+        return dict(intent='exclude',value=s[:5].upper())
+    if re.fullmatch(r'\d+(?:\.\d+)?\s+lakhs?\s+karo',s):
+        return dict(intent='set_budget',value=money(s))
+    if re.fullmatch(r'max\s+[1-3]\s+posts?',s):
+        return dict(intent='change_limit',value='max_posts='+s.split()[1])
     def offline():
         found=re.search(r'\bc\d{4}\b',s)
         if re.search(r"\bwhy\b|missed the cut|wasn.t selected|^why_not",s):

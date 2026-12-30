@@ -20,6 +20,7 @@ def update_cost(p,events):
     p['calls'].extend(events)
     amounts=[e['incremental_usd'] for e in p['calls']]
     p['llm_cost_usd']=None if None in amounts else str(sum(map(Decimal,amounts),Decimal(0)))
+    p['api_cost_usd']=p['llm_cost_usd']
 
 versions={}
 pending={}
@@ -200,6 +201,19 @@ def same_origin(host,origin):
 
 def handle(data,offline=False,*,recording=False):
     op=data['op']
+    if op in ('resilience','replay28'):
+        from app.resilience import comparison,replay
+        with mutex:
+            key=data['version']
+            saved=versions[key]
+            slots=reviewed_pools[key]
+            approved=saved.get('approval_recorded',False)
+        if op=='replay28':
+            require(approved)
+            return replay(saved)
+        guard=data.get('guard',False)
+        require(type(guard)==bool)
+        return comparison(saved,slots,guard)
     if op=='recovery':
         return recovery(data)
     if op in ('sensitivity','risk'):
@@ -253,13 +267,32 @@ def handle(data,offline=False,*,recording=False):
         p['trail']=trail+[dict(label=description,inputs=state,order={r[0]:r[1] for r in p['items']},evidence=evidence,
                               spend=p['spent'],expected=p['expected'],hash=p['plan_hash'],cost=p['llm_cost_usd'],decisions=[{k:r[k] for k in
                               ('creator_id','action','cited_fact_ids','reason')} for r in p['ledger']])]
+        p['agent_settlements']=[]
+        for row in p['ledger']:
+            facts=row['facts']
+            concerns=[]
+            if float(facts.get('f2','0%').rstrip('%'))>=90:
+                concerns.append('Auditor')
+            if float(facts['f3'].rstrip('%'))<=45 or float(facts['f4'].rstrip('%'))>=7:
+                concerns.append('Brief fit')
+            p['agent_settlements'].append(dict(creator=row['creator_id'],priority=row['trigger'],
+                concerns=concerns,action=row['action'],reason=row['rendered'],
+                evidence={k:facts[k] for k in row['cited_fact_ids']},moved=row['reallocated']))
+        from app.resilience import comparison
+        p['resilience']=comparison(p,reviewed.slots)
+        p['ablation_views_without_minus_with']=p['resilience']['ablation']
+        p['api_cost_usd']=p['llm_cost_usd']
+        p['latency_ms']=round((time.monotonic()-started+preview_seconds)*1000,3)
         remember(versions,p['version'],p,spend,reviewed.slots)
         return p
     else:
         with mutex:
             p=versions[data['version']]
             spend=a.spend=budgets[data['version']]
-        if op=='approve':return dict(**p,approved=True)
+        if op=='approve':
+            with mutex:
+                p['approval_recorded']=True
+                return dict(**p,approved=True)
         if op=='restore':
             index=data['index']
             require(type(index)==int and 0<=index<len(p['trail'])-1)
@@ -386,6 +419,9 @@ if __name__=='__main__':
     # Validate both artifacts before accepting any HTTP requests.
     if list(pools)!=list(snapshots()):
         raise ValueError('Snapshot dates disagree')
+    if Path('FREEZE.json').exists():
+        from src.planner.portable import validate
+        validate()
     activate()
     runtime.warm()
     server=ThreadingHTTPServer(('0.0.0.0',port),Handler)

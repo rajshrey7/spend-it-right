@@ -1,0 +1,8 @@
+{
+  "correction": -0.010125895158261036,
+  "files": {
+    "transfer.npz": "a9889b38e048e56448da9ae04b3b62ff4fcd226113605075130475926d972f1f",
+    "scale.npz": "2c808a8c75ec9274357705a96266ac4e8f1541b41df298a5f70cb1eedfa592c5",
+    "expert.txt": "af71cd8028bdd3a34fb4fee4da52e87cbbb3e97351b8bebe717b6a36a4b08e74"
+  }
+}

@@ -252,3 +252,23 @@ The [corrected development jump comparison](reports/stage8/rolling_jump.json) re
 <p align="center">
   <a href="docs/DECLARATIONS.md">AI and data disclosures</a>
 </p>
+
+## Judge demo from a clean checkout
+
+Use Python 3.11 from the repository root in an empty virtual environment.
+
+```text
+python scripts/reproduce.py
+```
+
+The launcher verifies FREEZE.json, installs the pinned demo dependencies, runs offline workspace tests and a numeric Caption prediction, then serves the app at http://localhost:8077. Use --check for verification only or --serve after installation. The first install needs access to the Python packages. Render can build the root Dockerfile and use /healthz for its health check. Keep LIVE_LLM=0 for offline replay.
+
+FREEZE.json records the source revision used to assemble this development package. It identifies the pre-checkpoint source, since an embedded Git hash cannot describe a commit containing itself. The SHA-256 map covers the deployment snapshots, selected weights and accompanying inputs. The four transfer chunks concatenate in numeric order to the original matrix. Archived development scoring needs the feature builders and historical projection for arbitrary new raw titles. The portable scorer accepts the 105 base features plus the full transfer features. The campaign optimizer uses precomputed Plan predictions with the 17E allocation overlay. The numeric inference smoke runs separately during verification and container build to limit web memory use.
+
+### Reviewing a campaign
+
+The additional ₹50,000 and ₹4–12 lakh scenarios reuse the reviewed pool and show actual incremental spend. Marginal CPM is spend per thousand incremental expected views. A creator can enter by displacing an existing booking. The guard previews a 22% budget ceiling while honoring stricter custom limits. Eight deterministic draws use the residual group's sample-mean standard error. The sensitivity labels describe changes in booked post counts.
+
+The agent-free planner uses usual views and publication probabilities. The most-followed comparison buys one slot per pass in follower order. All strategies use the same expected-view scoring scale. A simpler winner reflects the model forecast. Agent removal figures estimate changes in views under a fixed roster review. Trend removes trend-only nominations and Resolver lifts its own caps and exclusions. The receipt includes citations, model usage, and preview plus solve time excluding user review time. After approval, 28-day replay credits the first booked uploads in the historical development window. Missing publications receive zero.
+
+Past posts suggest but do not prove future results.

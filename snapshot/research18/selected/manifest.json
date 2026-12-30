@@ -1,0 +1,16 @@
+{
+  "model": "18A",
+  "columns": 105,
+  "correction": [
+    0.0,
+    0.0
+  ],
+  "files": {
+    "absolute.txt": "c9878e9f3a65f011dc8c97bbce53d205e6437d3c19c7015a789ff43f67c9523b",
+    "high.txt": "54128fd3afe98277d975e8f8c9101bd8d34af5138e24d76794a3a07a44642e64",
+    "low.txt": "7d17735e32df4513c16fb242bd0329be606bae07099f052e9b407631915086b1",
+    "mid.txt": "f3b340b35958aa9bc4eacaba8d4ddd792603abaa241c066839e580ea41777d5b",
+    "text.npz": "74cc8d61ccdf0d04d541c1dabe3a74c2afec1bf76e6f647cbdd2f9d0cb4661ca",
+    "vocabulary.json": "791d0bae9a3d8ad840cad1fc58837708238c3f3a14bcf5e35df52f1fd7e1f870"
+  }
+}

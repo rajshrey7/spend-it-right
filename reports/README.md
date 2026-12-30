@@ -1,12 +1,20 @@
 # Reports and evaluation evidence
 
-## Stage 17 · in development
+## Stage 18D · selected development stack
+
+[18A Caption](stage18/intel.md) · [17D-v2 Auditor](stage17/auditor_v2.md) · [17A delivery](stage17/weekly_delivery.md) · [17E planner](stage17/planner17.md)
+
+Rejected experiments are documented in [18B](stage18/transfer.md) and [18C](stage18/repeat.md). The [earlier evaluation](final/final_results_summary.md) predates the development studies.
+
+## Stage 17 research
 
 [Delivery](stage17/weekly_delivery.md) · [Channel history](stage17/channel_history.md) · [Ensembles and intervals](stage17/ensemble.md) · [Supervised Auditor](stage17/supervised_audit.md)
 
+[Auditor v2](stage17/auditor_v2.md) · [Spike specialist](stage17/auditor_v3.md) · [Planner comparison](stage17/planner17.md) · [₹6L trace and integrity audit](stage17/audit17f.md)
+
 ## Development evidence
 
-The numbered folders preserve the paths used by the reproducibility checks. Results for the earlier release are kept separate from Stage 17.
+The numbered folders preserve the paths used by the reproducibility checks.
 
 | Question | Evidence |
 |:--|:--|

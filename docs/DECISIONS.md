@@ -159,4 +159,10 @@ Request broad gaming or technology terms alongside product keywords. When eligib
 
 The password-protected Render deployment `dbed983` used the reviewer bundle from `2920d90`. Both Nova Drift briefs qualified 338 creators. Gemini handled the briefs, C0275 questions and compound edits live. Full plan times were 10.20 seconds on the first request and 6.00 seconds warm. Questions took 1.90 and 1.60 seconds. Edits including the solve took 4.02 and 3.24 seconds. The first plan missed the 10-second target. Some internal rulings used replay or fallback after timeouts or deadline exhaustion. These are development observations, not final scores.
 
-The development suite passed 116/116 tests. All 75 distinct frozen artifacts matched. The annotated `day12-freeze` tag points to `f548a5b`. [Day 12 controls](DAY12.md) require separate authorization and matching submission evidence before any replacement or evaluation.
+At the Stage 12.1 review, the development suite passed 116/116 tests and all 75 distinct artifact hashes matched. The release reference at that review was `f548a5b`. Any replacement or evaluation requires separate authorization and matching submission evidence.
+
+## Stage 18D · selected development stack
+
+Shreyansh selected 18A Caption for post scoring, 9A history-only Plan, 17A weekly publication probabilities, 17D-v2 calibrated screening at 0.81 and the 17E planner with 10% downside. Offline replay matched all ten tuning orders. The 18B Caption candidate missed proxy parity. The 18B Plan and 18C repeat penalty hurt the larger budget and stress protection. Their research reports and synthetic regression checks remain.
+
+The earlier one-time evaluation at b4a17b9 was completed before this work. These development comparisons cannot replace it. The proposed annotated tag `day12-freeze-v2` is reserved, not created. No new evaluation was run or authorized here. A separate journal_v2 destination does not reset the earlier attempt. Any repeat evaluation requires resolution of the challenge rules and fresh independent evaluation conditions. V2 records replies individually, spaces attempts by at least five seconds and permits three bounded retries on 429, 503 or timeout. Ambiguous timeouts may incur additional provider usage.

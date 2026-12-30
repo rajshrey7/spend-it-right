@@ -1,7 +1,7 @@
 """Pacing for the single sequential final Gemini baseline, never the interactive app."""
 from email.utils import parsedate_to_datetime
 import time
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 
 MIN_INTERVAL = 5.0
 BACKOFF = (10, 20, 40)
@@ -20,7 +20,7 @@ def retry_after(headers):
         return 0
 
 
-def paced_sender(send, expires_at, record):
+def paced_sender(send, expires_at, record, *, v2=False):
     # One shared monotonic deadline spans posts and attempts. Wall time is used
     # only for the authorization window and absolute provider timestamps.
     next_start = 0.0
@@ -38,16 +38,21 @@ def paced_sender(send, expires_at, record):
             next_start = time.monotonic() + MIN_INTERVAL
             try:
                 return send(prompt)
-            except HTTPError as exc:
-                # A timeout or other ambiguous error might already have produced
-                # a billable answer. Only an explicit rejection permits a resend.
-                exc.close()
-                if exc.code != 429 or attempt == len(BACKOFF):
+            except (TimeoutError, URLError) as exc:
+                # Legacy receipts cover explicit rejection only. A timeout on
+                # the new transport may already have consumed billable tokens.
+                code = getattr(exc, 'code', None)
+                if isinstance(exc, HTTPError):
+                    exc.close()
+                timeout = isinstance(exc,TimeoutError) or isinstance(getattr(exc,'reason',None),TimeoutError)
+                if attempt == len(BACKOFF) or not (code == 429 or
+                        (v2 and (code == 503 or timeout))):
                     raise
-                wait = max(BACKOFF[attempt], retry_after(exc.headers))
+                wait = max(BACKOFF[attempt], retry_after(getattr(exc,'headers',None)))
                 if wait > MAX_WAIT or time.time() + wait >= expires_at:
                     raise
                 next_start = max(next_start, time.monotonic() + wait)
-                record('rate_limit', dict(http_status=429, retry=attempt+1,
+                record('rate_limit' if code == 429 else 'transport_retry',
+                       dict(http_status=code, uncertain_usage=code is None, retry=attempt+1,
                                           wait_seconds=wait, time=time.time()))
     return request

@@ -47,6 +47,8 @@ if __name__ == "__main__":
     if len(digest) != 32 or list(pools) != list(snapshots()):
         raise RuntimeError("Review configuration invalid")
     Path("work").mkdir(exist_ok=True)
+    from src.planner.active import activate
+    activate()
     runtime.warm()
     with ThreadingHTTPServer(("0.0.0.0", int(os.getenv("PORT", "10000"))), Reviewer) as server:
         server.verifier = digest

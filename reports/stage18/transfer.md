@@ -73,7 +73,7 @@ Both new replays exclude the scored creator group and proxy creators from Plan f
 
 ## Reproduction
 
-With 18A caches and verified 17E development inputs available, run these Python modules in order.
+Historical experiment only. At commit `16c2c43`, with 18A caches and verified 17E development inputs available, run these Python modules in order.
 
     python -B -m eval.semantic18b
     python -B -m eval.caption18b

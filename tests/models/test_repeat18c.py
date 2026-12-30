@@ -1,6 +1,6 @@
 """Synthetic checks for the development-only repeated exposure experiment."""
 import pytest
-from eval.repeat18c import repeated, original, gate, e
+from .historical_helpers import repeated, original, gate, e
 
 
 def test_repeat_penalty_is_marginal():

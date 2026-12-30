@@ -1,4 +1,4 @@
-"""Lead-controlled one-shot comparison. Only explicit HTTP 429s are retried."""
+"""Lead-controlled one-shot comparison. Versioned release transport and write-once checkpoints."""
 import json,os,re
 from pathlib import Path
 from datetime import date,timedelta
@@ -63,7 +63,7 @@ def prepare(data,policy,models,lo,early,review):
     selected=intel.prepare_sample(pools,histories,policy,review)
     need(all(len(h)==10 for r,h in selected),'History mismatch')
     # No scoring, final Auditor random draws or API requests during preparation.
-    ref=agents.reference(histories,roster,lo,early)
+    ref=models.get('agents18') or agents.reference(histories,roster,lo,early)
     frozen=agents.forecasts(histories,models['topics'],origins,models['scout'])
     plans=campaign.allocate(histories,people,models,frozen,ref,lo)
     return dict(roster=roster,histories=histories,stats=stats,models=models,policy=policy,
@@ -76,9 +76,17 @@ def preflight(approval):
     from src.ingest.rules import cfg
     from eval.release.paired import scrub
     policy=json.loads(Path('config/release_policy.json').read_bytes())
+    if gate.TAG==gate.V2_TAG:
+        policy=dict(policy,tag=gate.V2_TAG)
     validate_policy(policy,approval)
     models=intel.frozen()
+    if gate.TAG==gate.V2_TAG:
+        from src.intel.active import Caption,Agents,assets
+        models['caption18']=Caption()
+        assets('agents')
     data=projection.load(approval,policy)
+    if gate.TAG==gate.V2_TAG:
+        models['agents18']=Agents(data[1])
     reviewed=0
     def review(post,title):
         nonlocal reviewed
@@ -130,10 +138,15 @@ def evaluate(bundle,vault,seeds,send,charge,*,expires_at=None):
         charges=[]
         def metered(kind,payload):
             record(kind,payload)
+            if kind=='response' and policy.get('tag')==gate.V2_TAG:
+                # Preserve each completed request even if a later one fails.
+                post=payload['post']
+                need(re.fullmatch('[a-f0-9]{64}',post),'Invalid checkpoint key')
+                record('checkpoint',dict(post=post,sha256=store('reply-'+post+'.json',payload)))
             if kind=='response' and payload['charge'] is not None:charges.append(Decimal(payload['charge']))
         if expires_at is not None:
             from eval.release.pacing import paced_sender
-            send=paced_sender(send,expires_at,record)
+            send=paced_sender(send,expires_at,record,v2=policy.get('tag')==gate.V2_TAG)
         rows=benchmark(bundle['selected'],roster,policy,lambda row,h:cases[row['post']][0],send,charge,metered)
         record('paired_predictions',store('predictions.json',rows))
         result['paired']=comparison(rows,{k:v for k,(_,v) in cases.items()})
@@ -146,6 +159,7 @@ def release(bundle,vault):
     from src.llm.adapter import config,generate_raw,charge
     from datetime import datetime,timezone
     need(gate.phase.get()==('claimed',vault) and (vault/'day12.once').is_file() and os.getenv('FINAL')=='1','Unclaimed attempt')
+    need(vault==gate.ROOT/'journal_v2' and bundle['policy']['tag']==gate.V2_TAG,'Wrong release journal')
     def send(prompt):
         need(datetime.now(timezone.utc)<datetime.fromisoformat(bundle['approval']['expires_utc']),'Approval expired')
         options={k:bundle['policy'][k] for k in ('temperature','maxOutputTokens','topP')}
@@ -161,6 +175,7 @@ def main():
     parser=argparse.ArgumentParser(allow_abbrev=False)
     parser.add_argument('--preflight',action='store_true',help='Check readiness and exit before claiming the attempt')
     args=parser.parse_args()
+    gate.TAG=gate.V2_TAG
     gate.execute(preflight,release,check_only=args.preflight)
     if args.preflight:
         print('Preflight passed. Attempt available. No provider requests.')

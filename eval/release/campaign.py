@@ -49,7 +49,9 @@ def pool_for(rows,origin,people,models,trend,ref,lo):
                  in history if v is not None]
         mix=[trend[tag] for r in prior[:10] for tag in sorted(tags(r[4])) if tag in trend]
         info[ch]=dict(person=people[ch],texts=texts,trend=float(np.mean(mix)) if mix else 0.,
-                      distrust=distrust(visible,lo,origin-timedelta(days=7),ref))
+                      distrust=0. if 'agents18' in models else distrust(visible,lo,origin-timedelta(days=7),ref))
+        if 'agents18' in models:
+            info[ch]['audit_probability']=models['agents18'].probability(ch,visible,lo,origin-timedelta(days=7))
     need(len(states)>=4,'Insufficient campaign creators')
     raw=models['infer']('plan',[states[ch]['x'] for ch in sorted(states)])
     fitted=predict_slots(states,raw,models['scale'],.10)
@@ -60,6 +62,11 @@ def pool_for(rows,origin,people,models,trend,ref,lo):
         w=np.cumsum([np.mean(np.array(states[ch]['counts'])>=k) for k in (1,2,3)])
         l,h=np.maximum(0,(u+1)*np.exp(models['interval'])-1)
         usual[ch]=dict(info[ch],scores=w*(.9*u+.1*l),expected=w*u,low=w*l,upper=w*h)
+        if 'agents18' in models:
+            from src.planner.active import overlay
+            p=models['agents18'].publish(rows[ch],origin)
+            for group in (pool,usual):
+                overlay({ch:group[ch]},{ch:dict(prob=[w[0]])},{ch:[info[ch]['audit_probability'],*p]})
     return pool,usual
 
 

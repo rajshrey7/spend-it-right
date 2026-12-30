@@ -10,16 +10,18 @@
 <p align="center">
   <a href="https://spend-it-right-rajshrey7.onrender.com/"><strong>Demo ↗</strong></a> ·
   <a href="reports/README.md">Research</a> ·
-  <a href="reports/stage17/supervised_audit.md">Auditor</a> ·
-  <a href="reports/stage17/ensemble.md">Development results</a> ·
+  <a href="reports/stage17/auditor_v2.md">Auditor</a> ·
+  <a href="reports/stage17/audit17f.md">Development audit</a> ·
   <a href="#quickstart">Quickstart</a>
 </p>
 
 **Spend It Right** helps a brand decide which creators to hire and how many posts to buy. Change one decision and see where the money goes, how many views you stand to gain and which risks you take on.
 
-**Stage 17 · In development**
+**Stage 18D · selected development stack**
 
-This branch tests [publication probabilities](reports/stage17/weekly_delivery.md), [recurring titles and weekly channel statistics](reports/stage17/channel_history.md) and [forecast ensembles](reports/stage17/ensemble.md). The [supervised Auditor](reports/stage17/supervised_audit.md) is also under evaluation.
+The local workspace uses the 17E planner with 17A publication forecasts, 17D-v2 anomaly screening and history-only 9A Plan estimates. The [18A Caption model](reports/stage18/intel.md) scores posts separately. It never supplies future titles to the planner.
+
+**Development evidence only.** Earlier [evaluation results](reports/final/final_results_summary.md) were available before these experiments. The hosted demo, screenshots and override example below describe the earlier build. The current offline policy can choose different creators.
 
 ## Your call. One post or three?
 
@@ -90,7 +92,9 @@ The public demo uses the earlier models. Stage 17 began after the previous evalu
 | [Will the creator deliver each booking?](reports/stage17/weekly_delivery.md) | Weekly posting patterns reduced Brier score from 0.07136 to 0.05843. |
 | [What helps estimate views?](reports/stage17/channel_history.md) | Similar past titles drove most of the improvement. Weekly channel statistics alone were inconclusive. |
 | [How reliable are the intervals?](reports/stage17/ensemble.md) | Caption 56 reached 0.66327 tuning MAE and 81.03% coverage in the July rehearsal. |
-| [Can the Auditor detect altered histories?](reports/stage17/supervised_audit.md) | The supervised candidate scored 7.50/10 versus 5.88 on matched draws. Spike detection remains weak. |
+| [Can the Auditor detect altered histories?](reports/stage17/auditor_v2.md) | V2 scored 7.57/10. The [spike specialist](reports/stage17/auditor_v3.md) lost deletion or swap hits in the higher-scoring variants. |
+| [Did the planner improve?](reports/stage17/planner17.md) | Across five tuning dates, the candidate gained 2.43M views at ₹10L and lost 1.12M at ₹6L against the original system. |
+| [What drove the ₹6L gap?](reports/stage17/audit17f.md) | June 17 accounted for 95.6% of the deficit. Stage 18D uses this policy for development. |
 
 ## How the planner spends a rupee
 
@@ -140,6 +144,12 @@ python -m eval.reproduce --fast
 
 On Linux, install OpenMP (`libgomp1` on Debian), use `python3.11 -m venv .venv` and activate with `source .venv/bin/activate`. The last two commands are the same.
 
+### Check the selected stack
+
+In a prepared research checkout run `python -B -m eval.verify18d` to compare all ten offline orders, sensitivity curves and risk settings against 17E. The tuning totals are 9,781,323 views at ₹6 lakh and 32,371,521 at ₹10 lakh. The public fast command below checks the earlier reference.
+
+[Selected model setup](app/README.md) · [Why we rejected semantic transfer](reports/stage18/transfer.md) · [Why we rejected repeat penalties](reports/stage18/repeat.md)
+
 ### What you can reproduce
 
 | Goal | Command or evidence | Access |
@@ -183,7 +193,7 @@ The actual crawl ran **29 October–23 November 2019**. The replay assumes a sin
 <details>
 <summary><strong>Run the app and inspect grounded answers</strong></summary>
 
-Start `python -m app.app` from a prepared development checkout and open [localhost:8077](http://127.0.0.1:8077). The server binds to `0.0.0.0:$PORT`. Restrict network access on a local machine. The public demo uses the same development snapshots.
+Start `python -m app.app` from a prepared development checkout and open [localhost:8077](http://127.0.0.1:8077). The server binds to `0.0.0.0:$PORT`. Restrict network access on a local machine. The hosted demo requires a separate deployment to pick up this version.
 
 With `LIVE_LLM=1` and an environment key, `gemini-3.1-flash-lite` interprets briefs, questions and compound edits. Check shows any parent topics added when a narrow brief yields too few candidates. Each change has a preview before the solver runs.
 

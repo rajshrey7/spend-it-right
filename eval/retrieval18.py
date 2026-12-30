@@ -61,6 +61,13 @@ def retrieve(matrix, days, views, which, bounds, usual):
 def history(days, views, titles, tags):
     if np.any(np.diff(days)<0) or np.any(days>end) or lag!=7:
         raise ValueError('Chronology')
+    return local_history(days,views,titles,tags)
+
+
+def local_history(days,views,titles,tags):
+    # Caller supplies one chronological channel. Only mature matches enter retrieval.
+    if np.any(np.diff(days)<0) or lag!=7:
+        raise ValueError('Chronology')
     bounds = days.searchsorted(days-lag, side='right')
     which = np.flatnonzero(bounds>=10)
     if not len(which):

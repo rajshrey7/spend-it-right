@@ -1,5 +1,13 @@
 # Campaign review
 
+## Stage 18D
+
+Start the local workspace with `python -B -m app.app`. The server verifies the development snapshots plus the two files config/active18.json and config/active18.sha256. Include both in a hosted package. Check /healthz for readiness. The 17D-v2 score is a calibrated alteration probability. The older clean-reference percentile remains descriptive evidence. The exclusion cutoff is 0.81. Offline review applies the 17E avoidance cap. Optional live rulings can differ from that deterministic benchmark.
+
+For local model reproduction, use the verified development projection and 17E caches. Follow the [18A preparation](../reports/stage18/intel.md), then run `python -B -m eval.train18d` and `python -B -m eval.build18d`. The private models stay under work/research18. Compare the generated work/active18.json to config/active18.json and run `python -B -m eval.verify18d`. Rebuilding does not replace reviewed hashes. The web process uses only forecasts and requires no weights.
+
+## Reference snapshots
+
 The web process binds to all interfaces. Use a trusted network and limit inbound access. See the repository README for private deployment packaging.
 
 PROVISIONAL. Source prefix 16.715%. The single 2019-09-29 anchor and seven-day visibility delay are assumptions. Mentor Q&A is unavailable. The 29 October to 23 November 2019 crawl provides cumulative views. Check median log ratios and matched-creator changes in reports/stage5/monthly.csv. July covers its first week only.
@@ -10,7 +18,7 @@ Run from the repository root in Windows PowerShell using the existing Python 3.1
 
 Open http://127.0.0.1:8077 in a local browser. Check "Acme gaming headset 6 lakh" on June 10, confirm the proposed inputs, inspect Why, preview "budget 10 lakh", confirm, compare and export. Use one server process. Keep exported receipts private. Restarting clears pending proposals and approval state. The approval receipt is a local file. Activity and view histories never enter the language provider. A live brief or edit will send the typed text. Use pseudonyms.
 
-Default mode reads src/llm/cache.json, with authored development examples and no invented token counts. A cache miss uses local rules, including a one-post maximum for uncertain conflicts. For the optional Google adapter, set LIVE_LLM=1 and provide GEMINI_API_KEY through the process environment. Clear LIVE_LLM to replay. No key is read in cache mode. The standard paid text price is recorded in config/llm.yaml. Actual invoice discounts and free allowances are outside that calculation. Usage is provider-reported, including thinking when present. A missing count means unknown. Local call records under work/stage7_calls.jsonl exclude original prompts and credentials.
+Default mode reads src/llm/cache.json, with authored development examples and no invented token counts. A cache miss uses local rules. For the optional Google adapter, set LIVE_LLM=1 and provide GEMINI_API_KEY through the process environment. Clear LIVE_LLM to replay. No key is read in cache mode. The standard paid text price is recorded in config/llm.yaml. Actual invoice discounts and free allowances are outside that calculation. Usage is provider-reported, including thinking when present. A missing count means unknown. Local call records under work/stage7_calls.jsonl exclude original prompts and credentials.
 
 ## Review evidence
 

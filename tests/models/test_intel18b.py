@@ -1,7 +1,7 @@
 """No corpus or provider access in these temporal negative controls."""
 import pytest
-from eval.semantic18b import splits,neighbors,day,np
-from eval.plan18b import past,evaluate
+from .historical_helpers import splits,neighbors,day,np
+from .historical_helpers import past,evaluate
 
 
 def test_donors_are_earlier_training_creators_only():
@@ -55,7 +55,7 @@ def test_forbid_late_dates():
 
 
 def test_tag_count_uses_the_json_array():
-    from eval.semantic18b import tag_count
+    from .historical_helpers import tag_count
     assert tag_count('["one, two","a|b",""]')==2
     assert tag_count('null')==tag_count('[]')==0
     assert tag_count('"gaming, headsets"')==2

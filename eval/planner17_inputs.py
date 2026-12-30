@@ -34,14 +34,17 @@ def visible(rows,d):
     return [(ZERO+timedelta(days=r[0]),*r[1:]) for r in rows if r[0]+lag<d]
 
 
-def calibrated(model,cx,cy):
+def calibrated(model,cx,cy,export=None):
     def raw(x):
         return 1-model.predict(x,num_threads=1)[:,0]
     a,b = calibrator(raw(cx),cy)
+    if export is not None:
+        model.save_model(str(export.with_suffix('.txt')))
+        export.with_suffix('.json').write_text(json.dumps([float(a),float(b)]))
     return lambda x: expit(a*logit(np.clip(raw(x),1e-10,1-1e-10))+b)
 
 
-def audit_fit(history,folds,test):
+def audit_fit(history,folds,test,export=None):
     cutoff = ZERO+timedelta(days=DATES[0]-lag)
     group = {k:visible(h,DATES[0]) for k,h in history.items() if folds[k]!=test}
     group = {k:v for k,v in group.items() if len(v)>=10 and (v[-1][0]-v[0][0]).days>=14}
@@ -52,7 +55,7 @@ def audit_fit(history,folds,test):
     x,y = fit(group,LO,cutoff,extract=extract,samples=True)
     model = train_models(x,y,[('v2',None)])['v2']
     cx,cy = fit(cal,LO,cutoff,extract=extract,samples=True)
-    return calibrated(model,cx,cy)
+    return calibrated(model,cx,cy,export)
 
 
 def delivery(history):

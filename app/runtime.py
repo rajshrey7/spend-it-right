@@ -61,6 +61,7 @@ def review_topics(state, text):
     avoid = shares(ds, tuple(brief['avoid']))
     allowed = [ch for ch, r in pools[ds].items()
                if ch not in brief['excluded_creators'] and avoid[ch] <= .1
+               and r.get('audit_probability',0)<.81
                and r['person'][1]*100 <= limits['share']*brief['budget_inr']]
 
     def count(words):

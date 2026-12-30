@@ -964,6 +964,7 @@ function creatorDrawer(p,row){
   for(const word of info.matches)add('span',word,topics,'tag good')
   add('small','Brief keywords matched in recent posts. Growth pools historical topic signals.',dlg)
   add('h3','Campaign Auditor',dlg)
+  if(info.audit_probability!=null)textNum(add('div','',dlg,'row'),'Auditor alteration probability',percent(info.audit_probability))
   textNum(add('div','',dlg,'row'),'Distrust percentile',percent(info.distrust))
   progress(dlg,info.distrust,percent(info.distrust),'gold')
   add('p','Strongest relative signal · '+info.signal,dlg,'caption')

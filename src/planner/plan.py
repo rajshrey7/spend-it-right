@@ -6,6 +6,7 @@ from collections import Counter,defaultdict
 
 NOTE='PROVISIONAL · YouNiverse snapshot assumption: 2019-09-29 anchor, seven-day lag. Mentor Q&A unavailable. Crawl 29 Oct–23 Nov 2019. Prefix coverage 16.715%. Monthly drift check: median log ratio −0.0562 in June vs −0.0350 in July 1–7 (partial month). Historical associations only. Brief fit is rule-based; human labels pending.'
 from src.planner.integrity import load_snapshot
+from src.planner.active import CUT, PolicyReview
 from collections.abc import Mapping
 from functools import cached_property
 
@@ -75,6 +76,7 @@ def plan(ds,brief,adapter,limits=None,forced=(),enabled=True,source=None,diagnos
         fit=fits[ch] if runtime else sum(bool(match.search(t)) for t in texts)/len(texts)
         avoid=avoids[ch] if runtime else sum(bool(block and block.search(t)) for t in texts)/len(texts)
         if ch in brief['excluded_creators']:reasons[ch]='Excluded by brief'
+        elif audit_enabled and r.get('audit_probability',0)>=CUT:reasons[ch]='Above the calibrated Auditor exclusion threshold'
         elif fit<.4:reasons[ch]='Below relevance floor'
         elif avoid>.1:reasons[ch]='Above avoidance ceiling'
         elif r['person'][1]*100>limits['share']*budget:reasons[ch]='Above spending share'
@@ -106,7 +108,10 @@ def plan(ds,brief,adapter,limits=None,forced=(),enabled=True,source=None,diagnos
             if not trend_enabled:facts.pop('f6')
             if not audit_enabled:facts.pop('f2')
             i=len(adapter.events)
-            decision=ruling(adapter,facts)
+            selected='audit_probability' in r
+            # Offline 17E caps on avoidance alone. Live adjudication is a separate scenario.
+            reviewer=PolicyReview() if selected and isinstance(adapter,Adapter) and not adapter.live else adapter
+            decision=ruling(reviewer,facts)
             action=decision['action']
             ledger.append(dict(**decision,facts=facts,trigger=r['priority'],calls=adapter.events[i:]))
             if action=='exclude':

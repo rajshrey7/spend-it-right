@@ -18,7 +18,7 @@ def main():
     gate.need(sys.stdin.isatty(), 'Interactive lead required')
     head, tag = gate.repo()
     root = gate.ROOT
-    journal = root / 'journal'
+    journal = gate.journal(root)
     gate.need(not root.is_symlink() and not journal.is_symlink(), 'Linked release directory')
     gate.need(not journal.exists() or not any(journal.iterdir()), 'Existing attempt')
     for name in ('receipt.json', 'approval.json'):
@@ -59,4 +59,5 @@ def main():
 
 
 if __name__ == '__main__':
+    gate.TAG = gate.V2_TAG
     main()

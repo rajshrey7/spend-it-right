@@ -35,7 +35,8 @@ def auditor(histories,lo,hi,ref,seeds):
         jump=[]
         def evaluate(edited,truth):
             presented.update(edited)
-            values={ch:distrust(rows,lo,hi,ref) for ch,rows in edited.items()}
+            values={ch:(ref.probability(ch,rows,lo,hi) if hasattr(ref,'probability')
+                        else distrust(rows,lo,hi,ref)) for ch,rows in edited.items()}
             flags=sorted(values,key=lambda k:(-values[k],k))[:10]
             for method,choices in [('auditor',flags),('jump',jump)]:
                 for ch in choices:

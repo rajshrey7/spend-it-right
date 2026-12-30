@@ -12,6 +12,7 @@ from decimal import Decimal
 from src.llm.adapter import Spend, INTERACTIVE_SECONDS
 from src.llm.conversation import answer as respond, confirm_changes
 from app import runtime
+from src.planner.active import activate, NAME
 budgets={}
 from app.scenarios import changes,apply_change,metrics
 
@@ -109,13 +110,15 @@ def workspace(p):
     signals = runtime.signals().get(ds,{})
     keywords = [(word, pattern([word])) for word in p['brief']['topics']]
     p['intelligence'] = {}
+    if 'audit_probability' in next(iter(pool.values())):
+        p['stack']=NAME
     for ch, *_ in p['items']:
         row, history = pool[ch], details[ch]
         # Slot totals include publication probability. The conditional median
         # comes directly from the reference log-scale location, never the mean.
         first = history['prob'][0]
         p['intelligence'][ch] = dict(
-            probability=history['prob'], usual=history['usual'],
+            audit_probability=row.get('audit_probability'), probability=history['prob'], usual=history['usual'],
             q10=row['low'][0]/first if first else None,
             q50=max(0., history['location']-1),
             q90=row['upper'][0]/first if first else None,
@@ -274,6 +277,8 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
     def do_GET(self):
+        if self.path in ('/healthz','/health'):
+            return self.send(b'{"status":"ok"}','application/json')
         if self.path!='/':return self.send_error(404)
         self.send(Path('app/index.html').read_bytes(),'text/html')
     def do_POST(self):
@@ -346,6 +351,7 @@ if __name__=='__main__':
     # Validate both artifacts before accepting any HTTP requests.
     if list(pools)!=list(snapshots()):
         raise ValueError('Snapshot dates disagree')
+    activate()
     runtime.warm()
     server=ThreadingHTTPServer(('0.0.0.0',port),Handler)
     print(f'Campaign studio listening on port {server.server_port}',flush=True)

@@ -105,7 +105,8 @@ def score(pools,histories,models):
             all_x=np.column_stack([all_x,boost.encode(*models['text'],documents,past)])
             if short_x:
                 short_x=np.column_stack([short_x,boost.encode(*models['text'],documents,cold_past)]).tolist()
-        q=models['infer']('caption',all_x)
+        q=(models['caption18'].score(items,histories,all_x) if 'caption18' in models
+           else models['infer']('caption',all_x))
         methods=dict(zero=baseline(models['interval'],len(items)),caption=q)
         if short_x:methods['three']=models['infer']('caption',short_x,3)
         report[group]=ci_scores(creators,np.array(targets),methods)

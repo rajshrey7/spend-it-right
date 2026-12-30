@@ -8,6 +8,18 @@ from datetime import datetime,timezone
 phase=ContextVar('release_phase',default=None)
 ROOT=Path.home()/'.spend-it-right-release'
 TAG='day12-freeze'
+V2_TAG='day12-freeze-v2'
+
+
+def journal(root):
+    # A different output destination does not grant a second attempt.
+    legacy=root/'journal'
+    if TAG!=V2_TAG:
+        return legacy
+    need(not legacy.is_symlink() and (not legacy.exists() or not any(legacy.iterdir())),
+         'Existing release attempt. A new output directory does not reset the one-time gate.')
+    return root/'journal_v2'
+
 
 def need(condition,message):
     if not condition:raise PermissionError(message)
@@ -88,7 +100,7 @@ def unlock():
         need(key not in os.environ,'Custom Git environment refused')
     approval,receipt=evidence(ROOT)
     authorize(approval,head,tag,receipt,datetime.now(timezone.utc))
-    vault=ROOT/'journal'
+    vault=journal(ROOT)
     need(not vault.is_symlink() and not ROOT.is_symlink(),'Linked journal')
     vault.mkdir(exist_ok=True)
     need(not any(vault.iterdir()),'Existing journal. Stop for review.')
@@ -116,6 +128,8 @@ def execute(prepare,run,*,check_only=False):
     need(evidence(ROOT)==(approval,receipt),'Release evidence changed')
     authorize(approval,head,tag,receipt,datetime.now(timezone.utc))
     verify_assets()
+    if TAG==V2_TAG:
+        need(journal(ROOT)==vault and not vault.is_symlink(),'Journal mismatch')
     need(not any(vault.iterdir()),'Prior attempt or output')
     if check_only:
         return

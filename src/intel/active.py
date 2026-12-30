@@ -18,7 +18,7 @@ def assets(name):
     return folder,data
 
 
-class Caption:
+class Caption20A:
     def __init__(self):
         root,meta=assets('selected')
         self.model=boost.vectorizer(json.loads((root/'vocabulary.json').read_bytes()))
@@ -34,14 +34,29 @@ class Caption:
         verify(path, 'c34db660e901cf0778c1baae39e63c073349975fcd648327dd3ed31bcea4cbc9')
         self.recency = lgb.Booster(model_file=str(path))
 
-    def predict(self,x,extra):
-        from src.intel.windows import widen
+    def raw(self,x,extra):
         preds=[m.predict(np.asarray(x,dtype='f4'),num_threads=3) for m in self.models]
         q=np.sort(np.column_stack(preds[:3]),axis=1)
         q[:,1]=np.clip((q[:,1]+preds[3])/2,q[:,0],q[:,2])
         from eval.intel19 import blend
-        q = blend(q,self.recency.predict(extra,num_threads=3))
+        old = self.recency.predict(extra,num_threads=3)
+        return blend(q,old),old
+
+    def predict(self,x,extra):
+        from src.intel.windows import widen
+        q,_ = self.raw(x,extra)
         return widen(q,self.delta)
+
+
+class Caption(Caption20A):
+    def __init__(self):
+        super().__init__()
+        from src.intel.transfer import Transfer
+        self.transfer = Transfer()
+
+    def predict(self,x,extra):
+        q,old = self.raw(x,extra[:,:self.recency.num_feature()])
+        return self.transfer.adjust(q,extra,old)
 
     def score(self,items,histories,base):
         from eval.retrieval18 import local_history
@@ -54,7 +69,11 @@ class Caption:
         x[:,:34]=np.asarray(base)[:,:34]
         from eval.local19 import local as character_features
         from eval.context20 import context
-        extra = np.empty((len(items), self.recency.num_feature()), dtype='f4')
+        offset = self.recency.num_feature()
+        extra = np.empty((len(items), self.transfer.expert.num_feature()), dtype='f4')
+        vectors = np.empty((len(items),48),dtype='f4')
+        owners = np.empty(len(items),dtype=int)
+        dates = np.empty(len(items),dtype=int)
         for k,group in groups.items():
             rows=histories[k][:1+max(j for _,j in group)]
             days=np.array([day(str(r[0])) for r in rows])
@@ -75,8 +94,11 @@ class Caption:
             queries, history = context(days,views,titles)
             np.testing.assert_array_equal(chars,which)
             np.testing.assert_array_equal(queries,which)
-            extra[ix] = np.column_stack([local[selected,:9],history[selected,0],
+            extra[ix,:offset] = np.column_stack([local[selected,:9],history[selected,0],
                                          x[ix,:23],local[selected],style[selected]])
+            extra[ix,offset:],vectors[ix],dates[ix],owners[ix] = self.transfer.local(
+                k,rows,which,days,views,titles,usual,selected)
+        extra[:,offset+8:offset+12] = self.transfer.cross(vectors,dates,owners)
         return self.predict(x,extra)
 
 

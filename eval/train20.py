@@ -2,7 +2,7 @@
 from eval.intel20 import ROOT, OUT, DEST, sample, model, weights, verify, np, check_split
 from eval.ensemble17 import correction
 from eval.reproduce import sha
-from src.intel.active import Caption
+from src.intel.active import Caption20A
 
 
 def run():
@@ -29,7 +29,7 @@ def run():
     ref = np.load(OUT/'blend.npy')
     target = rows[tune,3]
     delta = correction(target[cal],ref[cal])
-    caption = Caption()
+    caption = Caption20A()
     q = caption.predict(base,x[tune])
     np.testing.assert_allclose(q[:,::2],ref[:,::2],atol=1e-9)
     np.testing.assert_allclose(delta,caption.delta,atol=1e-9)

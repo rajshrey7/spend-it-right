@@ -4,7 +4,7 @@ from pathlib import Path
 from itertools import accumulate
 from src.planner.integrity import verify
 
-NAME='18A Caption / 9A Plan / 17A delivery / 17D-v2 audit / 17E allocation'
+NAME='20A Caption / 9A Plan / 17A delivery / 17D-v2 audit / 17E allocation'
 CUT=.81
 
 

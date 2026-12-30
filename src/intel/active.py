@@ -30,11 +30,17 @@ class Caption:
         if any(m.num_feature()!=105 for m in self.models):
             raise ValueError('Caption schema mismatch')
 
-    def predict(self,x):
+        path = ROOT.parent/'research20'/'caption90.txt'
+        verify(path, 'c34db660e901cf0778c1baae39e63c073349975fcd648327dd3ed31bcea4cbc9')
+        self.recency = lgb.Booster(model_file=str(path))
+
+    def predict(self,x,extra):
         from src.intel.windows import widen
         preds=[m.predict(np.asarray(x,dtype='f4'),num_threads=3) for m in self.models]
         q=np.sort(np.column_stack(preds[:3]),axis=1)
         q[:,1]=np.clip((q[:,1]+preds[3])/2,q[:,0],q[:,2])
+        from eval.intel19 import blend
+        q = blend(q,self.recency.predict(extra,num_threads=3))
         return widen(q,self.delta)
 
     def score(self,items,histories,base):
@@ -46,6 +52,9 @@ class Caption:
             groups[meta['creator']].append((i,meta['index']))
         x=np.empty((len(items),105),dtype='f4')
         x[:,:34]=np.asarray(base)[:,:34]
+        from eval.local19 import local as character_features
+        from eval.context20 import context
+        extra = np.empty((len(items), self.recency.num_feature()), dtype='f4')
         for k,group in groups.items():
             rows=histories[k][:1+max(j for _,j in group)]
             days=np.array([day(str(r[0])) for r in rows])
@@ -62,7 +71,13 @@ class Caption:
             x[ix,34:59]=boost.encode(self.model,self.basis,docs,prior)
             x[ix,59:63]=recurring(self.model.transform(titles),views,b,j,usual[selected])
             x[ix,63:]=local[selected]
-        return self.predict(x)
+            chars, style = character_features(days,views,titles)
+            queries, history = context(days,views,titles)
+            np.testing.assert_array_equal(chars,which)
+            np.testing.assert_array_equal(queries,which)
+            extra[ix] = np.column_stack([local[selected,:9],history[selected,0],
+                                         x[ix,:23],local[selected],style[selected]])
+        return self.predict(x,extra)
 
 
 class Agents:

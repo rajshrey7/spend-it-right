@@ -1,6 +1,6 @@
 # Stage 20A | Can a model adapt to unfamiliar creators?
 
-**PROVISIONAL · development only · YouNiverse prefix 16.715%.** No new independent evaluation. The original development proxy has been reviewed in prior experiments. The active planner and Caption models remain unchanged.
+**PROVISIONAL · development only · YouNiverse prefix 16.715%.** No new independent evaluation. The original development proxy has been reviewed in prior experiments. Stage 20A is the active development Caption model. Stage 17E remains the planner.
 
 ## Design
 
@@ -38,6 +38,6 @@ Only the winner was refit for the primary comparison. The proxy excludes all 135
 | seen | 936 / 13323 | 0.78534 | 0.62696 | 0.61872 | 21.22% [18.85%, 23.47%] | 0.00825 [0.00492, 0.01260] | 80.58% / 2.062 |
 | proxy | 100 / 1361 | 0.72991 | 0.63291 | 0.62578 | 14.27% [9.00%, 19.95%] | 0.00713 [0.00047, 0.01538] | 81.46% / 2.070 |
 
-Paired intervals use 1,000 creator resamples with seed 42. On the prepared development checkout with the Stage 18A and 19B caches, run `python -B -m eval.context20` then `python -B -m eval.intel20`. No serving weights are written.
+Paired intervals use 1,000 creator resamples with seed 42. On the prepared development checkout with the Stage 18A and 19B caches, run `python -B -m eval.context20` then `python -B -m eval.intel20`. Run `python -B -m eval.train20` after the Stage 18D build to regenerate the verified local midpoint model and check both development coverage rates.
 
-**Decision.** Keep 18A active. The 90-day candidate improved both point estimates with positive paired intervals versus 18A, but proxy lift was 14.27%. Reaching 20% requires MAE at most 0.58393. The remaining gap is 0.04185. This compares the complete blend with 18A. The smaller panels isolate recency weighting, with most of the incremental improvement on panel B. Intervals do not adjust for repeated research on the same proxy.
+**Decision.** Promote the 90-day blend for development on team lead approval. Preserve the 18A bounds and calibration. The 90-day candidate improved both point estimates with positive paired intervals versus 18A, but proxy lift was 14.27%. Reaching 20% requires MAE at most 0.58393. The remaining gap is 0.04185. This compares the complete blend with 18A. The smaller panels isolate recency weighting, with most of the incremental improvement on panel B. Intervals do not adjust for repeated research on the same proxy.

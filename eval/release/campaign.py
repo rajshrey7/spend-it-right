@@ -50,23 +50,31 @@ def pool_for(rows,origin,people,models,trend,ref,lo):
         mix=[trend[tag] for r in prior[:10] for tag in sorted(tags(r[4])) if tag in trend]
         info[ch]=dict(person=people[ch],texts=texts,trend=float(np.mean(mix)) if mix else 0.,
                       distrust=0. if 'agents18' in models else distrust(visible,lo,origin-timedelta(days=7),ref))
-        if 'agents18' in models:
-            info[ch]['audit_probability']=models['agents18'].probability(ch,visible,lo,origin-timedelta(days=7))
     need(len(states)>=4,'Insufficient campaign creators')
     raw=models['infer']('plan',[states[ch]['x'] for ch in sorted(states)])
-    fitted=predict_slots(states,raw,models['scale'],.10)
+    # A zero historical publication rate erases the conditional value needed by
+    # overlay. Use a unit first slot only for these rows, then apply delivery once.
+    forecast_states=states
+    if 'agents18' in models:
+        forecast_states={ch:row if any(row['counts']) else dict(row,counts=[1])
+                         for ch,row in states.items()}
+    fitted=predict_slots(forecast_states,raw,models['scale'],.10)
     usual={};pool={}
     for ch,p in fitted.items():
         pool[ch]=dict(info[ch],scores=p['scores'],expected=p['expected'],low=p['lower'],upper=p['upper'])
         u=states[ch]['u']
-        w=np.cumsum([np.mean(np.array(states[ch]['counts'])>=k) for k in (1,2,3)])
+        w=np.cumsum([np.mean(np.array(forecast_states[ch]['counts'])>=k) for k in (1,2,3)])
         l,h=np.maximum(0,(u+1)*np.exp(models['interval'])-1)
         usual[ch]=dict(info[ch],scores=w*(.9*u+.1*l),expected=w*u,low=w*l,upper=w*h)
         if 'agents18' in models:
             from src.planner.active import overlay
-            p=models['agents18'].publish(rows[ch],origin)
+            history=rows[ch]
+            visible=[(EPOCH+timedelta(days=t),key,v,title,raw_tags,cat)
+                     for t,key,v,title,raw_tags,cat in history if v is not None]
+            audit=models['agents18'].probability(ch,visible,lo,origin-timedelta(days=7))
+            delivery=models['agents18'].publish(history,origin)
             for group in (pool,usual):
-                overlay({ch:group[ch]},{ch:dict(prob=[w[0]])},{ch:[info[ch]['audit_probability'],*p]})
+                overlay({ch:group[ch]}, {ch:dict(prob=[w[0]])}, {ch:[audit,*delivery]})
     return pool,usual
 
 

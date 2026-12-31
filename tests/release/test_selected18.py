@@ -52,3 +52,33 @@ def test_overlay_propagates_to_every_slot():
     assert group['c']['audit_probability']==.83
     with pytest.raises(ValueError):
         overlay(group,details,{'c':[.83,.1,.2,.25]})
+
+
+@pytest.mark.parametrize("counts,delivery", [
+    ([1, 0, 1, 2], [.75, .5, .25]),
+    ([0, 0, 0, 0], [.75, .5, .25]),
+    ([1, 0, 1, 2], [0., 0., 0.]),
+])
+def test_campaign_applies_audit_once_and_uses_learned_delivery(counts, delivery):
+    from datetime import date
+    from unittest.mock import Mock
+    from eval.release import campaign
+
+    origin = date(2019, 6, 17)
+    rows = {key: [] for key in 'abcd'}
+    agents = Mock()
+    agents.probability.return_value = .83
+    agents.publish.return_value = delivery
+    models = dict(agents18=agents, infer=lambda mode, features: [[0., 0., 0.]]*4,
+                  scale={'edges': [], 'S': [1.]}, interval=[0., 0.])
+    state = dict(x=[0.]*5, u=100, counts=counts)
+    with patch.object(campaign, 'candidates', return_value=(state, ['demo'], [])):
+        pools = campaign.pool_for(rows, origin, dict.fromkeys(rows, (200, 500)),
+                                  models, {}, None, date(2018, 1, 1))
+    assert agents.probability.call_count == agents.publish.call_count == 4
+    for group in pools:
+        for row in group.values():
+            assert row['audit_probability'] == .83
+            for field in ('expected', 'scores', 'upper', 'low'):
+                assert row[field] == pytest.approx(campaign.np.cumsum(delivery)*100)
+    assert state['counts'] == counts

@@ -144,7 +144,7 @@ against view inflation specifically.
 
 ## How to read the comparisons
 
-- Reference: the seven-day b4a17b9 visibility replay. Its offline review
+- Reference: the seven-day original visibility replay. Its offline review
   fixture, published rates, eligibility, nested slots and exact DP are
   unchanged. We checked all 30 date/budget/control totals against the saved
   replay. No Gemini requests. Active creators must have at least three

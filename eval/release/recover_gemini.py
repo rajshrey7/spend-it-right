@@ -1,4 +1,4 @@
-"""Resume only the interrupted b4a17b9 Gemini comparison. Never call the final runner.
+"""Resume only the interrupted historical Gemini comparison. Never call the final runner.
 
 Requires separate recovery approval covering title review, archive filtering and
 potentially billable retries. Run interactively from the repository root. All
@@ -27,7 +27,6 @@ from eval.release.gate import checksum, need
 from eval.release.pacing import BACKOFF, MIN_INTERVAL, retry_after
 from eval.release.projection import verified
 
-FROZEN = 'b4a17b966a307f4e419dd80eddab8db2b45d5f0e'
 MODEL = 'gemini-3.1-flash-lite'
 # Pin the six original journal entries including the two result hashes, ordered
 # IDs, first request and timeout. New audit entries never replace this prefix.
@@ -46,15 +45,24 @@ def audit(vault, **data):
         os.fsync(f.fileno())
 
 
-def saved(vault):
+def original_events(vault):
     lines = (vault/'private.jsonl').read_bytes().splitlines(keepends=True)
     need(checksum(b''.join(lines[:6])) == PREFIX, 'Original release evidence changed')
     events = list(map(json.loads, lines))
     need(all(e['kind'] == 'gemini_recovery' for e in events[6:]), 'Unexpected release activity')
+    return events
+
+
+def saved(vault):
+    events = original_events(vault)
     inputs, intel, local, locked, first, abort = [e['data'] for e in events[:6]]
     ids = locked['ids']
     policy = dict(json.loads(Path('config/release_policy.json').read_bytes()), model=MODEL)
-    need(inputs['approval_commit'] == FROZEN and policy == inputs['policy'], 'Policy drift')
+    # The signed-off name is part of the immutable six-event journal prefix.
+    # All other policy fields must still match the local configuration.
+    need(policy['tag'] == gate.TAG, 'Unexpected local policy tag')
+    policy['tag'] = inputs['policy']['tag']
+    need(policy == inputs['policy'], 'Policy drift')
     need(len(ids) == len(set(ids)) == 200 and first['post'] == abort['post'] == ids[0]
          and abort['kind'] == 'TimeoutError' and first['model'] == MODEL, 'Wrong attempt')
     verified(vault/'intel.json', intel)
@@ -345,11 +353,12 @@ def summarize(vault, db, rows, answers, policy, cases, abort):
                   bootstrap='1000 paired creator resamples, seed 42. Delta = Gemini MAE minus Caption MAE.')
     result['total_tokens'] = result['input_tokens'] + result['output_tokens'] + result['thoughts_tokens']
     local = json.loads((vault/'local.json').read_bytes())
-    combined = dict(frozen_commit=FROZEN, note=local['note'], intel=local['intel'],
+    commit = original_events(vault)[0]['data']['approval_commit']
+    combined = dict(frozen_commit=commit, note=local['note'], intel=local['intel'],
                     trend=local['trend']['means'], auditor=local['auditor']['by_seed'],
                     spending=local['spending']['totals'], paired=result)
     lines = ['# Final evaluation · Gemini recovery', '', local['note'], '',
-             f'Frozen release `{FROZEN}` · `{MODEL}`', '', result['bootstrap'], '',
+             f'Evaluated commit `{commit}` · `{MODEL}`', '', result['bootstrap'], '',
              '| Sample | Posts | Always-zero | Caption | Gemini | Delta | Paired 95% CI |',
              '|---|---:|---:|---:|---:|---:|---:|']
     for group in ('all', 'seen', 'unseen'):
@@ -390,17 +399,22 @@ def main():
     need(not gate.ROOT.is_symlink() and not vault.is_symlink() and
          not any(p.is_symlink() for p in vault.iterdir()), 'Linked release path')
     approval, receipt = gate.evidence(gate.ROOT)
-    tag = 'refs/tags/' + gate.TAG
-    need(gate.git('rev-parse', tag+'^{commit}') == FROZEN and gate.git('cat-file', '-t', tag) == 'tag'
-         and not gate.git('status', '--porcelain') and not gate.git('diff', '--name-only', FROZEN, '--',
+    # Derive both values from the SHA-256 pinned record, never from a current branch.
+    inputs = original_events(vault)[0]['data']
+    commit = inputs['approval_commit']
+    tag = 'refs/tags/' + inputs['policy']['tag']
+    need(gate.git('rev-parse', tag+'^{commit}') == commit and gate.git('cat-file', '-t', tag) == 'tag'
+         and not gate.git('status', '--porcelain') and not gate.git('diff', '--name-only', commit, '--',
              'src', 'config', 'splits/v2/manifest.json', 'eval/release', ':(exclude)eval/release/recover_gemini.py'),
          'Dirty tree, tag or frozen dependency drift')
-    claim = json.loads((vault/'day12.once').read_bytes())
-    need(claim == dict(commit=FROZEN, status='claimed', receipt=receipt['receipt_id'])
+    claims = list(vault.glob('*.once'))
+    need(len(claims) == 1, 'Missing or ambiguous journal claim')
+    claim = json.loads(claims[0].read_bytes())
+    need(claim == dict(commit=commit, status='claimed', receipt=receipt['receipt_id'])
          and config['model'] == approval['model'] == MODEL, 'Wrong claim or model')
     policy, cases, eligible, first, abort, prior = saved(vault)
     # The old approval authenticates the original request only. Never extend it.
-    gate.authorize(approval, FROZEN, gate.git('rev-parse', tag), receipt,
+    gate.authorize(approval, commit, gate.git('rev-parse', tag), receipt,
                    datetime.fromtimestamp(first['time'], timezone.utc))
     need(not any(e['event'] == 'complete' for e in prior), 'Already complete')
     print('Original request timed out. It and retries may still be billed. No final scoring will rerun.')

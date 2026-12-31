@@ -11,7 +11,7 @@ threshold or optimizer follows from this retrospective trace.
 
 ## Two-by-two replay
 
-Each cell is realized views. Old uses the b4a17b9 offline review policy,
+Each cell is realized views. Old uses the original offline review policy,
 including a one-slot cap on prioritized high-percentile anomalies. New
 uses the 17E calibrated exclusion at 0.81. The four-bin and weekly columns
 change delivery probabilities. All use the same eligible pool, prices,

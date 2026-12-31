@@ -201,16 +201,32 @@ def same_origin(host,origin):
 
 def handle(data,offline=False,*,recording=False):
     op=data['op']
-    if op in ('resilience','replay28'):
+    if op=='manifest':
+        manifest=json.loads(Path('config/artifacts_sha256.json').read_bytes())
+        # Keep archived provider receipts separate from this plan's actual calls.
+        manifest['receipts']=[]
+        for line in Path('src/llm/reviewed_gemini.jsonl').read_bytes().splitlines():
+            row=json.loads(line)
+            decision=json.loads(row['response'])
+            receipt=row['receipt']
+            manifest['receipts'].append(dict(creator=decision['creator_id'],
+                action=decision['action'],ms=receipt['elapsed_ms'],
+                cost=receipt['original_usd'],tokens=row['usage']['totalTokenCount']))
+        return manifest
+    if op in ('resilience','replay28','stress'):
         from app.resilience import comparison,replay
         with mutex:
             key=data['version']
             saved=versions[key]
             slots=reviewed_pools[key]
             approved=saved.get('approval_recorded',False)
+        if op=='stress':
+            from app.resilience import stress
+            return stress(saved,data['creator'],data['kind'])
         if op=='replay28':
             require(approved)
-            return replay(saved)
+            from app.resilience import timeline
+            return dict(replay(saved), series=timeline(saved))
         guard=data.get('guard',False)
         require(type(guard)==bool)
         return comparison(saved,slots,guard)
@@ -250,6 +266,8 @@ def handle(data,offline=False,*,recording=False):
         reviewed=ReviewedRuntime()
         p=plan(**state,adapter=a,runtime=reviewed)
         workspace(p)
+        from app.resilience import dossier
+        dossier(p)
         if provenance:
             for row, prior in zip(p['ledger'], provenance):
                 if row['creator_id']==prior['creator_id'] and row['facts']==prior['facts']:
@@ -306,11 +324,17 @@ def handle(data,offline=False,*,recording=False):
             ticket=token_urlsafe(16)
             remember(pending,ticket,(state,[],spend,0))
             return dict(ticket=ticket)
-        require(op=='edit')
-        batch=changes(data['text'],p,pools[p['date']])
-        if batch:
-            batch=confirm_changes(data['text'],batch,a)
+        require(op in ('edit','guard'))
+        if op=='guard':
+            require(type(data.get('enabled')) is bool)
+            share=22 if data['enabled'] else LIMITS['share']
+            batch=[dict(intent='change_limit',value=dict(share=share))]
+            data=dict(data,text=f'Creator cap {share}%')
         else:
+            batch=changes(data['text'],p,pools[p['date']])
+        if op=='edit' and batch:
+            batch=confirm_changes(data['text'],batch,a)
+        elif op=='edit':
             reply=respond(data['text'],p,a)
             if reply:
                 with mutex:
@@ -419,7 +443,7 @@ if __name__=='__main__':
     # Validate both artifacts before accepting any HTTP requests.
     if list(pools)!=list(snapshots()):
         raise ValueError('Snapshot dates disagree')
-    if Path('FREEZE.json').exists():
+    if Path('config/artifacts_sha256.json').exists():
         from src.planner.portable import validate
         validate()
     activate()

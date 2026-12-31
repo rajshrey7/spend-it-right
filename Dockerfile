@@ -8,7 +8,7 @@ COPY src/ src/
 COPY config/ config/
 COPY app/ app/
 COPY snapshot/ snapshot/
-COPY FREEZE.json ./
+
 RUN mkdir work && chown 1000 work && python -B -m src.planner.portable
 USER 1000
 CMD ["python","-B","-m","app.app"]

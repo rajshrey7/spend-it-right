@@ -25,11 +25,11 @@ def simulate(order,history,seed=42,draws=2000,target=None):
         errors=history['groups'][r['bucket']]
         views=np.maximum(0.,r['location']*rng.choice(errors,(draws,k))-1)
         totals+=(views*publishes).sum(axis=1)
-    p10,p90=np.quantile(totals,[.10,.90])
+    p10,p50,p90=np.quantile(totals,[.10,.50,.90])
     threshold=float(p10 if target is None else target)
     tail=np.sort(totals)[:max(1,draws//10)]
     return dict(target=threshold,downside=float(np.mean(totals<threshold)),es=float(tail.mean()),
-                shortfall=float(np.maximum(threshold-tail,0).mean()),p10=round(p10),p90=round(p90),seed=seed,draws=draws,
+                shortfall=float(np.maximum(threshold-tail,0).mean()),p10=round(p10),p50=round(p50),p90=round(p90),seed=seed,draws=draws,
                 latest_label=history['last'],source=history['source'],group_sizes=list(map(len,history['groups'])),
                 assumption='Nested slots per creator, independent creators and conditional residual draws. Empirical simulation. Five of ten full Stage 9A tuning plans were inside the range. No coverage guarantee.')
 

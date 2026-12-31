@@ -90,7 +90,7 @@ def build():
                 vector[9:12]=[before-int(np.searchsorted(days,d-w)) for w in (7,28,56)] if size==10 else vector[9:12]
                 work[pos]=[ix,d,size,y,usual,*vector]
                 pos+=1
-        # The spending replay independently freezes ascending IDs within newest day first.
+        # The spending replay independently fixes ascending IDs within newest day first.
         posts=sorted(posts,key=lambda r:r[1],reverse=True)
         posts.sort(key=lambda r:r[0])
         for day_s in cfg['tuning']:

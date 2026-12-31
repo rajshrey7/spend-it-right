@@ -1,4 +1,4 @@
-"""Record the lead's real submission evidence outside Git, after the freeze only."""
+"""Record the lead's real submission evidence outside Git, after the official cutoff."""
 from datetime import datetime, timezone
 from pathlib import Path
 import hashlib
@@ -27,10 +27,10 @@ def main():
     gate.need(ask('Full submitted Git commit') == head, 'Submission differs from HEAD')
     receipt = dict(commit=head, submitted=True, receipt_id=ask('Receipt ID'),
                    organizer=ask('Organizer'), submitted_utc=ask('Submission UTC'),
-                   freeze_utc=ask('Official freeze UTC'))
+                   cutoff_utc=ask('Official cutoff UTC'))
     raw = json.dumps(receipt, indent=2).encode()
-    freeze = datetime.fromisoformat(receipt['freeze_utc'])
-    gate.need(freeze <= datetime.now(timezone.utc), 'Organizer freeze is in the future')
+    cutoff = datetime.fromisoformat(receipt['cutoff_utc'])
+    gate.need(cutoff <= datetime.now(timezone.utc), 'Organizer cutoff is in the future')
     expires = ask('Approval expiry UTC')
     path = Path(ask('Absolute path to the original metadata gzip, without quotes'))
     gate.need(path.is_absolute() and path.is_file(), 'Missing absolute archive path')
@@ -41,7 +41,7 @@ def main():
     gate.need(ask('Type APPROVE only if all checks hold') == 'APPROVE', 'Cancelled')
     now = datetime.now(timezone.utc)
     approval = dict(commit=head, tag_object=tag, receipt_sha256=gate.checksum(raw),
-                    organizer_freeze=receipt['freeze_utc'], approved_utc=now.strftime('%Y-%m-%dT%H:%M:%SZ'),
+                    organizer_cutoff=receipt['cutoff_utc'], approved_utc=now.strftime('%Y-%m-%dT%H:%M:%SZ'),
                     expires_utc=expires, archive=str(path), model=model, authorized_requests=200,
                     authorized=True, operator_approved=True, sharing_approved=True, policy_approved=True,
                     provider_approved=True, price_checked=True, redaction_reviewed=True)

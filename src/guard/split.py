@@ -31,7 +31,7 @@ def draw():
         held={x for b in sorted(quota) for x in rng.sample([i for i in ids if bands[i]==b],quota[b])}
     return ids,held,bands
 
-def freeze():
+def write_split_manifest():
     ids,held,bands=draw()
     archive_path('splits/v2/unseen_creators.csv')
     path=Path('splits/v2/unseen_creators.csv')
@@ -52,4 +52,4 @@ def freeze():
     Path('splits/v2/manifest.json').write_text(json.dumps(info,indent=2))
     print(info)
 if __name__=='__main__':
-    freeze()
+    write_split_manifest()

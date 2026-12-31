@@ -25,7 +25,7 @@ The Windows release runner uses the existing pinned packages, CPython 3.11 stand
 
 - **OpenAI Codex** assisted with design, implementation, debugging, automated tests, audits, deployment packaging and documentation. The resolver repair and the base of the Stage 10.5 diagnostic are recorded at `0bf6487a8694b41ab4cffbe757e2085fd3301ecd` on 2026-12-27.
 - **GPT-6.2 Sol** appears in the earlier implementation record. The lead requested it for planner, test and UI work. The available records do not verify routing for each task.
-- **Astra** performed the pre-freeze review of 0b30c25 according to the team lead. The exact model ID for that review was not reported.
+- **Astra** performed the pre-release review of 0b30c25 according to the team lead. The exact model ID for that review was not reported.
 - **Claude** assisted with the initial technical blueprint and starter script, per Shreyansh's corrected attribution. The specific model and generation date are unknown. The supplied files have local modification dates of 2026-12-25. Their SHA-256 identifiers are `86853f88285ca977ddc00081d3dc6f045d7f675fdeee30067418150174fd2558` for the blueprint PDF and `c1bf56264a88d925b850d385f02a5d6c94211a27a5479cf19b665251dada5fc9` for the original prepare_youniverse.py.
 - **GPT-6 Luna** was requested for documentation. Routing was not verified.
 - **Google Gemini** uses `gemini-3.1-flash-lite` for optional live brief parsing, edits, explanations and conflict rulings. The separate 200-post comparison remains locked. See config/llm.yaml for model and pricing.

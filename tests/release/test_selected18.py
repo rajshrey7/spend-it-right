@@ -12,10 +12,10 @@ def test_prior_attempt_blocks_new_output_folder(tmp_path,monkeypatch):
     assert gate.journal(tmp_path)==tmp_path/'journal_v2'
     old=tmp_path/'journal'
     old.mkdir()
-    (old/'day12.once').write_text('claimed')
+    (old/'evaluation.once').write_text('claimed')
     with pytest.raises(PermissionError):
         gate.journal(tmp_path)
-    assert (old/'day12.once').read_text()=='claimed'
+    assert (old/'evaluation.once').read_text()=='claimed'
 
 
 def test_v2_synthetic_checkpoints_and_retries(tmp_path):

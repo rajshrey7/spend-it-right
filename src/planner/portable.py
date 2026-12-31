@@ -1,5 +1,7 @@
 """Private-history-free Caption inference on preassembled numeric features."""
 from pathlib import Path
+import gzip
+import hashlib
 import json
 import numpy as np
 from src.planner.integrity import verify
@@ -10,9 +12,15 @@ EXPERT=ROOT/'research20/intel_v2/selected'
 
 
 def validate():
-    meta=json.loads(Path('FREEZE.json').read_bytes())
+    meta=json.loads(Path('config/artifacts_sha256.json').read_bytes())
     for name,checksum in meta['sha256'].items():
         verify(name,checksum)
+    # The training manifest pins the original, uncompressed vocabulary bytes.
+    manifest = json.loads((SELECTED/'manifest.json').read_bytes())
+    with gzip.open(SELECTED/'vocabulary.json.gz', 'rb') as lexicon:
+        digest = hashlib.file_digest(lexicon, 'sha256').hexdigest()
+    if digest != manifest['files']['vocabulary.json']:
+        raise ValueError('Caption vocabulary mismatch')
     return meta
 
 

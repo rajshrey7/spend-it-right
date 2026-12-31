@@ -158,7 +158,7 @@ def evaluate(bundle,vault,seeds,send,charge,*,expires_at=None):
 def release(bundle,vault):
     from src.llm.adapter import config,generate_raw,charge
     from datetime import datetime,timezone
-    need(gate.phase.get()==('claimed',vault) and (vault/'day12.once').is_file() and os.getenv('FINAL')=='1','Unclaimed attempt')
+    need(gate.phase.get()==('claimed',vault) and (vault/'evaluation.once').is_file() and os.getenv('FINAL')=='1','Unclaimed attempt')
     need(vault==gate.ROOT/'journal_v2' and bundle['policy']['tag']==gate.V2_TAG,'Wrong release journal')
     def send(prompt):
         need(datetime.now(timezone.utc)<datetime.fromisoformat(bundle['approval']['expires_utc']),'Approval expired')

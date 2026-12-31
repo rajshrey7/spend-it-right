@@ -240,3 +240,71 @@ def replay(p):
         raise ValueError('Missing development outcomes')
     return dict(days=28,views=sum(sum(data[k][:n]) for k,n,*_ in p['items']),
                 assumption='Historical development replay. Unpublished slots receive zero views.')
+
+@lru_cache(maxsize=1)
+def evidence():
+    import gzip, json
+    from pathlib import Path
+    return json.loads(gzip.decompress(Path('app/evidence.json.gz').read_bytes()))
+
+
+def dossier(p):
+    """Only pre-decision outcomes. Replay offsets stay server-side until approval."""
+    import re
+    ds = p['date']
+    for key, info in p['intelligence'].items():
+        prior = evidence()[ds][key][0]
+        if any(day >= -7 for day, _ in prior):
+            raise ValueError('Unmatured result')
+        info['prior'] = prior
+        titles = []
+        for text in pools[ds][key]['texts']:
+            title = re.split(r'\s+"', text, 1)[0]
+            title = re.sub(r'@\S+|https?://\S+|[\w.+-]+@\S+', '', title).strip()
+            score = sum(word.lower() in title.lower() for word in info['matches'])
+            if score and title:
+                titles.append((score, title[:130]))
+        info['titles'] = list(dict.fromkeys(t for _, t in sorted(titles,reverse=True)))[:3]
+
+
+def timeline(p):
+    """Attribute snapshot views to actual publication days, not daily view accrual."""
+    ds = p['date']
+    result = {}
+    for name in ('Recommended','Agent-Free','Most-Followed'):
+        plan = p['resilience']['plans'][name]
+        if not plan:
+            continue
+        events = []
+        for k,n in plan['order'].items():
+            for slot,day in enumerate(evidence()[ds][k][1][:n]):
+                events.append(dict(day=day,creator=k,slot=slot+1,views=labels()[ds][k][slot]))
+        result[name] = sorted(events,key=lambda event:event['day'])
+    return result
+
+@lru_cache(maxsize=2)
+def audit_model(fold):
+    from pathlib import Path
+    import lightgbm as lgb
+    import json
+    base=Path('snapshot/research18/agents')/f'audit{fold}'
+    return lgb.Booster(model_file=str(base.with_suffix('.txt'))),json.loads(base.with_suffix('.json').read_bytes())
+
+
+def stress(plan,creator,kind):
+    """Run the cross-fitted detector on precomputed development features."""
+    import gzip,json
+    import numpy as np
+    from pathlib import Path
+    from src.planner.active import CUT
+    if type(kind) is not int or kind not in range(3) or creator not in plan['intelligence']:
+        raise ValueError('Choose a booked creator and a supported test.')
+    with gzip.open(Path('app/stress.json.gz'),'rt') as stream:
+        fold,donor,original,*variants=json.load(stream)[plan['date']][creator]
+    model,(a,b)=audit_model(fold)
+    raw=np.clip(1-model.predict(np.array([original,variants[kind]]),num_threads=1)[:,0],1e-10,1-1e-10)
+    scores=1/(1+np.exp(-(a*np.log(raw/(1-raw))+b)))
+    if abs(scores[0]-plan['intelligence'][creator]['audit_probability'])>1e-7:
+        raise ValueError('Reference score mismatch')
+    return dict(scores=scores.tolist(),actions=['Exclude' if x>=CUT else 'Pass audit' for x in scores],
+                threshold=CUT,donor=donor if kind==2 else None)

@@ -9,13 +9,23 @@ from eval.release.paired import choose,comparison,check_row,benchmark,extract,pr
 CLOCK=datetime(2018,1,3,tzinfo=timezone.utc)
 def signed_fields():
     receipt=dict(commit='a'*40,submitted=True,receipt_id='sim',organizer='fixture',
-                 freeze_utc='2018-01-02T00:00:00Z',submitted_utc='2018-01-01T00:00:00Z')
+                 cutoff_utc='2018-01-02T00:00:00Z',submitted_utc='2018-01-01T00:00:00Z')
     doc=dict(commit=receipt['commit'],tag_object='b'*40,authorized=True,operator_approved=True,sharing_approved=True,
-             organizer_freeze=receipt['freeze_utc'],approved_utc='2018-01-02T01:00:00Z',expires_utc='2018-01-04T01:00:00Z',
+             organizer_cutoff=receipt['cutoff_utc'],approved_utc='2018-01-02T01:00:00Z',expires_utc='2018-01-04T01:00:00Z',
              policy_approved=True,provider_approved=True,authorized_requests=200)
     return doc,receipt
 
 class LockTest(unittest.TestCase):
+    def test_prior_claim_name_still_blocks_an_attempt(self):
+        with tempfile.TemporaryDirectory() as folder:
+            vault = Path(folder)
+            old = vault / 'previous.once'
+            old.write_bytes(b'claimed')
+            with self.assertRaises(FileExistsError):
+                gate.claim(vault, signed_fields()[1])
+            self.assertEqual(list(vault.iterdir()), [old])
+            self.assertEqual(old.read_bytes(), b'claimed')
+
     def test_default_before_access(self):
         with patch.dict(os.environ,{'FINAL':'0'}),patch.object(gate,'git',side_effect=AssertionError),patch.object(gate,'evidence',side_effect=AssertionError):
             with self.assertRaises(PermissionError):gate.unlock()

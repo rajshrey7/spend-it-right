@@ -33,7 +33,7 @@ reports/stage9/*.json -text
 src/llm/reviewed_gemini.jsonl text eol=lf
 
 snapshot/** -text
-FREEZE.json -text
+config/artifacts_sha256.json -text
 config/active18.sha256 text eol=crlf
 config/briefs.json text eol=crlf
 config/development.lock.json text eol=crlf

@@ -20,7 +20,7 @@ def run():
     os.environ.update(LIVE_LLM='0',FINAL='0',PYTHONDONTWRITEBYTECODE='1',OMP_NUM_THREADS='1',
                       OPENBLAS_NUM_THREADS='1',MPLBACKEND='Agg')
     os.environ.pop('GEMINI_API_KEY',None)
-    for name,digest in json.loads(Path('FREEZE.json').read_bytes())['sha256'].items():
+    for name,digest in json.loads(Path('config/artifacts_sha256.json').read_bytes())['sha256'].items():
         with Path(name).open('rb') as stream:
             if hashlib.file_digest(stream,'sha256').hexdigest()!=digest:
                 raise ValueError('Asset checksum mismatch '+name)

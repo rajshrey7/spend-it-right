@@ -7,8 +7,8 @@ from datetime import datetime,timezone
 
 phase=ContextVar('release_phase',default=None)
 ROOT=Path.home()/'.spend-it-right-release'
-TAG='day12-freeze'
-V2_TAG='day12-freeze-v2'
+TAG='evaluation-v1'
+V2_TAG='evaluation-v2'
 
 
 def journal(root):
@@ -36,8 +36,8 @@ def repo():
     need(not git('status','--porcelain=v1','--untracked-files=all','--ignore-submodules=none'),'Dirty checkout')
     head=git('rev-parse','--verify','HEAD')
     tag='refs/tags/'+TAG
-    need(git('cat-file','-t',tag)=='tag','Annotated freeze tag required')
-    need(git('rev-parse',tag+'^{commit}')==head,'Freeze tag differs from HEAD')
+    need(git('cat-file','-t',tag)=='tag','Annotated evaluation tag required')
+    need(git('rev-parse',tag+'^{commit}')==head,'Evaluation tag differs from HEAD')
     # git status can be fooled by assume-unchanged and skip-worktree flags.
     need(not any(row.startswith(('S ', 's ')) or row[:1].islower() for row in git('ls-files','-v').splitlines()),'Nonstandard index flags')
     return head,git('rev-parse',tag)
@@ -54,16 +54,19 @@ def authorize(certificate,head,tag,receipt,clock):
     need(certificate['commit']==receipt['commit']==head and certificate['tag_object']==tag,'Commit or receipt mismatch')
     need(receipt['submitted'] is True and receipt['receipt_id'] and receipt['organizer'],'Organizer receipt missing')
     need(certificate['authorized'] is True and certificate['operator_approved'] is True and certificate['sharing_approved'] is True,'Human clearance missing')
-    need(certificate['organizer_freeze']==receipt['freeze_utc'],'Freeze mismatch')
+    need(certificate['organizer_cutoff']==receipt['cutoff_utc'],'Cutoff mismatch')
     def instant(v):
         need(re.fullmatch(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ',v),'UTC required')
         return datetime.fromisoformat(v)
-    need(instant(receipt['submitted_utc'])<=instant(receipt['freeze_utc'])<=instant(certificate['approved_utc'])<=clock<instant(certificate['expires_utc']),'Release window closed')
+    need(instant(receipt['submitted_utc'])<=instant(receipt['cutoff_utc'])<=instant(certificate['approved_utc'])<=clock<instant(certificate['expires_utc']),'Release window closed')
     need(certificate['policy_approved'] is True and certificate['provider_approved'] is True and certificate['authorized_requests']==200,'Missing disclosure authorization')
 
 def claim(vault,receipt):
     # The runner mount must be durable, restricted and shared by every authorized replica.
-    path=vault/'day12.once'
+    # A prior claim under any earlier naming convention also consumes the attempt.
+    if any(vault.glob('*.once')):
+        raise FileExistsError('Existing journal claim')
+    path=vault/'evaluation.once'
     with path.open('xb') as f:
         f.write(json.dumps(dict(receipt=receipt['receipt_id'],commit=receipt['commit'],status='claimed')).encode())
         f.flush();os.fsync(f.fileno())

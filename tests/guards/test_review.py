@@ -40,7 +40,7 @@ class Review(unittest.TestCase):
         import tempfile,os,shutil
         from pathlib import Path
         from src.ingest.storage import pa,pq
-        from src.guard.split import freeze
+        from src.guard.split import write_split_manifest
         from src.guard.archive import synthetic_split
         from src.guard.usual import run
         # Isolated Parquet and manifest, independent of production and the running writer.
@@ -59,7 +59,7 @@ class Review(unittest.TestCase):
                 rows=[(ch,str(date(2019,6,10)-timedelta(days=i)),str(i),10) for ch in ids for i in range(24)]
                 pq.write_table(pa.table(dict(zip(['ch','d','id','views'],map(list,zip(*rows))))),'data/processed/posts.parquet')
                 with synthetic_split(root):
-                    freeze()
+                    write_split_manifest()
                     run()
                 scorecard=json.loads(Path('splits/v2/PROVISIONAL.json').read_text())
                 self.assertEqual(scorecard['posts'],270)

@@ -31,7 +31,7 @@ class NativeGate(unittest.TestCase):
                 self.assertEqual(gate.execute(lambda _:7,score),'synthetic result')
                 self.assertEqual(ask.call_count,5)
             score.assert_called_once_with(7,vault)
-            self.assertTrue((vault/'day12.once').is_file())
+            self.assertTrue((vault/'evaluation.once').is_file())
 
     def test_title_review_counter(self):
         from eval.release import intel,projection,run
@@ -84,13 +84,13 @@ class NativeGate(unittest.TestCase):
         now=datetime.now(timezone.utc)
         def stamp(days):return (now+timedelta(days=days)).strftime('%Y-%m-%dT%H:%M:%SZ')
         receipt=dict(commit=head,submitted=True,receipt_id='test',organizer='synthetic',
-                     submitted_utc=stamp(-3),freeze_utc=stamp(-2))
+                     submitted_utc=stamp(-3),cutoff_utc=stamp(-2))
         with tempfile.TemporaryDirectory() as folder:
             root=Path(folder)
             raw=json.dumps(receipt).encode()
             (root/'receipt.json').write_bytes(raw)
             cert=dict(commit=head,tag_object=tag,receipt_sha256=gate.checksum(raw),authorized=True,
-                      organizer_freeze=stamp(-2),approved_utc=stamp(-1),expires_utc=stamp(1),
+                      organizer_cutoff=stamp(-2),approved_utc=stamp(-1),expires_utc=stamp(1),
                       sharing_approved=True,operator_approved=True,provider_approved=True,
                       policy_approved=True,authorized_requests=200)
             (root/'approval.json').write_text(json.dumps(cert))
@@ -99,7 +99,7 @@ class NativeGate(unittest.TestCase):
                     with self.assertRaisesRegex(PermissionError,'Custom Git'):gate.unlock()
                 def bad(_):raise ValueError('projection')
                 with self.assertRaises(ValueError):gate.execute(bad,None)
-                self.assertFalse((root/'journal/day12.once').exists())
+                self.assertFalse((root/'journal/evaluation.once').exists())
                 self.assertEqual(gate.execute(lambda a:7,lambda n,vault:n),7)
                 with self.assertRaises(PermissionError):gate.unlock()
 
@@ -122,5 +122,5 @@ class NativeGate(unittest.TestCase):
                     self.assertEqual(list(vault.iterdir()),[])
                     verify.side_effect=None
                     with self.assertRaises(ValueError):gate.execute(lambda _:1,fail)
-                    self.assertTrue((vault/'day12.once').exists())
+                    self.assertTrue((vault/'evaluation.once').exists())
                     with self.assertRaises(PermissionError):gate.execute(lambda _:1,fail)

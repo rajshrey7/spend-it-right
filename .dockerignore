@@ -27,4 +27,4 @@
 !snapshot/**
 !scripts/
 !scripts/demo.txt
-!FREEZE.json
+!config/artifacts_sha256.json

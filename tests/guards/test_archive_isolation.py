@@ -15,7 +15,7 @@ from src.intel import features
 
 class ArchiveIsolation(unittest.TestCase):
     def test_legacy_calls_stop_before_io(self):
-        readers = (prepare.partition, prepare.datasets, split.draw, split.freeze,
+        readers = (prepare.partition, prepare.datasets, split.draw, split.write_split_manifest,
                    baselines.read, baselines.run, usual.run, features.build,
                    lambda: next(features.stream(set(), set())),
                    lambda: acceptance.check_exports(Path("data/processed"), None),

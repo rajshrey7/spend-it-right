@@ -41,7 +41,8 @@ class Recovery(unittest.TestCase):
         self.enterContext(chdir(self.root))
         self.vault = self.root/'journal'
         self.vault.mkdir()
-        self.policy = dict(prompt='Frozen instruction', start='2018-02-01', end='2018-03-28',
+        self.commit = 'a'*40
+        self.policy = dict(tag=r.gate.TAG, prompt='Frozen instruction', start='2018-02-01', end='2018-03-28',
                            lag=7, temperature=0, maxOutputTokens=512, topP=1)
         Path('config').mkdir()
         Path('config/release_policy.json').write_bytes(r.encoded(self.policy))
@@ -63,7 +64,7 @@ class Recovery(unittest.TestCase):
         for name, content in self.results.items():
             (self.vault/name).write_bytes(content)
         first = self.rows[0]['post']
-        events = [('inputs', dict(policy=self.policy, approval_commit=r.FROZEN)),
+        events = [('inputs', dict(policy=self.policy, approval_commit=self.commit)),
                   ('intel_predictions', r.checksum(self.results['intel.json'])),
                   ('local_results', r.checksum(self.results['local.json'])),
                   ('locked', dict(ids=[x['post'] for x in self.rows])),
@@ -91,10 +92,10 @@ class Recovery(unittest.TestCase):
                                             for i in range(100) for j in range(1, 11)]), posts)
         Path('splits/v2').mkdir(parents=True)
         Path('splits/v2/manifest.json').write_bytes(r.encoded(dict(sha256={str(posts): r.checksum(posts.read_bytes())})))
-        receipt = dict(receipt_id='test', commit=r.FROZEN, submitted=True, organizer='synthetic',
-                       submitted_utc='2018-01-01T00:00:00Z', freeze_utc='2018-01-02T00:00:00Z')
-        cert = dict(commit=r.FROZEN, tag_object='b'*40, model=r.MODEL, archive=str(archive),
-                    archive_sha256=r.checksum(archive.read_bytes()), organizer_freeze=receipt['freeze_utc'],
+        receipt = dict(receipt_id='test', commit=self.commit, submitted=True, organizer='synthetic',
+                       submitted_utc='2018-01-01T00:00:00Z', cutoff_utc='2018-01-02T00:00:00Z')
+        cert = dict(commit=self.commit, tag_object='b'*40, model=r.MODEL, archive=str(archive),
+                    archive_sha256=r.checksum(archive.read_bytes()), organizer_cutoff=receipt['cutoff_utc'],
                     authorized=True, operator_approved=True, sharing_approved=True, approved_utc='2018-01-02T02:00:00Z',
                     expires_utc='2018-01-04T00:00:00Z', policy_approved=True, provider_approved=True,
                     authorized_requests=200)
@@ -102,8 +103,8 @@ class Recovery(unittest.TestCase):
         self.enterContext(patch.object(r.gate, 'ROOT', self.root))
         self.enterContext(patch.object(r.gate, 'evidence', return_value=(cert, receipt)))
         self.enterContext(patch.object(r.gate, 'git', side_effect=lambda cmd, *a:
-                          'tag' if cmd == 'cat-file' else ('b'*40 if a == ('refs/tags/day12-freeze',)
-                          else r.FROZEN) if cmd == 'rev-parse' else ''))
+                          'tag' if cmd == 'cat-file' else ('b'*40 if a == ('refs/tags/' + r.gate.TAG,)
+                          else self.commit) if cmd == 'rev-parse' else ''))
         self.enterContext(patch.object(r.sys.stdin, 'isatty', return_value=True))
         self.enterContext(patch.dict(os.environ, FINAL='0', LIVE_LLM='1', GEMINI_API_KEY='synthetic'))
         self.enterContext(patch.object(r.time, 'time', self.clock.time))

@@ -17,11 +17,11 @@
 
 **Spend It Right** helps a brand decide which creators to hire and how many posts to buy. Change one decision and see where the money goes, how many views you stand to gain and which risks you take on.
 
-**Stage 18D · selected development stack**
+**Stage 20D · selected development stack**
 
-The local workspace uses the 17E planner with 17A publication forecasts, 17D-v2 anomaly screening and history-only 9A Plan estimates. The [18A Caption model](reports/stage18/intel.md) scores posts separately. It never supplies future titles to the planner.
+The local workspace uses the 17E planner with 17A publication forecasts, 17D-v2 anomaly screening and history-only 9A Plan estimates. The [20D Caption model](reports/stage20/intel_v2.md) scores posts separately. It never supplies future titles to the planner.
 
-**Development evidence only.** Earlier [evaluation results](reports/final/final_results_summary.md) were available before these experiments. The hosted demo, screenshots and override example below describe the earlier build. The current offline policy can choose different creators.
+**Development evidence only.** Earlier [evaluation results](https://github.com/rajshrey7/spend-it-right/blob/3b9b83d1e1f4e18940de87c1de8e1d0d97ce5d0a/reports/final/final_results_summary.md) were available before these experiments. The hosted demo, screenshots and override example below describe the earlier build. The current offline policy can choose different creators.
 
 ## Your call. One post or three?
 
@@ -261,9 +261,9 @@ Use Python 3.11 from the repository root in an empty virtual environment.
 python scripts/reproduce.py
 ```
 
-The launcher verifies FREEZE.json, installs the pinned demo dependencies, runs offline workspace tests and a numeric Caption prediction, then serves the app at http://localhost:8077. Use --check for verification only or --serve after installation. The first install needs access to the Python packages. Render can build the root Dockerfile and use /healthz for its health check. Keep LIVE_LLM=0 for offline replay.
+The launcher verifies config/artifacts_sha256.json, installs the pinned demo dependencies, runs offline workspace tests and a numeric Caption prediction, then serves the app at http://localhost:8077. Use --check for verification only or --serve after installation. The first install needs access to the Python packages. Render can build the root Dockerfile and use /healthz for its health check. Keep LIVE_LLM=0 for offline replay.
 
-FREEZE.json records the source revision used to assemble this development package. It identifies the pre-checkpoint source, since an embedded Git hash cannot describe a commit containing itself. The SHA-256 map covers the deployment snapshots, selected weights and accompanying inputs. The four transfer chunks concatenate in numeric order to the original matrix. Archived development scoring needs the feature builders and historical projection for arbitrary new raw titles. The portable scorer accepts the 105 base features plus the full transfer features. The campaign optimizer uses precomputed Plan predictions with the 17E allocation overlay. The numeric inference smoke runs separately during verification and container build to limit web memory use.
+config/artifacts_sha256.json records the source revision used to assemble this development package. It identifies the pre-checkpoint source, since an embedded Git hash cannot describe a commit containing itself. The SHA-256 map covers the deployment snapshots, selected weights and accompanying inputs. The four transfer chunks concatenate in numeric order to the original matrix. Archived development scoring needs the feature builders and historical projection for arbitrary new raw titles. The portable scorer accepts the 105 base features plus the full transfer features. The campaign optimizer uses precomputed Plan predictions with the 17E allocation overlay. The numeric inference smoke runs separately during verification and container build to limit web memory use.
 
 ### Reviewing a campaign
 

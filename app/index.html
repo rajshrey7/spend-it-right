@@ -1,1733 +1,246 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:,">
-<title>Spend It Right | Campaign workspace</title>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spend It Right · Creator Spend Command Center</title><link rel="icon" href="data:,">
 <style>
-:root{
-  --ink:#152830;--muted:#5b6b77;--line:#dee5e7;--thin:#eaf0f1;--base:#f5f7f8;
-  --green:#007354;--mint:#e6f6ef;--amber:#8b540c;--sand:#fff5df;--red:#ad3e46;
-  --mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;
-  --shadow:0 1px 2px #162f3a06,0 3px 8px #182e3803;
-}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-body{margin:0;background:var(--base);color:var(--ink);font:14px/1.5 'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;font-variant-numeric:tabular-nums}
-.wrap{width:min(1240px,94%);margin:auto}
-button,select,textarea,input{font:inherit;color:inherit}
-button,select,summary,a,input[type=checkbox]{cursor:pointer}
-button,.btn,select{display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.3;font-weight:550;font-size:13px;border:1px solid #d8e0e2;border-radius:8px;background:white;padding:10px 15px;text-decoration:none;box-shadow:var(--shadow);transition:background .15s,border-color .15s}
-button:hover:not(:disabled),select:hover,.btn:hover{background:#f2f7f6;border-color:#acbdbc}
-button:disabled{cursor:default;opacity:.55}
-.primary,.primary:hover:not(:disabled){background:var(--green);border-color:var(--green);color:white}
-.primary:hover:not(:disabled){background:#005e46}
-:focus-visible{outline:3px solid #4eb89f;outline-offset:3px}
-h1:focus{outline:0}
-svg{display:block;flex:none}
-.num,td,pre,.value,select{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.025em}
-.num{white-space:nowrap}
-small,.sub{color:var(--muted);font-size:12px}
-h1,h2,h3,p,dl,dd{margin:0}
-h1,h2,h3,.brand{font-family:'Segoe UI Variable Display','Segoe UI',system-ui,sans-serif;font-weight:650}
-h1{font-size:30px;line-height:1.22;letter-spacing:-1.1px}
-h2{font-size:17px;line-height:1.4;letter-spacing:-.4px}
-h3{font-size:14px}
-.row,.line,.pill,.brand,nav,.head,.creator,.key,.tag,.links{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.row{justify-content:space-between}
-.push{margin-left:auto}
-header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 7px #163a3703}
-.head{width:min(1460px,96%);min-height:68px;margin:auto;gap:clamp(12px,1.8vw,30px)}
-.brand{font-size:18px;letter-spacing:-.7px;gap:9px;white-space:nowrap;flex-wrap:nowrap}
-nav{gap:3px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
-nav button,.link{box-shadow:none;background:none;border:0;padding:9px 12px;font-size:13px;color:#51616c;white-space:nowrap}
-nav button[aria-current=page]{color:var(--green);background:var(--mint);font-weight:650}
-.headerStats{gap:7px;margin-left:auto}
-.pill,.tag{width:fit-content;max-width:100%;display:inline-flex;flex-wrap:nowrap;line-height:1.35;gap:6px;border-radius:20px;background:#f1f4f6;color:#485e6d;padding:5px 9px;font-size:12px;font-weight:550}
-.tag{border-radius:6px;padding:4px 7px}
-.headerStats .pill{border:1px solid var(--line);background:#fff;padding:6px 10px;font-size:12px}
-.headerStats .badge,.warn,.gold{color:var(--amber);background:var(--sand);border-color:#f5e5c3}
-.headerStats .badge,.uppercase{font-size:10.5px;font-weight:700;letter-spacing:.65px}
-.good,.headerStats .usage{background:var(--mint);color:var(--green);border-color:#d6efe3}
-.bad{background:#ffedef;color:var(--red)}
-.dot{height:6px;width:6px;display:inline-block;background:currentColor;border-radius:50%}
-main{padding:31px 0 36px}
-#headingRow{margin-bottom:22px;gap:18px}
-#subtitle{color:var(--muted);font-size:13px;margin-top:6px}
-#rule:empty,#tools:empty{display:none}
-.panel,.metric,article,.tablebox,details.evidence{border:1px solid var(--line);background:#fff;border-radius:14px;box-shadow:var(--shadow);min-width:0}
-.panel{padding:24px}
-.grid,.metrics,.split{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
-.grid>*,.split>*{min-width:0}
-#entry{grid-template-columns:1.75fr 1fr;align-items:stretch}
-#briefForm{padding:28px}
-label,.label{font-weight:600;font-size:13px;display:block}
-textarea,input[type=text]{display:block;width:100%;border:1px solid #d3dee0;background:#fcfdfd;padding:12px 14px;border-radius:9px}
-textarea{resize:vertical;min-height:131px;font-size:16px;margin:10px 0 20px}
-.samples{gap:8px;margin:10px 0 26px}
-.samples button,.links button{font-size:12px;padding:7px 11px;border-radius:18px;gap:5px;box-shadow:none}
-.samples button:hover,.links button:hover{color:var(--green);border-color:#95cebc}
-.formfoot{border-top:1px solid var(--thin);padding-top:20px}
-aside.panel{background:#103c36;position:relative;color:white;overflow:hidden;padding:30px}
-aside:before{content:"";position:absolute;right:-164px;top:-196px;width:390px;height:390px;border-radius:50%;border:1px solid #ffffff16;box-shadow:0 0 0 24px #103c36,0 0 0 25px #ffffff15,0 0 0 49px #103c36,0 0 0 50px #ffffff14;pointer-events:none}
-aside>*{position:relative}
-aside .key svg{color:#90e6c6}
-aside h2{font-size:21px;margin:22px 0 14px}
-aside .row{border-top:1px solid #ffffff23;padding:14px 0;font-size:13px;color:#d5e8e5}
-aside strong{color:white;font-size:16px}
-aside .key{background:#ffffff13;color:#90e6c6;display:inline-flex;padding:10px;border-radius:12px}
-dl{margin-top:14px}
-dl .row{padding:13px 0;border-top:1px solid var(--thin);align-items:baseline;flex-wrap:nowrap}
-dt{color:var(--muted);font-size:13px;min-width:115px}
-dd{text-align:right;overflow-wrap:anywhere}
-.tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
-.metrics{grid-template-columns:1fr 1fr 1.22fr 1fr;gap:14px;margin-bottom:20px;align-items:stretch}
-.metric{padding:18px 20px;display:flex;flex-direction:column;gap:10px}
-.key{font-weight:550;font-size:13px;color:#50616c;gap:8px}
-.key svg{color:var(--green)}
-.value{font-size:clamp(23px,2.15vw,31px);line-height:1.2;letter-spacing:-1.2px;font-weight:600}
-.metric .bottom{margin-top:auto;font-size:12px;color:var(--muted);display:grid;gap:7px}
-.metric .pill{font-size:11px}
-.range .value{font-size:clamp(19px,1.6vw,24px);line-height:1.58}
-.bar{height:6px;background:#e9eeef;border-radius:15px;overflow:hidden}
-.bar i{display:block;height:100%;background:#139574;border-radius:inherit}
-.bar.gold i{background:#d39941}
-.whisker,.spark{width:100%;height:16px;display:block}
-.spark{height:24px}
-.tablebox{overflow:hidden}
-.section{padding:18px 22px}
-.section p,.caption{font-size:12px;color:var(--muted);margin-top:4px}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap;font-size:13px}
-th,td{border-top:1px solid var(--thin);padding:13px 16px;vertical-align:middle}
-th{background:#f8fafb;font-size:12px;color:#51616e;font-weight:600;padding-block:11px}
-tr>*:first-child{padding-left:22px}
-tr>*:last-child{padding-right:22px}
-tbody tr:hover{background:#f8fbfa}
-td .link{color:var(--ink);font-weight:600;padding:4px 0;font-family:var(--mono)}
-.link:hover{color:var(--green);text-decoration:underline;text-underline-offset:3px}
-.creator,.slots{display:flex;align-items:center;gap:9px;flex-wrap:nowrap}
-.creator{font-weight:600}
-.creator svg{border-radius:9px}
-.slots{gap:5px}
-.slots i{border-radius:50%;width:8px;height:8px;border:1px solid #bbcbd0}
-.slots i.filled{background:#0a8969;border-color:#0a8969}
-.slots b{margin-left:4px;font-weight:500}
-.spend{display:grid;gap:5px;min-width:90px}
-.spend .bar{height:4px}
-.plot{min-width:125px}
-.plan th:nth-child(7){text-align:center}
-.plan td:nth-child(5),.plan th:nth-child(5),.plan th:nth-child(6),.plan th:nth-child(8){text-align:right}
-.plan td:nth-child(6),.plan td:nth-child(8){font-size:13px}
-.plan tbody,.comparison tbody{font-size:14px}
-.plan .tag,.comparison .pill,.plan .pill{font-size:12px}
-.ledger .subrow+.row{margin-bottom:12px}
-.precise{white-space:normal;overflow-wrap:anywhere}
-#subtitle{overflow-wrap:anywhere}
-#status[data-error=true]{position:static;transform:none;width:100%;max-width:100%}
-#status:empty{display:none}
-.usageTable{font-size:13px}
-.legend{display:flex;align-items:center;gap:6px}
-.plan td:nth-child(5){font-weight:650;color:var(--green);font-size:14px}
-.plan td:nth-child(6),.plan td:nth-child(8){color:var(--muted);text-align:right}
-.plan td:last-child,.tags,.plain{font-family:'Segoe UI',system-ui,sans-serif;letter-spacing:normal}
-.tablefoot{padding:14px 21px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
-.tablefoot .line{gap:5px}
-.footlinks{margin-top:18px}
-.split{grid-template-columns:1.12fr 1fr;gap:22px}
-.split .threshold{margin:12px 0}
-.ledger .creator,.split .creator .link{font-size:15px}
-.ledger .tags{margin-top:12px}
-.ledger summary{font-size:12px}
-.sectionTitle{margin-bottom:14px}
-.sectionTitle h2{font-size:18px}
-article{padding:18px 20px;overflow-wrap:anywhere;margin-bottom:12px}
-article .creator{font:600 15px var(--mono)}
-article .pill.uppercase{padding:5px 10px}
-article .line{gap:7px}
-article .subrow{margin-top:14px;font-size:13px}
-article .bar{margin:6px 0 13px;height:5px}
-article .tags{justify-content:flex-start}
-summary{font-size:13px;font-weight:550;color:var(--green)}
-details{margin-top:14px}
-details p,article p{font-size:13px;color:var(--muted);margin-top:8px}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:#f6f8f9;padding:12px;border-radius:8px;max-height:350px;overflow:auto}
-.threshold{margin:15px 0 11px;padding:12px 14px;background:#f2f8f6;border-radius:9px}
-.threshold .value{font-size:22px;color:var(--green)}
-.threshold p{margin:2px 0;color:#36534b}
-.links{margin-top:15px}
-.diff{grid-template-columns:repeat(4,1fr)}
-.diff .value{font-size:23px}
-.pos{color:var(--green)}
-.neg{color:var(--red)}
-.allocation{display:flex;align-items:center;gap:12px}
-.allocation .bar{width:85px}
-.old .bar i{background:#93a4b5}
-.receipt{grid-template-columns:1fr 1fr;align-items:stretch;margin-bottom:20px}
-.receipt .line{margin:16px 0}
-.receipt .value{color:var(--green)}
-#actions{margin:20px 0 12px;padding:18px 22px}
-#actions .line{margin:10px 0}
-#change{flex:1;min-width:180px}
-.evidence{padding:14px 22px}
-footer{margin-top:25px;border-top:1px solid #d6dfe2;color:#5e6e76;padding:17px 0;font-size:12px;line-height:1.7}
-footer strong{color:#42545c;display:block;margin-bottom:5px}
-body[data-page="5"] footer{padding:18px 22px;background:#fff7e8;border:1px solid #f1dfbb;color:#674817;border-radius:12px}
-.notice,#status:not(:empty),#answer{background:#fff4df;color:#744508;padding:14px 18px;margin:14px 0;border:1px solid #efdcb5;border-radius:10px}
-#status:not(:empty){position:fixed;top:80px;left:50%;transform:translateX(-50%);box-shadow:0 4px 18px #22363715;z-index:9;width:max-content;max-width:94%}
-#answer{background:var(--mint);color:#145942;border-color:#b4dece}
-#status[data-error=true]{background:#fff1ec;color:#892e1a;border-color:#e9bbac}
-#status[data-error=false]:not(:empty):before{content:'';display:inline-block;margin-right:10px;border:2px solid #d6c7af;border-top-color:#80521b;border-radius:50%;width:12px;height:12px;animation:spin 1s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media(max-width:1170px){
-  .head{padding:10px 0;gap:7px}.headerStats{order:2}nav{order:3;width:100%}
-  th,td{padding:12px 10px}.metric{padding:15px}.range .value{font-size:18px}
-}
-@media(max-width:990px){
-  .tablebox .plan,.plan tbody{display:block}
-  .plan thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
-  .plan tbody tr{border-top:1px solid var(--line);padding:16px;display:grid;align-items:center;grid-template-columns:auto 1fr auto;gap:14px 10px}
-  .plan tbody td{padding:0;border:0}
-  .plan tbody td:nth-child(4),.plan tbody td:nth-child(5){grid-row:2}
-  .plan tbody td:nth-child(4){grid-column:1/3;max-width:160px}
-  .plan tbody td:nth-child(5){grid-column:3}
-  .plan tbody td:nth-child(6){text-align:left}
-  .plan tbody td:nth-child(9){grid-column:1/-1}
-  .plan .plot{min-width:50px}
-  .plan tbody td:is(:nth-child(4),:nth-child(5),:nth-child(6),:nth-child(8)):before{
-    content:attr(data-label);display:block;color:var(--muted);font:12px 'Segoe UI',sans-serif;margin-bottom:3px
-  }
-  .plan .slots{justify-content:flex-end}
-  .plan .creator{gap:6px}
-  .plan .pill{font-size:11px}
-  .plan .key{font-size:11px}
-  .metric .bottom .num{white-space:normal}
-  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
-  #entry,.split,.receipt{grid-template-columns:1fr}
-  .range .value{font-size:22px}
-}
-@media(max-width:700px){
-  .wrap,.head{width:92%}.grid{grid-template-columns:1fr}
-  .headerStats{margin:0;width:100%;gap:5px;flex-wrap:wrap}
-  .headerStats .pill{padding:4px 6px;font-size:11px}
-  .headerStats .badge{position:absolute;top:14px;right:4%;font-size:10px}
-  nav{gap:0;justify-content:space-between;scrollbar-width:none}
-  nav button{padding:8px 6px;font-size:12px}
-  nav button:last-child{font-size:0;gap:0}
-  nav button:last-child:after{content:'Export';font-size:12px}
-  .comparison,.comparison tbody,.usageTable,.usageTable tbody{display:block}
-  .usageTable thead,.comparison thead,.plan thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
-  .comparison tbody tr,.usageTable tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:14px;border-top:1px solid var(--line)}
-  .comparison tbody td,.usageTable tbody td{border:0;padding:0}
-  .comparison tbody td:nth-child(6){grid-row:1;grid-column:2;justify-self:end}
-  .comparison tbody td:nth-child(4){grid-row:2;grid-column:2}
-  .comparison tbody td:is(:nth-child(2),:nth-child(4)):before,.usageTable td:before{content:attr(data-label);font:11px 'Segoe UI',sans-serif;color:var(--muted);display:block}
-  .comparison .allocation{flex-direction:column-reverse;align-items:stretch;gap:4px}
-  .comparison .bar{width:95%}
-  .usageTable td:nth-child(2){grid-column:1/-1;grid-row:1}
-  .usageTable td{white-space:normal;overflow-wrap:anywhere}
-  main{padding-top:22px}h1{font-size:26px}
-  .metrics{gap:9px}.metric{gap:7px;padding:13px}.key{font-size:12px;gap:5px}
-  .metric .value{font-size:20px}.range .value{font-size:17px;white-space:normal;line-height:1.2}
-  .range .value span{display:block}
-  .plan tbody tr{gap:12px 5px}
-  .metric .key{line-height:1.3;flex-wrap:nowrap}
-  .metric .key svg{width:14px}
-  .metric .pill{white-space:normal}
-  .metric .spark,.metric .whisker,.plot .whisker{min-width:0}
-  .metric .bottom{grid-template-columns:minmax(0,1fr)}
-  .metric .bottom .row{gap:3px}
-  .headerStats .usage{max-width:100%}
-  .grid .row dd{min-width:0}
-  .grid .row dd.num{white-space:normal}
-  .plan .creator svg{width:26px;height:26px}
-  .range .num,.bottom .num{white-space:normal}.metric .bottom{font-size:11px}
-  .section,article,.panel,#briefForm{padding:16px}.panel .formfoot label{width:100%}
-  .samples{gap:6px}.receipt .value{font-size:25px}#headingRow{gap:12px}
-  #status:not(:empty){top:137px;width:92%}.tablefoot{padding:13px}
-  .footlinks{justify-content:flex-start}.num{overflow-wrap:anywhere}
-}
-@media(max-width:360px){.metrics{grid-template-columns:1fr}}
+*{box-sizing:border-box}html{--ink:#172735;--green:#0f3d2e;--mint:#087659;--purple:#6366f1;--line:#e3e8ec;--muted:#59697b;--side:308px;--rail:92px;scroll-padding:100px 0;font:14px/1.45 "Segoe UI",Arial,sans-serif;color:var(--ink);background:#f7f8fa;font-variant-numeric:tabular-nums}
+body,h1,h2,h3,p{margin:0}button,select,input,textarea{color:inherit;font:inherit;font-variant-numeric:tabular-nums}button,select{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:9px;border:1px solid #dce2e7;background:white;padding:9px 13px;font-size:.92rem;font-weight:600;transition:all .15s}button:hover,select:hover{border-color:#83ac9d;background:#eff8f5;color:#064e3b}button:disabled,select:disabled{cursor:wait;opacity:.76}button:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid #8386ff;outline-offset:2px}button svg{flex-shrink:0}button.primary,.on{background:#064e3b;color:white;border-color:#064e3b}button.primary:hover,.on:hover{background:#13684f;color:white}button.flat{border:0;background:transparent;padding:6px}.flat:hover{background:#e9f3ef}textarea{resize:none;width:100%;display:block;border:1px solid var(--line);border-radius:11px;padding:12px}h1{font-size:2rem;line-height:1.2;letter-spacing:-.045em}h2{font-size:1.2rem;letter-spacing:-.025em}h3{font-size:1rem}small,.sub{font-size:.88rem;color:var(--muted)}.eyebrow{color:var(--mint);font-weight:700;text-transform:uppercase;font-size:.74rem;letter-spacing:.12em}.row,.between,.actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.between{justify-content:space-between}.stack{display:grid;gap:15px;min-width:0}.stack>*{min-width:0}.gap{margin-top:15px}.chip,.tag{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:7px;background:#edf2f6;color:#47586a;font-size:.83rem;font-weight:600}.tag,.plus{color:#06694e;background:#e6f6ef}.minus{color:#a13c41;background:#fff0ef}.eye{background:#eeedff;color:#5049b8}.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex-shrink:0}
+nav{position:fixed;inset:0 auto 0 0;width:var(--rail);display:flex;flex-direction:column;gap:10px;background:#0f3d2e;padding:0 7px;z-index:6}nav button{color:#c0d9d1;background:transparent;border:none;flex-direction:column;padding:14px 0;font-size:.78rem;gap:7px;border-radius:12px}nav button:hover,nav button.active{color:#fff;background:#275645}nav button.active{box-shadow:inset 0 -2px #86e8bd}nav button.active svg{color:#9df5cf}.logo{height:83px;display:grid;place-items:center}.logo svg{width:43px}.brand{font-weight:700;letter-spacing:-.04em;font-size:1.23rem;color:var(--green);white-space:nowrap}
+header{position:sticky;top:0;z-index:4;background:white;margin-left:var(--rail);display:flex;align-items:center;gap:9px;padding:13px 22px;border-bottom:1px solid var(--line);min-height:72px}header button,header select{white-space:nowrap;height:39px;padding:0 10px}#brief{flex:1;justify-content:flex-start;min-width:90px;background:#f7f8fa}#brief span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.switch{display:inline-block;background:#83909d;border-radius:16px;width:28px;padding:3px}.switch i{display:block;background:white;border-radius:50%;width:12px;height:12px;transition:transform .15s}.on .switch{background:#60ceaa}.on .switch i{transform:translateX(10px)}
+main{margin:0 var(--side) 0 var(--rail);padding:26px clamp(16px,2vw,38px) 64px}main>div{max-width:1500px;margin:auto}.panel,.ribbon{border-radius:16px;border:1px solid var(--line);background:white;box-shadow:0 2px 4px #20364604,0 5px 15px #20364602;padding:20px}.ribbon{display:grid;grid-template-columns:repeat(4,1fr);padding:19px 0}.ribbon>div{padding:0 18px;border-right:1px solid var(--line);min-width:0}.ribbon>div:last-child{border:0}.value{font-size:clamp(1.45rem,1.85vw,2.2rem);letter-spacing:-.045em;font-weight:650;margin:5px 0}.track{height:6px;background:#edf1f5;border-radius:6px;margin:12px 0;position:relative}.track i{position:absolute;top:-4px;background:var(--green);width:2px;height:14px}.track b{display:block;height:100%;border-radius:5px;background:#148464}.track.purple b{background:#b7bbff}.segments{display:flex;height:50px;gap:3px;overflow:hidden;border-radius:10px;margin:18px 0 12px}.segments button{min-width:0;border:none;border-radius:0;color:white;font-size:.89rem;padding:0;flex-direction:column;gap:0;overflow:hidden;transition:flex .15s}.segments button:hover{filter:brightness(1.13)}.segments button:nth-child(even){filter:brightness(1.1)}.legend{display:flex;align-items:center;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:.87rem}.legend span{display:flex;align-items:center;gap:5px}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:.92rem}td,th{padding:12px 8px;border-bottom:1px solid #edf0f3}th{color:var(--muted);font-weight:500;font-size:.85rem}tr:last-child td{border:0}.creator{cursor:pointer}.creator:hover,.picked{background:#f4f9f7}.avatar{width:31px;height:31px;border-radius:50%;background:#e6f3ec;display:inline-grid;place-items:center;font-size:.78rem;color:#096247;font-weight:700}.split{display:grid;grid-template-columns:1.25fr 1fr;gap:15px}.third{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.split>*,.third>*{min-width:0}.forest{background:#0f3d2e;color:white;padding:27px;border:0}.forest .eyebrow,.forest small,.forest .sub{color:#b1e5d4}.forest h1{font-size:2.45rem}.forest button{border:1px solid #ffffff38;background:#ffffff10;color:white}.forest button:hover{background:#ffffff25}.forest button.primary{color:#0f3d2e;background:#bff4dc}.tile{border:1px solid var(--line);border-radius:11px;padding:14px;background:#f8fafb}.tile strong{font-size:1.18rem;display:block}.scroll{overflow:auto}.plot{width:100%;display:block}.plot text{font-family:inherit;fill:#627084;font-size:12px}.plot [role=button]{cursor:pointer}.plot [role=button]:hover rect{opacity:.7}
+aside{position:fixed;right:0;top:72px;bottom:0;width:var(--side);border-left:1px solid var(--line);padding:21px 17px;background:white;display:flex;flex-direction:column;gap:17px;z-index:3;overflow:auto}.copilot{display:flex;flex-direction:column;gap:10px;overflow:auto;min-height:122px;flex:1}.msg{background:#f4f6f9;border-radius:13px;padding:13px;line-height:1.6;overflow-wrap:anywhere}.user{background:#e9f5ef}.actions button{font-size:.86rem;padding:8px 10px}.ask{border:1px solid #d6dee6;border-radius:13px;padding:9px}.ask textarea{padding:4px;border:0}.ask:focus-within{border-color:#6366f1}.ask textarea:focus{outline:none}.float{display:none}dialog{width:min(700px,94%);border:0;border-radius:19px;padding:24px;box-shadow:0 25px 100px #072e2433;color:inherit;max-height:87dvh}dialog::backdrop{background:#0f233b66;backdrop-filter:blur(3px)}dialog h2{font-size:1.5rem}dialog details{overflow-wrap:anywhere}summary{cursor:pointer;font-weight:600}.diff{border-color:#a9c9b8;animation:appear .2s}.spot{animation:spot 1.5s}.progress{position:fixed;top:0;left:0;height:3px;width:40%;background:#6366f1;z-index:10;animation:load 1.3s infinite}#notice{color:#9e3135;background:#ffe9ea;padding:10px;position:sticky;top:74px;z-index:2}#notice:empty,[hidden]{display:none!important}.pitch{--side:0px;font-size:17px}.pitch aside,.pitch .float{display:none}.pitch .value{font-size:2.1rem}.pitch main{font-size:1.15rem}.pitch table,.pitch .sub,.pitch small{font-size:1rem}.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.timeline button{display:block;text-align:left;white-space:normal}.timeline b{display:block;margin-top:6px}.timeline button.active{background:#d9f7e8;color:#064e3b}.mono{word-break:break-all;font-size:.85rem}footer{margin-top:23px;color:#617084;font-size:.84rem}.mobile{display:none}
+@keyframes appear{from{transform:translateY(-7px);opacity:.25}}@keyframes load{from{transform:translateX(-100%)}to{transform:translateX(260%)}}@keyframes spot{30%{box-shadow:0 0 0 4px #818cf8}}
+@media(max-width:1300px){html{--side:275px;--rail:82px}.split{grid-template-columns:1fr}.ribbon>div{padding:0 12px}header{padding:12px}.brand{display:none}}
+@media(max-width:1120px){html{--side:0px}.mobile{display:inline-flex}aside{display:none;top:0;z-index:8;width:min(360px,100vw);box-shadow:-10px 0 50px #15264522}aside.open{display:flex}.float{display:flex;position:fixed;right:14px;bottom:15px;z-index:3}.wide{display:none}}
+@media(max-width:800px){html{--rail:0px;scroll-padding:115px 0}nav{inset:auto 0 0;width:100%;flex-direction:row;padding:5px 5px max(env(safe-area-inset-bottom),5px);gap:2px}.logo{display:none}nav button{flex:1;padding:7px 0;gap:3px;font-size:.74rem}header{flex-wrap:wrap;gap:5px;padding:8px}header button,header select{font-size:.83rem;height:34px;padding:0 7px}#brief{flex:1 0 49%}#guard{order:4}#dates,#budget{order:3;flex:1}main{padding:17px 11px 145px}.float{bottom:76px}.panel{padding:14px}.ribbon{grid-template-columns:1fr 1fr;padding:0}.ribbon>div{padding:12px}.ribbon>div:nth-child(even){border-right:0}.value,.pitch .value{font-size:1.43rem}.ribbon>div:nth-child(n+3){border-top:1px solid var(--line)}.third,.timeline{grid-template-columns:1fr}.timeline button{display:flex;justify-content:space-between}.timeline b{margin:0}h1{font-size:1.6rem}.forest h1{font-size:1.8rem}.segments{height:40px}td,th{padding:10px 4px}.avatar,.desk{display:none}.creator button{padding:4px}.creator td{font-size:.84rem}.legend{gap:8px;font-size:.78rem}.chip,.tag{font-size:.78rem}#notice{top:90px}.plot text{font-size:14px}.stack{gap:11px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-/* Campaign workspace */
-:root{--ink:#142734;--muted:#576878;--base:#f4f6f9;--green:#006d59;--mint:#e3f6ef;--line:#dde4ea;--thin:#e9eef2;--shadow:0 2px 5px #112c4205,0 1px 2px #112c4205}
-.head,.wrap{max-width:1296px}
-.head{gap:20px;width:94%}
-header{box-shadow:0 2px 5px #22364a04}
-nav button{padding:9px 13px;border-radius:9px}
-nav button[aria-current=page]{background:#e1f4ee;color:#006249}
-.primary{box-shadow:0 2px 3px #073c3321}
-.brand svg{box-shadow:0 3px 5px #00735a14;border-radius:10px}
-#headingRow{margin:0 0 20px}
-#subtitle{font-size:14px}
-h1{font-size:32px;font-weight:640;letter-spacing:-1.3px}
-h2{font-size:18px}
-.panel,.tablebox,article,details.evidence{border-radius:15px}
-.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase}
-.ribbon{display:grid;grid-template-columns:1.07fr 1fr 1.2fr 1fr 1fr;background:white;border-radius:16px;border:1px solid var(--line);padding:20px 0;box-shadow:var(--shadow)}
-.ribbon .metric{border:0;border-radius:0;box-shadow:none;padding:0 clamp(14px,1.65vw,25px);gap:9px}
-.ribbon .metric+.metric{border-left:1px solid var(--thin)}
-.ribbon .value{font-size:clamp(21px,1.85vw,28px);font-weight:600;letter-spacing:-1px}
-.ribbon .bar{height:4px}
-.ribbon .bottom{gap:4px}
-.ribbon .key{font-weight:600}
-.ribbon .metric:nth-child(3) svg{color:#626cc6}
-.ribbon .metric:nth-child(5) svg{color:#95671d}
-.overview{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(318px,1fr);gap:18px;margin:18px 0}
-.side{display:flex;flex-direction:column;gap:16px;min-width:0}
-.spotlight{background-color:#0e3738;background-image:radial-gradient(#78e3cd20 1px,transparent 1px);background-size:14px 14px;border-radius:15px;box-shadow:var(--shadow);padding:22px;color:#fff;flex:1}
-.spotlight .eyebrow{color:#9cebd6}
-.spotlight h2{font-size:25px;display:flex;gap:16px;align-items:center;margin:16px 0 1px}
-.spotlight h2 span{font-size:16px;color:#c2e5df;font-weight:500}
-.spotlight p{color:#cadfdc;font-size:13px;text-transform:capitalize}
-.spotlight strong{font-size:15px;border-top:1px solid #ffffff29;padding-top:13px;display:block;margin-top:15px}
-.spotlight .pill{background:#f9e9bf;color:#715015}
-.spotlight button{background:none;color:#b5f6e5;box-shadow:none;padding:0;border:0;margin-top:18px}
-.spotlight button:hover:not(:disabled){background:none;color:white}
-.flow{display:flex;flex-wrap:wrap;gap:4px 12px;color:#d6ede8;font-size:12px;margin-top:5px}
-.portfolio{padding:18px 22px}
-.portfolio strong{display:block;font-size:18px;letter-spacing:-.65px;margin:8px 0}
-.uncertain{padding:10px 13px;background:#fff5e1;color:#795010;border:1px solid #f2e3c3;font-size:12px;line-height:1.5;border-radius:9px;display:flex;align-items:center;gap:10px}
-.portfolio .uncertain{margin-top:12px;padding:9px 11px;align-items:flex-start}
-.chartCard{display:flex;flex-direction:column}
-.chartCard select{padding:7px 12px;color:#42505e;font:550 12px 'Segoe UI',sans-serif}
-.chartCard .section{padding-bottom:13px}
-.chartCard .legend{padding:0 23px 16px;gap:18px;font-size:12px;color:var(--muted);flex-wrap:wrap}
-.legend>span{display:flex;align-items:center;gap:6px}
-.legend i{width:13px;height:7px;border-radius:2px}
-.cash i{background:#05997d}.pred i{background:#8b9bf0}
-.limits i{background:linear-gradient(#384779,#384779) center/100% 1px no-repeat;border-inline:1px solid #384779;border-radius:0}
-.cap i{border-left:2px dashed #747f91;border-radius:0;width:2px;height:12px}
-.bars{display:flex;flex:1;flex-direction:column}
-.plotRow{border-radius:0;padding:10px 20px;border:0;border-top:1px solid var(--thin);box-shadow:none;display:grid;grid-template-columns:128px minmax(0,1fr) 16px;gap:14px;text-align:left;flex:1;min-height:58px}
-.plotRow:focus-visible{outline-offset:-3px}
-.plotName small{display:block;margin-left:40px;font-size:11px;margin-top:-6px}
-.plotName .creator{align-items:flex-start}
-.plotName .creator span{margin-top:1px}
-.plotGroup{display:grid;gap:2px}
-.lane{display:grid;grid-template-columns:1fr 94px;gap:12px;align-items:center}
-.laneSvg{width:100%;height:16px}
-.lane .num{text-align:right;font-weight:550}
-.lane:last-child .num{color:#4056ac;font-size:12px}
-.plotRow>svg{color:#8696a6}
-.plotRow:hover>svg{color:var(--green)}
-.chartCard .tablefoot{font-size:12px;padding-block:12px}
-.plan tbody tr{cursor:pointer}
-#drawer{margin:0 0 0 auto;width:min(475px,100%);max-width:100%;height:100dvh;max-height:none;border:none;box-shadow:-8px 0 60px #12293b28;color:var(--ink);padding:26px 28px;overflow-y:auto}
-#drawer::backdrop{background:#0f202e59;backdrop-filter:blur(3px)}
-body:has(#drawer[open]){overflow:hidden}
-.drawerHead{margin-bottom:24px}
-#drawer .creator{font-size:24px}
-#drawer h3{margin:22px 0 9px}
-#drawer .bar{margin-block:8px}
-#drawer .line{margin:8px 0;gap:5px}
-.well{margin-top:18px;border:1px solid var(--line);padding:18px;background:#f7fafc;border-radius:12px}
-.quantiles{display:grid;grid-template-columns:repeat(3,1fr);margin:12px 0 6px;font-size:12px;color:var(--muted)}
-.quantiles .num{font-weight:600;font-size:16px;color:var(--ink);display:block}
-.probability{display:grid;grid-template-columns:108px 1fr 74px;align-items:center;font-size:13px;gap:8px}
-.probability b{text-align:right}
-.wide{margin-top:20px;width:100%}
-.ledgerHeader,.versions{margin:22px 0 14px}
-.decision{margin-bottom:14px;padding:20px 22px}
-.decision .creator{font-size:17px}
-.collapse{border:0;box-shadow:none;padding:5px 8px;color:var(--green)}
-.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:20px;gap:18px}
-.step{background:#f4f7fa;border:1px solid #e6ebf0;border-radius:12px;position:relative;padding:15px 14px;min-width:0}
-.step:not(:last-child):after{content:'→';position:absolute;right:-18px;width:17px;text-align:center;top:42%;color:#6a788b;font:16px Arial}
-.step .line{font-weight:600;font-size:13px;gap:6px;color:#48608b}
-.step strong{display:block;font-size:16px;margin:12px 0 3px;letter-spacing:-.3px}
-.step small{display:block;line-height:1.4}
-.step:nth-child(3){background:#fffaef;border-color:#f3e6c6}
-.step:nth-child(3) .line{color:#926313}
-.step:last-child{background:#e9f7f1;border-color:#d3eee2}
-.step:last-child .line{color:#14745d}
-.step:nth-child(4) .line{color:#6458a6}
-.explain{margin:18px 0}
-.reason{font-size:14px;color:#384b5b;line-height:1.7;margin:9px 0;overflow-wrap:anywhere}
-.citationRow{display:flex;flex-wrap:wrap;gap:5px}
-.cite{font-size:11px;padding:5px 8px;background:#f5f7fa;color:#465974;border:1px solid #e4eaf1;box-shadow:none;border-radius:6px}
-.cite[aria-pressed=true]{color:var(--green);background:var(--mint);border-color:#94cfbc}
-.citationValue{margin-top:10px;display:block;color:#304f67;font:13px var(--mono);overflow-wrap:anywhere}
-.citationValue[hidden]{display:none}
-.impact{border-top:1px solid var(--line);padding-top:16px}
-.impact .line{margin-top:6px}
-.preview{background:#f5f9fb;padding:16px 18px;border:1px solid var(--line);border-radius:12px;margin:14px 0}
-.overrideMetrics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
-.overrideMetrics strong{display:block;font:600 19px var(--mono);margin-top:3px}
-.counter{background:#fff}
-.flipGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.flipGrid+.panel{margin-top:16px}
-.editor{padding:18px 21px}
-.editor #actions{box-shadow:none;border:none;padding:0;margin:0}
-.quick{gap:7px}
-.quick button{padding:8px 11px;font-size:12px}
-.quick button:last-child{color:var(--green);background:var(--mint);border-color:#bee3d5}
-.compareGrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
-.compareGrid .section{min-height:88px}
-.diffTable td,.diffTable th{padding:12px 14px;text-align:right}
-.diffTable tr>*:first-child{text-align:left;padding-left:20px;font:550 13px 'Segoe UI',sans-serif}
-.diffTable .creator svg{height:24px;width:24px}
-.diffTable td:nth-child(3){font-weight:600}
-.historyRow{padding:12px 0;border-top:1px solid var(--thin);font-size:13px;overflow-wrap:anywhere}
-.versions button{padding:8px 12px}
-.helper{margin-bottom:12px}
-.receipt button,.receipt .btn{margin:12px 8px 0 0}
-.receipt .stamp{margin:14px 0 0}
-body[data-page="5"] .receipt>.panel:first-child{background:#0e3738;color:white}
-.receipt dt,.receipt .panel:first-child .caption{color:#c9dfdc}
-.receipt dl .row{border-color:#ffffff27}
-.receipt dd{font-size:17px}
-@media(min-width:1171px) and (max-width:1320px){.head{gap:9px;width:97%}nav button{padding:9px 8px}.headerStats .pill{padding-inline:7px}}
-@media(max-width:1130px){
-  .compareGrid{grid-template-columns:1fr}
-  .step{padding:10px}
-  .ribbon .metric{padding-inline:12px}
-  .ribbon .key{font-size:12px}
-  .steps{gap:14px}.step:not(:last-child):after{right:-15px;width:14px}
-}
-@media(max-width:990px){
-  .overview{grid-template-columns:1fr}
-  .side{display:grid;grid-template-columns:1fr 1fr}
-  .ribbon{grid-template-columns:repeat(3,1fr);padding:14px 0;row-gap:16px}
-  .steps,.flipGrid{grid-template-columns:1fr}
-  .step{padding:13px;display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
-  .step small{grid-column:2}
-  .step strong{margin:0}
-  .step:not(:last-child):after{content:'↓';right:auto;top:auto;left:18px;bottom:-16px}
-  .flipGrid{gap:0}
-}
-@media(max-width:700px){
-  .head,.wrap{width:92%}.head{gap:7px}
-  h1{font-size:26px}
-  #subtitle{font-size:13px}
-  #headingRow{margin-bottom:14px;gap:12px}
-  #tools button{font-size:12px;padding:9px 11px}
-  .ribbon{grid-template-columns:1fr 1fr;gap:16px 0}
-  .ribbon .metric:nth-child(odd){border-left:none}
-  .ribbon .metric:nth-child(5){grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;border-top:1px solid var(--thin);padding-top:12px}
-  .ribbon .metric:last-child .value{font-size:16px}
-  .ribbon .metric:last-child .bottom{margin:0}
-  .ribbon .metric .key{font-size:11px}
-  .ribbon .value{font-size:19px}
-  .ribbon .bottom{font-size:11px}
-  .metric .bottom .num{white-space:normal}
-  .chartCard .legend{gap:6px 12px;font-size:11px;padding:0 13px 12px}
-  .chartCard h2{font-size:15px}
-  .chartCard .section{gap:6px;padding:14px 12px}
-  .chartCard select{max-width:88px;font-size:11px;padding:6px}
-  .plotRow{grid-template-columns:78px minmax(0,1fr);padding:11px;gap:8px}
-  .plotName .creator{gap:5px}
-  .plotName svg{width:24px;height:24px}
-  .plotName small{font-size:10px;margin-left:29px;margin-top:-5px}
-  .plotRow>svg{display:none}
-  .lane{grid-template-columns:1fr 72px;font-size:12px;gap:4px}
-  .lane .num{font-size:11px}
-  .side{display:flex}
-  .decision,#drawer{padding:15px}
-  .decision .creator{font-size:14px}
-  .decision .creator svg{width:26px;height:26px}
-  .collapse{font-size:12px;padding:5px 0}
-  .step .line{font-size:12px}
-  .step strong{font-size:14px}
-  .overrideMetrics{grid-template-columns:1fr;gap:9px}
-  .overrideMetrics>div{display:flex;justify-content:space-between;flex-wrap:wrap}
-  .overrideMetrics strong{font-size:15px}
-  .preview{padding:12px}
-  .counter th,.counter td{font-size:11px;padding:8px 3px}
-  .counter .tag{padding:3px;font-size:11px}
-  .editor{padding:14px}
-  .quick button{font-size:11px;padding:7px}
-  .compareGrid .section{min-height:auto}
-  .diffTable th,.diffTable td,.diffTable tr>*:first-child{font-size:11px;padding:11px 5px}
-  .diffTable .tag{font-size:10px;padding:4px}
-  .diffTable .creator svg{display:none}
-  .diffTable td:first-child{white-space:normal}
-  .receipt dd.num{white-space:normal}
-  .receipt .btn,.receipt button{width:100%;margin-right:0}
-  .quantiles .num{font-size:14px}
-}
-@media(max-width:370px){
-  .ribbon .metric{padding-inline:8px}
-  .ribbon .value{font-size:17px}
-  .headerStats .pill{font-size:10px}
-  .steps .line{font-size:11px}
-  .step{padding:9px}
-}
-.recorded{margin-left:10px}.archive{white-space:normal}
-#body .tablebox+.tablebox{margin-top:18px}
-.spotlight .flow{display:grid;grid-template-columns:repeat(3,1fr);margin-top:11px;gap:6px}
-.spotlight .flow span{background:#ffffff0d;padding:7px;border-radius:6px;white-space:normal;line-height:1.6;overflow-wrap:anywhere;color:#c8deda}
-.spotlight .flow b{display:block;color:#fff;font-weight:550}
-.spotlight .flow b.inflow{color:#96f4d6}
-.laneSvg line,.laneSvg path{vector-effect:non-scaling-stroke}
-.ribbon .metric:nth-child(5) .bottom small{color:#5a6877;font-size:11px}
-.spotlight button{margin-top:20px}
-.plotName{position:relative}
-.plotName small{position:absolute;margin:0;top:18px;left:40px}
-@media(max-width:700px){
-  .recorded{display:block;margin:7px 0}
-  .plotName small{left:29px;top:16px}
-  #change{flex-basis:100%;min-width:0}
-  .editor #actions button{width:100%}
-  .impact .override{width:100%}
-  .spotlight .flow span{font-size:11px}
-  .headerStats .usage{overflow-wrap:anywhere}
-  .headerStats .usage .num{white-space:normal}
-}
-.lab{margin:18px 0;container-type:inline-size}
-.lab summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--ink)}
-.lab summary::-webkit-details-marker{display:none}
-.lab summary strong{display:block;font-size:18px;letter-spacing:-.4px}
-.lab summary small{display:block;font-weight:400;margin-top:3px}
-.lab summary .tag{background:var(--mint);color:var(--green);flex:none;padding:8px 12px}
-.lab summary .tag:after{content:'+';font-size:16px}
-.lab[open] summary .tag:after{content:'−'}
-.lab .riskbar{border-top:1px solid var(--thin);margin:18px 0 0;padding:18px 0 12px}
-.riskset{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:4px;background:var(--base);border-radius:11px}
-.riskset button{padding:8px 14px;border:none;box-shadow:none;background:transparent}
-.riskset button[aria-pressed=true],.steps button[aria-pressed=true]{background:var(--green);color:white}
-.lab .labgrid{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:24px;margin:12px 0}
-.curve{min-width:0;align-self:center}
-.curve svg{width:100%;height:235px;overflow:visible}
-.curve svg g{cursor:pointer}
-.curve svg g:hover .focusband{fill:#edf6f3}
-.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
-.steps button{padding:8px 0;color:var(--muted);border-color:transparent;box-shadow:none;font:600 13px var(--mono)}
-.probe{border:1px solid #d7e8e3;background:#f4faf8;border-radius:12px;padding:18px}
-.probe .eyebrow{color:var(--green)}
-.probe strong{display:block;font:600 24px/1.4 var(--mono);letter-spacing:-1px;margin:4px 0 0}
-.probe .row{margin-top:12px;border-top:1px solid #deece8;padding-top:10px;font-size:13px}
-.probe .row b{font:600 14px var(--mono)}
-.lab .picks{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
-.lab .picks .tag{font:12px var(--mono);padding:6px 9px}
-.lab .footnote{margin-top:12px;color:var(--muted);font-size:12px;line-height:1.6}
-.lab [role=status]:not(:empty){margin:12px 0;color:var(--muted)}
-@container (max-width:860px){
-  .lab .labgrid{grid-template-columns:minmax(0,1fr);gap:12px}
-  .probe{padding:14px}
-  .riskset{width:100%;margin-top:4px}
-  .riskset button{flex-direction:column;gap:3px;font-size:12px;padding:8px 1px}
-}
-@container (max-width:430px){
-  .lab summary .tag{font-size:0;gap:0;padding:6px 11px}
-  .lab summary strong{font-size:16px}
-  .riskset button{font-size:11px;letter-spacing:-.3px}
-  .steps button{font-size:12px}
-}
-.recovery{padding:22px;margin:18px 0}
-.recovery h2{margin:0 0 6px}
-.recovery p{color:#506576;font-size:13px;line-height:1.55;margin:6px 0 14px}
-.recovery select{width:auto;max-width:100%;padding:10px;border:1px solid #cbd8d7;border-radius:8px;background:white;color:#183b37}
-.recovery .outcome{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px;padding:16px;background:#f1f8f6;border-radius:10px;margin:16px 0}
-.recovery .outcome span{font-size:12px;color:#435c58}
-.recovery .outcome strong{display:block;font-size:19px;margin-top:6px;color:#12483d}
-.recovery .summaryLine{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 16px;color:#435c58;font-size:13px}
-.recovery .swapLine{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;padding:10px 0;border-bottom:1px solid #dfe8e6;font-size:13px}
-.recovery .swapLine:last-of-type{margin-bottom:16px}
-@media(max-width:580px){.recovery{padding:14px}.recovery select{width:100%}}
 </style>
-</head>
-<body>
-<header>
-  <div class="head">
-    <div class="brand">
-      <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32">
-        <rect width="32" height="32" rx="9" fill="#00775a"/>
-        <path d="M7 21l5-10h4l-5 10zm6 0 5-10h4l-5 10zm6 0 3-6h4l-3 6z" fill="white"/>
-      </svg>Spend It Right
-    </div>
-    <nav aria-label="Campaign review"></nav>
-    <div class="line headerStats">
-      <span class="pill" title="Plan date" data-icon="calendar"><span class="num" id="date">—</span></span>
-      <span class="pill" title="Campaign budget" data-icon="wallet"><span class="num" id="budget">—</span></span>
-      <span class="pill badge" title="Historical snapshot and seven-day visibility assumptions"><i class="dot"></i>PROVISIONAL</span>
-      <span class="pill usage" title="Aggregate incremental LLM cost for this plan">LLM <span class="num" id="cost">—</span></span>
-    </div>
-  </div>
-</header>
-<main class="wrap">
-<div id="status" role="status" aria-live="polite"></div>
-<div id="content">
-<div class="row" id="headingRow">
-  <div>
-    <div class="line"><h1 id="heading" tabindex="-1">Campaign brief</h1><span id="rule"></span></div>
-    <p id="subtitle"></p>
-  </div>
-  <div class="line" id="tools"></div>
-</div>
-<div id="entry" class="grid">
-  <form id="briefForm" class="panel">
-    <label for="brief">What should the campaign achieve?</label>
-    <textarea id="brief" maxlength="1500" required>Acme gaming headset 6 lakh</textarea>
-    <div class="label">Try a sample brief</div>
-    <div class="line samples">
-      <button type="button" data-brief="Acme gaming headset 6 lakh">Gaming headset <span class="num">₹6L</span></button>
-      <button type="button" data-brief="Acme gaming headset 10 lakh">Gaming headset <span class="num">₹10L</span></button>
-      <button type="button" data-brief="Acme sunscreen 6 lakh">Sunscreen <span class="num">₹6L</span><span class="tag gold">Shortage demo</span></button>
-    </div>
-    <div class="row formfoot">
-      <div class="line"><label for="dates">Plan date</label><select id="dates" required></select></div>
-      <button class="primary" id="parse">Check brief</button>
-    </div>
-  </form>
-  <aside class="panel">
-    <div class="key" data-icon="shield"></div>
-    <h2>Default buying limits</h2>
-    <div class="row">Creators per campaign<strong class="num">4 minimum</strong></div>
-    <div class="row">Creators with 1M+ followers<strong class="num">2 max</strong></div>
-    <div class="row">Posts per creator<strong class="num">3 max</strong></div>
-    <div class="row">Budget per creator<strong class="num">35% max</strong></div>
-  </aside>
-</div>
-<div id="body"></div>
-<form class="panel" id="actions" hidden>
-  <label for="change">Ask about this plan or propose an edit</label>
-  <div class="line"><input type="text" id="change" placeholder="Cut the budget to ₹6,00,000" required maxlength="500"><button class="primary">Review request</button></div>
-  <small id="examples"></small>
-</form>
-<details class="evidence" id="evidence" hidden><summary>Model usage and supporting facts</summary><pre id="log"></pre></details>
-</div>
-<footer><strong>Data assumptions and limitations</strong><div id="note"></div></footer>
-</main>
-<dialog id="drawer" aria-label="Creator intelligence"></dialog>
+<nav></nav><header></header><div id="loader" class="progress" hidden></div>
+<main><div id="notice" role="alert"></div><div id="canvas" class="stack"></div></main>
+<aside></aside>
+<dialog></dialog>
 <script>
-const el=id=>document.getElementById(id)
-const root=el('body')
-const tabs=['Brief','Check','Plan','Why','Compare','Approve / Export']
-const headings=['Campaign brief','Review the brief','Campaign overview','Decision timeline','Compare scenarios','Approve & export']
-const fmt=n=>n.toLocaleString('en-IN')
-const money=n=>(n<0?'−':'')+'₹'+fmt(Math.abs(n))
-const delta=(n,format=fmt)=>(n>0?'+':'')+format(n)
-const dateLabel=d=>new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})
-const add=(tag,text,parent=root,cls='')=>{
-  const x=document.createElement(tag)
-  x.textContent=text
-  x.className=cls
-  parent.append(x)
-  return x
+'use strict'
+const $=s=>document.querySelector(s), canvas=$('#canvas'), modal=$('dialog')
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+const num=n=>n==null?'—':Math.round(n).toLocaleString('en-IN'), rs=n=>'₹'+num(n), pct=n=>(100*n).toFixed(1)+'%', delta=n=>(n>0?'+':'')+num(n)
+const icons=['M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z','M5 12h14M12 5v14M3 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M17 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M10 4a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M10 20a2 2 0 1 0 4 0a2 2 0 1 0 -4 0','M3 11a9 9 0 1 1 2 7M3 4v7h7M12 7v5l4 2','M4 20V10M11 20V4M18 20v-8M2 20h20','M12 2l9 4v6q0 6-9 10Q3 18 3 12V6zM8 12l3 3 5-6','M3 3h18v13H3zM12 16v5m-5 0h10','M12 4v16M4 12h16M6 6l12 12M18 6L6 18','M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v4','M4 12h16m-7-7 7 7-7 7','M4 7h10M4 12h7M4 17h6M16 15l5-5 2 2-5 5-3 1z']
+const icon=(i,w=18)=>'<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+icons[i]+'"/></svg>'
+const views=['Command','Agent Room','Time Machine','Track Record']
+let p,dates,previous,opened='',page=0,busy=false,historyLog=[],replayed,day=1,timer,agent=0,conflict=0,recognition,manifest,brief='Acme gaming headset 10 lakh',date='2019-06-17'
+const spend=r=>Number(r[2].replace(/\D/g,'')), budget=()=>p.brief.budget_inr
+const colors={'Stable':'#08765c','Budget-sensitive':'#425c78','Forecast-sensitive':'#5756cf'}
+const dot=c=>'<i class="dot" style="background:'+c+'"></i>'
+const chip=(s,cls='chip')=>'<span class="'+cls+'">'+s+'</span>'
+const btn=(s,fn,cls='',attr='')=>'<button class="'+cls+'" onclick="'+fn+'" '+attr+'>'+s+'</button>'
+const entries=Object.entries
+const head=(title,sub,right='')=>'<div class="between"><div><h2>'+title+'</h2><div class="sub">'+sub+'</div></div>'+right+'</div>'
+const card=(body,cls='')=>'<section class="panel '+cls+'">'+body+'</section>'
+const tile=(a,b)=>'<div class="tile"><small>'+a+'</small><strong>'+b+'</strong></div>'
+const table=(cols,rows)=>'<div class="scroll"><table><thead><tr>'+cols.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div>'
+const tr=arr=>'<tr>'+arr.map(x=>'<td>'+x+'</td>').join('')+'</tr>'
+const fmt=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})
+const key=k=>"'"+k+"'"
+function dialog(title,html){modal.innerHTML=head(title,'',btn('✕','modal.close()','flat','aria-label="Close"'))+'<div class="stack gap">'+html+'</div>';if(!modal.open)modal.showModal()}
+function flash(id){modal.close();chat(false);const el=document.getElementById(id);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('spot');void el.offsetWidth;el.classList.add('spot')}}
+async function api(op,body={}){const r=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op,version:p?.version,...body})});const v=await r.json();if(!r.ok)throw Error(v.error||'Reopen the brief and try again.');return v}
+async function run(job){
+ if(busy)return
+ busy=true;if(p)bar();$('#loader').hidden=false;$('#notice').textContent=''
+ try{await job()}catch(e){$('#notice').textContent=e.message;modal.close();chat(false)}
+ finally{busy=false;$('#loader').hidden=true;if(dates)bar()}
 }
-function button(label,handler,parent=root,cls='primary'){
-  const control=add('button',label,parent,cls)
-  control.type='button'
-  control.onclick=handler
-  return control
+function bar(){
+ const cap=p?.limits.share===22
+ $('nav').innerHTML='<div class="logo"><svg viewBox="0 0 46 46"><rect width="46" height="46" rx="13" fill="#c0f7da"/><path d="M12 31L21 22L12 14H24L33 23L24 31Z" fill="#104737"/><path d="M13 31H23L33 22" fill="none" stroke="#008568" stroke-width="4"/></svg></div>'+views.map((v,i)=>btn(icon(i,21)+v,'go('+i+')',i===page?'active':'' )).join('')+btn(icon(6,21)+'Ask','chat(true)','mobile')
+ const options=[...new Set([400000,500000,600000,700000,800000,900000,1000000,1100000,1200000,p?budget():1000000])].sort((a,b)=>a-b)
+ $('header').innerHTML='<span class="brand">Spend It Right</span>'+btn(icon(9)+'<span>'+esc(currentBrief().replace(/\s*₹[\d,]+$/,''))+'</span>','editBrief()','','id="brief" title="Edit brief"')+
+ '<select aria-label="Budget" id="budget" onchange="setBudget(+this.value)">'+options.map(b=>'<option value="'+b+'" '+(b===(p?budget():1000000)?'selected':'')+'>'+rs(b)+'</option>').join('')+'</select><select aria-label="Plan date" id="dates" onchange="newBrief(currentBrief(),this.value)">'+dates.map(d=>'<option value="'+d+'" '+(d===date?'selected':'')+'>'+fmt(d)+'</option>').join('')+'</select>'+
+ btn('<span class="switch"><i></i></span>≤22% <span class="wide">Guard</span>','toggleGuard()',cap?'on':'','id="guard" title="Concentration Guard" aria-pressed="'+cap+'"')+
+ btn(icon(4)+'<span class="wide">Audit</span>','audit()','','title="Judge Audit Mode" id="audit"')+btn(icon(5),'present()',document.body.classList.contains('pitch')?'on':'','title="Presentation Mode" id="present"')+btn('⌘K','palette()','','title="Quick actions" id="palette"')
+ $('header').querySelectorAll('button,select').forEach(b=>b.disabled=busy)
 }
-let current,previous,draft,busy=false
-let timeline=[],cursor=-1,historyLog=[]
-function rememberPlan(next){
-  if(!draft.preview.intent){
-    timeline=[]
-    cursor=-1
-    historyLog=[]
+function present(){document.body.classList.toggle('pitch');chat(false);bar()}
+function go(i){if(!p)return;modal.close();chat(false);page=i;render();window.scrollTo(0,0)}
+function render(){
+ clearInterval(timer);timer=null;bar()
+ canvas.innerHTML='<div class="between"><div><div class="eyebrow">Spend It Right &nbsp; / &nbsp; '+fmt(date)+'</div><h1>'+['Campaign overview','Agent Room','Time Machine','Track Record'][page]+'</h1></div><div class="row">'+chip('PROVISIONAL','tag')+btn('$'+esc(p.llm_cost_usd??'unknown')+' · '+num(p.latency_ms)+' ms','audit()','flat')+'</div></div>'+
+ [command,room,machine,record][page]()+'<footer>Past posts suggest but do not prove future results. '+esc(p.note.replace('Mentor Q&A unavailable. ',''))+'</footer>'
+ if(page===2&&replayed)frame()
+}
+function currentBrief(){return p?brief.replace(/(?:₹\s*|inr\s*|rs\.?\s*)?\d[\d,.]*\s*(?:lakhs?|lac|k|l)\b|₹\s*[\d,]+|\b\d{5,}\b/i,rs(budget())):brief}
+function editBrief(){dialog('Campaign brief','<textarea id="draft" rows="4" aria-label="Brief">'+esc(currentBrief())+'</textarea><div class="actions">'+['Gaming headset 10 lakh','Gaming headset 6 lakh','Sunscreen 6 lakh'].map(t=>btn(t,"$('#draft').value='"+t+"'")).join('')+'</div>'+btn('Build plan →',"newBrief($('#draft').value,date)",'primary'))}
+async function solve(t,fresh=false){
+ const result=await api('solve',{ticket:t.ticket})
+ previous=fresh?null:p;p=result;date=p.date;opened='';agent=0;conflict=0;day=1;replayed=null
+ if(fresh)historyLog=[];page=0
+ render();copilot()
+}
+function newBrief(text,ds){modal.close();return run(async()=>{const t=await api('brief',{text,date:ds});await solve(t,true);brief=text;bar();if(t.topic_review?.broadened)message('Expanded topic match to '+esc(p.brief.topics.join(', ')))})}
+function toggleGuard(){run(async()=>solve(await api('guard',{enabled:p.limits.share!==22})))}
+function setBudget(n){if(n!==budget())change('budget '+n)}
+function undo(index=p.trail.length-2){run(async()=>{await solve(await api('restore',{index}));previous=null;render()})}
+function change(text,ask=false){
+ modal.close()
+ return run(async()=>{
+  if(ask)message(esc(text),true)
+  const t=await api('edit',{text})
+  if(t.answer){p.llm_cost_usd=t.llm_cost_usd;p.calls.push(...t.calls);message(evidence(t.answer)+'<br><small>'+esc(t.calls.at(-1)?.mode||'Offline')+' · $'+esc(t.llm_cost_usd??'unknown')+' cumulative</small>');render();return}
+  if(ask&&t.preview.intent==='compound'){
+   dialog('Preview changes',t.preview.value.map(x=>tile(esc(x.intent.replaceAll('_',' ')),esc(typeof x.value==='object'?entries(x.value).map(([k,v])=>k+' '+v).join(', '):x.value))).join('')+btn('Apply together','confirmTicket()','primary'))
+   window.confirmTicket=()=>{modal.close();run(()=>solve(t))};return
   }
-  previous=cursor<0?null:current
-  timeline=timeline.slice(0,cursor+1)
-  timeline.push(next)
-  cursor=timeline.length-1
-  current=next
-  historyLog.push({event:'solve',label:next.trail.at(-1).label,plan:next.plan_hash,change:draft.preview,allocation:next.items,
-    spend:next.spent,expected:next.expected,cost:next.llm_cost_usd,latency:ms(next.calls)})
+  await solve(t)
+ })
 }
-function restore(index,action){
-  if(busy||!timeline[index])return
-  run('Replaying confirmed decisions...',async()=>{
-    const preview=await api({op:'restore',version:current.version,index})
-    const restored=await api({op:'solve',ticket:preview.ticket})
-    previous=current
-    cursor=index
-    current=timeline[index]=restored
-    draft=null
-    historyLog.push({event:action,plan:current.plan_hash})
-    show(4)
-  })
+function evidence(text){return esc(text.replace(/\{\{f\d+\}\}/g,'[see evidence]')).replace(/\bC\d{4}\b/g,k=>btn(k,'locate('+key(k)+')','tag'))}
+function locate(k){if(p.intelligence[k]){opened=k;go(0);flash(k)}else if(p.flips.some(f=>f.creator===k)){go(1);flash('flip'+k)}else dialog(k,esc(p.reasons[k]||'Outside this shortlist'))}
+function chat(show){if(show&&document.body.classList.contains("pitch"))present();$('aside').classList.toggle('open',show)}
+function message(html,user=false){historyLog.push('<div class="msg '+(user?'user':'')+'">'+html+'</div>');copilot()}
+function copilot(){
+ $('aside').innerHTML='<div class="between"><h2 class="row" style="color:#064e3b">'+icon(6,22)+' Ask the Plan</h2>'+btn('✕','chat(false)','mobile flat')+'</div><div class="copilot" aria-live="polite"><div class="msg">Your plan puts <b>'+rs(p.spent)+'</b> across <b>'+p.items.length+' creators</b>. '+(p.resilience.simpler_wins.length?esc(p.resilience.simpler_wins.join(', '))+' projects more views.':'Explore a budget change or challenge a selection.')+'<div class="row gap">'+btn('✓ '+p.items[0][0],'locate('+key(p.items[0][0])+')','tag')+btn('Auditor','go(1)','chip')+btn('Intel','go(3)','chip')+'</div></div>'+historyLog.join('')+'</div><div class="eyebrow">Quick scenarios</div><div class="actions">'+btn('Drop riskiest creator',"change('Drop riskiest creator')")+btn('Is +₹50k worth it?', "jump('roi')")+btn('Compare simpler plan',"jump('compare')")+btn('Cut budget to ₹6L','setBudget(600000)')+'</div><div class="ask"><textarea id="question" rows="3" placeholder="Ask why, or try “6 lakh karo”" aria-label="Ask the Plan"></textarea><div class="between">'+btn(icon(7),'listen()','flat','title="Dictate question"')+btn('Send '+icon(8),'ask()','primary')+'</div></div><small>English / Hinglish · '+(p.calls.some(c=>c.mode==='live')?'Live requests enabled':'Cache / offline available')+'</small>'
+ $('#question').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask()}}
+ $('.copilot').scrollTop=1e6
 }
-function riskPanel(p){
-  const box=add('details','',root,'panel scenario')
-  add('summary','Portfolio downside & date sensitivity',box)
-  const row=add('div','',box,'metrics diff footlinks')
-  const q=p.range
-  for(const [name,value] of [['Below forecast',percent(q.downside)],['Worst tenth · mean views',fmt(Math.round(q.es))],
-    ['Worst tenth · mean gap',fmt(Math.round(q.shortfall))],['Largest spend share',percent(p.concentration)]]){
-    makeMetric(row,name,null,value)
-  }
-  add('p','Exploratory only · '+q.label+' Downside uses the expected view total as the target. Shortfall averages missed views in the lowest tenth of draws.',box,'caption')
-  const note=add('details','',box)
-  add('summary','Tuning sensitivity · omit one date',note)
-  add('p','Reference gaming headset plans across four overlapping dates per omission. Values show views gained over the usual-result planner. These are historical replays.',note)
-  table(['Date omitted','6 lakh','10 lakh'],sensitivity.map(([ds,a,b])=>[dateLabel(ds),delta(a),delta(b)]),'',note)
+function ask(){let q=$('#question').value.trim();if(q&&!busy)change(q,true)}
+function listen(){
+ const Speech=window.SpeechRecognition||window.webkitSpeechRecognition
+ if(!Speech)return message('Voice input is unavailable here. Type your question instead.')
+ recognition?.abort();recognition=new Speech();recognition.lang='en-IN'
+ recognition.onresult=e=>$('#question').value=e.results[0][0].transcript
+ recognition.onerror=()=>message('No voice input received. Check microphone permissions or type instead.')
+ recognition.start()
 }
-const percent=v=>(100*v).toFixed(2)+'%'
-// Saved seven-day development replay, total view deltas after omitting each date.
-const sensitivity=[["2019-06-10", 1491134, 11008508], ["2019-06-17", 27355, 9404767], ["2019-06-24", 1317211, 9719418], ["2019-07-01", 1496340, 3066399], ["2019-07-08", 1112332, 3936216]]
-async function api(data){
-  const response=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
-  if(!response.headers.get('content-type')?.includes('application/json'))throw Error('Service unavailable. Try again shortly.')
-  const result=await response.json()
-  if(!response.ok)throw Error(result.error)
-  return result
+function jump(id){go(0);flash(id)}
+function palette(){if(p)dialog('Quick actions',views.map((v,i)=>btn(icon(i)+v,'go('+i+')')).join('')+btn('Edit brief','editBrief()')+btn('Budget sensitivity',"jump('roi')")+btn('Judge Audit Mode','audit()')+btn('Presentation Mode','modal.close();present()'))}
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();palette()}if(e.key==='Escape'){recognition?.abort();if(!modal.open){chat(false);if(opened){opened='';render()}}}})
+function diff(){
+ if(!previous)return ''
+ const amounts=q=>Object.fromEntries(q.items.map(r=>[r[0],spend(r)])),a=amounts(previous),b=amounts(p)
+ const changes=[...new Set([...Object.keys(a),...Object.keys(b)])].map(k=>[k,(b[k]||0)-(a[k]||0)]).filter(r=>r[1])
+ const removed=previous.items.filter(r=>!b[r[0]]).reduce((v,r)=>v+r[3],0)
+ const gain=p.expected-previous.expected
+ return card(head('Allocation changes','Expected views '+delta(gain)+(removed?' · Recovered '+num(removed+gain):'')+' · Top share '+((p.resilience.top1_after-previous.resilience.top1_after)*100).toFixed(2)+' pp',btn('Undo','undo()')+btn('Keep','previous=null;render()','primary'))+'<div class="row gap">'+changes.map(([k,v])=>chip((v>0?'+':'−')+k+' '+rs(Math.abs(v)),v>0?'chip plus':'chip minus')).join('')+'</div>','diff')
 }
-async function run(message,fn){
-  if(busy)return
-  busy=true
-  const status=el('status')
-  status.dataset.error='false'
-  status.textContent=message
-  el('content').inert=true
-  el('content').setAttribute('aria-busy','true')
-  try{
-    await fn()
-    status.textContent=''
-  }catch(error){
-    status.dataset.error='true'
-    status.textContent=error.message
-  }finally{
-    el('content').inert=false
-    el('content').setAttribute('aria-busy','false')
-    if(!status.textContent)el('heading').focus({preventScroll:true})
-    else window.scrollTo(0,0)
-    busy=false
-  }
+function command(){
+ const r=p.resilience,q=p.range,rows=[...p.items].sort((a,b)=>spend(b)-spend(a)),top=rows[0],share=r.top1_after
+ const kpi=(a,v,s,bar)=>'<div><span class="sub">'+a+'</span><div class="value">'+v+'</div>'+bar+'<small>'+s+'</small></div>'
+ const line=(value,tick=1)=>'<div class="track"><b style="width:'+pct(value)+'"></b><i style="left:'+pct(tick)+'"></i></div>'
+ return '<div class="between"><div class="row">'+chip('Goal: Views')+chip(p.eligible+' eligible')+chip(p.rules==='default rules'?'4/4 limits passed':'Outside default rules',p.rules==='default rules'?'tag':'chip minus')+'</div><div class="row">'+(p.trail.length>1?btn('Undo','undo()','flat')+btn('Restore','undo(0)','flat'):'')+btn('Risk · '+Math.round(p.risk*100)+'%','riskDial()')+btn('Review & approve →','go(2)','primary')+'</div></div>'+diff()+
+ '<section class="ribbon">'+kpi('Budget deployed',rs(p.spent),pct(p.spent/budget())+' of '+rs(budget()),line(p.spent/budget()))+
+ kpi('Expected views',num(p.expected),'P90 · '+num(q.p90),'<div class="track purple" title="Simulation median '+num(q.p50)+'"><b style="margin-left:'+pct(q.p10/q.p90)+';width:'+pct(1-q.p10/q.p90)+'"></b><i style="left:'+pct(q.p50/q.p90)+'"></i></div>')+
+ kpi('Downside · P10',num(q.p10),'Bottom 10% avg '+num(q.es),line(q.p10/p.expected))+
+ kpi('Top-1 concentration',pct(share),top[0]+' · '+p.limits.share+'% cap',line(share*100/p.limits.share))+'</section>'+
+ '<small>Exploratory 80% portfolio range · 2,000 draws · median tick · prior tuning coverage 5/10. No coverage guarantee.</small>'+
+ card(head('Portfolio allocation',rows.length+' creators · '+rows.reduce((s,r)=>s+r[1],0)+' post slots',btn('Drop & reallocate','drops()'))+
+ '<div class="segments">'+rows.map(row=>{let k=row[0],f=spend(row)/p.spent;return btn(f>(innerWidth<700 ? .15 : .08)?k:'','drop('+key(k)+')','','style="background:'+colors[r.badges[k]]+';flex:'+f+'" title="'+k+' · '+rs(spend(row))+' · '+r.badges[k]+'" aria-label="Drop '+k+'"')}).join('')+'</div><div class="legend">'+entries(colors).map(([s,c])=>'<span>'+dot(c)+s+'</span>').join('')+'</div><div class="gap"></div>'+
+ table(['Creator','Spend ↓','Posts','Expected views','<span class="desk">80% scenario</span>','<span class="desk">Stability</span>',''],rows.map(row=>{
+ const [k,n,,v,,lo,hi]=row,b=r.badges[k]
+ return '<tr id="'+k+'" class="creator '+(opened===k?'picked':'')+'" onclick="expand('+key(k)+')"><td><button class="flat" aria-expanded="'+(opened===k)+'"><span class="avatar">'+k.slice(-2)+'</span>'+k+'</button></td><td>'+rs(spend(row))+'</td><td>'+n+'</td><td><b>'+num(v)+'</b></td><td><span class="desk">'+num(lo)+' – '+num(hi)+'</span></td><td><span class="desk">'+dot(colors[b])+' '+b+'</span></td><td>'+(opened===k?'−':'+')+'</td></tr>'+(opened===k?'<tr><td colspan="7">'+detail(k)+'</td></tr>':'')
+ }).join('')))+roi()+compare()
 }
-function table(names,rows,cls='',parent=root){
-  const t=add('table','',add('div','',parent,'scroll'),cls)
-  const header=t.createTHead().insertRow()
-  for(const name of names)add('th',name,header).scope='col'
-  const body=t.createTBody()
-  for(const row of rows){
-    const tr=body.insertRow()
-    for(const [index,value] of row.entries()){
-      const td=tr.insertCell()
-      td.dataset.label=names[index]
-      if(value instanceof Node)td.append(value)
-      else td.textContent=value
-    }
-  }
+function expand(k){opened=opened===k?'':k;render();if(opened)flash(k)}
+function riskDial(){dialog('Downside penalty',btn('Balanced · 10%','change(\'risk penalty 10%\')')+btn('Conservative · 25%','change(\'risk penalty 25%\')')+btn('Aggressive · 0% preview','aggressive()'))}
+function aggressive(){run(async()=>{const {point}=await api('risk',{mode:'aggressive'});dialog('Zero penalty preview',tile('Expected views',num(point.expected))+tile('Spend',rs(point.spent))+'Preview only · no changes to this receipt.')})}
+function drops(){dialog('Choose a creator',p.items.map(r=>btn(r[0]+' · '+rs(spend(r)),'drop('+key(r[0])+')')).join(''))}
+function drop(k){dialog('Remove '+k+'?',tile('Spend to reallocate',rs(spend(p.items.find(r=>r[0]===k))))+btn('Drop & reallocate',"change('exclude "+k+"')",'primary'))}
+function detail(k){
+ const h=p.intelligence[k],a=h.prior.map(x=>x[1]),y=v=>83-v/Math.max(...a,h.usual,1)*70
+ return '<div class="split tile"><div>'+head('Recent performance',a.length+' visible posts · dashed usual '+num(h.usual))+'<svg class="plot" viewBox="0 0 340 95"><path d="M5 '+y(h.usual)+'H335" stroke="#7c8290" stroke-dasharray="5 4"/><polyline points="'+a.map((v,i)=>[6+325*i/(a.length-1),y(v)].join(',')).join(' ')+'" stroke="#6366f1" fill="none" stroke-width="3"/></svg><small>Matching titles</small>'+h.titles.map(t=>'<p>'+esc(t)+'</p>').join('')+'</div><div>'+chip(p.resilience.badges[k])+' '+chip(p.resilience.retained[k]+'/8 stable draws')+'<h3 class="gap">Per published post · P10 / median / P90</h3>'+num(h.q10)+' / '+num(h.q50)+' / '+num(h.q90)+'<div class="track purple"><b style="width:100%"></b><i style="left:'+pct(h.q50/h.q90)+'"></i></div>First slot probability '+pct(h.probability[0])+'<p>Auditor · '+esc(h.signal)+' · distrust '+pct(h.distrust)+'</p><div class="actions gap">'+btn('Cancel & reallocate','drop('+key(k)+')')+btn('Test Auditor','lab('+key(k)+')')+'</div></div></div>'
 }
-
-// Only static icon geometry and numeric coordinates enter the SVG helpers.
-const paths={
-  bolt:'M13 2 4 14h7l-1 8 10-13h-8z',chevron:'M9 6l6 6-6 6',trend:'M3 17l7-7 4 4 7-9M15 5h6v6',
-  calendar:'M4 5h16v16H4z M8 3v4m8-4v4M4 10h16',
-  wallet:'M20 7H5a2 2 0 0 1 0-4h13v4M3 5v14q0 2 2 2h15V7m0 5h-5v4h5',
-  shield:'M12 2 3.5 6v5q0 7 8.5 11Q20.5 18 20.5 11V6zM8 12l3 3 5-6',
-  chart:'M3 20h18M5 16v-4m6 4V4m6 12V8',
-  users:'M11 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M1 20v-2q0-4 6-4t6 4v2M15 4q6 3 0 7m2 3q5 .5 5 6',
-  range:'M3 7v10M21 7v10M3 12h6m6 0h6M12 9a3 3 0 1 0 .01 0',
-  arrow:'M4 12h16m-6-6 6 6-6 6',
-  check:'M4 12l5 5L20 6',
-  pen:'M4 16 16 4q2-2 4 0t0 4L8 20l-5 1zM14 6l4 4',
-  download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5'
+function roi(){
+ const m=p.resilience.marginal,points=p.resilience.curve,values=points.map(x=>x.plan?.expected??null),max=Math.max(1,...values),g=values.map((v,i)=>v!=null&&values[i-1]!=null?v-values[i-1]:null),scale=Math.max(1,...g.map(Math.abs))
+ let path='',bars=''
+ values.forEach((v,i)=>{
+  const x=i*56+32,y=115-v/max*95,h=42*Math.abs(g[i])/scale,b=points[i].budget
+  if(v!=null)path+=(values[i-1]==null?'M':'L')+x+' '+y
+  bars+='<g role="button" tabindex="0" aria-label="Budget '+b+'" onclick="setBudget('+b+')" onkeydown="if(event.key===\'Enter\')this.onclick()"><title>'+rs(b)+' · '+num(v)+' views · Δ '+num(g[i])+'</title><rect x="'+(x-25)+'" width="50" height="266" rx="9" fill="'+(b===budget()?'#e7e9ff':'transparent')+'"/>'+(v==null?'':'<circle cx="'+x+'" cy="'+y+'" r="5" fill="#087659"/><text x="'+x+'" y="'+(y-9)+'" text-anchor="middle">'+(v/1e5).toFixed(1)+'L</text>')+'<rect x="'+(x-13)+'" y="'+(202-(g[i]>0?h:0))+'" width="26" height="'+h+'" fill="'+(g[i]<0?'#bb5660':'#6366f1')+'" rx="4"/><text text-anchor="middle" x="'+x+'" y="260">₹'+b/1e5+'L</text></g>'
+ })
+ return '<div class="split" id="roi">'+card(head('Budget sensitivity','Choose any column to update the allocation.')+'<div class="legend gap"><span>'+dot('#087659')+' Expected views</span><span>'+dot('#6366f1')+' Extra views per ₹1L</span></div><svg viewBox="0 0 512 270" class="plot gap"><path d="M6 202H504" stroke="#d6dae3"/>'+bars+'<path d="'+path+'" fill="none" stroke="#087659" stroke-width="3" pointer-events="none"/></svg>')+
+ card(head('Is +₹50,000 worth it?',m?esc(m.verdict):'No feasible increase')+(m?'<div class="value">'+delta(m.views)+' views</div><p>Marginal CPM · '+(m.cpm==null?'—':rs(m.cpm))+'</p><p>Added spend · '+rs(m.extra_spend)+'</p><p class="sub gap">New creators · '+(m.unlocked.join(', ')||'None')+'</p><div class="gap">'+btn('Test +₹50,000 →','setBudget(budget()+50000)','primary')+'</div>':''))+'</div>'
 }
-function shape(parent,name,attrs){
-  const node=document.createElementNS('http://www.w3.org/2000/svg',name)
-  for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v)
-  parent.append(node)
-  return node
+function compare(){
+ const r=p.resilience
+ return '<div id="compare">'+card(head('Would a simpler plan win?',r.simpler_wins.length?r.simpler_wins.join(', ')+' projects more views.':'No simpler plan projects more views.','')+table(['Plan','Spend','Expected views','Δ vs recommended'],entries(r.plans).map(([k,v])=>tr([k,v?rs(v.spent):'Infeasible',num(v?.expected),v?delta(v.expected-p.expected):'—'])).join(''))+'<small>All allocations valued on the same forecasts. These are estimates before historical replay.</small>')+'</div>'
 }
-function icon(parent,name,size=16){
-  const svg=shape(parent,'svg',{width:size,height:size,viewBox:'0 0 24 24','aria-hidden':true})
-  shape(svg,'path',{d:paths[name],fill:'none',stroke:'currentColor','stroke-width':1.8,'stroke-linejoin':'round','stroke-linecap':'round'})
-  return svg
+const decisions=()=>[...p.ledger].sort((a,b)=>b.reallocated-a.reallocated||b.after-a.after)
+function pick(i,n=0){conflict=i;agent=n;render()}
+function room(){
+ const list=decisions(),r=list[conflict],f=r?.facts
+ let spotlight=''
+ if(r){
+ const nodes=[['Intel',num(f.f8)+' views','First slot range '+num(f.f9)+' – '+num(f.f10)],['Trend Scout','Rank '+f.f7,'Forecast '+Number(f.f6).toFixed(4)],['Auditor',f.f2+' distrust',esc(f.f12)],['Resolver',r.action.toUpperCase().replace('_',' '),esc(r.rendered)],['Planner',r.before+' → '+r.after+' slots',rs(r.reallocated)+' moved']]
+ spotlight=card('<div class="between"><div class="eyebrow">Decision spotlight</div>'+chip(esc(r.evidence_source.replace('17E offline policy','Offline policy')),'tag')+'</div><h1 class="gap">'+r.creator_id+' · '+nodes[3][1]+'</h1><p class="gap">'+esc(r.rendered)+'</p><div class="timeline gap">'+nodes.map(([a,b],i)=>btn('<span>0'+(i+1)+' · '+a+'</span><b>'+b+'</b>','pick('+conflict+','+i+')',agent===i?'active':'')).join('')+'</div><p class="gap">'+nodes[agent][2]+'</p><div class="row gap">'+r.cited_fact_ids.map(k=>btn('✓ '+esc(f[k]),'pick('+conflict+','+({f1:4,f2:2,f3:3,f4:3,f5:0,f6:1,f7:1,f12:2}[k]??0)+')')).join('')+btn('Simulate override →','override()','primary')+'</div>','forest')
+ }
+ return '<div class="actions">'+list.map((r,i)=>btn(r.creator_id,'pick('+i+')',i===conflict?'on':'')).join('')+'</div>'+(spotlight||card('No conflicts triggered on this plan.'))+
+ card(head('Auditor stress lab','Test a selected creator against a synthetic disruption.',btn('Test Auditor →','lab('+key(p.items[0][0])+')','primary')))+
+ head('Top flip points','What would bring an alternative into this plan?')+'<div class="third">'+p.flips.map(x=>'<section id="flip'+x.creator+'" class="panel stack"><h2>'+x.creator+'</h2><p>'+(x.lower_change==null?esc(x.reason):'Lower estimate needs +'+num(x.lower_change))+'</p><small>Displaces '+(Object.keys(x.displaced).join(', ')||'no creator')+'</small>'+btn('Ask why',"chat(true);change('Why not "+x.creator+"?',true)")+'</section>').join('')+'</div>'+
+ card(head('Agent impact','Re-optimized forecast without each component, relative to the current plan.')+table(['Removed','Expected views','Change'],entries(p.resilience.ablation).map(([k,v])=>tr([k,v==null?'—':num(p.expected+v),v==null?'—':delta(v)])).join('')))
 }
-function graphic(parent,cls,label){
-  return shape(parent,'svg',{class:cls,viewBox:'0 0 200 16',role:'img','aria-label':label,preserveAspectRatio:'none'})
+function override(){
+ const r=decisions()[conflict],a=r.alternative
+ dialog('Ignore ruling · '+r.creator_id,'<div class="third">'+tile('Expected change',delta(a.expected-p.expected))+tile('Distrust change',((a.exposure-p.exposure)*100).toFixed(4)+' pp')+tile('Moved',rs(r.reallocated))+'</div>'+table(['Creator','Current → alternative','Change'],entries(r.counter_delta).map(([k,v])=>tr([k,(p.items.find(i=>i[0]===k)?.[1]||0)+' → '+(r.without[k]||0),rs(v)])).join(''))+'<small>One ruling relaxed. All other decisions stay fixed.</small>')
 }
-function whisker(parent,low,mean,high,max){
-  // The conditional mean may exceed q90. Leave space for all three values.
-  const svg=graphic(parent,'whisker','Lower '+fmt(low)+', expected '+fmt(mean)+', upper '+fmt(high))
-  const x=v=>5+190*v/Math.max(1,max)
-  const line=(x1,y1,x2,y2,color,w)=>shape(svg,'line',{x1,y1,x2,y2,stroke:color,'stroke-width':w,'stroke-linecap':'round'})
-  line(5,8,195,8,'#e7edef',2)
-  line(x(low),8,x(high),8,'#68bba4',3)
-  for(const v of [low,high])line(x(v),3.5,x(v),12.5,'#399b80',2)
-  shape(svg,'circle',{cx:x(mean),cy:8,r:4.9,fill:'#007354',stroke:'white','stroke-width':1.6})
+function lab(k,type=0){
+ dialog('Auditor lab · '+k,'<select aria-label="Creator" onchange="lab(this.value,'+type+')">'+p.items.map(r=>'<option '+(r[0]===k?'selected':'')+'>'+r[0]+'</option>').join('')+'</select><div class="actions">'+['5× spike','Deletion','Title swap'].map((s,i)=>btn(s,'lab('+key(k)+','+i+')',i===type?'on':'')).join('')+'</div>'+
+ '<div id="score">Scoring visible history…</div>'+btn('Simulate exclusion','recover('+key(k)+')','primary'))
+ const panel=$('#score')
+ api('stress',{creator:k,kind:type}).then(r=>{
+  panel.innerHTML=table(['History','Alteration risk','Decision'],r.scores.map((v,i)=>tr([i?'Edited':'Original',pct(v),r.actions[i]])).join(''))+'<small>Exclusion threshold '+pct(r.threshold)+(r.donor?' · Last five titles from '+esc(r.donor):'')+' · Edited history only · original booking preserved</small>'
+ }).catch(e=>panel.textContent=e.message)
 }
-function progress(parent,fraction,label,cls=''){
-  const bar=add('div','',parent,'bar '+cls)
-  bar.title=label
-  add('i','',bar).style.width=Math.max(0,Math.min(100,fraction*100))+'%'
+function recover(k){run(async()=>{const r=await api('recovery',{creator:k});dialog('Without '+k,r.feasible?tile('Expected views recovered',num(r.recovered))+tile('New P10',num(r.p10))+btn('Drop & reallocate',"change('exclude "+k+"')"):esc(r.reason))})}
+function machine(){
+ return card('<div class="eyebrow">Campaign receipt · '+fmt(date)+'</div><h1 class="gap">'+rs(p.spent)+' across '+p.items.length+' creators</h1><p>'+num(p.expected)+' expected views · '+esc(p.rules)+'</p><div class="row gap">'+btn(p.approved?'Download JSON':'Approve & download JSON','approve()','primary','id="approve"')+btn('Printable executive report .html','printable()')+(p.approved?btn('Replay 28 days','replay()','','id="replay"'):'')+'</div>','forest')+
+ (replayed?card(head('Historical replay','Snapshot views credited on publication day. Unpublished slots earn zero.',btn('Play','play()','','id="play"'))+'<div id="frame"></div><input style="width:100%" aria-label="Replay day" type="range" min="1" max="28" value="'+day+'" oninput="day=+this.value;frame()"><div id="feed"></div>'):card(head('Day 1 → Day 28','Approve this version to unlock development outcomes. Editing creates a separate version.')))+
+ card(head('Decision history','Current campaign')+table(['Change','Spend','Expected'],p.trail.map(t=>tr([esc(t.label),rs(t.spend),num(t.expected)])).join('')))
 }
-const frag=()=>document.createDocumentFragment()
-const costOf=r=>Number(r[2].replace(/[^0-9]/g,''))
-const posts=p=>p.items.reduce((s,r)=>s+r[1],0)
-const usd=v=>v==null?'Unknown':'$'+v
-const outside=p=>p.rules==='outside default rules'
-const textNum=(parent,label,value)=>{add('span',label,parent);add('span',value,parent,'num')}
-function identity(parent,id,clickable=false){
-  const box=add('div','',parent,'creator')
-  // Abstract monograms are keyed by pseudonym and carry no rating.
-  const index=Number(id.slice(1))
-  const colors=[['#ddf3eb','#178269'],['#e2edfa','#527bb3'],['#f0eafa','#8963b5'],['#faeddb','#b67f37'],['#def2f5','#2a879a']]
-  const [bg,fg]=colors[index%colors.length]
-  const svg=shape(box,'svg',{width:31,height:31,viewBox:'0 0 32 32','aria-hidden':true})
-  shape(svg,'rect',{width:32,height:32,fill:bg})
-  const g=shape(svg,'g',{transform:'rotate('+(index%8*45)+' 16 16)'})
-  for(const [x,y,a] of [[7,7,1],[16,7,.55],[7,16,.55],[16,16,1]]){
-    shape(g,'rect',{x,y,width:9,height:9,rx:index%3===0?4.5:1,fill:fg,opacity:a})
-  }
-  if(clickable)button(id,()=>ask('why '+id),box,'link').setAttribute('aria-label','Why '+id+'?')
-  else add('span',id,box,'num')
-  return box
+function download(name,data,type){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download='Campaign-'+date+'.'+name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
-function makeMetric(grid,label,symbol,value,cls=''){
-  const card=add('div','',grid,'metric '+cls)
-  const title=add('div','',card,'key')
-  if(symbol)icon(title,symbol,17)
-  add('span',label,title)
-  add('div',value,card,'value')
-  return add('div','',card,'bottom')
+function approve(){run(async()=>{p=await api('approve');download('json',JSON.stringify({...p,replay28:replayed&&{...replayed,summary:results()}},null,2),'application/json');render()})}
+function results(){
+ return entries(replayed.series).map(([name,events])=>({
+  name, forecast:p.resilience.plans[name].expected,
+  observed:events.reduce((v,e)=>v+e.views,0)
+ }))
 }
-function rulesBadge(parent,p){
-  const chip=add('span',outside(p)?p.rules:'4/4 limits passed',parent,'pill '+(outside(p)?'warn':'good'))
-  if(!outside(p))chip.prepend(icon(chip,'check',14))
+function outcomes(){
+ if(!replayed)return ''
+ return '<h2>28-day historical replay</h2>'+table(['Plan','Forecast','Observed views'],results().map(r=>tr([esc(r.name),num(r.forecast),num(r.observed)])).join(''))+esc(replayed.assumption)
 }
-function tools(label,handler,primary,symbol){
-  const b=button(label,handler,el('tools'),primary?'primary':'')
-  if(symbol)b.prepend(icon(b,symbol,15))
-  else icon(b,'arrow')
+function printable(){
+ download('html','<!doctype html><meta charset="utf-8"><title>Campaign receipt</title><style>body{font:16px/1.5 Arial;margin:6%;color:#0f3d2e}table{width:100%;text-align:left}td,th{padding:8px;border-bottom:1px solid #ddd}</style><h1>Spend It Right · '+fmt(date)+'</h1>'+esc(currentBrief())+' · '+(p.approved?'Approved':'Draft')+'<h2>'+rs(p.spent)+' · '+num(p.expected)+' expected views</h2>'+table(['Creator','Posts','Spend','Expected'],p.items.map(r=>tr([r[0],r[1],rs(spend(r)),num(r[3])])).join(''))+outcomes()+'<h2>Decision ledger</h2>'+p.ledger.map(r=>'<p>'+esc(r.rendered)+' · '+rs(r.reallocated)+' moved</p>').join('')+table(['Change','Spend','Expected'],p.trail.map(t=>tr([esc(t.label),rs(t.spend),num(t.expected)])).join(''))+'<p>LLM $'+esc(p.llm_cost_usd??'unknown')+' · '+num(p.latency_ms)+' ms · Exploratory P10–P90 '+num(p.range.p10)+' – '+num(p.range.p90)+' · prior tuning coverage 5/10.</p>'+esc(p.note)+' Past posts suggest but do not prove future results.','text/html')
 }
-function headline(i,p,inputs){
-  document.body.dataset.page=i
-  el('tools').replaceChildren()
-  const b=p?.brief||inputs?.brief
-  const label=b?[b.brand,b.topics.slice(0,2).join(' / ')].filter(Boolean).join(' · '):''
-  el('subtitle').textContent=[
-    'Describe your audience, product and budget. Review the details before allocating spend.',
-    'Check the interpreted brief and campaign limits before solving.',
-    label+' · '+fmt(p?.eligible||0)+' eligible creators',
-    'Follow each decision from forecast to allocation, then test an override.',
-    'Preview buying rules, then compare the allocation against your original plan.',
-    'Review the spending decision, assumptions and usage before exporting.'
-  ][i]
-  if(i===2||i===3)tools('Edit plan',()=>show(4),false,'pen')
-  if(i===2)tools('Review decisions',()=>show(3),true)
-  if(i===3)tools('Compare plans',()=>show(4),true)
-  if(i===4)tools('Approve / Export',()=>show(5),true)
-  window.scrollTo(0,0)
+function replay(){run(async()=>{replayed=await api('replay28');day=1;render();play()})}
+function play(){
+ if(timer){clearInterval(timer);timer=null;$('#play').textContent='Play';return}
+ if(day===28)day=1
+ $('#play').textContent='Pause';timer=setInterval(()=>{day++;frame();if(day>=28)play()},570)
 }
-function show(i){
-  root.after(el('actions'))
-  root.replaceChildren()
-  el('heading').textContent=headings[i]
-  el('entry').hidden=i!==0
-  el('actions').hidden=i<2||i===5
-  el('evidence').hidden=i<2
-  el('evidence').open=false
-  document.querySelectorAll('nav button').forEach((b,k)=>{
-    b.disabled=k===1?!draft:k>1&&!current
-    b.setAttribute('aria-current',i===k?'page':'false')
-  })
-  document.querySelector('nav [aria-current=page]').scrollIntoView({block:'nearest',inline:'nearest'})
-  const p=i>1?current:null
-  const inputs=i===1?draft.inputs:null
-  const rules=p?.rules||inputs?.rules||''
-  headline(i,p,inputs)
-  el('rule').textContent=rules==='outside default rules'?rules:''
-  el('rule').className=rules==='outside default rules'?'pill warn':''
-  el('date').textContent=dateLabel(p?.date||inputs?.ds||el('dates').value)
-  el('budget').textContent=i?money((p||inputs).brief.budget_inr):'Pending'
-  el('cost').textContent=p?usd(p.llm_cost_usd):'—'
-  if(i===0)return
-  if(i===1)return check()
-  el('log').textContent=JSON.stringify({facts:p.facts,calls:p.calls},null,2)
-  el('examples').hidden=i===4
-  el('examples').textContent='Try “Why '+p.items[0][0]+'?” or “Max posts 2”. Confirm changes before recalculating.'
-  if(i===2){plan(p);riskPanel(p)}
-  if(i===3)why(p)
-  if(i===4)compare(p)
-  if(i===5)approve(p)
+function frame(){
+ const all=entries(replayed.series),q=p.range,max=Math.max(q.p90,...all.map(([,a])=>a.reduce((s,r)=>s+r.views,0))),y=v=>205-185*Math.sqrt(v/max)
+ let paths='',legend=''
+ all.forEach(([name,rows],i)=>{
+ let s=0,d='M10 205',color=['#057659','#6366f1','#b46319'][i]
+ for(let j=1;j<=day;j++){s+=rows.filter(e=>e.day===j).reduce((v,e)=>v+e.views,0);d+='H'+(10+22*j)+'V'+y(s)}
+ paths+='<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="3"/>'
+ legend+='<span>'+dot(color)+name+' '+num(s)+'</span>'
+ })
+ $('#frame').innerHTML='<h2 class="gap">Day '+day+' / 28</h2><div class="legend gap">'+legend+'</div><svg class="plot" viewBox="0 0 650 220"><rect x="10" width="616" y="'+y(q.p90)+'" height="'+(y(q.p10)-y(q.p90))+'" fill="#e5f4ef"/>'+paths+'</svg><small>Square-root view scale · shading shows the end-of-campaign P10–P90 estimate only. No daily confidence bounds.</small>'
+ $('input[type=range]').value=day
+ $('#feed').innerHTML=table(['Day','Creator','Slot','Observed views'],replayed.series.Recommended.filter(r=>r.day<=day).reverse().map(r=>tr([r.day,r.creator,r.slot,num(r.views)])).join(''))
 }
-function check(){
-  const {brief:b,limits:l,forced}=draft.inputs
-  const review=draft.topic_review
-  if(review?.added.length){
-    add('p',`Expanded topics because only ${review.before} creators qualified. Added ${review.added.join(', ')}. Now ${review.after} qualify before agent review. Check these terms before solving.`,root,'notice')
-  }
-  if(review && review.after<l.min_creators){
-    add('p',`Only ${review.after} creators qualify. The plan requires at least ${l.min_creators}. Revise the brief before solving.`,root,'notice')
-  }
-  const grid=add('div','',root,'grid')
-  const fields=(heading,items)=>{
-    const panel=add('div','',grid,'panel')
-    add('h2',heading,panel)
-    const dl=add('dl','',panel)
-    for(const [label,value] of items){
-      const row=add('div','',dl,'row')
-      add('dt',label,row)
-      if(Array.isArray(value)&&value.length){
-        const list=add('dd','',row,'tags')
-        for(const word of value)add('span',word,list,'tag '+(label==='Topics'?'good':''))
-      }else add('dd',String(value)||'None',row,/\d/.test(value)?'num':'')
-    }
-  }
-  fields(b.brand||'Campaign',[['Goal',b.goal],['Topics',b.topics],['Avoid',b.avoid],['Excluded creators',b.excluded_creators.join(', ')],['Required creators',forced.join(', ')]])
-  fields('Campaign limits',[['Budget',money(b.budget_inr)],['Minimum creators',String(l.min_creators)],['Million-plus creators','Up to '+l.max_large],['Posts per creator','Up to '+l.max_posts],['Spend per creator','Up to '+l.share+'%']])
-  if(b.unsupported.length)add('p','Unsupported or incomplete requirements: '+b.unsupported.join(', '),root,'notice')
-  if(draft.preview.intent==='compound'){
-    for(const c of draft.preview.value){
-      const value=c.intent==='set_budget'?money(c.value):c.intent==='change_limit'?'Max posts '+c.value.max_posts:c.intent==='risk'?percent(c.value):c.value
-      add('p',c.intent.replaceAll('_',' ')+' · '+value,root,'notice')
-    }
-  }
-  else if(draft.preview.intent)add('p','Requested change: '+draft.preview.intent.replaceAll('_',' ')+' · '+JSON.stringify(draft.preview.value),root,'notice')
-  const controls=add('div','',root,'line')
-  controls.style.marginTop='18px'
-  button('Confirm and solve',()=>run('Calculating allocations and flip points…',async()=>{
-    let next
-    try{next=await api({op:'solve',ticket:draft.ticket})}
-    catch(error){const edit=!!draft.preview.intent;draft=null;show(edit?2:0);throw error}
-    rememberPlan(next)
-    const compareEdit=!!draft.scenario
-    draft=null
-    el('change').value=''
-    show(compareEdit?4:2)
-    window.scrollTo(0,0)
-  }),controls)
-  button('Go back',()=>show(draft.preview.intent?2:0),controls,'')
+function record(){
+ return card('<div class="eyebrow">Development evidence · 40 marks available</div><h1 class="gap">What the models earned in testing</h1><p class="gap">No official 40/40 score is established. Proxy creators come from development folds.</p>','forest')+
+ card(head('Objective rubric','Weights are available marks. The metrics below use development data.')+table(['Criterion','Weight','Observed'],[['Caption accuracy','18','21.72% seen lift · 14.50% proxy lift'],['Post intervals','4','79.70% seen · 80.62% proxy'],['Trend Scout','4','4.60 / 10 tuning hits'],['Campaign Auditor','4','7.57 / 10 · 95% CI [7.43, 7.71]'],['Planner','10','See approved 28-day replay']].map(tr).join('')))+
+ card(head('Paired 95% intervals','MAE reduction against the previous recency model. Positive favors the current model.')+table(['Group','MAE','95% CI on gain','Width'],[tr(['Seen','0.61474','+0.00257 to +0.00535','2.0204']),tr(['Proxy unseen','0.62410','−0.00256 to +0.00610','2.0280'])].join(''))+'<small>The proxy interval includes zero. July coverage measures individual captions, separate from simulated portfolio outcomes.</small>')+
+ card(head('573,681 posts checked','Engagement visibility audit')+'<p class="gap">No timestamped likes or dislikes met the seven-day visibility rule. Both were excluded across 1,350 development creators.</p><div class="gap">'+btn('Judge Audit Mode','audit()')+'</div>')
 }
-const ruling={keep:'KEEP',cap_1:'CAP 1',exclude:'EXCLUDE'}
-const tone={keep:'good',cap_1:'gold',exclude:'bad'}
-function section(parent,title,caption){
-  const box=add('div','',parent,'tablebox')
-  const head=add('div','',box,'section row')
-  const text=add('div','',head)
-  add('h2',title,text)
-  if(caption)add('p',caption,text)
-  return {box,head}
+async function audit(){
+ try{manifest??=await api('manifest')}catch(e){$('#notice').textContent=e.message;return}
+ dialog('Judge Audit Mode','<div class="third">'+tile('Plan latency',p.latency_ms+' ms')+tile('Cumulative API cost','$'+esc(p.llm_cost_usd??'unknown'))+tile('Default brief cap','$0.01')+'</div><p>Intel '+esc(manifest.source_commit.slice(0,7))+' · Auditor 17D-v2 · 229 tests passed at the packaging checkpoint.</p><h3>Decision receipts</h3>'+table(['Creator','Source','Ruling','Moved'],decisions().map(r=>tr([r.creator_id,esc(r.evidence_source),r.action,rs(r.reallocated)])).join(''))+'<h3>Recorded Gemini decisions · prior demonstration</h3><small>Historical receipts only. The active plan uses the sources above.</small>'+table(['Creator','Ruling','Tokens','ms','USD'],manifest.receipts.map(r=>tr([esc(r.creator),esc(r.action),r.tokens,r.ms,esc(r.cost)])).join(''))+'<h3>LLM usage</h3>'+table(['Task','Mode','In / out','ms','USD'],p.calls.map(c=>tr([esc(c.task),esc(c.mode),(c.input_tokens??'—')+' / '+(c.output_tokens??'—'),c.elapsed_ms,esc(c.incremental_usd??'unknown')])).join(''))+'<details><summary>config/artifacts_sha256.json · SHA-256 digests</summary>'+entries(manifest.sha256).map(([k,v])=>'<p class="gap">'+esc(k)+'</p><div class="mono">'+esc(v)+'</div>').join('')+'</details>'+record().split('</section>').slice(2).join('</section>'))
 }
-const number=v=>v==null?'—':fmt(Math.round(v))
-const ms=events=>fmt(+events.reduce((s,e)=>s+(e.elapsed_ms||0),0).toFixed(2))+' ms'
-const source=r=>r.calls.some(c=>c.mode==='live'&&!c.error)&&!r.fallback?
-  'Live · '+r.calls.find(c=>c.mode==='live'&&!c.error).model:r.evidence_source||r.calls.at(-1)?.mode||'Restored decision'
-function recordings(p){
-  return p.ledger.filter(r=>r.recorded)
-}
-function providerNote(p){
-  const calls=recordings(p)
-  const total=calls.reduce((s,r)=>s+Math.round(Number(r.recorded.original_usd)*1e8),0)
-  return 'Recorded Gemini calls · '+calls.length+' · '+usd((total/1e8).toFixed(8))+' · '+ms(calls.map(r=>r.recorded))+' total provider time'
-}
-// Only format validated placeholders. The evidence controls retain the exact values.
-function prose(r){
-  return r.reason.replace(/\{\{(f\d+)\}\}/g,(_,id)=>{
-    const v=r.facts[id]
-    if(typeof v!=='number')return String(v)
-    if(id==='f6')return v.toFixed(5)
-    if(id==='f5')return v.toFixed(2)
-    return number(v)
-  })
-}
-const postCount=n=>fmt(n)+(n===1?' post':' posts')
-const ledgerByImpact=p=>[...p.ledger].sort((a,b)=>b.reallocated-a.reallocated||Math.abs(b.delta_inr)-Math.abs(a.delta_inr))
-const evidenceNames={f1:'Creator',f2:'Distrust',f3:'Relevance',f4:'Avoidance',f5:'Value per ₹',f6:'Log growth',f7:'Trend rank',f8:'Expected',f9:'Low',f10:'High',f11:'Width',f12:'Signal'}
-function citations(parent,facts,ids,labels=evidenceNames){
-  const wrap=add('div','',parent,'citationRow')
-  const readout=add('output','',parent,'citationValue')
-  readout.hidden=true
-  for(const id of ids){
-    const b=button('{{'+id+'}} '+labels[id],()=>{
-      for(const peer of wrap.children)peer.setAttribute('aria-pressed','false')
-      b.setAttribute('aria-pressed','true')
-      readout.hidden=false
-      readout.textContent=labels[id]+' · '+String(facts[id])
-    },wrap,'cite')
-    b.title=String(facts[id])
-  }
-}
-function notice(p,parent=root){
-  const n=add('div','',parent,'uncertain')
-  icon(n,'range',19)
-  const coverage=p.range.label.match(/covered (\d+\/\d+) tuning plans/)
-  add('span','Exploratory · '+fmt(p.range.draws)+' draws · '+(coverage?coverage[1]+' tuning plans covered.':p.range.label)+' The 80% range is not a guarantee.',n)
-}
-function creatorDrawer(p,row){
-  const [id,n,,views,fit]=row
-  const info=p.intelligence[id]
-  const dlg=el('drawer')
-  dlg.replaceChildren()
-  const top=add('div','',dlg,'row drawerHead')
-  add('span','Creator intelligence',top,'eyebrow')
-  button('Close ×',()=>dlg.close(),top,'')
-  const head=add('div','',dlg,'row')
-  identity(head,id)
-  add('span',money(costOf(row))+' · '+n+(n===1?' post':' posts'),head,'pill num')
-  add('p','PROVISIONAL · '+dateLabel(p.date),dlg,'caption')
-  const intelligence=add('section','',dlg,'well')
-  add('h2','Influencer Intel',intelligence)
-  add('p','Conditional views per published post',intelligence,'caption')
-  const quantiles=add('div','',intelligence,'quantiles')
-  for(const q of ['q10','q50','q90'])textNum(add('div','',quantiles),q.toUpperCase(),number(info[q]))
-  if(info.q10!=null)whisker(intelligence,info.q10,info.q50,info.q90,Math.max(info.q50,info.q90))
-  add('p',number(views)+' expected views across the booking, including the probability of publication.',intelligence,'caption')
-  add('h3','Publication probability',dlg)
-  info.probability.forEach((pr,i)=>{
-    const item=add('div','',dlg,'probability')
-    add('span','Slot '+(i+1)+(i<n?' · booked':''),item)
-    progress(item,pr,percent(pr))
-    add('b',percent(pr),item,'num')
-  })
-  add('h3','Trend Scout',dlg)
-  textNum(add('div','',dlg,'row'),'Topic log growth',info.trend.toFixed(5))
-  textNum(add('div','',dlg,'row'),'Brief relevance',fit)
-  const topics=add('div','',dlg,'line')
-  for(const word of info.matches)add('span',word,topics,'tag good')
-  add('small','Brief keywords matched in recent posts. Growth pools historical topic signals.',dlg)
-  add('h3','Campaign Auditor',dlg)
-  if(info.audit_probability!=null)textNum(add('div','',dlg,'row'),'Auditor alteration probability',percent(info.audit_probability))
-  textNum(add('div','',dlg,'row'),'Distrust percentile',percent(info.distrust))
-  progress(dlg,info.distrust,percent(info.distrust),'gold')
-  add('p','Strongest relative signal · '+info.signal,dlg,'caption')
-  const rec=p.ledger.find(r=>r.creator_id===id)
-  if(rec){
-    add('h3','Resolver · '+ruling[rec.action],dlg)
-    add('p',prose(rec),dlg,'reason')
-    add('small',source(rec),dlg)
-    citations(dlg,rec.facts,rec.cited_fact_ids)
-  }
-  add('h3','Plan facts',dlg)
-  const keys=Object.keys(p.facts).slice(p.items.indexOf(row)*7,p.items.indexOf(row)*7+7)
-  const labels=['Creator','Posts','Spend','Expected','Relevance','Low','High']
-  citations(dlg,p.facts,keys,Object.fromEntries(keys.map((k,i)=>[k,labels[i]])))
-  button('Ask why '+id,()=>{dlg.close();ask('why '+id)},dlg,'wide')
-  dlg.showModal()
-  dlg.scrollTop=0
-}
-function ribbon(p){
-  const grid=add('div','',root,'ribbon')
-  const b=p.brief.budget_inr, q=p.range
-  const spend=makeMetric(grid,'Budget used','wallet',money(p.spent))
-  progress(spend,p.spent/b,'Budget used')
-  add('span',percent(p.spent/b)+' of '+money(b),spend,'num')
-  const views=makeMetric(grid,'Expected views','chart',number(p.expected))
-  add('span',p.metrics.cpm==null?'CPM unavailable':'₹'+p.metrics.cpm.toFixed(2)+' expected CPM',views,'num')
-  const risk=makeMetric(grid,'Downside · P10','range',number(q.p10))
-  add('span',number(q.shortfall)+' worst-decile shortfall',risk)
-  const team=makeMetric(grid,'Creators selected','users',p.items.length+' / '+p.eligible)
-  rulesBadge(team,p)
-  const live=p.calls.some(e=>e.mode==='live')
-  const usage=makeMetric(grid,live?'Live LLM cost':'LLM cost · '+(p.calls.some(e=>e.mode==='cache')?'replay':'local'),'bolt',usd(p.llm_cost_usd))
-  const records=recordings(p)
-  add('span',ms(p.calls)+' · '+p.calls.length+' calls',usage,'num')
-  if(records.length)add('small',ms(records.map(r=>r.recorded))+' recorded Gemini',usage,'num')
-  usage.title='Sum of call durations this run. Cached replies have zero incremental cost.'
-}
-function allocationChart(parent,p){
-  const card=add('section','',parent,'tablebox chartCard')
-  const top=add('div','',card,'section row')
-  add('h2','Allocation & uncertainty',top)
-  const sort=add('select','',top)
-  sort.setAttribute('aria-label','Sort allocation chart')
-  for(const v of ['Spend','Expected views','Distrust'])add('option',v+' ↓',sort).value=v
-  const cap=p.limits.share, budget=p.brief.budget_inr
-  const legend=add('div','',card,'legend')
-  for(const [text,cls] of [['Spend','cash'],['Expected views','pred'],['Q10 – Q90','limits'],[cap+'% cap','cap']]){
-    const s=add('span','',legend,cls)
-    add('i','',s)
-    add('span',text,s)
-  }
-  const chart=add('div','',card,'bars')
-  const peak=Math.max(1,...p.items.flatMap(r=>[r[3],r[6]]))
-  function draw(){
-    chart.replaceChildren()
-    const metric=r=>sort.value==='Spend'?costOf(r):sort.value==='Distrust'?p.intelligence[r[0]].distrust:r[3]
-    for(const row of [...p.items].sort((a,b)=>metric(b)-metric(a)||b[3]-a[3])){
-      const [id,n,,value,,low,high]=row
-      const item=button('',()=>creatorDrawer(p,row),chart,'plotRow')
-      item.dataset.creator=id
-      item.setAttribute('aria-label','Inspect '+id+' · '+money(costOf(row))+' · '+fmt(value)+' expected views')
-      const profile=add('div','',item,'plotName')
-      identity(profile,id)
-      add('small',n+(n===1?' post':' posts'),profile)
-      const group=add('div','',item,'plotGroup')
-      for(const spend of [true,false]){
-        const lane=add('div','',group,'lane')
-        const label=spend?money(costOf(row))+' · '+percent(costOf(row)/budget)+' of budget':'Q10 '+fmt(low)+' · Expected '+fmt(value)+' · Q90 '+fmt(high)
-        lane.title=label
-        const svg=graphic(lane,'laneSvg',label)
-        const width=spend?192*costOf(row)/budget*100/cap:192*value/peak
-        const rect=(w,color)=>shape(svg,'rect',{x:2,y:4,width:w,height:8,rx:2,fill:color})
-        rect(192,'#edf1f3')
-        rect(width,spend?'#05997d':'#8b9bf0')
-        if(spend)shape(svg,'line',{x1:194,x2:194,y1:0,y2:16,stroke:'#747f91','stroke-dasharray':'3 2','stroke-width':1.2})
-        else{
-          const a=2+192*low/peak,b=2+192*high/peak
-          shape(svg,'path',{d:'M'+a+' 8H'+b+' M'+a+' 3v10 M'+b+' 3v10',stroke:'#384779','stroke-width':1.1})
-          shape(svg,'circle',{cx:2+width,cy:8,r:3.3,fill:'#394eaf',stroke:'#fff','stroke-width':1})
-        }
-        add('span',spend?money(costOf(row)):fmt(value),lane,'num')
-      }
-      icon(item,'chevron',15)
-    }
-  }
-  sort.onchange=draw
-  draw()
-  add('div','Select a creator to inspect forecasts, publication odds and cited facts.',card,'tablefoot')
-}
-function spotlight(parent,p){
-  const r=ledgerByImpact(p)[0]
-  if(!r)return
-  const box=add('section','',parent,'spotlight')
-  const top=add('div','',box,'row')
-  add('span','Decision spotlight',top,'eyebrow')
-  add('span',ruling[r.action],top,'pill uppercase')
-  const title=add('h2',r.creator_id,box)
-  add('span',r.before+' → '+postCount(r.after),title,'num')
-  add('p',r.facts.f12+' · '+percent(parseFloat(r.facts.f2)/100)+' distrust',box)
-  add('strong',money(r.reallocated)+' reassigned',box)
-  const desc=add('div','',box,'flow')
-  for(const [k,v] of Object.entries(r.counter_delta).sort((a,b)=>b[1]-a[1])){
-    add('b',delta(-v,money),add('span',k,desc,'num'),v<0?'inflow':'')
-  }
-  if(!r.reallocated)add('span','Allocation holds without this ruling.',desc)
-  const go=button('Inspect decision',()=>show(3),box,'')
-  icon(go,'arrow')
-}
-// The two scales share budget columns. Keep infeasible points as gaps, and
-// give negative marginal returns a signed axis instead of clipping them.
-function drawCurve(svg,points,selected,inspect){
-  svg.replaceChildren()
-  const high=Math.max(1,...points.map(r=>r.expected??0))
-  const gains=points.map(r=>r.marginal??0)
-  const lo=Math.min(0,...gains),hi=Math.max(0,...gains)
-  const gainY=n=>211-46*(n-lo)/(hi-lo||1)
-  const y=n=>116-74*n/high
-  const x=i=>(i+.5)*100/points.length+'%'
-  const compact=n=>n==null?'—':Math.abs(n)>=1e5?(n/1e5).toFixed(1)+'L':
-    Math.abs(n)>=1000?Math.round(n/1000)+'k':number(n)
-  function label(parent,text,left,top,anchor='middle',color='#475967'){
-    shape(parent,'text',{x:left,y:top,'text-anchor':anchor,fill:color,
-      'font-size':11,'font-weight':600,'font-family':anchor==='start'?'inherit':'var(--mono)'}).textContent=text
-  }
-  const line=(x1,y1,x2,y2,stroke,width=1)=>shape(svg,'line',{x1,y1,x2,y2,stroke,'stroke-width':width})
-  points.forEach((r,i)=>{
-    const g=shape(svg,'g',{})
-    shape(g,'rect',{x:i*100/6+'%',width:100/6+'%',y:20,height:214,rx:7,
-      class:'focusband',fill:r.budget===selected?'#e6f6ef':'transparent'})
-    shape(g,'title',{}).textContent=money(r.budget)+' · '+(r.reason||number(r.expected)+' expected views')
-    g.onclick=()=>inspect(r)
-  })
-  for(const level of [116,79,42,gainY(0)]){
-    line('0%',level,'100%',level,'#dde7e8').setAttribute('pointer-events','none')
-  }
-  const ink=shape(svg,'g',{'pointer-events':'none'})
-  label(ink,'Expected views','0%',13,'start','#007354')
-  label(ink,'Extra views per ₹1L','0%',139,'start')
-  points.forEach((r,i)=>{
-    const last=points[i-1]
-    if(r.expected!=null&&last?.expected!=null){
-      ink.append(line(x(i-1),y(last.expected),x(i),y(r.expected),'#007354',2.5))
-    }
-  })
-  points.forEach((r,i)=>{
-    const top=r.expected==null?95:y(r.expected)
-    if(r.expected!=null)shape(ink,'circle',{cx:x(i),cy:top,r:r.budget===selected?6:4.5,fill:'#007354',stroke:'white','stroke-width':2})
-    label(ink,compact(r.expected),x(i),top-12,'middle','#006349')
-    const n=r.marginal
-    if(n!=null)shape(ink,'rect',{x:(i+.27)*100/6+'%',y:Math.min(gainY(0),gainY(n)),
-      width:46/6+'%',height:Math.abs(gainY(0)-gainY(n)),rx:3,fill:n<0?'#b44f51':'#536d7c'})
-    label(ink,compact(n),x(i),n<0?gainY(n)+14:gainY(n??0)-7,'middle',n<0?'#ad3e46':'#475967')
-  })
-}
-function budgetLab(p){
-  const panel=add('details','',root,'panel lab')
-  const summary=add('summary','',panel)
-  const intro=add('div','',summary)
-  add('strong','Budget sensitivity',intro)
-  add('small','Compare ₹2L to ₹12L and see what each extra lakh buys.',intro)
-  const action=add('span','Explore',summary,'tag')
-  const row=add('div','',panel,'row riskbar')
-  const title=add('div','',row)
-  add('h3','Risk appetite',title)
-  add('small','Balanced 10% is the evaluated default. Other settings are exploratory.',title)
-  const modes=add('div','',row,'riskset')
-  modes.setAttribute('role','group')
-  modes.setAttribute('aria-label','Downside penalty')
-  const active=p.brief.budget_inr
-  let mode=p.risk===.25?'conservative':'balanced',selected=active,serial=0
-  const results=new Map()
-  for(const [key,label,rate] of [['conservative','Conservative','25%'],['balanced','Balanced','10%'],['aggressive','Aggressive','0%']]){
-    const b=button(label,()=>loadCurve(key),modes,'')
-    add('span',rate,b,'num')
-    b.dataset.mode=key
-  }
-  const status=add('div','',panel)
-  status.setAttribute('role','status')
-  const result=add('div','',panel)
-  function render(data){
-    result.replaceChildren()
-    const grid=add('div','',result,'labgrid')
-    const chart=add('div','',grid,'curve')
-    const svg=shape(chart,'svg',{role:'img','aria-label':'Expected views and marginal views by budget. Select a budget below for exact values.'})
-    const steps=add('div','',chart,'steps')
-    const card=add('div','',grid,'probe')
-    card.setAttribute('aria-live','polite')
-    const picks=add('div','',result,'picks')
-    function inspect(r){
-      selected=r.budget
-      for(const b of steps.children)b.setAttribute('aria-pressed',Number(b.dataset.budget)===selected)
-      drawCurve(svg,data.points,selected,inspect)
-      card.replaceChildren()
-      picks.replaceChildren()
-      add('div',money(selected)+(selected===active?' · Plan budget':' · Scenario'),card,'eyebrow')
-      if(r.reason){add('p',r.reason,card);return}
-      add('strong',number(r.expected),card)
-      add('small','Expected views',card)
-      const stat=(name,value)=>{
-        const line=add('div','',card,'row')
-        add('span',name,line)
-        add('b',value,line)
-      }
-      stat('Views per extra ₹1L',r.marginal==null?'—':delta(Math.round(r.marginal),number))
-      stat('Risk-adjusted score',number(r.objective))
-      stat('Spend',money(r.spent))
-      stat('Creators',fmt(r.allocation.length))
-      stat('Views vs saved plan',delta(Math.round(r.expected-p.expected),number))
-      for(const a of r.allocation){
-        add('span',a.creator+' × '+a.posts+' · '+money(a.spend),picks,'tag')
-      }
-    }
-    for(const r of data.points){
-      const b=button('₹'+r.budget/100000+'L',()=>inspect(r),steps,'')
-      b.dataset.budget=r.budget
-      b.setAttribute('aria-label',money(r.budget)+' · '+(r.reason||number(r.expected)+' expected views'))
-    }
-    if(data.point){
-      const b=button('Inspect plan budget '+money(active),()=>inspect(data.point),result,'')
-      b.style.marginTop='8px'
-    }
-    add('div','What-if only. The solver deducts '+Math.round(data.penalty*100)+'% of the gap between expected and lower views. The same allocation can win at different penalties. All '+fmt(data.eligible)+' reviewed creators, rulings and limits stay fixed. Your plan and receipt stay unchanged.',result,'footnote')
-    add('div','Each gain is the change from the previous ₹2L step divided by two. A dash means no comparison is available.',result,'footnote')
-    inspect(data.points.find(r=>r.budget===selected)||data.point||data.points[0])
-  }
-  async function loadCurve(key){
-    mode=key
-    const request=++serial
-    for(const b of modes.children)b.setAttribute('aria-pressed',b.dataset.mode===mode)
-    status.textContent='Solving six budgets…'
-    result.replaceChildren()
-    try{
-      if(!results.has(key)){
-        const input={version:p.version,mode:key}
-        const data=await api({...input,op:'sensitivity'})
-        if(!data.points.some(r=>r.budget===active))data.point=(await api({...input,op:'risk'})).point
-        results.set(key,data)
-      }
-      if(request!==serial||!panel.isConnected)return
-      render(results.get(key))
-      status.textContent=''
-    }catch(err){
-      if(request===serial)status.textContent=err.message+' Select a risk setting to retry.'
-    }
-  }
-  panel.ontoggle=()=>{
-    action.textContent=panel.open?'Close':'Explore'
-    if(panel.open)loadCurve(mode)
-  }
-}
-function resiliencePanel(p){
-  if(!p.resilience)return
-  const box=add('section','',root,'panel recovery')
-  add('h2','Campaign resilience',box)
-  const toggle=add('input','',add('label','Concentration Guard · 22% per creator ',box))
-  toggle.type='checkbox'
-  const body=add('div','',box)
-  function render(r){
-    body.replaceChildren()
-    if(!r.feasible){add('p',r.reason,body);return}
-    add('p','Top creator · '+percent(r.top1_before)+' → '+percent(r.top1_after),body)
-    if(r.guard_enabled){
-      add('p','Revised booking preview · '+number(r.plans.Recommended.expected-p.expected)+' change in views',body)
-      for(const [key,n] of Object.entries(r.plans.Recommended.order))add('div',key+' · '+n+' posts',body)
-    }
-    const m=r.marginal
-    add('h3','Another ₹50,000',body)
-    if(m)add('p',money(m.extra_spend)+' incremental spend · '+number(m.views)+' incremental views · '+(m.cpm==null?'CPM unavailable':money(Math.round(m.cpm))+' marginal CPM')+' · '+m.verdict+' · New creators '+(m.unlocked.join(', ')||'none'),body)
-    add('p','Largest budget share reduction '+r.reduction_pp.toFixed(2)+' pp · Scenario preview',body)
-    add('h3','Expected views by strategy',body)
-    for(const [label,v] of Object.entries(r.plans)){
-      add('p',label+' · '+(v?number(v.expected)+' views · '+money(v.spent):'Infeasible')+(r.simpler_wins.includes(label)?' · Beats recommendation on views':''),body)
-    }
-    add('h3','Change in expected views when each input is removed',body)
-    for(const [name,change] of Object.entries(r.ablation))add('div',name+' · '+(change==null?'Infeasible':delta(Math.round(change),number)),body)
-    add('p','One change at a time, holding other reviews fixed. Trend removes trend-only nominations. Forecast differences are estimates.',body)
-    add('h3','Booking stability',body)
-    add('p','Eight draws at ±1 residual-mean standard error. Budget sensitivity uses an extra ₹50,000.',body)
-    for(const [id,badge] of Object.entries(r.badges)){
-      const line=add('div','',body,'row')
-      add('strong',id,line)
-      add('span',badge+' · '+r.retained[id]+'/8 identical bookings',line,'pill')
-    }
-    add('h3','Budget and expected views',body)
-    for(const point of r.curve)add('div',money(point.budget)+' · '+(point.plan?number(point.plan.expected):'Infeasible'),body)
-    add('p','Provisional forecasts using the current reviewed pool. Marginal CPM uses additional spend.',body)
-  }
-  render(p.resilience)
-  toggle.onchange=()=>run('Comparing allocations…',async()=>{
-    toggle.disabled=true
-    try{render(toggle.checked?await api({op:'resilience',version:p.version,guard:true}):p.resilience)}
-    catch(error){toggle.checked=false;render(p.resilience);throw error}
-    finally{toggle.disabled=false}
-  })
-}
-function recoveryPanel(p){
-  const panel=add('section','',root,'panel recovery')
-  add('h2','If a creator cancels',panel)
-  add('p','Reallocate a full refund before posting. Keep the same budget, review decisions and campaign limits.',panel)
-  const controls=add('div','',panel,'row')
-  const select=add('select','',controls)
-  select.setAttribute('aria-label','Creator cancelling all posts')
-  for(const row of [...p.items].sort((a,b)=>b[3]-a[3])){
-    const option=add('option',row[0]+' · '+money(costOf(row))+' · '+number(row[3])+' views',select)
-    option.value=row[0]
-  }
-  const output=add('div','',panel)
-  output.setAttribute('aria-live','polite')
-  select.onchange=()=>output.replaceChildren()
-  button('Simulate cancellation',()=>run('Finding a replacement plan…',async()=>{
-    output.replaceChildren()
-    const creator=select.value
-    const result=await api({op:'recovery',version:p.version,creator})
-    if(!result.feasible){add('p',result.reason,output);return}
-    const point=result.point
-    const stats=add('div','',output,'outcome')
-    for(const [name,value] of [
-      ['Expected views at risk',number(result.lost)],
-      ['After cancellation',number(result.retained)],
-      ['After reallocation',number(point.expected)],
-      ['Net views recovered',delta(Math.round(result.recovered),number)]
-    ])add('strong',value,add('span',name,stats),'num')
-    const summary=add('div','',output,'summaryLine')
-    for(const [label,value] of [
-      ['Spend',money(p.spent)+' → '+money(point.spent)],
-      ['Views vs original',delta(Math.round(point.expected-p.expected),number)],
-      ['Exploratory P10',number(p.range.p10)+' → '+number(result.p10)]
-    ])add('span',value,add('div',label+' ',summary),'num')
-    add('h3','Booking changes',output)
-    for(const change of result.changes.sort((a,b)=>b.change-a.change)){
-      const line=add('div','',output,'swapLine num')
-      add('strong',change.creator,line)
-      add('span',change.before+' → '+change.after+' posts',line)
-      add('span',delta(change.change,money),line,'tag '+(change.change>0?'good':'bad'))
-    }
-    add('p','Provisional estimates. Reviewing the exclusion runs the approval checks again and may change the allocation.',output)
-    button('Review exclusion',()=>ask('exclude '+creator,true),output,'')
-  }),controls).id='simulateCancellation'
-}
-
-function plan(p){
-  ribbon(p)
-  const overview=add('div','',root,'overview')
-  allocationChart(overview,p)
-  const side=add('div','',overview,'side')
-  spotlight(side,p)
-  const range=add('section','',side,'panel portfolio')
-  add('h3','Exploratory 80% range',range)
-  add('strong',number(p.range.p10)+' – '+number(p.range.p90),range,'num')
-  whisker(range,p.range.p10,p.expected,p.range.p90,Math.max(p.expected,p.range.p90))
-  notice(p,range)
-  resiliencePanel(p)
-  recoveryPanel(p)
-  budgetLab(p)
-  const {box,head}=section(root,'Creator allocation',fmt(posts(p))+' booked posts · '+p.items.length+' creators')
-  rulesBadge(head,p)
-  const scale=Math.max(...p.items.flatMap(r=>[r[3],r[6]]))
-  // The fixed price ladder in config/base.yaml uniquely identifies the follower band.
-  const bands={5000:'<10K',12000:'10K–50K',40000:'50K–250K',120000:'250K–1M',300000:'1M+'}
-  const rows=p.items.map(r=>{
-    const [id,n,,mean,fit,low,high]=r
-    const price=costOf(r)
-    const who=identity(frag(),id)
-    const tier=add('span',bands[price/n]||'Unknown',frag(),'pill num')
-    tier.title=money(price/n)+' per post · follower band includes its lower bound'
-    const slots=add('div','',frag(),'slots')
-    for(let j=0;j<p.limits.max_posts;j++)add('i','',slots,j<n?'filled':'')
-    add('b',fmt(n),slots)
-    const cost=add('div','',frag(),'spend')
-    add('span',money(price),cost)
-    progress(cost,price/budget,(100*price/budget).toFixed(1)+'% of budget')
-    const plot=add('div','',frag(),'plot')
-    whisker(plot,low,mean,high,scale)
-    const reasons=add('div','',frag(),'line')
-    const action=p.ledger.find(e=>e.creator_id===id)?.action
-    add('span',fit+' relevant',reasons,'tag good num')
-    if(action)add('span',ruling[action],reasons,'tag '+tone[action])
-    return [who,tier,slots,cost,fmt(mean),fmt(low),plot,fmt(high),reasons]
-  })
-  table(['Creator','Followers','Posts','Spend','Expected','Lower','View range','Upper','Reason'],rows,'plan',box)
-  box.querySelectorAll('tbody tr').forEach((tr,i)=>{
-    tr.tabIndex=0
-    tr.setAttribute('aria-label','Inspect creator '+p.items[i][0])
-    tr.onclick=()=>creatorDrawer(p,p.items[i])
-    tr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tr.click()}}
-  })
-  add('div',p.estimate_method,box,'tablefoot')
-  const more=add('details','',root)
-  add('summary','Portfolio assumptions · '+fmt(p.range.draws)+' draws',more)
-  add('p',p.range.label+' '+p.range.assumption,more)
-  add('p','Each bar spans the 10th to 90th percentiles. The dot marks expected views. Creator rows share one scale.',more)
-}
-function counterfactual(p,r,box){
-  const o=r.alternative
-  const metrics=add('div','',box,'overrideMetrics')
-  for(const [label,value] of [
-    ['Expected views',delta(Math.round(o.expected-p.expected))],
-    ['Distrust exposure',delta((o.exposure-p.exposure)*100,v=>v.toFixed(3))+' pp'],
-    ['Budget reassigned',money(r.reallocated)]
-  ]){
-    const cell=add('div','',metrics)
-    add('small',label,cell)
-    add('strong',value,cell,'num')
-  }
-  const ids=Object.keys(r.counter_delta)
-  if(ids.length){
-    const currentOrder=new Map(p.items.map(i=>[i[0],i[1]]))
-    table(['Creator','With ruling','If ignored','Spend Δ'],ids.map(id=>{
-      const amount=r.counter_delta[id]
-      return [id,postCount(currentOrder.get(id)||0),postCount(r.without[id]||0),
-        add('span',delta(amount,money),frag(),'tag '+(amount>0?'good':'bad'))]
-    }),'counter',box)
-  }else add('p','Removing this ruling leaves the allocation unchanged.',box)
-  add('p','Simulation only. The exact solver holds other decisions fixed. Exposure is the spend-weighted distrust percentile.',box,'caption')
-}
-function why(p){
-  notice(p)
-  const bar=add('div','',root,'row ledgerHeader')
-  add('h2','Agent decision room',bar)
-  add('span',p.ledger.length+' rulings · '+money(p.moved_inr)+' reassigned',bar,'pill num')
-  for(const [index,r] of ledgerByImpact(p).entries()){
-    const card=add('article','',root,'decision')
-    card.dataset.id=r.creator_id
-    const f=r.facts
-    const top=add('div','',card,'row')
-    const id=identity(top,r.creator_id)
-    add('span',ruling[r.action],id,'pill uppercase '+tone[r.action])
-    const open=button('',()=>{detail.hidden=!detail.hidden;update()},top,'collapse')
-    const detail=add('div','',card)
-    detail.hidden=index!==0
-    function update(){
-      open.textContent=(r.reallocated?money(r.reallocated)+' reassigned':'No individual shift')+(detail.hidden?'  +':'  −')
-      open.setAttribute('aria-expanded',String(!detail.hidden))
-    }
-    update()
-    const steps=add('div','',detail,'steps')
-    function step(label,symbol,stat,sub){
-      const item=add('div','',steps,'step')
-      const h=add('div','',item,'line')
-      icon(h,symbol,17)
-      add('span',label,h)
-      add('strong',stat,item)
-      add('small',sub,item)
-    }
-    step('Influencer Intel','chart',number(f.f8)+' views','Q10 '+number(f.f9)+' · Q90 '+number(f.f10))
-    step('Trend Scout','trend','Rank '+f.f7+' / '+p.eligible,delta(f.f6,v=>v.toFixed(5))+' log growth')
-    step('Campaign Auditor','shield',percent(parseFloat(f.f2)/100)+' distrust',f.f12)
-    step('Resolver','bolt',ruling[r.action],source(r).includes('gemini-3.1-flash-lite')?'Gemini 3.1 Flash Lite':source(r))
-    step('Exact DP planner','wallet',r.before+' → '+r.after+(r.after===1?' slot':' slots'),delta(r.delta_inr,money)+' net spend')
-    const reason=add('div','',detail,'explain')
-    add('span',source(r),reason,'pill good')
-    if(r.recorded)add('small','Recorded · '+ms([r.recorded])+' · '+usd(r.recorded.original_usd),reason,'recorded')
-    add('p',prose(r),reason,'reason')
-    citations(reason,f,r.cited_fact_ids)
-    const lower=add('div','',detail,'row impact')
-    const shifts=add('div','',lower)
-    add('h3',r.reallocated?'Impact of this ruling':'Allocation unchanged by this ruling',shifts)
-    const cash=add('div','',shifts,'line')
-    for(const [k,v] of Object.entries(r.counter_delta).sort((a,b)=>b[1]-a[1])){
-      add('span',k+' '+delta(-v,money),cash,'tag num '+(v>0?'bad':'good'))
-    }
-    const b=button('Simulate override · Ignore this ruling',()=>{
-      preview.hidden=!preview.hidden
-      b.setAttribute('aria-pressed',String(!preview.hidden))
-      b.textContent=preview.hidden?'Simulate override · Ignore this ruling':'Close override simulation'
-    },lower,'primary override')
-    b.setAttribute('aria-pressed','false')
-    const preview=add('div','',detail,'preview')
-    preview.hidden=true
-    counterfactual(p,r,preview)
-    const details=add('details','',detail)
-    add('summary','Full allocation without this ruling',details)
-    add('p',Object.entries(r.without).map(([k,n])=>k+' × '+n).join(' · '),details,'num precise')
-  }
-  if(!p.ledger.length)add('p','No conflicts triggered.',root,'panel')
-  add('h2','Top flip points',root,'ledgerHeader')
-  const right=add('div','',root,'flipGrid')
-  for(const f of p.flips){
-    const card=add('article','',right)
-    const top=add('div','',card,'row')
-    identity(top,f.creator,true)
-    add('span','Rank '+f.rank,top,'pill num')
-    const gain=add('div','',card,'threshold')
-    if(f.lower_change!=null){
-      const exact=add('div','+'+fmt(Math.ceil(f.lower_change)),gain,'value')
-      exact.title='Exact break-even gain '+String(f.lower_change)
-      add('p','Lower views per post needed, rounded up · '+f.threshold_posts+(f.threshold_posts===1?' slot':' slots'),gain)
-      const detail=add('details','',gain)
-      add('summary','Exact break-even values',detail)
-      add('p','Gain '+String(f.lower_change)+' · Lower estimate '+String(f.break_even_lower),detail,'num precise')
-    }else{
-      add('h3',f.posts?'No reachable flip point':'No feasible allocation',gain)
-      add('p',f.reason,gain)
-    }
-    if(f.displaced){
-      const row=add('div','',card,'line')
-      add('small','Posts displaced by '+f.posts+(f.posts===1?' forced slot':' forced slots'),row)
-      for(const [id,n] of Object.entries(f.displaced))add('span',id+' −'+n,row,'tag bad num')
-      if(!Object.keys(f.displaced).length)add('span','None',row)
-      const details=add('details','',card)
-      add('summary','Forced allocation details',details)
-      add('p','Objective loss '+fmt(f.loss),details)
-      for(const [id,v] of Object.entries(f.spend_change))add('p',id+'  '+delta(v,money),details,'num')
-    }
-    if('remove_cap_selects' in f)add('p','Selected if cap is removed · '+(f.remove_cap_selects?'Yes':'No'),card)
-  }
-  if(!p.flips.length)add('p','No other eligible candidates.',right,'panel')
-  riskPanel(p)
-  const info=add('details','',root,'panel')
-  add('summary','How review is triggered',info)
-  add('p','Top ten by first-post value per rupee or trend, plus distrust at least 90%, relevance 40–45% or avoidance 7–10%.',info)
-  const links=add('div','',root,'links')
-  add('span','Ask why',links)
-  for(const [id] of p.items)button(id,()=>ask('why '+id),links,'')
-}
-function compare(p){
-  // Keep a single editor and preview flow for typed and preset changes.
-  const tools=add('div','',root,'panel editor')
-  const form=el('actions')
-  tools.append(form)
-  const controls=add('div','',tools,'line quick')
-  for(const [label,text] of [
-    ['Budget '+money(600000),'budget 6 lakh'],['Budget '+money(1000000),'budget 10 lakh'],
-    ['Max 2 posts','max posts 2'],['Exclude riskiest creator','exclude the riskiest creator'],
-    [p.risk===.1?'Risk penalty 25%':'Risk penalty 10%','risk penalty '+(p.risk===.1?'25%':'10%')],
-    ['₹6L + exclusion + cap','reduce budget to 6 lakh, exclude the riskiest creator, and limit everyone to 2 posts']
-  ])button(label,()=>{el('change').value=text;ask(text,true)},controls,'')
-  controls.lastChild.title='₹6 lakh budget, exclude riskiest creator and limit everyone to two posts'
-  const history=add('div','',root,'row versions')
-  add('h2',cursor?'Baseline vs revised':'Baseline plan',history)
-  const buttons=add('div','',history,'line')
-  button('Undo last change',()=>restore(cursor-1,'Undo last change'),buttons,'').disabled=cursor<1
-  button('Restore original',()=>restore(0,'Restore original'),buttons,'').disabled=cursor<1
-  const a=timeline[0]
-  if([a,p].some(outside))add('p','A version is outside default rules. Check the campaign limits.',root,'notice')
-  if(!cursor)add('p','Choose a scenario above to preview its changes. The baseline stays available throughout.',root,'caption helper')
-  const grid=add('div','',root,'compareGrid')
-  const before=section(grid,'Performance', 'Downside uses the exploratory portfolio distribution.')
-  const after=section(grid,'Allocation changes','Spend per creator across all booked slots.')
-  const metrics=[
-    ['Budget',q=>q.brief.budget_inr,money],['Spend',q=>q.spent,money],
-    ['Expected views',q=>Math.round(q.expected),fmt],
-    ['CPM',q=>q.metrics.cpm,v=>(v<0?'−':'')+'₹'+Math.abs(v).toFixed(2)],
-    ['Largest share',q=>q.metrics.largest_share,percent],
-    ['Downside P10',q=>q.range.p10,fmt],
-    ['Below forecast',q=>q.range.downside,percent],
-    ['Risk exposure',q=>q.metrics.risk_share,percent]]
-  const headers=['Metric','Baseline','Revised','Delta']
-  const badge=(x,format,direction=1)=>add('span',x===0?'—':delta(x,format),frag(),'tag num '+(x*direction>0?'good':x*direction<0?'bad':'plain'))
-  table(headers,metrics.map(([label,get,format])=>{
-    const x=get(a),y=get(p)
-    return [label,x==null?'—':format(x),!cursor||y==null?'—':format(y),
-      !cursor||x==null||y==null?'—':badge(y-x,format===percent?v=>(v*100).toFixed(2)+' pp':format,['CPM','Risk exposure','Below forecast','Largest share'].includes(label)?-1:1)]
-  }),'diffTable',before.box)
-  const costs=v=>new Map(v.items.map(r=>[r[0],costOf(r)]))
-  const old=costs(a),now=costs(p)
-  const ids=[...new Set([...old.keys(),...now.keys()])]
-  const diff=k=>(now.get(k)||0)-(old.get(k)||0)
-  const changes=ids.filter(k=>diff(k))
-  add('span',changes.length+' changed',after.head,'pill')
-  table(['Creator',...headers.slice(1)],ids.sort((x,y)=>Math.abs(diff(y))-Math.abs(diff(x))).map(k=>[
-    identity(frag(),k),money(old.get(k)||0),cursor?money(now.get(k)||0):'—',badge(diff(k),money)
-  ]),'diffTable',after.box)
-  const versions=add('details','',root,'panel')
-  add('summary','Scenario history · '+historyLog.length+' events',versions)
-  historyRows(versions)
-  notice(p)
-}
-function historyRows(parent){
-  for(const [i,entry] of historyLog.entries()){
-    const row=add('div','',parent,'row historyRow')
-    const title=add('div','',row)
-    add('strong',fmt(i+1)+' · '+(entry.label||entry.event),title)
-    if(entry.event==='solve')add('div',money(entry.spend)+' · '+number(entry.expected)+' views · '+usd(entry.cost)+' · '+entry.latency,title,'caption')
-    add('span',entry.plan,row,'num')
-  }
-}
-function downloadReport(p){
-  // Construct a script-free document. All user and model strings enter text nodes.
-  const doc=document.implementation.createHTMLDocument('Campaign report · '+p.plan_hash)
-  doc.documentElement.lang='en'
-  add('meta','',doc.head).setAttribute('charset','utf-8')
-  const meta=add('meta','',doc.head)
-  meta.name='viewport';meta.content='width=device-width, initial-scale=1'
-  add('style',`
-    @page{size:A4 landscape;margin:14mm}
-    *{box-sizing:border-box}
-    body{max-width:1100px;margin:36px auto;padding:0 20px;font:14px/1.55 system-ui,sans-serif;color:#172e35;overflow-wrap:anywhere}
-    h1{font-size:30px;letter-spacing:-1px;margin:10px 0}h2{margin:24px 0 8px;font-size:18px;break-after:avoid}
-    .lead{background:#0a4b42;color:white;padding:18px 22px;border-radius:12px}
-    .note{background:#fff5de;padding:12px;border-left:3px solid #d7a046}
-    section,.historyRow{border-top:1px solid #ced8df;padding:10px 0;break-inside:avoid}
-    .historyRow span{font-family:monospace;color:#586a77}
-    .scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-    th,td{font-size:12px;padding:8px 10px;text-align:right;border-bottom:1px solid #dde5e8}
-    th{background:#eff5f6}td:first-child,th:first-child{text-align:left}tr{break-inside:avoid}
-    @media print{body{margin:0;padding:0;font-size:10pt}.scroll{overflow:visible}.lead{background:white;color:#172e35;padding:0}td,th{font-size:9pt}}
-  `,doc.head)
-  const body=doc.body,b=p.brief,q=p.range
-  const h=add('div','',body,'lead')
-  add('b','SPEND IT RIGHT   /   PROVISIONAL   /   '+dateLabel(p.date),h)
-  add('h1',(b.brand||'Campaign')+' · Media plan',h)
-  add('div',money(p.spent)+' of '+money(b.budget_inr)+' allocated · '+number(p.expected)+' expected views · '+p.items.length+' creators · '+posts(p)+' posts',h)
-  add('p','Reference '+p.plan_hash+' · '+p.rules+' · '+(approved.has(p.version)?'Approved locally':'Review copy'),body)
-  add('h2','Campaign brief',body)
-  for(const [name,value] of [['Goal',b.goal],['Topics',b.topics],['Avoid',b.avoid],['Exclude',b.excluded_creators],['Required',p.forced],['Unsupported',b.unsupported]]){
-    if(value?.length)add('div',name+' · '+(Array.isArray(value)?value.join(', '):value),body)
-  }
-  add('h2','Creator allocation',body)
-  table(['Creator','Posts','Spend','Lower','Expected','Upper','Brief fit','Distrust'],p.items.map(([id,n,c,v,f,l,u])=>[id,n,money(costOf([id,n,c])),fmt(l),fmt(v),fmt(u),f,percent(p.intelligence[id].distrust)]),'',body)
-  add('p',p.estimate_method,body)
-  add('p','Exploratory 80% range · '+fmt(q.p10)+' – '+fmt(q.p90)+' views · '+percent(q.downside)+' below forecast · '+number(q.shortfall)+' worst-decile shortfall. '+q.label,body,'note')
-  add('h2','Disagreement ledger',body)
-  if(!p.ledger.length)add('p','No conflicts triggered.',body)
-  for(const r of ledgerByImpact(p)){
-    const part=add('section','',body)
-    add('b',r.creator_id+' · '+ruling[r.action]+' · '+r.before+' → '+r.after+' posts · '+source(r),part)
-    if(r.recorded)add('div','Recorded · '+ms([r.recorded])+' · '+usd(r.recorded.original_usd),part)
-    add('p',prose(r),part)
-    add('div',r.cited_fact_ids.map(k=>'{{'+k+'}} '+evidenceNames[k]+' '+r.facts[k]).join('  ·  '),part)
-    add('p','Reassigned by ruling · '+money(r.reallocated)+'  '+Object.entries(r.counter_delta).map(([k,v])=>k+' '+delta(-v,money)).join('  ·  '),part)
-    add('div','Without ruling · '+number(r.alternative.expected)+' expected views · '+percent(r.alternative.exposure)+' risk exposure',part)
-  }
-  if(cursor>0){
-    const prior=ledgerByImpact(timeline[0]).filter(r=>r.reallocated&&!p.ledger.some(x=>x.creator_id===r.creator_id))
-    if(prior.length)add('h2','Baseline decisions absent from this revision',body)
-    for(const r of prior){
-      const part=add('section','',body)
-      add('b',r.creator_id+' · '+ruling[r.action]+' · '+source(r),part)
-      add('p',prose(r),part)
-      add('p','Baseline reassignment · '+money(r.reallocated),part)
-    }
-  }
-  add('h2','Scenario history',body)
-  historyRows(body)
-  add('h2','LLM usage · '+usd(p.llm_cost_usd)+' incremental · '+ms(p.calls),body)
-  if(recordings(p).length)add('p',providerNote(p),body)
-  if(p.calls.length)table(['Task','Model','Mode','Input','Output','Latency','Cost'],p.calls.map(c=>[c.task,c.model,c.mode,c.input_tokens??'—',c.output_tokens??'—',ms([c]),usd(c.incremental_usd)]),'',body)
-  add('p',p.note+' '+q.assumption,body,'note')
-  const url=URL.createObjectURL(new Blob(['<!doctype html>',doc.documentElement.outerHTML],{type:'text/html;charset=utf-8'}))
-  const a=document.createElement('a')
-  a.href=url
-  a.download='executive-'+p.date+'-'+p.plan_hash+'.html'
-  a.click()
-  setTimeout(()=>URL.revokeObjectURL(url),30000)
-}
-const approved=new Set()
-let receiptUrl
-function approve(p){
-  const grid=add('div','',root,'grid receipt')
-  const card=add('div','',grid,'panel')
-  const head=add('div','',card,'row')
-  add('h2','Campaign receipt',head)
-  rulesBadge(head,p)
-  add('p',dateLabel(p.date)+' · '+p.plan_hash,card,'caption num')
-  const list=add('dl','',card)
-  for(const [key,v] of [['Budget',money(p.brief.budget_inr)],['Allocated spend',money(p.spent)],['Expected views',fmt(Math.round(p.expected))],['Creators / posts',p.items.length+' / '+posts(p)]]){
-    const row=add('div','',list,'row')
-    add('dt',key,row)
-    add('dd',v,row,'num')
-  }
-  const actions=add('div','',grid,'panel')
-  add('h2','Approve this version',actions)
-  add('p','The JSON receipt includes the allocation, assumptions, decisions and usage. Approval is recorded locally.',actions,'caption')
-  add('p',p.range.label,actions,'notice')
-  add('p','Plan processing '+number(p.latency_ms)+' ms · API cost USD '+(p.api_cost_usd??'unknown'),actions)
-  const download=button('Approve and download JSON',()=>run('Preparing receipt…',async()=>{
-    const receipt=await api({op:'approve',version:p.version})
-    approved.add(p.version)
-    const replayOutput=add('p','',actions,'notice')
-    button('Replay 28 Days',()=>run('Loading historical results…',async()=>{
-      const replay=await api({op:'replay28',version:p.version})
-      replayOutput.textContent=number(replay.views)+' observed views · '+replay.assumption
-    }),actions,'btn')
-    if(receiptUrl)URL.revokeObjectURL(receiptUrl)
-    receiptUrl=URL.createObjectURL(new Blob([JSON.stringify({...receipt,historyLog},null,2)],{type:'application/json'}))
-    const a=add('a','Download approved JSON again',actions,'btn primary')
-    a.href=receiptUrl
-    a.download='campaign-'+p.date+'-'+p.plan_hash+'.json'
-    icon(a,'download')
-    download.remove()
-    a.click()
-  }),actions)
-  icon(download,'download')
-  const printable=button('Download printable executive report (.html)',()=>downloadReport(p),actions,'')
-  printable.id='printable'
-  icon(printable,'download')
-  add('small','Open the standalone report offline or print to PDF. Approval applies to this version only.',add('div','',actions,'stamp'))
-  const recorded=recordings(p)
-  if(recorded.length){
-    const panel=section(root,'Gemini decision receipts','Historical provider charges. Replaying these decisions costs nothing extra.')
-    add('span',providerNote(p),panel.head,'pill good archive')
-    table(['Creator','Model','Ruling','Source','Provider latency','Original USD'],recorded.map(r=>[
-      r.creator_id,r.calls.find(e=>e.mode==='cache')?.model||source(r).split(' · ').at(-1),
-      add('span',ruling[r.action],frag(),'pill '+tone[r.action]),'Receipt replay',ms([r.recorded]),usd(r.recorded.original_usd)
-    ]),'usageTable',panel.box)
-  }
-  if(!p.calls.length){
-    add('p','No new calls for this restored version. Incremental cost '+usd(p.llm_cost_usd)+'.',root,'caption helper')
-    return
-  }
-  const {box,head:usage}=section(root,'LLM usage',p.calls.length+' calls · '+ms(p.calls)+' total call time · Dashes indicate unreported tokens.')
-  add('span',usd(p.llm_cost_usd)+' total',usage,'pill good num')
-  const token=v=>v==null?'—':fmt(v)
-  table(['Task','Model','Mode','Input tokens','Output tokens','Latency','Cost (USD)'],p.calls.map(e=>[
-    e.task,e.model,add('span',e.mode,frag(),'tag plain'),token(e.input_tokens),token(e.output_tokens),
-    e.elapsed_ms==null?'—':e.elapsed_ms+' ms',usd(e.incremental_usd)
-  ]),'usageTable',box)
-}
-function ask(text,scenario=false){
-  run('Reviewing request…',async()=>{
-    const r=await api({op:'edit',text,version:current.version})
-    if(r.answer){
-      current.llm_cost_usd=r.llm_cost_usd
-      current.calls.push(...r.calls)
-      show(3)
-      const answer=add('div',r.answer)
-      answer.id='answer'
-      answer.setAttribute('role','status')
-      root.prepend(answer)
-    }else{
-      draft={...r,scenario:scenario||r.preview.intent==='compound'}
-      show(1)
-    }
-    window.scrollTo(0,0)
-  })
-}
-document.querySelectorAll('[data-icon]').forEach(node=>node.prepend(icon(node,node.dataset.icon,node.closest('aside')?24:14)))
-icon(el('parse'),'arrow')
-document.querySelectorAll('[data-brief]').forEach(chip=>chip.onclick=()=>{
-  el('brief').value=chip.dataset.brief
-  el('briefForm').requestSubmit()
-})
-tabs.forEach((label,i)=>button(label,()=>{if(!busy){el('status').textContent='';show(i)}},document.querySelector('nav'),''))
-el('dates').onchange=()=>show(0)
-el('briefForm').onsubmit=e=>{
-  e.preventDefault()
-  run('Checking brief and budget…',async()=>{
-    draft=await api({op:'brief',date:el('dates').value,text:el('brief').value})
-    show(1)
-  })
-}
-el('actions').onsubmit=e=>{e.preventDefault();ask(el('change').value,document.body.dataset.page==='4')}
-run('Loading reviewed dates…',async()=>{
-  const init=await api({op:'start'})
-  el('note').textContent=init.note
-  for(const d of init.dates){
-    const option=add('option',dateLabel(d),el('dates'))
-    option.value=d
-  }
-  show(0)
-})
-</script>
-</body>
-</html>
+canvas.innerHTML=card(head('Building your campaign…','Checking creator availability, risk and budget.'))
+run(async()=>{dates=(await api('start')).dates;bar();await solve(await api('brief',{text:brief,date}),true)})
+</script></html>

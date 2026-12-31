@@ -1,7 +1,7 @@
 """Run unchanged checks against the real development projection plus inert sealed positions."""
 from src.planner.snapshot import development,stream
 from src.ingest.storage import pa,pq
-from src.guard.split import freeze
+from src.guard.split import write_split_manifest
 from src.guard.archive import synthetic_split
 from pathlib import Path
 import os,json,unittest,shutil,tempfile,sys,random
@@ -40,7 +40,7 @@ def fixture(base):
         for batch in table.to_batches(filter=mask,use_threads=False):writer.write_batch(batch)
     os.chdir(base)
     with synthetic_split(base):
-        freeze()
+        write_split_manifest()
     shutil.copy(root/'splits/v2/PROVISIONAL.json','splits/v2')
     print('Isolated split fixture: development projection and 150 opaque sentinels',flush=True)
 

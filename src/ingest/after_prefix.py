@@ -65,6 +65,6 @@ for p in folder.iterdir():
 shutil.copyfile(folder/'report.md',out/'Stage1.md')
 step('-m','src.ingest.review_gate')
 step('-m','src.ingest.recovery_summary')
-milestone('Freeze the expanded seed-42 holdout after all leakage checks pass',True)
+milestone('Record the expanded seed-42 holdout after all leakage checks pass',True)
 print('WAITING FOR SPLIT APPROVAL',flush=True)
 

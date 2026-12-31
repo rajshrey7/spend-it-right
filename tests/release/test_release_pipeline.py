@@ -137,10 +137,10 @@ class Pipeline(unittest.TestCase):
             approval=dict(commit='a'*40)
             receipt=dict(commit=approval['commit'],receipt_id='synthetic')
             def preflight(_):
-                self.assertFalse((root/'day12.once').exists())
+                self.assertFalse((root/'evaluation.once').exists())
                 return run.prepare(*fixture())
             def execute(bundle,vault):
-                self.assertTrue((root/'day12.once').exists())
+                self.assertTrue((root/'evaluation.once').exists())
                 return run.evaluate(bundle,vault,range(20),send,lambda meter:'0.0001')
             with patch.object(gate,'unlock',return_value=(approval,receipt,root)),patch.object(gate,'repo',return_value=('a'*40,'b'*40)),patch.object(gate,'evidence',return_value=(approval,receipt)),patch.object(gate,'authorize'),patch.object(gate,'verify_assets'),patch('builtins.input',return_value='RUN ONCE'):
                 result=gate.execute(preflight,execute)

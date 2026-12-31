@@ -12,7 +12,7 @@
 <p align="center">
   <strong><a href="https://spend-it-right-rajshrey7.onrender.com/">Live Demo ↗</a> &nbsp; · &nbsp;
   <a href="https://drive.google.com/file/d/1vEAKvoFC6sJeN3ysAHR_psvFRVxzgqpF/view?usp=drivesdk">2-Minute Demo Video ↗</a> &nbsp; · &nbsp;
-  <a href="reports/submission/Spend_It_Right_Team_Nirvana_Report.pdf">6-Page PDF Report</a> &nbsp; · &nbsp;
+  <a href="reports/submission/Spend_It_Right_Team_Nirvana_Report.pdf">5-Page PDF Report</a> &nbsp; · &nbsp;
   <a href="reports/submission/Spend_It_Right_Team_Nirvana_Deck.pptx">10-Slide Deck</a></strong>
 </p>
 

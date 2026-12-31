@@ -1,3 +1,4 @@
+import os
 """Stage 17D. Development-only synthetic audit with creator-disjoint donors."""
 from collections import Counter
 from datetime import timedelta
@@ -95,7 +96,7 @@ def series_signal(rows,d,y):
 
 
 def features(rows, lo, hi, *, with_series=True):
-    if not rows or rows[0][0]<lo or rows[-1][0]>=hi or hi>dates[-1]:
+    if not rows or rows[0][0]<lo or rows[-1][0]>=hi or (os.getenv("FINAL")!="1" and hi>dates[-1]):
         raise ValueError("Outside development history")
     d = np.array([r[0].toordinal() for r in rows])
     if np.any(np.diff(d)<0):

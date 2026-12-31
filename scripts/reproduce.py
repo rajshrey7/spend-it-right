@@ -14,9 +14,13 @@ def run():
     os.chdir(base)
     sys.path.insert(0,str(base))
     parser=argparse.ArgumentParser()
-    parser.add_argument('--check',action='store_true')
-    parser.add_argument('--serve',action='store_true')
+    modes=parser.add_mutually_exclusive_group()
+    modes.add_argument('--check',action='store_true')
+    modes.add_argument('--serve',action='store_true')
+    modes.add_argument('--results',action='store_true',help='Print the six saved-result tables offline and exit')
     args=parser.parse_args()
+    if args.results:
+        return subprocess.call([sys.executable, '-I', '-B', str(base/'scripts/reproduce_results.py')])
     os.environ.update(LIVE_LLM='0',FINAL='0',PYTHONDONTWRITEBYTECODE='1',OMP_NUM_THREADS='1',
                       OPENBLAS_NUM_THREADS='1',MPLBACKEND='Agg')
     os.environ.pop('GEMINI_API_KEY',None)
@@ -36,4 +40,4 @@ def run():
 
 
 if __name__=='__main__':
-    run()
+    sys.exit(run())

@@ -77,22 +77,38 @@ Within budget, book at least **4 creators**, at most **2 accounts with 1M+ follo
 
 ## Quickstart & reproducibility
 
+### Reproduce Main Results
+
+From a checkout of `main`, run this one command with Python 3.11. No install, API key or network access is needed for the six tables.
+
+```bash
+python scripts/reproduce_results.py
+```
+
+The script verifies the [saved aggregate inputs](reports/final_repro/aggregates.json) against SHA-256, then recomputes paired gains, interval reductions, weekly and seed averages, and the totals across 80 plans. Intel errors, range widths and bootstrap intervals come from saved summaries. [Replay scope and provenance](reports/final_repro/README.md) · [Data download script](src/ingest/download.py).
+
+We exclude the raw YouNiverse archive to minimise exposure of creator data and respect third-party video rights. The metadata carries [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+### Run the demo
+
+The evaluation used [revision 9472b46](https://github.com/rajshrey7/spend-it-right/commit/9472b467c3c1cbf64ebf9c8a234c253c7be6d4e3). The latest main branch also includes the offline results command.
+
 Install Git and 64-bit Python 3.11. The first install needs internet access. The packaged demo runs offline without an API key.
 
 ```bash
 git clone https://github.com/rajshrey7/spend-it-right.git
 cd spend-it-right
-git checkout 9472b467c3c1cbf64ebf9c8a234c253c7be6d4e3
 python -m venv .venv
 ```
 
-Activate with `.\.venv\Scripts\Activate.ps1` in PowerShell or `source .venv/bin/activate` on macOS and Linux. Then run
+Activate with `.\.venv\Scripts\Activate.ps1` in PowerShell or `source .venv/bin/activate` on macOS and Linux. Then choose a command.
 
 ```bash
-python scripts/reproduce.py
+python scripts/reproduce.py            # Launch the demo
+python scripts/reproduce.py --results  # Replay the six results tables and exit
 ```
 
-Open [localhost:8077](http://localhost:8077/). The launcher verifies packaged assets, installs dependencies, runs workspace tests and makes a sample prediction before starting the server.
+Open [localhost:8077](http://localhost:8077/). In demo mode the launcher verifies packaged assets, installs dependencies, runs workspace tests and makes a sample prediction before starting the server.
 
 <details>
 <summary><strong>Repository layout, offline checks and Docker</strong></summary>

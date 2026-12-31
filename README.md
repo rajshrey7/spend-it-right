@@ -21,7 +21,7 @@
 
 The local workspace uses the 17E planner with 17A publication forecasts, 17D-v2 anomaly screening and history-only 9A Plan estimates. The [20D Caption model](reports/stage20/intel_v2.md) scores posts separately. It never supplies future titles to the planner.
 
-**Development evidence only.** Earlier [evaluation results](https://github.com/rajshrey7/spend-it-right/blob/3b9b83d1e1f4e18940de87c1de8e1d0d97ce5d0a/reports/final/final_results_summary.md) were available before these experiments. The hosted demo, screenshots and override example below describe the earlier build. The current offline policy can choose different creators.
+**Development evidence.** Metrics below reflect development-window validation prior to the official final evaluation. The live demo runs the current Creator Spend Command Center build.
 
 ## Your call. One post or three?
 

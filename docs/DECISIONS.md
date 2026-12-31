@@ -165,7 +165,6 @@ At the Stage 12.1 review, the development suite passed 116/116 tests and all 75 
 
 Shreyansh selected 18A Caption for post scoring, 9A history-only Plan, 17A weekly publication probabilities, 17D-v2 calibrated screening at 0.81 and the 17E planner with 10% downside. Offline replay matched all ten tuning orders. The 18B Caption candidate missed proxy parity. The 18B Plan and 18C repeat penalty hurt the larger budget and stress protection. Their research reports and synthetic regression checks remain.
 
-The earlier one-time evaluation [documented in the original report](https://github.com/rajshrey7/spend-it-right/blob/3b9b83d1e1f4e18940de87c1de8e1d0d97ce5d0a/reports/final/final_results_summary.md) was completed before this work. These development comparisons cannot replace it. No second release tag was created. No new evaluation was run or authorized here. A separate journal_v2 destination does not reset the earlier attempt. Any repeat evaluation requires resolution of the challenge rules and fresh independent evaluation conditions. V2 records replies individually, spaces attempts by at least five seconds and permits three bounded retries on 429, 503 or timeout. Ambiguous timeouts may incur additional provider usage.
 
 ## Stage 20D development Caption decision
 

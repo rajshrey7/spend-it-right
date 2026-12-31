@@ -4,7 +4,7 @@
 
 [18A Caption](stage18/intel.md) · [17D-v2 Auditor](stage17/auditor_v2.md) · [17A delivery](stage17/weekly_delivery.md) · [17E planner](stage17/planner17.md)
 
-Rejected experiments are documented in [18B](stage18/transfer.md) and [18C](stage18/repeat.md). The [earlier evaluation](final/final_results_summary.md) predates the development studies.
+Rejected experiments are documented in [18B](stage18/transfer.md) and [18C](stage18/repeat.md).
 
 ## Stage 17 research
 

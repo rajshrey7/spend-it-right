@@ -82,3 +82,84 @@ def test_campaign_applies_audit_once_and_uses_learned_delivery(counts, delivery)
             for field in ('expected', 'scores', 'upper', 'low'):
                 assert row[field] == pytest.approx(campaign.np.cumsum(delivery)*100)
     assert state['counts'] == counts
+
+def test_claimed_caption_dates_and_maturity(monkeypatch):
+    from eval.local19 import local, day
+    from eval.context20 import context
+    import numpy as np
+
+    days = day('2019-09-29') + np.arange(-15, 1)
+    views = np.arange(len(days), dtype=float)
+    titles = ['synthetic game review'] * len(days)
+    monkeypatch.setenv('FINAL', '1')
+    for extractor in (local, context):
+        with pytest.raises(ValueError):
+            extractor(days, views, titles)
+    token = gate.phase.set(('claimed', 'synthetic'))
+    try:
+        for extractor in (local, context):
+            for invalid in (days[::-1], days+1, days-day('2019-09-29')+day('2019-07-28')):
+                with pytest.raises(ValueError):
+                    extractor(invalid, views, titles)
+            # Ten earlier results with the most recent exactly seven days old.
+            history = day('2019-09-29') + np.array(list(range(-16,-6))+[-6,0])
+            original = extractor(history, views[:12], titles[:12])[1]
+            changed = views[:12].copy()
+            changed[-2:] = 100000
+            np.testing.assert_allclose(original, extractor(history,changed,titles[:12])[1])
+    finally:
+        gate.phase.reset(token)
+
+
+def test_synthetic_august_september_evaluation(monkeypatch, tmp_path):
+    from datetime import date, timedelta
+    from unittest.mock import Mock
+    import numpy as np
+    from scipy.sparse import csr_matrix
+    from src.intel.active import Caption
+    from .test_release_pipeline import fixture as synthetic
+
+    monkeypatch.setenv('FINAL','1')
+    data,policy,models,lo,early,review = synthetic()
+    start = date(2019,8,5)
+    shift = start-date.fromisoformat(policy['start'])
+    policy.update(start=str(start),end='2019-09-29',tag=gate.V2_TAG)
+    for k,rows in data[2].items():
+        data[2][k] = [(d+shift,*rest) for d,*rest in rows]
+        d,*rest = data[2][k][-1]
+        data[2][k].append((d+timedelta(days=1),k+'_last',*rest[1:]))
+    bundle = run.prepare(data,policy,models,lo+shift,early+shift,review)
+    # Exercise Caption.score and real chronological retrieval without loading weights.
+    caption = Caption.__new__(Caption)
+    caption.model = Mock()
+    caption.model.transform.side_effect = lambda docs: csr_matrix(np.ones((len(docs),64)))
+    caption.basis = np.zeros((24,64))
+    caption.recency = Mock()
+    caption.recency.num_feature.return_value = 109
+    caption.transfer = Mock()
+    caption.transfer.expert.num_feature.return_value = 124
+    def local(k,rows,which,days,views,titles,usual,selected):
+        n=len(selected)
+        return np.zeros((n,15)),np.zeros((n,48)),days[which[selected]],0
+    caption.transfer.local = local
+    caption.transfer.cross.return_value = np.zeros(4)
+    caption.predict = lambda x,extra: np.tile([-.5,.1,.6],(len(x),1))
+    def infer(mode, features, size=10):
+        assert mode == 'caption' and size == 3 and len(features[0]) == 59
+        return np.tile([-.5, .2, .6], (len(features), 1))
+
+    models.update(caption18=caption, rich=True, text=(caption.model,caption.basis), infer=infer)
+    calls=[]
+    def send(prompt):
+        calls.append(prompt)
+        return dict(modelVersion='synthetic',usageMetadata={},candidates=[dict(
+            finishReason='STOP',content=dict(parts=[dict(text='{"views":22}')]))])
+    token=gate.phase.set(('claimed',tmp_path))
+    try:
+        result=run.evaluate(bundle,tmp_path,range(20),send,lambda usage:'0')
+    finally:
+        gate.phase.reset(token)
+    assert len(calls)==200
+    assert result['paired']['status']=='COMPLETE'
+    assert len(result['auditor']['draws'])==20
+    assert (tmp_path/'results.json').is_file()

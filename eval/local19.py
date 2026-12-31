@@ -1,4 +1,5 @@
 """Development-only, creator-local character and format retrieval for 19B."""
+import os
 import re
 from itertools import groupby
 from eval.retrieval18 import binary, stream, day, lag, end
@@ -7,9 +8,23 @@ from eval.intel18_base import sample, OUT, development, np
 DEST = OUT.parent/'research19'
 
 
-def local(days, views, titles):
-    if lag != 7 or np.any(days>end) or np.any(np.diff(days)<0):
+def check_history(days, visibility_lag):
+    """Development is the default. Only claimed scoring may extend the window."""
+    if visibility_lag != 7 or np.any(np.diff(days) < 0):
         raise ValueError('Chronology')
+    if not np.any(days > end):
+        return
+    from eval.release.gate import phase
+    current = phase.get()
+    if os.getenv('FINAL') != '1' or not current or current[0] != 'claimed':
+        raise ValueError('Chronology')
+    # Earlier rows can supply history. The calibration gap cannot be a target.
+    if days[-1] < day('2019-08-05') or days[-1] > day('2019-09-29'):
+        raise ValueError('Chronology')
+
+
+def local(days, views, titles):
+    check_history(days, lag)
     bound = days.searchsorted(days-7, side='right')
     q = np.flatnonzero(bound>=10)
     if not len(q):

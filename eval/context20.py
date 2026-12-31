@@ -1,14 +1,13 @@
 """Rebuild independent per-post features for full and truncated development contexts."""
 from itertools import groupby
-from eval.local19 import development, stream, np, day, sample, end, lag, DEST
+from eval.local19 import development, stream, np, day, sample, check_history, lag, DEST
 from eval.retrieval18 import tokens, binary
 
 ROOT = DEST.parent/'research20'
 
 
 def context(d,v,titles):
-    if lag!=7 or np.any(d>end) or (np.diff(d)<0).any():
-        raise ValueError('Development chronology')
+    check_history(d, lag)
     count = d.searchsorted(d-lag,side='right')
     queries = np.flatnonzero(count>=10)
     if not len(queries):

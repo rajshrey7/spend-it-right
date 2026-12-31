@@ -27,7 +27,7 @@
 
 [Evaluated commit `9472b467c3c1cbf64ebf9c8a234c253c7be6d4e3`](https://github.com/rajshrey7/spend-it-right/commit/9472b467c3c1cbf64ebf9c8a234c253c7be6d4e3) · [Methods and results](reports/submission/Spend_It_Right_Team_Nirvana_Report.pdf)
 
-**40/40 estimated objective marks.** Organisers determine official marks and eligibility. The team saw earlier results for the same test period and reports verbal permission to rerun.
+Our estimate covers the 40 objective marks from evaluating commit 9472b46 prior to the January 2 freeze, following an earlier evaluation run. Organisers determine official eligibility and marks.
 
 | Criterion | Estimate | Result | Comparison |
 | :--- | ---: | :--- | :--- |

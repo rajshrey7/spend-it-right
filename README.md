@@ -1,274 +1,130 @@
+<h1 align="center">Spend It Right</h1>
+<p align="center"><em>Four-agent creator marketing decision workspace backed by an exact dynamic-programming solver.</em></p>
+
 <p align="center">
-  <a href="https://spend-it-right-rajshrey7.onrender.com/">
-    <picture>
-      <source media="(max-width: 600px)" srcset="docs/readme/cover-mobile.svg">
-      <img src="docs/readme/cover.svg" width="100%" alt="Spend It Right · Team Nirvana · ₹6 lakh allocated across six creators and thirteen posts in the 10 June 2019 demo">
-    </picture>
-  </a>
+  <a href="reports/submission/Spend_It_Right_Team_Nirvana_Report.pdf"><img alt="EnCode x Live2.ai · UDGAM 27" src="https://img.shields.io/badge/EnCode%20x%20Live2.ai%20%C2%B7%20UDGAM%2027-0F3D2E?style=flat-square"></a>
+  <a href="reports/submission/Spend_It_Right_Team_Nirvana_Report.pdf"><img alt="Objective Estimate · 40/40" src="https://img.shields.io/badge/Objective%20Estimate%20%C2%B7%2040%2F40-067457?style=flat-square"></a>
+  <a href="https://github.com/rajshrey7/spend-it-right/commit/9472b467c3c1cbf64ebf9c8a234c253c7be6d4e3"><img alt="Evaluated Commit · 9472b46" src="https://img.shields.io/badge/Evaluated%20Commit%20%C2%B7%209472b46-414B68?style=flat-square"></a>
+  <a href="#quickstart--reproducibility"><img alt="Python 3.11" src="https://img.shields.io/badge/Python%203.11-315A86?style=flat-square"></a>
+  <a href="https://spend-it-right-rajshrey7.onrender.com/"><img alt="Live Demo · Render" src="https://img.shields.io/badge/Live%20Demo%20%C2%B7%20Render-5849BD?style=flat-square"></a>
 </p>
 
 <p align="center">
-  <a href="https://spend-it-right-rajshrey7.onrender.com/"><strong>Demo ↗</strong></a> ·
-  <a href="reports/README.md">Research</a> ·
-  <a href="reports/stage17/auditor_v2.md">Auditor</a> ·
-  <a href="reports/stage17/audit17f.md">Development audit</a> ·
-  <a href="#quickstart">Quickstart</a>
+  <strong><a href="https://spend-it-right-rajshrey7.onrender.com/">Live Demo ↗</a> &nbsp; · &nbsp;
+  <a href="https://drive.google.com/file/d/1vEAKvoFC6sJeN3ysAHR_psvFRVxzgqpF/view?usp=drivesdk">2-Minute Demo Video ↗</a> &nbsp; · &nbsp;
+  <a href="reports/submission/Spend_It_Right_Team_Nirvana_Report.pdf">6-Page PDF Report</a> &nbsp; · &nbsp;
+  <a href="reports/submission/Spend_It_Right_Team_Nirvana_Deck.pptx">10-Slide Deck</a></strong>
 </p>
 
-**Spend It Right** helps a brand decide which creators to hire and how many posts to buy. Change one decision and see where the money goes, how many views you stand to gain and which risks you take on.
+## At a glance
 
-**Stage 20D · selected development stack**
+- **Reallocate live.** Change the budget or drop a creator. The solver rebuilds the plan under four campaign limits.
+- **Prevent look-ahead.** Only outcomes at least seven days old enter the forecast. Future captions stay out of spending decisions.
+- **Challenge a ruling.** Gemini 3.1 Flash Lite cites `{{f1}}`–`{{f12}}`. The validator permits zero freehand numeric literals and fills each value from plan facts.
+- **Export the decision.** Download an HTML report or JSON receipt with the forecast, edits and 28-day replay.
 
-The local workspace uses the 17E planner with 17A publication forecasts, 17D-v2 anomaly screening and history-only 9A Plan estimates. The [20D Caption model](reports/stage20/intel_v2.md) scores posts separately. It never supplies future titles to the planner.
+## Final evaluation scorecard
 
-**Development evidence.** Metrics below reflect development-window validation prior to the official final evaluation. The live demo runs the current Creator Spend Command Center build.
+[Evaluated commit `9472b467c3c1cbf64ebf9c8a234c253c7be6d4e3`](https://github.com/rajshrey7/spend-it-right/commit/9472b467c3c1cbf64ebf9c8a234c253c7be6d4e3) · [Methods and results](reports/submission/Spend_It_Right_Team_Nirvana_Report.pdf)
 
-## Your call. One post or three?
+**40/40 estimated objective marks.** Organisers determine official marks and eligibility. The team saw earlier results for the same test period and reports verbal permission to rerun.
 
-You have **₹6 lakh** to launch a gaming headset. Of 349 eligible creators, **C1288** stands out. The planner wants three posts. The Auditor spots a sudden change in the creator’s titles. Gemini recommends one.
+| Criterion | Estimate | Result | Comparison |
+| :--- | ---: | :--- | :--- |
+| **Seen Intel** | **12/12** | 29,546 posts from 1,108 creators. MAE **0.60155** vs 0.77608 Always-0. Gain +0.17454 [+0.14994, +0.20125]. | 100 paired posts. Intel **0.57091** vs Gemini 0.75623. Gain +0.18532 [+0.08343, +0.29130]. |
+| **Unseen Intel** | **6/6** | 2,562 posts from 120 creators. MAE **0.64549** vs 0.82065 Always-0. Gain +0.17516 [+0.11864, +0.22573]. | 100 paired posts. Intel **0.65356** vs Gemini 0.92958. Gain +0.27602 [+0.14216, +0.42127]. |
+| **Prediction Ranges** | **4/4** | Seen **79.03%** coverage, width 1.973 vs 3.024 (34.8% narrower). | Unseen **78.26%** coverage, width 2.034 vs 3.024 (32.7% narrower). |
+| **Trend Scout** | **4/4** | **5.60/10** top-ten hits [2.60, 6.20] across five forecasts. | Last month 0.40 and random 1.60. |
+| **Campaign Auditor** | **4/4** | **7.50/10** detections across 20 draws. Seed interval [7.25, 7.80], creator interval [6.40, 8.55]. | Jump baseline 2.05/10. |
+| **Spending Plan** | **10/10** | **₹10L** <br> **26,079,653** vs 25,148,726 agent-free and 8,104,079 most-followed (+3.70% vs agent-free).<br>Stress with Auditor **19,791,078** vs 16,494,842 without. | **₹6L** <br> **21,356,453** vs 21,095,960 agent-free and 2,476,144 most-followed (+1.23% vs agent-free).<br>Stress with Auditor **15,209,491** vs 13,948,335 without. |
 
-**Pick a side to see the trade-off.** Both options use the same budget and the 10 June 2019 development snapshot.
+**How to read the table.** Intel measures mean absolute error on log view ratios. Positive gains mean lower error. Each 95% interval for an Intel gain uses 1,000 paired creator resamples. Always-0 predicts the median of the ten latest eligible posts. Gemini received the 200 paired posts only.
 
-<details>
-<summary><strong>Buy one post</strong> &nbsp; · &nbsp; Follow the Auditor’s warning</summary>
+The prediction ranges target 80% coverage. The rubric accepts 75–85%. Widths are in log units.
 
-The solver frees ₹80,000 from C1288 and ₹40,000 from C0906. Together, that pays for a single ₹1,20,000 post from C0230.
+**On those 200 posts**, Intel scored 0.61224 vs 0.84290 for Gemini (27.37% lower error). All replies were valid. Recorded API cost was USD 0.01029450.
 
-![The cap redirects ₹80,000 from C1288 and ₹40,000 from C0906 to C0230](docs/readme/reallocation.svg)
+**Spending totals** count historical views over five overlapping 28-day windows. Under stress, bookings from the 20% of creators with altered histories earn zero views. The Auditor protected **3,296,236 views at ₹10L** and **1,261,156 at ₹6L**. The clean and stress gain intervals include zero. At ₹10L the 95% interval versus agent-free spans −10.72M to +12.83M views. Judges score spending reasoning separately.
 
-The resulting plan books **13 posts across six creators**. Its forecast is **64,31,102 views**. The 98.77th percentile tells you how unusual C1288 looked compared with reference creators. It cannot establish fraud.
+## System architecture
 
-</details>
-
-<details>
-<summary><strong>Buy three posts</strong> &nbsp; · &nbsp; Override the warning</summary>
-
-Hold every other ruling fixed. C1288 gets two posts back, C0906 gets one back and C0230 leaves the plan. The new allocation projects **9,04,066 more views**, with a **0.3433 percentage-point increase** in spend-weighted distrust.
-
-![The decision timeline shows the title shift, Gemini’s cited facts and the exact allocation with the cap removed](docs/readme/why.png)
-
-Simulating the override leaves the approved plan untouched. Replaying the recorded decision makes no new Gemini request.
-
-</details>
-
-## Try it in the workspace
-
-[**Open the Singapore demo ↗**](https://spend-it-right-rajshrey7.onrender.com/) · No login required. After [15 minutes idle](https://render.com/docs/free), the free service can take about 25 seconds or longer to wake. Allow a minute on the first visit.
-
-Choose **10 June 2019** and type `Acme gaming headset 6 lakh`. Confirm the brief, open **Why** and select **C1288** to test your decision.
-
-<a href="https://spend-it-right-rajshrey7.onrender.com/">
-  <picture>
-    <source media="(max-width: 600px)" srcset="docs/readme/plan-mobile.png">
-    <img width="100%" src="docs/readme/plan.png" alt="Spend It Right campaign overview with creator spend, expected views, uncertainty and the C1288 override">
-  </picture>
-</a>
-
-### Two prompts worth trying
-
-> Could you tell me why C0275 missed the cut?
-
-In the saved ₹6 lakh plan, forcing C0275 in displaced one C0906 post. The plan lost **88,481 risk-adjusted points**. That figure measures the change in the solver’s objective.
-
-> Limit everyone to 2 posts and cut budget to 6 lakh.
-
-Start from the ₹10 lakh version. Preview both changes, solve again and inspect the differences. Undo the edit or approve a version to download its **HTML or JSON receipt**. Approval records your choice without placing an order.
-
-<details>
-<summary><strong>See a second comparison</strong> &nbsp; · &nbsp; Same spend, different creators</summary>
-
-Here the buyer kept both budgets at ₹6 lakh. The revised allocation has fewer projected views and a higher cost per thousand views. The right column accounts for each change in spend.
-
-![Comparison of two ₹6 lakh allocations including CPM, exposure, downside and changes in creator spend](docs/readme/compare.png)
-
-</details>
-
-## Stage 17 research
-
-The public demo uses the earlier models. Stage 17 began after the previous evaluation results were known. These comparisons use development data only and do not establish a new competition score.
-
-| Research question | Development finding |
-|---|---|
-| [Will the creator deliver each booking?](reports/stage17/weekly_delivery.md) | Weekly posting patterns reduced Brier score from 0.07136 to 0.05843. |
-| [What helps estimate views?](reports/stage17/channel_history.md) | Similar past titles drove most of the improvement. Weekly channel statistics alone were inconclusive. |
-| [How reliable are the intervals?](reports/stage17/ensemble.md) | Caption 56 reached 0.66327 tuning MAE and 81.03% coverage in the July rehearsal. |
-| [Can the Auditor detect altered histories?](reports/stage17/auditor_v2.md) | V2 scored 7.57/10. The [spike specialist](reports/stage17/auditor_v3.md) lost deletion or swap hits in the higher-scoring variants. |
-| [Did the planner improve?](reports/stage17/planner17.md) | Across five tuning dates, the candidate gained 2.43M views at ₹10L and lost 1.12M at ₹6L against the original system. |
-| [What drove the ₹6L gap?](reports/stage17/audit17f.md) | June 17 accounted for 95.6% of the deficit. Stage 18D uses this policy for development. |
-
-## How the planner spends a rupee
-
-The models estimate the outcomes. Gemini explains disagreements with citations. An exact solver decides which posts fit the budget.
-
-<details>
-<summary><strong>Follow a brief through the code</strong> &nbsp; · &nbsp; Data, agents and solver</summary>
-
-| Step | What happens |
-|:--|:--|
-| [Temporal Guard](src/guard/) | Builds the history available on the plan date and separates activity from visible outcomes. |
-| [Influencer Intel](src/intel/) | Forecasts the range of post outcomes with LightGBM. Caption mode can read a proposed title. Plan mode uses history alone. |
-| [Trend Scout](src/trend/) | Ranks 80 topics by expected growth. It guides review priority without multiplying expected views. |
-| [Campaign Auditor](src/audit/) | Checks sustained spikes, gaps in posting and changes in title content against a clean reference. |
-| [Conflict Resolver](src/llm/) | Recommends keeping, capping or excluding a creator. Every cited number must resolve to a fact in this plan. |
-| [Exact planner](src/planner/) | Uses dynamic programming to choose the best feasible combination of slots for the stated objective. |
-
-For each slot, the planner subtracts **10% of the gap between expected and lower views**, then weights the result by the chance that the creator publishes that slot.
-
-```text
-slot value = P(publish) × [expected views − 0.10 × (expected views − lower views)]
+```mermaid
+flowchart TD
+    guard["Temporal Guard (7-day lag)"] --> intel["Influencer Intel"]
+    guard --> trend["Trend Scout"]
+    guard --> audit["Campaign Auditor"]
+    intel --> resolver["Grounded Gemini Resolver"]
+    trend --> resolver
+    audit --> resolver
+    resolver --> solver["Exact DP Solver (4 Hard Limits)"]
+    solver --> workspace["Command Center & Receipts"]
 ```
 
-The solver maximizes total slot value within budget. It must book at least **four creators**, use at most **two with 1M+ followers**, buy at most **three posts per creator** and spend at most **35% of budget on any one creator**. All **80/80** saved final allocations passed. The three flip points show what would bring rejected creators into a plan.
+**Objective** · Maximise the sum of slot values, where each slot contributes `P(publish) × [expected views − 0.10 × (expected views − lower views)]`.
 
-</details>
+Within budget, book at least **4 creators**, at most **2 accounts with 1M+ followers**, at most **3 posts per creator** and at most **35% of the budget per creator**.
 
-[Architecture](docs/ARCHITECTURE.md) · [Decision log](docs/DECISIONS.md) · [Scoring code](eval/) · [Tests](tests/)
+## Interactive workspace tour
 
-## Quickstart
+[Open the demo](https://spend-it-right-rajshrey7.onrender.com/) and enter `Acme gaming headset 10 lakh`. A sleeping Render instance may take a minute to wake.
 
-**For the app**, use the [public workspace](https://spend-it-right-rajshrey7.onrender.com/). **For a local results check**, use the public repository and Python 3.11. No API key, raw archive or model training is needed.
+| Workspace | Try this |
+| :--- | :--- |
+| **Command Center** | Change ₹10L to ₹6L. See which bookings move, compare the forecast and undo the change. |
+| **Grounded Resolver** | Open Agent Room. Follow the evidence behind `{{f1}}`–`{{f12}}` and simulate overriding a ruling. |
+| **17D-v2 Auditor Lab** | Select **C0330** if booked, or choose another booked creator. Try a fivefold spike, missing history or title swap and compare the risk scores. |
+| **28-Day Time Machine & Receipts** | Approve a plan, scrub to day 28 and compare views with both baselines. Export HTML or JSON. |
+
+## Quickstart & reproducibility
+
+Install Git and 64-bit Python 3.11. The first install needs internet access. The packaged demo runs offline without an API key.
 
 ```bash
 git clone https://github.com/rajshrey7/spend-it-right.git
 cd spend-it-right
+git checkout 9472b467c3c1cbf64ebf9c8a234c253c7be6d4e3
+python -m venv .venv
 ```
 
-Use a fresh 64-bit checkout that honors [the repository’s line endings](.gitattributes). On Windows, run these commands in PowerShell.
+Activate with `.\.venv\Scripts\Activate.ps1` in PowerShell or `source .venv/bin/activate` on macOS and Linux. Then run
 
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python -m eval.reproduce --fast
-```
-
-On Linux, install OpenMP (`libgomp1` on Debian), use `python3.11 -m venv .venv` and activate with `source .venv/bin/activate`. The last two commands are the same.
-
-### Check the selected stack
-
-In a prepared research checkout run `python -B -m eval.verify18d` to compare all ten offline orders, sensitivity curves and risk settings against 17E. The tuning totals are 9,781,323 views at ₹6 lakh and 32,371,521 at ₹10 lakh. The public fast command below checks the earlier reference.
-
-[Selected model setup](app/README.md) · [Why we rejected semantic transfer](reports/stage18/transfer.md) · [Why we rejected repeat penalties](reports/stage18/repeat.md)
-
-### What you can reproduce
-
-| Goal | Command or evidence | Access |
-|:--|:--|:--|
-| Rebuild development tables, intervals and plot | `make reproduce-fast` or `python -m eval.reproduce --fast` | Public checkout |
-| Replay development from saved fits | `make reproduce` or `python -m eval.reproduce` | Approved private bundle |
-| Run the local app | `make app` or `python -m app.app` | Prepared development snapshots |
-| Test the development build | `make test` or `python -m eval.dev_tests` | Prepared development checkout |
-| Compare Stage 17C candidates | `python -B -m eval.ensemble17` | [Prepared research checkout](reports/stage17/ensemble.md) |
-
-The fast command verifies 33 public files and four prediction inputs. Look for **14,684 paired tuning predictions** across 1,036 creators. The [bootstrap results](reports/stage8/bootstrap.json) should show Caption MAE **0.74937**, Plan MAE **0.76270** and always-zero MAE **0.78020**. The [tuning tables](reports/stage8/summary.md) should show 10,896,451 and 29,940,481 views at ₹6 lakh and ₹10 lakh. [View the replay plot](reports/stage8/replay.png).
-
-**Development checks.** Run `python -B -m pytest tests app/app.py` in the prepared Windows checkout. The public reproduction command checks the earlier development snapshot. Keep private inputs, local caches and journals off GitHub.
-
-## Data and limitations
-
-**PROVISIONAL · Past posts suggest but do not prove future results.**
-
-We used a YouNiverse file prefix covering **16.715% of channels**. Gaming and technology dominate this cohort. Of 1,500 selected creators, 1,350 were available for development and 150 were held out.
-
-The actual crawl ran **29 October–23 November 2019**. The replay assumes a single 29 September anchor and seven days before views become visible. Exposure times vary, and the [monthly drift check](reports/stage5/drift.png) cannot remove that uncertainty. Brief matching remains rule-based pending independent human labels.
-
-[Data note](docs/DATA_NOTE.md) · [Download utility](src/ingest/download.py) · [Human review status](reports/stage8/brief_status.json) · [Development metrics](reports/stage9/intel.json) · [Campaign comparison](reports/stage9/campaign.json)
-
-## Engineering notes
-
-<details>
-<summary><strong>Find your way around the repository</strong></summary>
-
-| Looking for | Start here |
-|:--|:--|
-| Design, data sources and disclosures | [Documentation](docs/) |
-| Web workspace and deployment bundle | [Application](app/) |
-| Data preparation, agents and allocation | [Source packages](src/) |
-| Scoring, comparisons and reproduction | [Evaluation](eval/) |
-| Experiment settings and cohort definitions | [Configuration](config/) · [Splits](splits/) |
-| Tests for a specific feature | [Test suites](tests/) |
-
-</details>
-
-<details>
-<summary><strong>Run the app and inspect grounded answers</strong></summary>
-
-Start `python -m app.app` from a prepared development checkout and open [localhost:8077](http://127.0.0.1:8077). The server binds to `0.0.0.0:$PORT`. Restrict network access on a local machine. The hosted demo requires a separate deployment to pick up this version.
-
-With `LIVE_LLM=1` and an environment key, `gemini-3.1-flash-lite` interprets briefs, questions and compound edits. Check shows any parent topics added when a narrow brief yields too few candidates. Each change has a preview before the solver runs.
-
-Explanations cite plan-specific facts with placeholders such as `{{f12}}`. Code inserts exact values. The validator rejects raw digits, currency symbols, percent signs and unknown IDs. Resolver citations must match the explanation exactly. **5/5** recorded June rulings passed validation. Invalid rulings fall back to a one-post cap. Check the call log to distinguish live responses, recorded replies and deterministic fallbacks.
-
-Missing credentials, exhausted limits and timeouts trigger cache or offline handling. The default limits are USD 0.01 per original brief including follow-ups and USD 0.10 per server process. Configure `LLM_PLAN_USD` and `LLM_SESSION_USD` to change them. A timeout with no receipt keeps the reservation and reports unknown cost. Process counters reset on restart. Use provider quotas for a persistent limit.
-
-Live mode sends approved text and relevant facts to Gemini. Keep `GEMINI_API_KEY` in the environment. With explicit API authorization, `make smoke-live` or `py -3.11 -m src.llm.smoke_live` makes one potentially billable synthetic request. Clear live mode afterward. Keep `work/stage7_calls.jsonl`, keys and logs private.
-
-</details>
-
-<details>
-<summary><strong>Prepare the private development replay</strong></summary>
-
-Use a separate development directory with at least 8 GB free RAM and 4 GB disk. Restore exactly the private paths in the [development lock](config/development.lock.json) from the team’s approved bundle. These include the pre-cutoff projection of 1,350 allowlisted channels, `work/stage5/verified`, `work/stage9` and historical Ridge coefficients. Missing or changed inputs stop the replay. Leave `ARCHIVAL_REBUILD` unset. Never mount the original archive, unseen roster, release vault or credentials here.
-
-Full replay verifies checksums, scores historical Intel and the two locked trend models, rebuilds dated pools, checks ten campaigns against the saved reference and runs the development Auditor and 60 allocations. It then rebuilds the fast outputs offline. The ablations use a fixed review policy across methods. Tests use empty stand-ins for held-out creators and keep fixture hashes temporary.
-
-The app checks [snapshot hashes](config/snapshots.json). Restore matching inputs before running `python -m src.planner.prepare` and `python -m src.planner.snapshot` in a separate authorized workspace. Never replace a hash to get past a mismatch. The portfolio simulation shares a publication draw across each creator’s slots. Individual low and high scenarios use publication-weighted quantiles. Heavy-tailed outcomes can put the mean above the 90th percentile.
-
-For an **authorized historical refit only**, use a separate copy with the verified development projection and Stage 5 files, leaving `work/stage9` absent. Run `python -m src.intel.promote` followed by `python -m src.intel.rehearse`. Keep the resulting files separate from the reviewed build. The original Stage 5 reference is `adac5e0`. Its comparison via `python -m eval.promotion` also needs the archived `ablation.json` and `scenarios.json` under `work/archived-adac5e0`.
-
-</details>
-
-<details>
-<summary><strong>Deploy to Render or Hugging Face Spaces</strong></summary>
-
-Run `py -3.11 -m app.package` in the prepared Windows checkout. It verifies two snapshots and produces a folder and ZIP under `work/`. Deploy only those folder contents from a private repository. The snapshots contain historical text. The generated image needs no raw archive, Parquet, model weights, release code or bundled secrets. Use `--reviewer` only for a restricted deployment.
-
-- **[Render](https://render.com/docs/docker)** · Create a Docker web service from the generated default folder. Use its Dockerfile with `python -m app.app`. Check `/` in a fresh browser. The hosted Singapore wrapper also serves `/healthz`.
-- **[Hugging Face Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker)** · Use a private Docker Space, the generated metadata and Dockerfile, `PORT=7860` and `app_port: 7860`. Test locally with `docker run --rm -p 7860:7860 spend-studio`.
-- **Both hosts** · Serve over HTTPS, keep `work/` writable and use one process and replica because plan history and counters live in memory. Set `LIVE_LLM=1` and store `GEMINI_API_KEY` as a host secret only for live mode. Never set `FINAL` on the web service.
-
-The root [Dockerfile](Dockerfile) is for reproduction. Build with `docker build -t campaign-dev .` and check the offline image with `docker run --rm --network none campaign-dev`. For a full development replay, mount the approved copy with `docker run --rm --network none -v "$PWD/work:/campaign/work" campaign-dev make reproduce`. Repeat with `make test`. Check five dates, 60 scored rows, ten baseline matches and no hash drift. Compare intervals at 1e-9 relative tolerance. Plot fonts can differ. The verified Windows run used native Python.
-
-</details>
-
-<details>
-<summary><strong>Review brief labels and historical checks</strong></summary>
-
-Two independent reviewers should label copies of the [blind sample](reports/stage6/brief_titles.csv), preserving order, original fields and Unicode. Append binary `gaming_headset` and `violence_adult` columns. Resolve disagreements in a third aligned file. Run `python -m eval.validation.brief_review work/a.csv work/b.csv work/adjudicated.csv`. Keep all returns private.
-
-The archived Stage 8 build took 716.485 seconds with 27 private files. All 26 Stage 5 hashes matched. The first full comparison differed in caveat wording only. The earlier portfolio simulation covered 3/10 plans, with 92 of 115 published selections below the conditional median. The promoted model covered 5/10 tuning plans. Neither figure measures final portfolio coverage.
-
-The [corrected development jump comparison](reports/stage8/rolling_jump.json) records the original 2.22 benchmark and the corrected 2.12 against 5.80 for the Auditor. See also the [forecast evidence](reports/stage8/forecasts.json), [allocation records](reports/stage8/ablation.json) and [synthetic release checks](tests/release/test_release.py).
-
-</details>
-
----
-
-<p align="center">
-  <strong>Team Nirvana</strong> &nbsp; / &nbsp; EnCode × Live2.ai &nbsp; / &nbsp; UDGAM 27<br>
-  Shreyansh Raj (Team Leader) · Ashish Kumar · Sourav Poddar
-</p>
-
-<p align="center">
-  <a href="docs/DECLARATIONS.md">AI and data disclosures</a>
-</p>
-
-## Judge demo from a clean checkout
-
-Use Python 3.11 from the repository root in an empty virtual environment.
-
-```text
+```bash
 python scripts/reproduce.py
 ```
 
-The launcher verifies config/artifacts_sha256.json, installs the pinned demo dependencies, runs offline workspace tests and a numeric Caption prediction, then serves the app at http://localhost:8077. Use --check for verification only or --serve after installation. The first install needs access to the Python packages. Render can build the root Dockerfile and use /healthz for its health check. Keep LIVE_LLM=0 for offline replay.
+Open [localhost:8077](http://localhost:8077/). The launcher verifies packaged assets, installs dependencies, runs workspace tests and makes a sample prediction before starting the server.
 
-config/artifacts_sha256.json records the source revision used to assemble this development package. It identifies the pre-checkpoint source, since an embedded Git hash cannot describe a commit containing itself. The SHA-256 map covers the deployment snapshots, selected weights and accompanying inputs. The four transfer chunks concatenate in numeric order to the original matrix. Archived development scoring needs the feature builders and historical projection for arbitrary new raw titles. The portable scorer accepts the 105 base features plus the full transfer features. The campaign optimizer uses precomputed Plan predictions with the 17E allocation overlay. The numeric inference smoke runs separately during verification and container build to limit web memory use.
+<details>
+<summary><strong>Repository layout, offline checks and Docker</strong></summary>
 
-### Reviewing a campaign
+| Path | Contents |
+| --- | --- |
+| [app/](app/) | Campaign workspace, scenario controls and replay |
+| [src/](src/) | Forecasting, agent logic, grounding and allocation |
+| [eval/](eval/) | Baselines, replay scoring and uncertainty calculations |
+| [tests/](tests/) | Leakage, planner, grounding and synthetic pipeline checks |
+| [config/artifacts_sha256.json](config/artifacts_sha256.json) | Packaged demo checksums |
+| [reports/submission/](reports/submission/) | Report and slide deck |
 
-The additional ₹50,000 and ₹4–12 lakh scenarios reuse the reviewed pool and show actual incremental spend. Marginal CPM is spend per thousand incremental expected views. A creator can enter by displacing an existing booking. The guard previews a 22% budget ceiling while honoring stricter custom limits. Eight deterministic draws use the residual group's sample-mean standard error. The sensitivity labels describe changes in booked post counts.
+Use `python scripts/reproduce.py --check` to verify and exit, or `python scripts/reproduce.py --serve` after installing dependencies. The demo uses a development snapshot. Private scoring requires separate access.
 
-The agent-free planner uses usual views and publication probabilities. The most-followed comparison buys one slot per pass in follower order. All strategies use the same expected-view scoring scale. A simpler winner reflects the model forecast. Agent removal figures estimate changes in views under a fixed roster review. Trend removes trend-only nominations and Resolver lifts its own caps and exclusions. The receipt includes citations, model usage, and preview plus solve time excluding user review time. After approval, 28-day replay credits the first booked uploads in the historical development window. Missing publications receive zero.
+```bash
+docker build -t spend-it-right .
+docker run --rm -p 127.0.0.1:8077:8077 -e PORT=8077 spend-it-right
+```
 
-Past posts suggest but do not prove future results.
+The evaluated revision predates the uptime workflow and these submission materials. [View the evaluated source](https://github.com/rajshrey7/spend-it-right/tree/9472b467c3c1cbf64ebf9c8a234c253c7be6d4e3) · [Architecture notes](docs/ARCHITECTURE.md)
+
+</details>
+
+## Limitations, caveats & disclosures
+
+- **Data.** [YouNiverse](https://doi.org/10.5281/zenodo.4650046) covers a 16.715% prefix skewed toward gaming and tech. We assumed a 2019-09-29 anchor and seven-day lag. The 29 October–23 November 2019 crawl gave posts unequal exposure. Median log ratios moved from −0.0562 in June to −0.0350 on 1–7 July.
+- **Brief fit.** Rules screen for relevance and sensitive topics. Human labels are pending. Historical views cannot establish incremental advertising impact.
+- **Ablations.** `minus_trend` changed clean views by 0.0 because trends prioritise review. `minus_intel` earned 22,905,325 at ₹6L and 26,762,828 at ₹10L, ahead of the full plan on both clean point estimates. The paired intervals span zero.
+- **Sparse history and spikes.** With three earlier posts, unseen MAE rose to 0.9938 versus 0.8206 for Always-0. The Auditor caught 0.55/3 spikes versus 0.65/3 for jump.
+- **Credits.** Manoel Horta Ribeiro and Robert West released the metadata under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We filtered, deduplicated and pseudonymised it. Claude assisted with design, OpenAI Codex supported implementation and writing, Astra reviewed the system and Gemini supported resolution and the paired comparison. [Data note](docs/DATA_NOTE.md) · [Models, libraries and AI tools](docs/DECLARATIONS.md)
+
+---
+
+<p align="center"><strong>Team Nirvana — Shreyansh Raj (Team Leader), Ashish Kumar, Sourav Poddar</strong><br>EnCode × Live2.ai · UDGAM 27</p>
